@@ -1223,7 +1223,7 @@ public class PdfModels
             get; set;
         }
         [ForeignKey("SpeciesgroupId")]
-        public virtual Tbl68Speciesgroup Tbl68Speciesgroups
+        public virtual Tbl68Speciesgroup? Tbl68Speciesgroups
         {
             get; set;
         }
