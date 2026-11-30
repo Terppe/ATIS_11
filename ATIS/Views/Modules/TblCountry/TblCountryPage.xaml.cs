@@ -42,7 +42,6 @@ public sealed partial class TblCountryPage : Page
         //Vm.NULLViewModel.PropertyChanged += NULLViewModel_PropertyChanged;
 
         //UpdateNULLTabs(Vm.NULLViewModel.SelectedItem != null);
-        PrepareCurrentTabState();
         UpdateTabButtonStates();
         UpdateDetailContentVisibility();
 
@@ -57,17 +56,8 @@ public sealed partial class TblCountryPage : Page
     }
 
     // ---------------------------------------------------------                   
-    // TABSTATE, STYLE, CLICK-EVENTS
+    // STYLE, CLICK-EVENTS
     // ---------------------------------------------------------                   
-    private void PrepareCurrentTabState()
-    {
-        switch (Vm.SelectedDetailTabIndex)
-        {
-            //case 1:
-            //    Vm.CountryCommentViewModel.PrepareViewState();
-            //    break;
-        }
-    }
     private void SetTabButtonStyle(Button button, Border underline, bool isSelected)
     {
         button.Background = new SolidColorBrush(Colors.Transparent);
@@ -82,7 +72,6 @@ public sealed partial class TblCountryPage : Page
         {
             Vm.SelectedDetailTabIndex = index;
 
-            PrepareCurrentTabState();
             UpdateTabButtonStates();
             UpdateDetailContentVisibility();
         }

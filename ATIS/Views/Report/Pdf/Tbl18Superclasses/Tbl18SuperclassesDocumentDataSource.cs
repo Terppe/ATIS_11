@@ -11,9 +11,9 @@ namespace ATIS.Views.Report.Pdf.Tbl18Superclasses;
 public abstract class Tbl18SuperclassesDocumentDataSource : ObservableObject
 {
 
-    private static Tbl03Regnum _regnumSingle = new();
-    private static Tbl06Phylum _phylumSingle = new();
-    private static Tbl12Subphylum _subphylumSingle = new();
+    private static Tbl03Regnum? _regnumSingle;
+    private static Tbl06Phylum? _phylumSingle;
+    private static Tbl12Subphylum? _subphylumSingle;
     private static Tbl18Superclass _superclassSingle = new();
 
 
@@ -37,14 +37,14 @@ public abstract class Tbl18SuperclassesDocumentDataSource : ObservableObject
 
         _superclassSingle = superclassSingle;
 
-        if (_superclassSingle?.SubphylumId != 0)
-            _subphylumSingle = await dataService.GetSubphylumByIdAsync(_superclassSingle.SubphylumId);
+        if (_superclassSingle.SubphylumId is int subphylumId && subphylumId != 0)
+            _subphylumSingle = await dataService.GetSubphylumByIdAsync(subphylumId);
 
-        if (_subphylumSingle?.PhylumId != 0)
-            _phylumSingle = await dataService.GetPhylumByIdAsync(_subphylumSingle.PhylumId);
+        if (_subphylumSingle?.PhylumId is int phylumId && phylumId != 0)
+            _phylumSingle = await dataService.GetPhylumByIdAsync(phylumId);
 
-        if (_phylumSingle?.RegnumId != 0)
-            _regnumSingle = await dataService.GetRegnumByIdAsync(_phylumSingle.RegnumId);
+        if (_phylumSingle?.RegnumId is int regnumId && regnumId != 0)
+            _regnumSingle = await dataService.GetRegnumByIdAsync(regnumId);
         ClassesCollection = new ObservableCollection<Tbl21Class>(
                     (await dataService.GetClassesBySuperclassIdAsync(superclassId))
                     .Where(x => IsVisibleTaxonName(x.ClassName)));
@@ -63,7 +63,7 @@ public abstract class Tbl18SuperclassesDocumentDataSource : ObservableObject
 
         await OfflineTranslationFields.TranslateAsync(
             App.GetService<OfflineTranslationService>(),
-            new ITranslatableTaxon[] { _superclassSingle, _subphylumSingle },
+            new ITranslatableTaxon?[] { _superclassSingle, _subphylumSingle },
             ExpertsCollection,
             SourcesCollection,
             AuthorsCollection,
@@ -89,9 +89,15 @@ public abstract class Tbl18SuperclassesDocumentDataSource : ObservableObject
             Updater = _superclassSingle.Updater,
             UpdaterDate = _superclassSingle.UpdaterDate,
 
-            RegnumTree = GenrateModels.GenRegnums.GenerateRegnums(_regnumSingle),
-            PhylumTree = GenrateModels.GenPhylums.GeneratePhylums(_phylumSingle),
-            SubphylumTree = GenrateModels.GenSubphylums.GenerateSubphylums(_subphylumSingle),
+            RegnumTree = _regnumSingle is null
+                ? null
+                : GenrateModels.GenRegnums.GenerateRegnums(_regnumSingle),
+            PhylumTree = _phylumSingle is null
+                ? null
+                : GenrateModels.GenPhylums.GeneratePhylums(_phylumSingle),
+            SubphylumTree = _subphylumSingle is null
+                ? null
+                : GenrateModels.GenSubphylums.GenerateSubphylums(_subphylumSingle),
             SuperclassTree = GenrateModels.GenSuperclasses.GenerateSuperclasses(_superclassSingle),
         };
     }
@@ -115,9 +121,9 @@ public abstract class Tbl18SuperclassesDocumentDataSource : ObservableObject
     public static void ClearAllCollections()
     {
         _superclassSingle = new Tbl18Superclass();
-        _subphylumSingle = new Tbl12Subphylum();
-        _phylumSingle = new Tbl06Phylum();
-        _regnumSingle = new Tbl03Regnum();
+        _subphylumSingle = null;
+        _phylumSingle = null;
+        _regnumSingle = null;
 
         ClassesCollection?.Clear();
         SuperclassesCollection?.Clear();

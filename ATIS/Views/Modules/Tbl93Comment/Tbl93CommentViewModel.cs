@@ -659,12 +659,11 @@ public class Tbl93CommentViewModel : BaseBossListViewModel<Models.Tbl93Comment>
 
 
         var saved = await Data.UpsertCommentAsync(item);
+        if (saved == null)
+            return null;
 
-        if (saved != null)
-        {
-            SimpleLog.Info($"Comment gespeichert. CommentId={saved.CommentId}.");
-            _lookupService.InvalidateAllCaches();
-        }
+        SimpleLog.Info($"Comment gespeichert. CommentId={saved.CommentId}.");
+        _lookupService.InvalidateAllCaches();
 
         if (_activeLoader != null)
         {
@@ -672,7 +671,7 @@ public class Tbl93CommentViewModel : BaseBossListViewModel<Models.Tbl93Comment>
             Items = new ObservableCollection<Models.Tbl93Comment>(list);
         }
 
-        SelectedItem = Items.FirstOrDefault(x => x.CommentId == saved.CommentId);
+        SelectedItem = Items?.FirstOrDefault(x => x.CommentId == saved.CommentId);
         SearchText = saved.Info;
 
         return saved;

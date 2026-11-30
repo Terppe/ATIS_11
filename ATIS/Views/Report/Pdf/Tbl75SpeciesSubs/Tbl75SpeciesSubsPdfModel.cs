@@ -72,9 +72,9 @@ public class Tbl75SpeciesSubsPdfModel
  //   public string SpeciesFullName => $"{Tbl66Genusses?.GenusName} {SpeciesName} {Subspecies} {Divers}";
 
     [ForeignKey("GenusId")]
-    public virtual Tbl66Genus Tbl66Genusses { get; set; }
+    public virtual Tbl66Genus? Tbl66Genusses { get; set; }
     [ForeignKey("SpeciesgroupId")]
-    public virtual Tbl68Speciesgroup Tbl68Speciesgroups { get; set; }
+    public virtual Tbl68Speciesgroup? Tbl68Speciesgroups { get; set; }
 
     public PdfModels.Regnum? RegnumTree { get; set; }
     public PdfModels.Phylum? PhylumTree { get; set; }

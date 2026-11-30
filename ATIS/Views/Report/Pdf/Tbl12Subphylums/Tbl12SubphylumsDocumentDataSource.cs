@@ -11,8 +11,8 @@ namespace ATIS.Views.Report.Pdf.Tbl12Subphylums;
 public abstract class Tbl12SubphylumsDocumentDataSource : ObservableObject
 {
 
-    private static Tbl03Regnum _regnumSingle = new();
-    private static Tbl06Phylum _phylumSingle = new();
+    private static Tbl03Regnum? _regnumSingle;
+    private static Tbl06Phylum? _phylumSingle;
     private static Tbl12Subphylum _subphylumSingle = new();
 
 
@@ -36,11 +36,11 @@ public abstract class Tbl12SubphylumsDocumentDataSource : ObservableObject
 
         _subphylumSingle = subphylumSingle;
 
-        if (_subphylumSingle?.PhylumId != 0)
-            _phylumSingle = await dataService.GetPhylumByIdAsync(_subphylumSingle.PhylumId);
+        if (_subphylumSingle.PhylumId is int phylumId && phylumId != 0)
+            _phylumSingle = await dataService.GetPhylumByIdAsync(phylumId);
 
-        if (_phylumSingle?.RegnumId != 0)
-            _regnumSingle = await dataService.GetRegnumByIdAsync(_phylumSingle.RegnumId);
+        if (_phylumSingle?.RegnumId is int regnumId && regnumId != 0)
+            _regnumSingle = await dataService.GetRegnumByIdAsync(regnumId);
         SuperclassesCollection = new ObservableCollection<Tbl18Superclass>(
                     (await dataService.GetSuperclassesBySubphylumIdAsync(subphylumId))
                     .Where(x => IsVisibleTaxonName(x.SuperclassName)));
@@ -59,7 +59,7 @@ public abstract class Tbl12SubphylumsDocumentDataSource : ObservableObject
 
         await OfflineTranslationFields.TranslateAsync(
             App.GetService<OfflineTranslationService>(),
-            new ITranslatableTaxon[] { _subphylumSingle, _phylumSingle },
+            new ITranslatableTaxon?[] { _subphylumSingle, _phylumSingle },
             ExpertsCollection,
             SourcesCollection,
             AuthorsCollection,
@@ -85,8 +85,12 @@ public abstract class Tbl12SubphylumsDocumentDataSource : ObservableObject
             Updater = _subphylumSingle.Updater,
             UpdaterDate = _subphylumSingle.UpdaterDate,
 
-            RegnumTree = GenrateModels.GenRegnums.GenerateRegnums(_regnumSingle),
-            PhylumTree = GenrateModels.GenPhylums.GeneratePhylums(_phylumSingle),
+            RegnumTree = _regnumSingle is null
+                ? null
+                : GenrateModels.GenRegnums.GenerateRegnums(_regnumSingle),
+            PhylumTree = _phylumSingle is null
+                ? null
+                : GenrateModels.GenPhylums.GeneratePhylums(_phylumSingle),
             SubphylumTree = GenrateModels.GenSubphylums.GenerateSubphylums(_subphylumSingle),
         };
     }
@@ -109,8 +113,8 @@ public abstract class Tbl12SubphylumsDocumentDataSource : ObservableObject
     public static void ClearAllCollections()
     {
         _subphylumSingle = new Tbl12Subphylum();
-        _phylumSingle = new Tbl06Phylum();
-        _regnumSingle = new Tbl03Regnum();
+        _phylumSingle = null;
+        _regnumSingle = null;
 
         SuperclassesCollection?.Clear();
         SubphylumsCollection?.Clear();

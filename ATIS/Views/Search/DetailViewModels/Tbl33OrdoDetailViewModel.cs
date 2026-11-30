@@ -254,7 +254,7 @@ public sealed class Tbl33OrdoDetailViewModel : ObservableObject
     // -----------------------------
     //  LOAD TAXONOMY
     // -----------------------------
-    private async Task LoadTaxonomy(Tbl33Ordo selected)
+    private async Task LoadTaxonomy(Tbl33Ordo? selected)
     {
         RegnumItems.Clear();
         PhylumItems.Clear();
@@ -265,6 +265,9 @@ public sealed class Tbl33OrdoDetailViewModel : ObservableObject
         InfraclassItems.Clear();
         LegioItems.Clear();
         OrdoItems.Clear();
+        if (selected is not { } selectedItem)
+            return;
+
         Tbl30Legio? legio = null;
         Tbl27Infraclass? infraclass = null;
         Tbl24Subclass? subclass = null;
@@ -374,7 +377,7 @@ public sealed class Tbl33OrdoDetailViewModel : ObservableObject
         }
         OrdoItems.Add(new TaxonomyLine<Tbl33Ordo>
         {
-            Item = selected,
+            Item = selectedItem,
             HeaderMargin = CreateHeaderMargin(visibleIndex++),
             ShowAsHyperlink = false
         });

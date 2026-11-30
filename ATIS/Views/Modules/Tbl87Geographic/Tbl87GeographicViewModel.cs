@@ -489,8 +489,11 @@ public class Tbl87GeographicViewModel : BaseBossListViewModel<Models.Tbl87Geogra
     // ---------------------------------------------------------
     protected override async Task<Models.Tbl87Geographic?> SaveItemAsync(Models.Tbl87Geographic item)
     {
+        if (item is null)
+            return null;
+
         System.Diagnostics.Debug.WriteLine(
-            $"[Tbl87GeographicVM] SaveItemAsync: id={item?.GeographicId}, zoom={item?.ZoomLevel}");
+            $"[Tbl87GeographicVM] SaveItemAsync: id={item.GeographicId}, zoom={item.ZoomLevel}");
 
         if (string.IsNullOrWhiteSpace(item.Info))
         {

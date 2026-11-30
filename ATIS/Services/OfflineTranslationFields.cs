@@ -7,7 +7,7 @@ public static class OfflineTranslationFields
 {
     public static async Task TranslateAsync(
         OfflineTranslationService translator,
-        IEnumerable<ITranslatableTaxon> taxa,
+        IEnumerable<ITranslatableTaxon?> taxa,
         IEnumerable<Tbl90Reference> experts,
         IEnumerable<Tbl90Reference> sources,
         IEnumerable<Tbl90Reference> authors,
@@ -17,6 +17,9 @@ public static class OfflineTranslationFields
 
         foreach (var taxon in taxa)
         {
+            if (taxon is null)
+                continue;
+
             Add(taxon.Info, value => taxon.TranslatedInfo = value);
             Add(taxon.Memo, value => taxon.TranslatedMemo = value);
         }

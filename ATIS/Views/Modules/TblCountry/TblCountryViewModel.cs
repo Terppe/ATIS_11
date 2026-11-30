@@ -109,16 +109,6 @@ public class TblCountryViewModel : BaseBossListViewModel<Models.TblCountry>
         // Für Simple-Page sinnvoll: Boss-Modus aktiv
         IsInParentMode = false;
 
-        // Lookup nur versuchen, Fehler darf UI nicht stoppen
-        try
-        {
-
-        }
-        catch (Exception ex)
-        {
-            // absichtlich weiterlaufen
-        }
-
         Items = new ObservableCollection<Models.TblCountry>();
         OnPropertyChanged(nameof(HasItems));
 
@@ -127,8 +117,10 @@ public class TblCountryViewModel : BaseBossListViewModel<Models.TblCountry>
         {
             await ReloadAsync();
         }
-        catch (Exception ex)
+        catch (Exception exception)
         {
+            SimpleLog.Error($"Failed to load countries: {exception.Message}");
+            SimpleLog.Log(exception);
             await Dialog.ShowErrorAsync("Error_Load_Title", "Error_Load_Message");
         }
     }

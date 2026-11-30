@@ -198,7 +198,7 @@ public interface IDataService
     // ---------------------------------------------------------   
     Task<IEnumerable<Tbl30Legio>> GetAllLegioAsync();
     Task<IEnumerable<Tbl30Legio>> SearchLegioWithInfraclassAsync(string? search);
-    Task<Tbl30Legio> GetLegioByIdAsync(int id);
+    Task<Tbl30Legio?> GetLegioByIdAsync(int id);
     Task<Tbl30Legio> UpsertLegioAsync(Tbl30Legio entity);
     Task DeleteLegioAsync(int id);
     Task<bool> LegioExistsAsync(Tbl30Legio entity);
@@ -222,7 +222,7 @@ public interface IDataService
     // ---------------------------------------------------------   
     Task<IEnumerable<Tbl33Ordo>> GetAllOrdoAsync();
     Task<IEnumerable<Tbl33Ordo>> SearchOrdoWithLegioAsync(string? search);
-    Task<Tbl33Ordo> GetOrdoByIdAsync(int id);
+    Task<Tbl33Ordo?> GetOrdoByIdAsync(int id);
     Task<Tbl33Ordo> UpsertOrdoAsync(Tbl33Ordo entity);
     Task DeleteOrdoAsync(int id);
     Task<bool> OrdoExistsAsync(Tbl33Ordo entity);
@@ -247,7 +247,7 @@ public interface IDataService
     // ---------------------------------------------------------   
     Task<IEnumerable<Tbl36Subordo>> GetAllSubordoAsync();
     Task<IEnumerable<Tbl36Subordo>> SearchSubordoWithOrdoAsync(string? search);
-    Task<Tbl36Subordo> GetSubordoByIdAsync(int id);
+    Task<Tbl36Subordo?> GetSubordoByIdAsync(int id);
     Task<Tbl36Subordo> UpsertSubordoAsync(Tbl36Subordo entity);
     Task DeleteSubordoAsync(int id);
     Task<bool> SubordoExistsAsync(Tbl36Subordo entity);
@@ -271,7 +271,7 @@ public interface IDataService
     // ---------------------------------------------------------   
     Task<IEnumerable<Tbl39Infraordo>> GetAllInfraordoAsync();
     Task<IEnumerable<Tbl39Infraordo>> SearchInfraordoWithSubordoAsync(string? search);
-    Task<Tbl39Infraordo> GetInfraordoByIdAsync(int id);
+    Task<Tbl39Infraordo?> GetInfraordoByIdAsync(int id);
     Task<Tbl39Infraordo> UpsertInfraordoAsync(Tbl39Infraordo entity);
     Task DeleteInfraordoAsync(int id);
     Task<bool> InfraordoExistsAsync(Tbl39Infraordo entity);
@@ -295,7 +295,7 @@ public interface IDataService
     // ---------------------------------------------------------   
     Task<IEnumerable<Tbl42Superfamily>> GetAllSuperfamilyAsync();
     Task<IEnumerable<Tbl42Superfamily>> SearchSuperfamilyWithInfraordoAsync(string? search);
-    Task<Tbl42Superfamily> GetSuperfamilyByIdAsync(int? id);
+    Task<Tbl42Superfamily?> GetSuperfamilyByIdAsync(int? id);
     Task<Tbl42Superfamily> UpsertSuperfamilyAsync(Tbl42Superfamily entity);
     Task DeleteSuperfamilyAsync(int id);
     Task<bool> SuperfamilyExistsAsync(Tbl42Superfamily entity);
@@ -319,7 +319,7 @@ public interface IDataService
     // ---------------------------------------------------------   
     Task<IEnumerable<Tbl45Family>> GetAllFamilyAsync();
     Task<IEnumerable<Tbl45Family>> SearchFamilyWithSuperfamilyAsync(string? search);
-    Task<Tbl45Family> GetFamilyByIdAsync(int id);
+    Task<Tbl45Family?> GetFamilyByIdAsync(int id);
     Task<Tbl45Family> UpsertFamilyAsync(Tbl45Family entity);
     Task DeleteFamilyAsync(int id);
     Task<bool> FamilyExistsAsync(Tbl45Family entity);
@@ -343,7 +343,7 @@ public interface IDataService
     // ---------------------------------------------------------   
     Task<IEnumerable<Tbl48Subfamily>> GetAllSubfamilyAsync();
     Task<IEnumerable<Tbl48Subfamily>> SearchSubfamilyWithFamilyAsync(string? search);
-    Task<Tbl48Subfamily> GetSubfamilyByIdAsync(int? id);
+    Task<Tbl48Subfamily?> GetSubfamilyByIdAsync(int? id);
     Task<Tbl48Subfamily> UpsertSubfamilyAsync(Tbl48Subfamily entity);
     Task DeleteSubfamilyAsync(int id);
     Task<bool> SubfamilyExistsAsync(Tbl48Subfamily entity);
@@ -367,7 +367,7 @@ public interface IDataService
     // ---------------------------------------------------------   
     Task<IEnumerable<Tbl51Infrafamily>> GetAllInfrafamilyAsync();
     Task<IEnumerable<Tbl51Infrafamily>> SearchInfrafamilyWithSubfamilyAsync(string? search);
-    Task<Tbl51Infrafamily> GetInfrafamilyByIdAsync(int id);
+    Task<Tbl51Infrafamily?> GetInfrafamilyByIdAsync(int id);
     Task<Tbl51Infrafamily> UpsertInfrafamilyAsync(Tbl51Infrafamily entity);
     Task DeleteInfrafamilyAsync(int id);
     Task<bool> InfrafamilyExistsAsync(Tbl51Infrafamily entity);
@@ -391,7 +391,7 @@ public interface IDataService
     // ---------------------------------------------------------   
     Task<IEnumerable<Tbl54Supertribus>> GetAllSupertribusAsync();
     Task<IEnumerable<Tbl54Supertribus>> SearchSupertribusWithInfrafamilyAsync(string? search);
-    Task<Tbl54Supertribus> GetSupertribusByIdAsync(int? id);
+    Task<Tbl54Supertribus?> GetSupertribusByIdAsync(int? id);
     Task<Tbl54Supertribus> UpsertSupertribusAsync(Tbl54Supertribus entity);
     Task DeleteSupertribusAsync(int id);
     Task<bool> SupertribusExistsAsync(Tbl54Supertribus entity);
@@ -415,7 +415,7 @@ public interface IDataService
     // ---------------------------------------------------------   
     Task<IEnumerable<Tbl57Tribus>> GetAllTribusAsync();
     Task<IEnumerable<Tbl57Tribus>> SearchTribusWithSupertribusAsync(string? search);
-    Task<Tbl57Tribus> GetTribusByIdAsync(int? id);
+    Task<Tbl57Tribus?> GetTribusByIdAsync(int? id);
     Task<Tbl57Tribus> UpsertTribusAsync(Tbl57Tribus entity);
     Task DeleteTribusAsync(int id);
     Task<bool> TribusExistsAsync(Tbl57Tribus entity);
@@ -439,7 +439,7 @@ public interface IDataService
     // ---------------------------------------------------------   
     Task<IEnumerable<Tbl60Subtribus>> GetAllSubtribusAsync();
     Task<IEnumerable<Tbl60Subtribus>> SearchSubtribusWithTribusAsync(string? search);
-    Task<Tbl60Subtribus> GetSubtribusByIdAsync(int? id);
+    Task<Tbl60Subtribus?> GetSubtribusByIdAsync(int? id);
     Task<Tbl60Subtribus> UpsertSubtribusAsync(Tbl60Subtribus entity);
     Task DeleteSubtribusAsync(int id);
     Task<bool> SubtribusExistsAsync(Tbl60Subtribus entity);
@@ -463,7 +463,7 @@ public interface IDataService
     // ---------------------------------------------------------   
     Task<IEnumerable<Tbl63Infratribus>> GetAllInfratribusAsync();
     Task<IEnumerable<Tbl63Infratribus>> SearchInfratribusWithSubtribusAsync(string? search);
-    Task<Tbl63Infratribus> GetInfratribusByIdAsync(int? id);
+    Task<Tbl63Infratribus?> GetInfratribusByIdAsync(int? id);
     Task<Tbl63Infratribus> UpsertInfratribusAsync(Tbl63Infratribus entity);
     Task DeleteInfratribusAsync(int id);
     Task<bool> InfratribusExistsAsync(Tbl63Infratribus entity);
@@ -488,7 +488,7 @@ public interface IDataService
     Task<IEnumerable<Tbl66Genus>> GetAllGenusAsync();
     Task<IEnumerable<Tbl66Genus>> SearchGenusWithInfratribusAsync(string? search);
     Task<Tbl66Genus> UpsertGenusAsync(Tbl66Genus entity);
-    Task<Tbl66Genus> GetGenusByIdAsync(int id);
+    Task<Tbl66Genus?> GetGenusByIdAsync(int id);
     Task DeleteGenusAsync(int id);
     Task<bool> GenusExistsAsync(Tbl66Genus entity);
 
@@ -524,8 +524,8 @@ public interface IDataService
     // ---------------------------------------------------------   
     Task<IEnumerable<Tbl75Species>> GetAllSpeciesAsync();
     Task<IEnumerable<Tbl75Species>> GetSpeciesWithGenusAndSpeciesgroupByIdAsync(string? search);
-    Task<Tbl75Species> GetSpeciesByIdAsync(int id);
-    Task<Tbl75Species> GetSpeciesWithGenusAndSpeciesgroupByIdAsync(int id);
+    Task<Tbl75Species?> GetSpeciesByIdAsync(int id);
+    Task<Tbl75Species?> GetSpeciesWithGenusAndSpeciesgroupByIdAsync(int id);
     Task<Tbl75Species> UpsertSpeciesAsync(Tbl75Species entity);
     Task DeleteSpeciesAsync(int id);
     Task<bool> SpeciesExistsAsync(Tbl75Species entity);
@@ -617,7 +617,7 @@ public interface IDataService
     Task<IEnumerable<Tbl90Reference>> GetAllReferenceAsync();
     Task<IEnumerable<Tbl90Reference>> SearchReferenceAsync(string? search);
     Task<bool> ReferenceExistsAsync(Tbl90Reference entity);
-    Task<Tbl90Reference> GetReferenceByIdAsync(int id);
+    Task<Tbl90Reference?> GetReferenceByIdAsync(int id);
     Task<Tbl90Reference> UpsertReferenceAsync(Tbl90Reference model);
     Task DeleteReferenceAsync(int id);
     Task<IEnumerable<Tbl90Reference>> GetReferencesForRegnumAsync(int id);
@@ -650,7 +650,7 @@ public interface IDataService
     // ---------------------------------------------------------   
     Task<IEnumerable<Tbl90RefAuthor>> GetAllRefAuthorAsync();
     Task<IEnumerable<Tbl90RefAuthor>> SearchRefAuthorAsync(string? search);
-    Task<Tbl90RefAuthor> GetRefAuthorByIdAsync(int id);
+    Task<Tbl90RefAuthor?> GetRefAuthorByIdAsync(int id);
     Task<Tbl90RefAuthor> UpsertRefAuthorAsync(Tbl90RefAuthor entity);
     Task DeleteRefAuthorAsync(int id);
     Task<bool> RefAuthorExistsAsync(Tbl90RefAuthor entity);
@@ -663,7 +663,7 @@ public interface IDataService
     // ---------------------------------------------------------   
     Task<IEnumerable<Tbl90RefSource>> GetAllRefSourceAsync();
     Task<IEnumerable<Tbl90RefSource>> SearchRefSourceAsync(string? search);
-    Task<Tbl90RefSource> GetRefSourceByIdAsync(int id);
+    Task<Tbl90RefSource?> GetRefSourceByIdAsync(int id);
     Task<Tbl90RefSource> UpsertRefSourceAsync(Tbl90RefSource entity);
     Task DeleteRefSourceAsync(int id);
     Task<bool> RefSourceExistsAsync(Tbl90RefSource entity);
@@ -676,7 +676,7 @@ public interface IDataService
     // ---------------------------------------------------------   
     Task<IEnumerable<Tbl90RefExpert>> GetAllRefExpertAsync();
     Task<IEnumerable<Tbl90RefExpert>> SearchRefExpertAsync(string? search);
-    Task<Tbl90RefExpert> GetRefExpertByIdAsync(int id);
+    Task<Tbl90RefExpert?> GetRefExpertByIdAsync(int id);
     Task<Tbl90RefExpert> UpsertRefExpertAsync(Tbl90RefExpert entity);
     Task DeleteRefExpertAsync(int id);
     Task<bool> RefExpertExistsAsync(Tbl90RefExpert entity);

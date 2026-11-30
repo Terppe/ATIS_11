@@ -46,10 +46,12 @@ public sealed partial class Tbl81ImagePreviewControl : UserControl
     {
         ClearPreview();
 
-        if (item?.Filestream == null || item.Filestream.Length == 0)
+        if (item?.Filestream is not { Length: > 0 })
             return;
 
         var mimeType = GetMimeType(item);
+        if (string.IsNullOrWhiteSpace(mimeType))
+            return;
 
         if (IsImageMimeType(mimeType))
         {
