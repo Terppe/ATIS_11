@@ -240,7 +240,7 @@ public sealed class Tbl30LegioDetailViewModel : ObservableObject
     // -----------------------------
     //  LOAD TAXONOMY
     // -----------------------------
-    private async Task LoadTaxonomy(Tbl30Legio selected)
+    private async Task LoadTaxonomy(Tbl30Legio? selected)
     {
         RegnumItems.Clear();
         PhylumItems.Clear();
@@ -250,6 +250,9 @@ public sealed class Tbl30LegioDetailViewModel : ObservableObject
         SubclassItems.Clear();
         InfraclassItems.Clear();
         LegioItems.Clear();
+        if (selected is not { } selectedItem)
+            return;
+
         Tbl27Infraclass? infraclass = null;
         Tbl24Subclass? subclass = null;
         Tbl21Class? classe = null;
@@ -346,7 +349,7 @@ public sealed class Tbl30LegioDetailViewModel : ObservableObject
         }
         LegioItems.Add(new TaxonomyLine<Tbl30Legio>
         {
-            Item = selected,
+            Item = selectedItem,
             HeaderMargin = CreateHeaderMargin(visibleIndex++),
             ShowAsHyperlink = false
         });

@@ -148,9 +148,6 @@ public partial class App : Application
         // Startansicht für Datenbankprüfung und Dialoge anzeigen
         MainWindow = new Window { Title = AppName };
         InitializeMainWindowBounds();
-        //MainWindow.AppWindow.Resize(
-        //    new Windows.Graphics.SizeInt32(Convert.ToInt32(ConfigurationManager.AppSettings.Get("MainWidth")),
-        //        Convert.ToInt32(ConfigurationManager.AppSettings.Get("MainHeight"))));
 
         //     var startupRoot = new Grid();
         var startupRoot = new Grid

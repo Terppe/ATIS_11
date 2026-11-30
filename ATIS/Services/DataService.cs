@@ -1996,7 +1996,7 @@ public partial class DataService : ObservableObject, IDataService
     // ---------------------------------------------------------                  
     // GetLegioByIdAsync(int id)
     // ---------------------------------------------------------                 
-    public async Task<Tbl30Legio> GetLegioByIdAsync(int id)
+    public async Task<Tbl30Legio?> GetLegioByIdAsync(int id)
     {
         await using var context = _factory.CreateDbContext();
 
@@ -2260,7 +2260,7 @@ public partial class DataService : ObservableObject, IDataService
     // ---------------------------------------------------------                  
     // GetOrdoByIdAsync(int id)
     // ---------------------------------------------------------                 
-    public async Task<Tbl33Ordo> GetOrdoByIdAsync(int id)
+    public async Task<Tbl33Ordo?> GetOrdoByIdAsync(int id)
     {
         await using var context = _factory.CreateDbContext();
 
@@ -2381,7 +2381,6 @@ public partial class DataService : ObservableObject, IDataService
                         x.RefExpertId.HasValue &&
                         !x.RefAuthorId.HasValue &&
                         !x.RefSourceId.HasValue)
-            .OrderBy(x => x.Tbl90RefExperts.RefExpertName)
             .OrderBy(x => x.Tbl90RefExperts == null ? null : x.Tbl90RefExperts.RefExpertName)
             .AsNoTracking()
             .ToListAsync();
@@ -2525,7 +2524,7 @@ public partial class DataService : ObservableObject, IDataService
     // ---------------------------------------------------------                  
     // GetSubordoByIdAsync(int id)
     // ---------------------------------------------------------                 
-    public async Task<Tbl36Subordo> GetSubordoByIdAsync(int id)
+    public async Task<Tbl36Subordo?> GetSubordoByIdAsync(int id)
     {
         await using var context = _factory.CreateDbContext();
                 return await context.Tbl36Subordos
@@ -2788,7 +2787,7 @@ public partial class DataService : ObservableObject, IDataService
     // ---------------------------------------------------------                  
     // GetInfraordoByIdAsync(int id)
     // ---------------------------------------------------------                 
-    public async Task<Tbl39Infraordo> GetInfraordoByIdAsync(int id)
+    public async Task<Tbl39Infraordo?> GetInfraordoByIdAsync(int id)
     {
         await using var context = _factory.CreateDbContext();
 
@@ -3051,7 +3050,7 @@ public partial class DataService : ObservableObject, IDataService
     // ---------------------------------------------------------                  
     // GetSuperfamilyByIdAsync(int id)
     // ---------------------------------------------------------                 
-    public async Task<Tbl42Superfamily> GetSuperfamilyByIdAsync(int? id)
+    public async Task<Tbl42Superfamily?> GetSuperfamilyByIdAsync(int? id)
     {
         await using var context = _factory.CreateDbContext();
 
@@ -3315,7 +3314,7 @@ public partial class DataService : ObservableObject, IDataService
     // ---------------------------------------------------------                  
     // GetFamilyByIdAsync(int id)
     // ---------------------------------------------------------                 
-    public async Task<Tbl45Family> GetFamilyByIdAsync(int id)
+    public async Task<Tbl45Family?> GetFamilyByIdAsync(int id)
     {
         await using var context = _factory.CreateDbContext();
 
@@ -3579,7 +3578,7 @@ public partial class DataService : ObservableObject, IDataService
     // ---------------------------------------------------------                  
     // GetSubfamilyByIdAsync(int id)
     // ---------------------------------------------------------                 
-    public async Task<Tbl48Subfamily> GetSubfamilyByIdAsync(int? id)
+    public async Task<Tbl48Subfamily?> GetSubfamilyByIdAsync(int? id)
     {
         await using var context = _factory.CreateDbContext();
 
@@ -3843,7 +3842,7 @@ public partial class DataService : ObservableObject, IDataService
     // ---------------------------------------------------------                  
     // GetInfrafamilyByIdAsync(int id)
     // ---------------------------------------------------------                 
-    public async Task<Tbl51Infrafamily> GetInfrafamilyByIdAsync(int id)
+    public async Task<Tbl51Infrafamily?> GetInfrafamilyByIdAsync(int id)
     {
         await using var context = _factory.CreateDbContext();
 
@@ -4108,7 +4107,7 @@ public partial class DataService : ObservableObject, IDataService
     // ---------------------------------------------------------                  
     // GetSupertribusByIdAsync(int id)
     // ---------------------------------------------------------                 
-    public async Task<Tbl54Supertribus> GetSupertribusByIdAsync(int? id)
+    public async Task<Tbl54Supertribus?> GetSupertribusByIdAsync(int? id)
     {
         await using var context = _factory.CreateDbContext();
 
@@ -4372,7 +4371,7 @@ public partial class DataService : ObservableObject, IDataService
     // ---------------------------------------------------------                  
     // GetTribusByIdAsync(int id)
     // ---------------------------------------------------------                 
-    public async Task<Tbl57Tribus> GetTribusByIdAsync(int? id)
+    public async Task<Tbl57Tribus?> GetTribusByIdAsync(int? id)
     {
         await using var context = _factory.CreateDbContext();
 
@@ -4636,7 +4635,7 @@ public partial class DataService : ObservableObject, IDataService
     // ---------------------------------------------------------                  
     // GetSubtribusByIdAsync(int id)
     // ---------------------------------------------------------                 
-    public async Task<Tbl60Subtribus> GetSubtribusByIdAsync(int? id)
+    public async Task<Tbl60Subtribus?> GetSubtribusByIdAsync(int? id)
     {
         await using var context = _factory.CreateDbContext();
 
@@ -4900,7 +4899,7 @@ public partial class DataService : ObservableObject, IDataService
     // ---------------------------------------------------------                  
     // GetInfratribusByIdAsync(int id)
     // ---------------------------------------------------------                 
-    public async Task<Tbl63Infratribus> GetInfratribusByIdAsync(int? id)
+    public async Task<Tbl63Infratribus?> GetInfratribusByIdAsync(int? id)
     {
         await using var context = _factory.CreateDbContext();
 
@@ -5167,7 +5166,7 @@ public partial class DataService : ObservableObject, IDataService
     // ---------------------------------------------------------                  
     // GetGenusByIdAsync(int id)
     // ---------------------------------------------------------                 
-    public async Task<Tbl66Genus> GetGenusByIdAsync(int id)
+    public async Task<Tbl66Genus?> GetGenusByIdAsync(int id)
     {
         await using var context = _factory.CreateDbContext();
 
@@ -5616,7 +5615,7 @@ public partial class DataService : ObservableObject, IDataService
     // ---------------------------------------------------------                  
     // GetSpeciesByIdAsync(int id)
     // ---------------------------------------------------------                 
-    public async Task<Tbl75Species> GetSpeciesByIdAsync(int id)
+    public async Task<Tbl75Species?> GetSpeciesByIdAsync(int id)
     {
         await using var context = _factory.CreateDbContext();
 
@@ -5628,7 +5627,7 @@ public partial class DataService : ObservableObject, IDataService
     // GetSpeciesWithGenusAndSpeciesgroupByIdAsync(int id)
     // ---------------------------------------------------------                 
 
-    public async Task<Tbl75Species> GetSpeciesWithGenusAndSpeciesgroupByIdAsync(int id)
+    public async Task<Tbl75Species?> GetSpeciesWithGenusAndSpeciesgroupByIdAsync(int id)
     {
         await using var context = _factory.CreateDbContext();
 
@@ -5914,7 +5913,7 @@ public partial class DataService : ObservableObject, IDataService
 
         var query = context.Tbl78Names
             .Include(x => x.Species)
-            .ThenInclude(s => s.Genus)
+            .ThenInclude(s => s!.Genus)
             .AsNoTracking();
 
         if (int.TryParse(search, out var id))
@@ -5970,7 +5969,7 @@ public partial class DataService : ObservableObject, IDataService
 
         return await context.Tbl78Names
             .Include(x => x.Species)
-            .ThenInclude(s => s.Genus)
+            .ThenInclude(s => s!.Genus)
             .AsNoTracking()
             .FirstOrDefaultAsync(x => x.NameId == id);
     }
@@ -6019,7 +6018,7 @@ public partial class DataService : ObservableObject, IDataService
         return await context.Tbl78Names
             .Where(e => e.SpeciesId == speciesId)
             .Include(e => e.Species)
-            .ThenInclude(s => s.Genus)
+            .ThenInclude(s => s!.Genus)
             .OrderBy(e => e.NameName)
             .AsNoTracking()
             .ToListAsync();
@@ -6055,19 +6054,19 @@ public partial class DataService : ObservableObject, IDataService
 
         var query = context.Tbl81Images
             .Include(x => x.Species)
-            .ThenInclude(s => s.Genus)
+            .ThenInclude(s => s!.Genus)
             .AsNoTracking();
 
         if (int.TryParse(search, out var id))
         {
             return await query
-                .Where(e => e.ImageId == id || e.Info.StartsWith(search))
+                .Where(e => e.ImageId == id || (e.Info != null && e.Info.StartsWith(search)))
                 .OrderBy(e => e.Info)
                 .ToListAsync();
         }
 
         return await query
-            .Where(e => e.Info.StartsWith(search))
+            .Where(e => e.Info != null && e.Info.StartsWith(search))
             .OrderBy(e => e.Info)
             .ToListAsync();
     }
@@ -6115,7 +6114,7 @@ public partial class DataService : ObservableObject, IDataService
 
         return await context.Tbl81Images
             .Include(x => x.Species)
-            .ThenInclude(s => s.Genus)
+            .ThenInclude(s => s!.Genus)
             .AsNoTracking()
             .FirstOrDefaultAsync(x => x.ImageId == id);
     }
@@ -6171,7 +6170,7 @@ public partial class DataService : ObservableObject, IDataService
         return await context.Tbl81Images
             .Where(e => e.SpeciesId == speciesId)
             .Include(e => e.Species)
-            .ThenInclude(s => s.Genus)
+            .ThenInclude(s => s!.Genus)
             .OrderBy(e => e.Info)
             .AsNoTracking()
             .ToListAsync();
@@ -6251,7 +6250,7 @@ public partial class DataService : ObservableObject, IDataService
 
         var query = context.Tbl84Synonyms
             .Include(x => x.Species)
-            .ThenInclude(s => s.Genus)
+            .ThenInclude(s => s!.Genus)
             .AsNoTracking();
 
         if (int.TryParse(search, out var id))
@@ -6306,7 +6305,7 @@ public partial class DataService : ObservableObject, IDataService
 
         return await context.Tbl84Synonyms
             .Include(x => x.Species)
-            .ThenInclude(s => s.Genus)
+            .ThenInclude(s => s!.Genus)
             .AsNoTracking()
             .FirstOrDefaultAsync(x => x.SynonymId == id);
     }
@@ -6356,7 +6355,7 @@ public partial class DataService : ObservableObject, IDataService
         return await context.Tbl84Synonyms
             .Where(e => e.SpeciesId == speciesId)
             .Include(e => e.Species)
-            .ThenInclude(s => s.Genus)
+            .ThenInclude(s => s!.Genus)
             .OrderBy(e => e.SynonymName)
             .AsNoTracking()
             .ToListAsync();
@@ -6393,19 +6392,19 @@ public partial class DataService : ObservableObject, IDataService
 
         var query = context.Tbl87Geographics
             .Include(x => x.Species)
-            .ThenInclude(s => s.Genus)
+            .ThenInclude(s => s!.Genus)
             .AsNoTracking();
 
         if (int.TryParse(search, out var id))
         {
             return await query
-                .Where(e => e.GeographicId == id || e.Info.StartsWith(search))
+                .Where(e => e.GeographicId == id || (e.Info != null && e.Info.StartsWith(search)))
                 .OrderBy(e => e.Info)
                 .ToListAsync();
         }
 
         return await query
-            .Where(e => e.Info.StartsWith(search))
+            .Where(e => e.Info != null && e.Info.StartsWith(search))
             .OrderBy(e => e.Info)
             .ToListAsync();
     }
@@ -6461,7 +6460,7 @@ public partial class DataService : ObservableObject, IDataService
 
         return await context.Tbl87Geographics
             .Include(x => x.Species)
-            .ThenInclude(s => s.Genus)
+            .ThenInclude(s => s!.Genus)
             .AsNoTracking()
             .FirstOrDefaultAsync(x => x.GeographicId == id);
     }
@@ -6560,7 +6559,7 @@ public partial class DataService : ObservableObject, IDataService
         return await context.Tbl87Geographics
             .Where(e => e.SpeciesId == speciesId)
             .Include(e => e.Species)
-            .ThenInclude(s => s.Genus)
+            .ThenInclude(s => s!.Genus)
             .OrderBy(e => e.Info)
             .AsNoTracking()
             .ToListAsync();
@@ -6596,7 +6595,7 @@ public partial class DataService : ObservableObject, IDataService
             .ToListAsync();
     }
 
-    public async Task<Tbl90Reference> GetReferenceByIdAsync(int id)
+    public async Task<Tbl90Reference?> GetReferenceByIdAsync(int id)
     {
         await using var context = _factory.CreateDbContext();
 
@@ -6970,7 +6969,7 @@ public partial class DataService : ObservableObject, IDataService
     // ---------------------------------------------------------                  
     // GetRefAuthorByIdAsync(int id)
     // ---------------------------------------------------------                 
-    public async Task<Tbl90RefAuthor> GetRefAuthorByIdAsync(int id)
+    public async Task<Tbl90RefAuthor?> GetRefAuthorByIdAsync(int id)
     {
         await using var context = _factory.CreateDbContext();
 
@@ -7087,7 +7086,7 @@ public partial class DataService : ObservableObject, IDataService
     // ---------------------------------------------------------                  
     // GetRefSourceByIdAsync(int id)
     // ---------------------------------------------------------                 
-    public async Task<Tbl90RefSource> GetRefSourceByIdAsync(int id)
+    public async Task<Tbl90RefSource?> GetRefSourceByIdAsync(int id)
     {
         await using var context = _factory.CreateDbContext();
 
@@ -7202,7 +7201,7 @@ public partial class DataService : ObservableObject, IDataService
     // ---------------------------------------------------------                  
     // GetRefExpertByIdAsync(int id)
     // ---------------------------------------------------------                 
-    public async Task<Tbl90RefExpert> GetRefExpertByIdAsync(int id)
+    public async Task<Tbl90RefExpert?> GetRefExpertByIdAsync(int id)
     {
         await using var context = _factory.CreateDbContext();
 

@@ -83,7 +83,7 @@ public sealed partial class Tbl87GeographicEditControl : UserControl
 
     private void OpenMapButton_Click(object sender, RoutedEventArgs e)
     {
-        if (Item == null)
+        if (Item is not { } item)
             return;
 
         if (_mapWindow != null)
@@ -91,8 +91,8 @@ public sealed partial class Tbl87GeographicEditControl : UserControl
             _mapWindow.Activate();
             return;
         }
-        LogDebug($"OpenMapButton_Click: id={Item?.GeographicId}, lat={Item?.Latitude}, lon={Item?.Longitude}, zoom={Item?.ZoomLevel}");
-        _mapWindow = new Tbl87GeographicMapWindow(Item);
+        LogDebug($"OpenMapButton_Click: id={item.GeographicId}, lat={item.Latitude}, lon={item.Longitude}, zoom={item.ZoomLevel}");
+        _mapWindow = new Tbl87GeographicMapWindow(item);
         _mapWindow.MapStateCommitted += MapWindow_MapStateCommitted;
         _mapWindow.Closed += MapWindow_Closed;
         _mapWindow.Activate();

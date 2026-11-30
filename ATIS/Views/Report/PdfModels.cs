@@ -1215,32 +1215,21 @@ public class PdfModels
             get; set;
         }
 
-        //     public byte[] RowVersion { get; set; }
-
         [ForeignKey("GenusId")]
         public virtual Tbl66Genus? Tbl66Genusses
         {
             get; set;
         }
         [ForeignKey("SpeciesgroupId")]
-        public virtual Tbl68Speciesgroup Tbl68Speciesgroups
+        public virtual Tbl68Speciesgroup? Tbl68Speciesgroups
         {
             get; set;
         }
-
-        //public virtual ICollection<Tbl78Name> Tbl78Names { get; set; }
-        //public virtual ICollection<Tbl81Image> Tbl81Images { get; set; }
-        //public virtual ICollection<Tbl84Synonym> Tbl84Synonyms { get; set; }
-        //public virtual ICollection<Tbl87Geographic> Tbl87Geographics { get; set; }
-        //public virtual ICollection<Tbl90Reference> Tbl90References { get; set; }
-        //public virtual ICollection<Tbl93Comment> Tbl93Comments { get; set; }
 
         public void SetSpeciesgroupId(object obj)
         {
             SpeciesgroupId = (int)obj;
         }
-
-
     }
     public class Name
     { 

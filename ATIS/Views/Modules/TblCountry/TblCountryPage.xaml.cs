@@ -38,14 +38,8 @@ public sealed partial class TblCountryPage : Page
 
         await Task.Delay(50);
         SearchBox.Focus(FocusState.Programmatic);
-
-        //Vm.NULLViewModel.PropertyChanged += NULLViewModel_PropertyChanged;
-
-        //UpdateNULLTabs(Vm.NULLViewModel.SelectedItem != null);
-        PrepareCurrentTabState();
         UpdateTabButtonStates();
         UpdateDetailContentVisibility();
-
     }
 
     // ---------------------------------------------------------                   
@@ -56,18 +50,9 @@ public sealed partial class TblCountryPage : Page
         await ViewModel.ApplyFilterAsync(sender.Text);
     }
 
-    // ---------------------------------------------------------                   
-    // TABSTATE, STYLE, CLICK-EVENTS
-    // ---------------------------------------------------------                   
-    private void PrepareCurrentTabState()
-    {
-        switch (Vm.SelectedDetailTabIndex)
-        {
-            //case 1:
-            //    Vm.CountryCommentViewModel.PrepareViewState();
-            //    break;
-        }
-    }
+    // --------------------------------------------------------- 
+    // STYLE, CLICK-EVENTS
+    // --------------------------------------------------------- 
     private void SetTabButtonStyle(Button button, Border underline, bool isSelected)
     {
         button.Background = new SolidColorBrush(Colors.Transparent);
@@ -82,7 +67,6 @@ public sealed partial class TblCountryPage : Page
         {
             Vm.SelectedDetailTabIndex = index;
 
-            PrepareCurrentTabState();
             UpdateTabButtonStates();
             UpdateDetailContentVisibility();
         }

@@ -678,11 +678,11 @@ public class Tbl90ReferenceViewModel : BaseBossListViewModel<Models.Tbl90Referen
 
         var saved = await Data.UpsertReferenceAsync(item);
 
-        if (saved != null)
-        {
-            SimpleLog.Info($"RefReference gespeichert. ReferenceId={saved.ReferenceId}.");
-            _lookupService.InvalidateAllCaches();
-        }
+        if (saved == null)
+            return null;
+
+        SimpleLog.Info($"RefReference gespeichert. ReferenceId={saved.ReferenceId}.");
+        _lookupService.InvalidateAllCaches();
 
         if (_activeLoader != null)
         {
@@ -690,7 +690,7 @@ public class Tbl90ReferenceViewModel : BaseBossListViewModel<Models.Tbl90Referen
             Items = new ObservableCollection<Models.Tbl90Reference>(list);
         }
 
-        SelectedItem = Items.FirstOrDefault(x => x.ReferenceId == saved.ReferenceId);
+        SelectedItem = Items?.FirstOrDefault(x => x.ReferenceId == saved.ReferenceId);
         SearchText = saved.Info;
 
         return saved;

@@ -330,7 +330,7 @@ public sealed class Tbl39InfraordoDetailViewModel : ObservableObject
     // -----------------------------
     //  LOAD TAXONOMY
     // -----------------------------
-    private async Task LoadTaxonomy(Tbl39Infraordo selected)
+    private async Task LoadTaxonomy(Tbl39Infraordo? selected)
     {
         RegnumItems.Clear();
         PhylumItems.Clear();
@@ -343,6 +343,8 @@ public sealed class Tbl39InfraordoDetailViewModel : ObservableObject
         OrdoItems.Clear();
         SubordoItems.Clear();
         InfraordoItems.Clear();
+        if (selected is not { } selectedItem)
+            return;
 
         Tbl36Subordo? subordo = null;
         Tbl33Ordo? ordo = null;

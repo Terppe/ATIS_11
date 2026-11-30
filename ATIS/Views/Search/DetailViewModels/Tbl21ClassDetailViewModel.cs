@@ -197,13 +197,16 @@ public sealed class Tbl21ClassDetailViewModel : ObservableObject
     // -----------------------------
     //  LOAD TAXONOMY
     // -----------------------------
-    private async Task LoadTaxonomy(Tbl21Class selected)
+    private async Task LoadTaxonomy(Tbl21Class? selected)
     {
         RegnumItems.Clear();
         PhylumItems.Clear();
         SubphylumItems.Clear();
         SuperclassItems.Clear();
         ClassItems.Clear();
+        if (selected is not { } selectedItem)
+            return;
+
         Tbl18Superclass? superclass = null;
         Tbl12Subphylum? subphylum = null;
         Tbl06Phylum? phylum = null;
@@ -261,7 +264,7 @@ public sealed class Tbl21ClassDetailViewModel : ObservableObject
         }
         ClassItems.Add(new TaxonomyLine<Tbl21Class>
         {
-            Item = selected,
+            Item = selectedItem,
             HeaderMargin = CreateHeaderMargin(visibleIndex++),
             ShowAsHyperlink = false
         });
