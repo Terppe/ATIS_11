@@ -48,12 +48,12 @@ public class AuthenticationService : IAuthenticationService
         CancellationToken ct = default)
     {
         email = (email ?? string.Empty).Trim();
-        if (string.IsNullOrWhiteSpace(email)) throw new ArgumentException("E-Mail ist erforderlich.", nameof(email));
-        if (string.IsNullOrWhiteSpace(password)) throw new ArgumentException("Passwort ist erforderlich.", nameof(password));
+        if (string.IsNullOrWhiteSpace(email)) throw new ArgumentException("E-Mail required.", nameof(email));
+        if (string.IsNullOrWhiteSpace(password)) throw new ArgumentException("Password is required.", nameof(password));
 
         await using var db = await _factory.CreateDbContextAsync(ct);
         if (await db.TblUserProfiles.AnyAsync(u => u.Email == email, ct))
-            throw new InvalidOperationException("E-Mail ist bereits registriert.");
+            throw new InvalidOperationException("E-Mail is already registered.");
 
         var profile = new TblUserProfile
         {
@@ -74,6 +74,8 @@ public class AuthenticationService : IAuthenticationService
         var user = await db.TblUserProfiles.FirstOrDefaultAsync(u => u.Email == email, ct);
         if (user is null) return false;
 
+        var mailPassword = new MailCredentialStore().LoadPassword();
+
         // 8-stelliger Code
         var code = RandomNumberGenerator.GetInt32(0, 100_000_000).ToString("D8");
 
@@ -85,33 +87,31 @@ public class AuthenticationService : IAuthenticationService
         var smtpHost = ConfigurationManager.AppSettings["SmtpHost"];
         var smtpPortText = ConfigurationManager.AppSettings["SmtpPort"];
         var sender = ConfigurationManager.AppSettings["Sender"];
-        var encryptedMailPwd = ConfigurationManager.AppSettings["EncryptMailAccountPassword"];
 
         if (string.IsNullOrWhiteSpace(smtpHost) ||
             string.IsNullOrWhiteSpace(smtpPortText) ||
-            string.IsNullOrWhiteSpace(sender) ||
-            string.IsNullOrWhiteSpace(encryptedMailPwd))
-            throw new InvalidOperationException("SMTP-Konfiguration ist unvollständig.");
+            string.IsNullOrWhiteSpace(sender))
+            throw new InvalidOperationException("SMTP-Configuration is incomplete.");
 
         if (!int.TryParse(smtpPortText, out var smtpPort))
-            throw new InvalidOperationException("SMTP-Port ist ungültig.");
-
-        var mailPassword = Crypt.DecryptString(encryptedMailPwd);
+            throw new InvalidOperationException("SMTP-Port is invalid.");
 
         var message = new MimeMessage();
         message.From.Add(new MailboxAddress("ATIS Support", sender));
-        message.To.Add(MailboxAddress.Parse(user.Email));
-        message.Subject = "Passwort zurücksetzen";
+        message.To.Add(MailboxAddress.Parse(GetRequiredEmail(user)));
+        message.Subject = "Reset Password";
         message.Body = new TextPart("plain")
         {
-            Text = $"Ihr Code zum Zurücksetzen lautet: {code}\n\nGültig für 30 Minuten."
+            Text = $"Your reset code is: {code}\n\nValid for 30 minutes."
         };
 
         using var smtp = new MailKit.Net.Smtp.SmtpClient();
         await smtp.ConnectAsync(smtpHost, smtpPort, MailKit.Security.SecureSocketOptions.StartTls, ct);
         await smtp.AuthenticateAsync(sender, mailPassword, ct);
-        await smtp.SendAsync(message, ct);
-        await smtp.DisconnectAsync(true, ct);
+        await smtp.SendAsync(
+            MimeKit.FormatOptions.Default,
+            new MailKit.SendRequest(message),
+            ct); await smtp.DisconnectAsync(true, ct);
 
         return true;
     }
@@ -122,9 +122,9 @@ public class AuthenticationService : IAuthenticationService
         code = (code ?? string.Empty).Trim();
 
         if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(code))
-            throw new InvalidOperationException("E-Mail und Code sind erforderlich.");
+            throw new InvalidOperationException("Email and code are required.");
         if (string.IsNullOrWhiteSpace(newPassword))
-            throw new ArgumentException("Neues Passwort ist erforderlich.", nameof(newPassword));
+            throw new ArgumentException("New password is required.", nameof(newPassword));
 
         await using var db = await _factory.CreateDbContextAsync(ct);
         var user = await db.TblUserProfiles.FirstOrDefaultAsync(u => u.Email == email, ct);
@@ -136,10 +136,10 @@ public class AuthenticationService : IAuthenticationService
                 Encoding.UTF8.GetBytes(user.PasswordResetToken),
                 Encoding.UTF8.GetBytes(HashToken(code))))
         {
-            throw new InvalidOperationException("Code ungültig oder abgelaufen.");
+            throw new InvalidOperationException("Code is invalid or expired.");
         }
 
-        user.Password = Crypt.CalculateHash(newPassword, user.Email);
+        user.Password = Crypt.CalculateHash(newPassword, GetRequiredEmail(user));
         user.PasswordResetToken = null;
         user.PasswordResetTokenExpiryUtc = null;
 
@@ -148,22 +148,24 @@ public class AuthenticationService : IAuthenticationService
     private static string HashToken(string token)
         => Convert.ToBase64String(SHA256.HashData(Encoding.UTF8.GetBytes(token)));
 
-    private static string GeneratePassword(int length)
+    private static string GetRequiredEmail(TblUserProfile user)
     {
-        const string chars = "abcdefghijklmnopqrstuvwxyz@#$&ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-        var random = new Random();
-        return new string(Enumerable.Range(0, length).Select(_ => chars[random.Next(chars.Length)]).ToArray());
+        var email = user.Email;
+        if (string.IsNullOrWhiteSpace(email))
+            throw new InvalidOperationException("The user profile has no email address.");
+
+        return email;
     }
     public async Task ChangePasswordAsync(int userProfileId, string currentPassword, string newPassword, CancellationToken ct = default)
     {
         if (userProfileId <= 0)
-            throw new ArgumentException("Ungültige UserProfileId.", nameof(userProfileId));
+            throw new ArgumentException("Invalid UserProfileId.", nameof(userProfileId));
 
         if (string.IsNullOrWhiteSpace(currentPassword))
-            throw new ArgumentException("Aktuelles Passwort ist erforderlich.", nameof(currentPassword));
+            throw new ArgumentException("Current password is required.", nameof(currentPassword));
 
         if (string.IsNullOrWhiteSpace(newPassword))
-            throw new ArgumentException("Neues Passwort ist erforderlich.", nameof(newPassword));
+            throw new ArgumentException("New password is required.", nameof(newPassword));
 
         await using var db = await _factory.CreateDbContextAsync(ct);
 
@@ -172,12 +174,12 @@ public class AuthenticationService : IAuthenticationService
             .FirstOrDefaultAsync(x => x.UserProfileId == userProfileId, ct);
 
         if (user is null)
-            throw new InvalidOperationException("Benutzer nicht gefunden.");
+            throw new InvalidOperationException("User not found.");
 
-        if (user.Password != Crypt.CalculateHash(currentPassword, user.Email))
-            throw new InvalidOperationException("Aktuelles Passwort ist falsch.");
+        if (user.Password != Crypt.CalculateHash(currentPassword, GetRequiredEmail(user)))
+            throw new InvalidOperationException("Current password is incorrect.");
 
-        user.Password = Crypt.CalculateHash(newPassword, user.Email);
+        user.Password = Crypt.CalculateHash(newPassword, GetRequiredEmail(user));
 
         await _dataService.UpsertUserProfileAsync(user);
     }
@@ -187,13 +189,13 @@ public class AuthenticationService : IAuthenticationService
         email = (email ?? string.Empty).Trim();
 
         if (string.IsNullOrWhiteSpace(email))
-            throw new ArgumentException("E-Mail ist erforderlich.", nameof(email));
+            throw new ArgumentException("Email is required.", nameof(email));
 
         if (string.IsNullOrWhiteSpace(currentPassword))
-            throw new ArgumentException("Aktuelles Passwort ist erforderlich.", nameof(currentPassword));
+            throw new ArgumentException("Current password is required.", nameof(currentPassword));
 
         if (string.IsNullOrWhiteSpace(newPassword))
-            throw new ArgumentException("Neues Passwort ist erforderlich.", nameof(newPassword));
+            throw new ArgumentException("New password is required.", nameof(newPassword));
 
         await using var db = await _factory.CreateDbContextAsync(ct);
 
@@ -202,12 +204,12 @@ public class AuthenticationService : IAuthenticationService
             .FirstOrDefaultAsync(x => x.Email == email, ct);
 
         if (user is null)
-            throw new InvalidOperationException("Benutzer nicht gefunden.");
+            throw new InvalidOperationException("User not found.");
 
-        if (user.Password != Crypt.CalculateHash(currentPassword, user.Email))
-            throw new InvalidOperationException("Aktuelles Passwort ist falsch.");
+        if (user.Password != Crypt.CalculateHash(currentPassword, GetRequiredEmail(user)))
+            throw new InvalidOperationException("Current password is incorrect.");
 
-        user.Password = Crypt.CalculateHash(newPassword, user.Email);
+        user.Password = Crypt.CalculateHash(newPassword, GetRequiredEmail(user));
 
         await _dataService.UpsertUserProfileAsync(user);
     }
@@ -217,19 +219,20 @@ public class AuthenticationService : IAuthenticationService
         email = (email ?? string.Empty).Trim();
 
         if (string.IsNullOrWhiteSpace(email))
-            throw new ArgumentException("E-Mail ist erforderlich.", nameof(email));
+            throw new ArgumentException("Email is required.", nameof(email));
         if (string.IsNullOrWhiteSpace(currentPassword))
-            throw new ArgumentException("Aktuelles Passwort ist erforderlich.", nameof(currentPassword));
+            throw new ArgumentException("Current password is required.", nameof(currentPassword));
 
         await using var db = await _factory.CreateDbContextAsync(ct);
         var user = await db.TblUserProfiles.FirstOrDefaultAsync(x => x.Email == email, ct);
 
         if (user is null)
-            throw new InvalidOperationException("Benutzer nicht gefunden.");
+            throw new InvalidOperationException("User not found.");
 
-        var hash = Crypt.CalculateHash(currentPassword, user.Email);
+        var hash = Crypt.CalculateHash(currentPassword, GetRequiredEmail(user));
+
         if (user.Password != hash)
-            throw new InvalidOperationException("Passwort ist falsch.");
+            throw new InvalidOperationException("Current password is incorrect.");
 
         db.TblUserProfiles.Remove(user);
         await db.SaveChangesAsync(ct);

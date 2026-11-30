@@ -1285,4 +1285,221 @@ LoginViewModel ,RegisterViewModel ,PasswordForgotVm, PasswordChangeVm. Nur Authe
 ----------------------------------------
 26.10.2026 10:30 Uhr Nuget
 ----------------------------------------
-26.10.2026 11:30 Uhr Versioning und update weiter
+26.10.2026 11:30 Uhr Versioning und update weiter.Pwershell:
+git add .github/workflows/build.yml
+git commit -m "CI: remove WinUICommunity workaround, keep clean build pipeline"
+git push
+//-------------------------------------
+Direct pushen nach Atis_11
+git status
+git config --global user.name "Terppe"
+git config --global user.email "DEINE_GITHUB_MAIL"
+git add -A
+git commit -m "Baseline for ATIS_11"
+git remote -v
+git remote rename origin old-origin
+git remote add origin https://github.com/Terppe/ATIS_11.git
+git push -u origin master
+//-------------------------------------
+Dein täglicher Ablauf
+In Visual Studio im Ordner ATIS_V10.6.0.2610_000 arbeiten, wie bisher.
+Wenn etwas fertig ist, in der PowerShell:
+PowerShell
+//-------------------------------------
+
+cd D:\Develop\T\Atis\V11\ATIS_11
+git add -A
+git commit -m "build.yml Version geändert auf 11.0.0"
+git push
+
+//-------------------------------------
+cd D:\Develop\T\Atis\V10.6.0.2610\ATIS_V10.6.0.2610_000
+git add -A
+git commit -m "Kurze Beschreibung, was du gemacht hast"
+git push
+//-------------------------------------
+Auf GitHub im Tab Actions prüfen, ob der Build grün ist.
+//-------------------------------------
+Ab jetzt Standardablauf:
+git add -A
+git commit -m "kurze Änderung"
+git push
+//-------------------------------------
+Dann in ATIS_11 → Actions prüfen, ob grün.
+Wenn du eine Action ohne Codeänderung neu starten willst:
+//-------------------------------------
+git commit --allow-empty -m "rerun ci"
+git push
+----------------------------------------
+27.10.2026 14:30 Uhr in ATIS.csproj die Version auf 11.0.0 geändert.
+  <PropertyGroup>
+	<VersionPrefix>11.0.0</VersionPrefix>
+	<Version Condition="'$(ATIS_VERSION)' != ''">$(ATIS_VERSION)</Version>
+	<Version Condition="'$(ATIS_VERSION)' == ''">$(VersionPrefix).0</Version>
+  </PropertyGroup>
+Inno Setup angefangen
+----------------------------------------
+28.10.2026 10:30 Uhr Wenn du 11.0.1.x willst, ändere im Workflow diese Zeile:
+"ATIS_VERSION=11.0.1.${{ github.run_number }}" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+Version 11.0.0.7 erzeugt. Alte Converter löschen bei Helper/Converters
+AdminAreaPage und AdminAreaViewModel fertig.
+loc:Uids.Uid bei Login, Register, AdminPage, Userpage anfangen.
+Push Version
+----------------------------------------
+29.10.2026 13:30 Uhr erstes Release
+git tag v11.0.1.0
+git push origin v11.0.1.0
+----------------------------------------
+für die nächste Version bei GitHub
+git tag v11.0.1.1
+git push origin v11.0.1.1
+-----------------------------------------
+wichtig ==> um Version bei Installer im Output zu haben muss
+cd D:\Develop\T\Atis\V11\ATIS_11
+dotnet build ATIS/ATIS.csproj -c Release -p:Platform=x64 -p:ATIS_VERSION=11.0.1.1
+& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" /DMyAppVersion=11.0.1.1 Installer\ATIS.iss
+Anzeigen von vorhandenen SQL-Servern klappt nicht
+----------------------------------------
+30.10.2026 10:30 Uhr Anzeigen von vorhandenen SQL-Servern weiter.
+So wird ein neues release erzeugt bei Github i Powershell:
+git tag v11.0.2.0; git push origin v11.0.2.0 => um Version bei Installer im Output zu haben muss im Powershell:
+dotnet build ATIS/ATIS.csproj -c Release -p:Platform=x64 -p:ATIS_VERSION=11.0.2.0
+& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" /DMyAppVersion=11.0.2.0 Installer\ATIS.iss
+Automatisches Update über Github im Moment nicht möglich. Vielleicht später.
+Du musst jetzt kein Zertifikat kaufen. Kostenlos lässt sich die SmartScreen-Warnung nicht zuverlässig beseitigen;
+ein selbst erstelltes Zertifikat wäre für Kunden auch keine einfache Lösung.
+Für fünf bekannte Anwender bleibt vorerst nur, ihnen den Download und die Warnmeldungen verständlich zu erklären –
+oder ATIS über einen bereits vertrauenswürdigen internen Installationsweg bereitzustellen.
+committen und pushen:
+git add -A; git commit -m "Basisklassen-Duplikate in ViewModels bereinigt"; git push
+----------------------------------------
+30.10.2026 10:30 Uhr  Prüfe morgen noch, ob die GitHub-Action für a3b2df1 grün ist => Das geht mit: gh run list --branch ATIS_11 --limit 3
+Warnungen fertig bereinigen, Build prüfen, Änderungen committen und pushen.
+Einen Build ausfühern über ganzes ATIS-Project :  dotnet build ATIS/ATIS.csproj -c Debug -p:Platform=x64
+Fehler bei Tbl75SpeciessesDocument image
+----------------------------------------
+01.11.2026 10:30 Uhr  Fehler bei Tbl75SpeciessesDocument image weil Audio und Video auch angezeigt werden sollen.
+----------------------------------------
+02.11.2026 10:30 Uhr  DataService aufräumen
+1.ATIS: Absturz 0xc000027b untersuchen – mit aktuellem Fehlerprotokoll und möglichst genauen Schritten zum Auslösen.
+2.ATIS: Update ohne Key – zuerst klären, welcher Key gemeint ist und an welcher Stelle er verlangt wird.
+3.ATIS: Einstellungsbereich neu aufbauen – gewünschte Einstellungen und vorhandene Infrastruktur zusammentragen.
+4.ATIS: SearchPage und Breadcrumb korrigieren – diese beiden Themen gehören zusammen.
+5.ATIS: Listendruck erweitern – die funktionierende Class-Implementierung als Ausgangspunkt verwenden.
+neuer Chat Absturz 0xc000027b untersuchen
+Mit PullRequest und merge wurden die restlichen Warnungen beseitigt. aber 0xc000027b ist nicht gekärt.
+Ereignisanzeige sehen ob fehler
+----------------------------------------
+02.11.2026 17:30 Uhr  SettingsPage gestartet
+----------------------------------------
+03.11.2026 08:30 Uhr  SettingsPage weiter
+Update eingebaut, aber die neue Exe-Datei ist nicht automatisch verschickbar. noch nicht gelöst. Handisch verteilen per stick.
+Log-Datei eingebaut und in Ordner C:\Users\r.terppe\AppData\Local\ATIS\Logs wird kopiert.
+----------------------------------------
+04.11.2026 09:30 Uhr UnhandledException += App_UnhandledException; und TaskScheduler.UnobservedTaskException += TaskScheduler_UnobservedTaskException; 
+SimpleLog in UserAreaViewModel, LookUpService eingebaut. AuthenticationViewModel, AtisDbContext.
+Noch in alle einfügen Beispiel Tbl45Family         Save    SimpleLog.Info($"Familie gespeichert. FamilyId={saved.FamilyId}.");
+Delete         SimpleLog.Info($"Familie gelöscht. FamilyId={item.FamilyId}.");
+FamilyPage.cs         SimpleLog.Info("Familienansicht initialisiert.");
+----------------------------------------
+04.11.2026 12:30 Uhr SearchPage umgebaut . Combo raus und verbindung mit MainpageSearchFeld. Lösung über tabs
+----------------------------------------
+05.11.2026 12:30 Uhr OnNavigateBreadcrumbAsync, Breadcrumb_Click, Breadcrumb Itemscontrol in allen 21 angepasst.
+----------------------------------------
+06.11.2026 13:30 Uhr SearchPage erweitert um Disease, Food, Miscellaneous. UserArea und AdminArea mit Permission ergänzt.
+Version 11.0.2.1 erzegt als exe. Lässt sich leider nicht starten
+----------------------------------------
+07.11.2026 13:30 Uhr Entwurf Homepage. Weitere Anpassung in Disease, Food und MissounuesPage. MainPage. Version 11.0.2.2 Release
+----------------------------------------
+09.11.2026 13:30 Uhr Zentralen PrintService eingerichte und DetailPages und DetailVms geändert.Food, Disease und MiscellaneousPage noch nicht ok
+----------------------------------------
+10.11.2026 08:30 Uhr Food, Disease und MiscellaneousPage funktion ist da jetzt müssen die pages und Dokumente überarbeitet werden.
+Homepage angefangen höhe verändern
+----------------------------------------
+11.11.2026 08:30 Uhr Nuget 7 Updates eingefügt. NET. 11.Strings raus und Homepage weiter entwickelt. App.config nur noch für Standard-Werte.
+websites.json neu machen.  Fensterwerte bleiben in settings.json, Datenbankkonfiguration in dbserver.json. Bestehende Werte erhalten; fehlende Werte zunächst aus App.config übernehmen.
+----------------------------------------
+11.11.2026 18:30 Uhr websites.json anfangen mit Webseiten
+Die Begriffe sind:
+
+Begriff	Bedeutung
+ATIS_11	Dein Repository – das gesamte Projekt mit seiner Historie
+master	Ein Branch darin, üblicherweise der gemeinsame Hauptstand
+copilot/…	Weitere Branches mit vorgeschlagenen Änderungen
+Commit	Änderungen lokal als nachvollziehbaren Stand speichern
+Push	Diese Commits auf denselben Branch bei GitHub übertragen
+Pull	Änderungen von GitHub auf deinen lokalen Branch holen *****
+Merge	Änderungen eines Branches in einen anderen übernehmen
+Push allein aktualisiert nicht automatisch master. Wenn du lokal beispielsweise im Branch ATIS_11 arbeitest, aktualisiert Push normalerweise den GitHub-Branch ATIS_11 – nicht master.
+----------------------------------------
+13.11.2026 11:30 Uhr websites.json anfangen
+----------------------------------------
+14.11.2026 11:30 Uhr Letzten texte in Resources.resw und PasswordBox und Button mit Fokus.
+----------------------------------------
+15.11.2026 11:30 Uhr Converter überprüfen ob benötigt. 
+----------------------------------------
+15.11.2026 14:30 Uhr Ordner Helpers + Assets bereinigt
+----------------------------------------
+15.11.2026 16:30 Uhr Resources-Dateien von hand gelöscht. jetzt neue listen für French und spanish
+----------------------------------------
+16.11.2026 16:30 Uhr Resources-Dateien fra, sp neu. Frankreich fertig. Fehlt noch Spanien
+----------------------------------------
+17.11.2026 14:30 Uhr Resources-Dateien Rest Fra, dann Spain übersetzung. Bis PDF fertig
+----------------------------------------
+18.11.2026 10:30 Uhr Nuget. SDK 2.7.0. Resources-Dateien Spain
+----------------------------------------
+19.11.2026 10:30 Uhr Usercontrol, Admin und Userpage überarbeitet
+----------------------------------------
+19.11.2026 13:30 Uhr Übersetzen von texten mit Docker desktop mit dem LibreTranslate-Container. Zu umständlich
+----------------------------------------
+19.11.2026 17:30 Uhr offline ohne docker
+ATIS: Offline-Übersetzung ohne Docker, Server oder Datenbankänderung. Argos Englisch → Deutsch wurde offline erfolgreich getestet;
+Stanza benötigt download_method=None. Vier Sprachen: DE, EN, FR, ES. Zunächst Genus Info/Memo, Reference Info/Memo, Expert/Source/Author Notes/Info/Memo,
+Comment Info/Memo. Namen und bibliografische Angaben bleiben unverändert. Detailseite und PDF sollen denselben Anzeigetext verwenden.
+Die bisherige Übersetzungsfunktion liegt lokal, nicht auf GitHub.
+----------------------------------------
+20.11.2026 17:30 Uhr Offline-Übersetzung ohne Docker, Server oder Datenbankänderung
+----------------------------------------
+21.11.2026 17:30 Uhr Offline-Übersetzung mit BergamotTranslatorSharp. Bereits getestet. Genus Info und Memo. Reference.Source Info und Memo,
+Comment Info und Memo.
+----------------------------------------
+22.11.2026 13:30 Uhr Offline-Übersetzung mit BergamotTranslatorSharpweiter test abgeschlossen mit ID 1021 von Genus. jetzt nur englisch-deutsch
+----------------------------------------
+22.11.2026 15:30 Uhr jetzt für 6 Modelle TranslationModels eingefügt. Test erfolgreich. Push bis hier
+----------------------------------------
+23.11.2026 10:30 Uhr reference.Info in allen drei Schleifen
+expert.Info, source.Info, author.Info
+comment.Info rausgenommen bei OfflineTranslationFields Species mit übersetzungen fertig
+----------------------------------------
+25.11.2026 10:30 Uhr Fehler bei SpeciesSub. In Taxonomie fehlt zeile Species. alles behoben
+----------------------------------------
+25.11.2026 15:30 Uhr Tbl63 bis Tbl03, schrittweise nach dem bereits funktionierenden Genus-Muster, models noch , ITranslatableTaxon
+datasource         await OfflineTranslationFields.TranslateAsync(
+			App.GetService<OfflineTranslationService>(),
+			new ITranslatableTaxon[] {  _infratribusSingle,_subtribusSingle },
+			ExpertsCollection,
+			SourcesCollection,
+			AuthorsCollection,
+			CommentsCollection);
+
+DetailVm             await OfflineTranslationFields.TranslateAsync(
+				App.GetService<OfflineTranslationService>(),
+				new ITranslatableTaxon?[] { InfratribusSelected, SubtribusSelected }
+					.OfType<ITranslatableTaxon>(),
+			ReferenceExpertItems,
+				ReferenceSourceItems,
+				ReferenceAuthorItems,
+				CommentItems);
+----------------------------------------
+26.11.2026 15:30 Uhr In DetailVm eingefügt
+				if (model is null)
+				return null;
+
+			model.Info = selected.InfoForDisplay;
+			model.Memo = selected.MemoForDisplay;
+		***********wichtig	git push origin ATIS_11 ist übertragen zu github  **********************
+		größere Änderung in DetailViewModels Family und Superfamily steht bevor. Alle DetailVms
+----------------------------------------
+27.11.2026 14:30 Uhr Alle DetailVMs geändert.
+----------------------------------------
+28.11.2026 09:30 Uhr 

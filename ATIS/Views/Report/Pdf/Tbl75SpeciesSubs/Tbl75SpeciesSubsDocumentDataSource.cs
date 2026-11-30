@@ -52,7 +52,11 @@ public abstract class Tbl75SpeciesSubsDocumentDataSource : ObservableObject
         _speciesSingle = speciesSingle;
 
         if (_speciesSingle.GenusId != 0)
+        {
             _genusSingle = await dataService.GetGenusByIdAsync(_speciesSingle.GenusId) ?? new Tbl66Genus();
+
+            _speciesSingle.Genus = _genusSingle;
+        }
 
         if (_genusSingle.InfratribusId != 0)
             _infratribusSingle = await dataService.GetInfratribusByIdAsync(_genusSingle.InfratribusId) ?? new Tbl63Infratribus();
@@ -115,6 +119,9 @@ public abstract class Tbl75SpeciesSubsDocumentDataSource : ObservableObject
             (await dataService.GetNamesBySpeciesIdAsync(speciesId))
             .Where(x => IsVisibleTaxonName(x.NameName)));
 
+        ImagesCollection = new ObservableCollection<Tbl81Image>(
+            await dataService.GetImagesBySpeciesIdAsync(speciesId));
+
         //ImagesCollection = new ObservableCollection<Tbl81Image>(
         //    (await dataService.GetImagesBySpeciesIdAsync(speciesId))
         //    .Where(x => IsVisibleTaxonName(x.Info)));
@@ -122,6 +129,9 @@ public abstract class Tbl75SpeciesSubsDocumentDataSource : ObservableObject
         SynonymsCollection = new ObservableCollection<Tbl84Synonym>(
             (await dataService.GetSynonymsBySpeciesIdAsync(speciesId))
             .Where(x => IsVisibleTaxonName(x.SynonymName)));
+
+        GeographicsCollection = new ObservableCollection<Tbl87Geographic>(
+            await dataService.GetGeographicsBySpeciesIdAsync(speciesId));
 
         //GeographicsCollection = new ObservableCollection<Tbl87Geographic>(
         //    (await dataService.GetGeographicsBySpeciesIdAsync(speciesId))

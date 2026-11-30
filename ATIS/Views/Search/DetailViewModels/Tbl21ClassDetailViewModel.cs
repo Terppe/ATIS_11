@@ -1,12 +1,11 @@
 ﻿using System.Collections.ObjectModel;
+using System.Diagnostics.CodeAnalysis;
 using ATIS.Interfaces;
 using ATIS.Models;
+using ATIS.Services;
 using ATIS.Views.Report.Pdf.Tbl21Classes;
 using ATIS.Views.Search.DetailPages;
 using ATIS.Views.Taxonomy;
-using QuestPDF.Fluent;
-using WinUI3Localizer;
-
 
 //    Tbl21ClassDetailViewModel Skriptdatum:  26.08.2026   18:32    
 
@@ -14,20 +13,15 @@ namespace ATIS.Views.Search.DetailViewModels;
 
 public sealed class Tbl21ClassDetailViewModel : ObservableObject
 {
-
     private readonly IDataService _dataService;
-
     // -----------------------------
     //  TITLE
     // -----------------------------
     public string Title => $"Class: {ClassSelected?.ClassName}";
-
     // -----------------------------
     //  SELECTED Class
     // -----------------------------
     public Tbl21Class? ClassSelected { get; }
-
-
     // -----------------------------
     //  TAXONOMY OBJECTS
     // -----------------------------
@@ -39,11 +33,6 @@ public sealed class Tbl21ClassDetailViewModel : ObservableObject
     // -----------------------------
     //  Breadcrumb
     // -----------------------------
-    public CommunityToolkit.Mvvm.Input.RelayCommand NavigateToRegnumCommand { get; }
-    public CommunityToolkit.Mvvm.Input.RelayCommand NavigateToPhylumCommand { get; }
-    public CommunityToolkit.Mvvm.Input.RelayCommand NavigateToSubphylumCommand { get; }
-    public CommunityToolkit.Mvvm.Input.RelayCommand NavigateToSuperclassCommand { get; }
-    public CommunityToolkit.Mvvm.Input.RelayCommand NavigateToClassCommand { get; }
     // -----------------------------
     //  COLLECTIONS FOR LISTVIEWS
     // -----------------------------
@@ -53,7 +42,6 @@ public sealed class Tbl21ClassDetailViewModel : ObservableObject
     public ObservableCollection<TaxonomyLine<Tbl18Superclass>> SuperclassItems { get; } = new();
     public ObservableCollection<TaxonomyLine<Tbl21Class>> ClassItems { get; } = new();
     public ObservableCollection<TaxonomyLine<Tbl24Subclass>> SubclassItems { get; } = new();
-
     // -----------------------------
     //  REFERENCES
     // -----------------------------
@@ -61,30 +49,24 @@ public sealed class Tbl21ClassDetailViewModel : ObservableObject
     public ObservableCollection<Tbl90Reference> ReferenceSourceItems { get; } = new();
     public ObservableCollection<Tbl90Reference> ReferenceAuthorItems { get; } = new();
     public ObservableCollection<BreadcrumbItem> Breadcrumb { get; set; } = new();
-
     // -----------------------------
     //  COMMENTS
     // -----------------------------
     public ObservableCollection<Tbl93Comment> CommentItems { get; } = new();
-
     // -----------------------------
     //  COMMANDS
     // -----------------------------
     public IAsyncRelayCommand ExportPdfCommand { get; }
-
     // ⭐ NEU: BackCommand
     public IRelayCommand BackCommand { get; }
-
     // -----------------------------
     //  CONSTRUCTOR
     // -----------------------------
-    public Tbl21ClassDetailViewModel(Tbl21Class selectedClass, IDataService? dataService)
+    public Tbl21ClassDetailViewModel(Tbl21Class? selectedClass, IDataService dataService)
     {
         ClassSelected = selectedClass;
-        _dataService = dataService;
-
+        _dataService = dataService ?? throw new ArgumentNullException(nameof(dataService));
         ExportPdfCommand = new AsyncRelayCommand(ExportPdfAsync);
-
         // ⭐ BackCommand initialisieren
         BackCommand = new CommunityToolkit.Mvvm.Input.RelayCommand(ExecuteBack);
     }
@@ -92,14 +74,22 @@ public sealed class Tbl21ClassDetailViewModel : ObservableObject
     private bool _isInitializing;
     public async Task InitializeAsync()
     {
-        if (_isInitialized || _isInitializing) return;
+        if (ClassSelected is not { } selected || _isInitialized || _isInitializing) return;
         _isInitializing = true;
         try
         {
-            await LoadTaxonomy();
-            LoadDirectChildren();
-            LoadReferences();
-            LoadComments();
+            await LoadTaxonomy(selected);
+            await LoadDirectChildrenAsync(selected);
+            await LoadReferencesAsync(selected);
+            await LoadCommentsAsync(selected);
+            await OfflineTranslationFields.TranslateAsync(
+                App.GetService<OfflineTranslationService>(),
+                new ITranslatableTaxon?[] { ClassSelected, SuperclassSelected }
+                    .OfType<ITranslatableTaxon>(),
+                ReferenceExpertItems,
+                ReferenceSourceItems,
+                ReferenceAuthorItems,
+                CommentItems);
             BuildBreadcrumb();
             _isInitialized = true;
         }
@@ -108,7 +98,6 @@ public sealed class Tbl21ClassDetailViewModel : ObservableObject
             _isInitializing = false;
         }
     }
-
     // -----------------------------
     //  ISLOADING PROPERTY
     // -----------------------------
@@ -118,17 +107,14 @@ public sealed class Tbl21ClassDetailViewModel : ObservableObject
         get => _isLoading;
         set => SetProperty(ref _isLoading, value);
     }
-
     // -----------------------------
     //  BREADCRUMB
     // -----------------------------
     public IEnumerable<BreadcrumbItem> BreadcrumbReversed => Breadcrumb.Reverse();
-
     private void BuildBreadcrumb()
     {
         Breadcrumb.Clear();
-
-        if (RegnumSelected != null)
+        if (RegnumSelected != null && IsVisibleTaxonName(RegnumSelected.RegnumName))
         {
             Breadcrumb.Add(new BreadcrumbItem
             {
@@ -137,8 +123,7 @@ public sealed class Tbl21ClassDetailViewModel : ObservableObject
                 EntityId = RegnumSelected.RegnumId
             });
         }
-
-        if (PhylumSelected != null)
+        if (PhylumSelected != null && IsVisibleTaxonName(PhylumSelected.PhylumName))
         {
             Breadcrumb.Add(new BreadcrumbItem
             {
@@ -147,8 +132,7 @@ public sealed class Tbl21ClassDetailViewModel : ObservableObject
                 EntityId = PhylumSelected.PhylumId
             });
         }
-
-        if (SubphylumSelected != null)
+        if (SubphylumSelected != null && IsVisibleTaxonName(SubphylumSelected.SubphylumName))
         {
             Breadcrumb.Add(new BreadcrumbItem
             {
@@ -157,8 +141,7 @@ public sealed class Tbl21ClassDetailViewModel : ObservableObject
                 EntityId = SubphylumSelected.SubphylumId
             });
         }
-
-        if (SuperclassSelected != null)
+        if (SuperclassSelected != null && IsVisibleTaxonName(SuperclassSelected.SuperclassName))
         {
             Breadcrumb.Add(new BreadcrumbItem
             {
@@ -167,53 +150,33 @@ public sealed class Tbl21ClassDetailViewModel : ObservableObject
                 EntityId = SuperclassSelected.SuperclassId
             });
         }
-
-        Breadcrumb.Add(new BreadcrumbItem
-        {
-            Label = ClassSelected.ClassName,
-            EntityType = "Class",
-            EntityId = ClassSelected.ClassId
-        });
-
-        // <<< HIER: aktuellen Knoten entfernen
-        for (int i = Breadcrumb.Count - 1; i >= 0; i--)
-        {
-            var x = Breadcrumb[i];
-            if (x.EntityType == "Class" && x.EntityId == ClassSelected.ClassId)
-                Breadcrumb.RemoveAt(i);
-        }
     }
-
     public async Task NavigateBreadcrumbAsync(BreadcrumbItem item)
     {
+        var frame = App.MainPageInstance?.NavFrame
+            ?? throw new InvalidOperationException("Navigation frame is not available.");
         switch (item.EntityType)
         {
             case "Regnum":
-                App.MainPageInstance.NavFrame.Navigate(typeof(Tbl03RegnumDetailPage), item.EntityId);
+                frame.Navigate(typeof(Tbl03RegnumDetailPage), item.EntityId);
                 break;
-
             case "Phylum":
-                App.MainPageInstance.NavFrame.Navigate(typeof(Tbl06PhylumDetailPage), item.EntityId);
+                frame.Navigate(typeof(Tbl06PhylumDetailPage), item.EntityId);
                 break;
-
             case "Subphylum":
-                App.MainPageInstance.NavFrame.Navigate(typeof(Tbl12SubphylumDetailPage), item.EntityId);
+                frame.Navigate(typeof(Tbl12SubphylumDetailPage), item.EntityId);
                 break;
-
             case "Superclass":
-                App.MainPageInstance.NavFrame.Navigate(typeof(Tbl18SuperclassDetailPage), item.EntityId);
+                frame.Navigate(typeof(Tbl18SuperclassDetailPage), item.EntityId);
                 break;
-
             case "Class":
-                App.MainPageInstance.NavFrame.Navigate(typeof(Tbl21ClassDetailPage), item.EntityId);
+                frame.Navigate(typeof(Tbl21ClassDetailPage), item.EntityId);
                 break;
-
             case "Subclass":
-                App.MainPageInstance.NavFrame.Navigate(typeof(Tbl24SubclassDetailPage), item.EntityId);
+                frame.Navigate(typeof(Tbl24SubclassDetailPage), item.EntityId);
                 break;
         }
     }
-
     // ---------------------------------------------------------
     // BACK
     // ---------------------------------------------------------
@@ -223,49 +186,42 @@ public sealed class Tbl21ClassDetailViewModel : ObservableObject
         if (frame?.CanGoBack == true)
             frame.GoBack();
     }
-
-    private static bool IsVisibleTaxonName(string? name)
+    private static bool IsVisibleTaxonName([NotNullWhen(true)] string? name)
     {
         return !string.IsNullOrWhiteSpace(name) && !name.Contains('#');
     }
-
     private static Thickness CreateHeaderMargin(int visibleIndex)
     {
         return new Thickness(8 + (visibleIndex * 8), 0, 0, 0);
     }
-
     // -----------------------------
     //  LOAD TAXONOMY
     // -----------------------------
-    private async Task LoadTaxonomy()
+    private async Task LoadTaxonomy(Tbl21Class? selected)
     {
         RegnumItems.Clear();
         PhylumItems.Clear();
         SubphylumItems.Clear();
         SuperclassItems.Clear();
         ClassItems.Clear();
+        if (selected is not { } selectedItem)
+            return;
 
         Tbl18Superclass? superclass = null;
         Tbl12Subphylum? subphylum = null;
         Tbl06Phylum? phylum = null;
         Tbl03Regnum? regnum = null;
-
         // technisch laden
-        if (ClassSelected.SuperclassId != 0)
-            superclass = await _dataService.GetSuperclassByIdAsync(ClassSelected.SuperclassId);
-
-        if (superclass?.SubphylumId != 0)
-            subphylum = await _dataService.GetSubphylumByIdAsync(superclass.SubphylumId);
-
-        if (subphylum?.PhylumId != 0)
-            phylum = await _dataService.GetPhylumByIdAsync(subphylum.PhylumId);
-
-        if (phylum?.RegnumId != 0)
-            regnum = await _dataService.GetRegnumByIdAsync(phylum.RegnumId);
-
+        if (selected?.SuperclassId is int superclassId && superclassId != 0)
+            superclass = await _dataService.GetSuperclassByIdAsync(superclassId);
+        if (superclass?.SubphylumId is int subphylumId && subphylumId != 0)
+            subphylum = await _dataService.GetSubphylumByIdAsync(subphylumId);
+        if (subphylum?.PhylumId is int phylumId && phylumId != 0)
+            phylum = await _dataService.GetPhylumByIdAsync(phylumId);
+        if (phylum?.RegnumId is int regnumId && regnumId != 0)
+            regnum = await _dataService.GetRegnumByIdAsync(regnumId);
         // sichtbare Reihenfolge aufbauen
         var visibleIndex = 0;
-
         if (regnum != null && IsVisibleTaxonName(regnum.RegnumName))
         {
             RegnumSelected = regnum;
@@ -276,7 +232,6 @@ public sealed class Tbl21ClassDetailViewModel : ObservableObject
                 ShowAsHyperlink = true
             });
         }
-
         if (phylum != null && IsVisibleTaxonName(phylum.PhylumName))
         {
             PhylumSelected = phylum;
@@ -287,7 +242,6 @@ public sealed class Tbl21ClassDetailViewModel : ObservableObject
                 ShowAsHyperlink = true
             });
         }
-
         if (subphylum != null && IsVisibleTaxonName(subphylum.SubphylumName))
         {
             SubphylumSelected = subphylum;
@@ -298,7 +252,6 @@ public sealed class Tbl21ClassDetailViewModel : ObservableObject
                 ShowAsHyperlink = true
             });
         }
-
         if (superclass != null && IsVisibleTaxonName(superclass.SuperclassName))
         {
             SuperclassSelected = superclass;
@@ -309,15 +262,13 @@ public sealed class Tbl21ClassDetailViewModel : ObservableObject
                 ShowAsHyperlink = true
             });
         }
-
         ClassItems.Add(new TaxonomyLine<Tbl21Class>
         {
-            Item = ClassSelected,
+            Item = selectedItem,
             HeaderMargin = CreateHeaderMargin(visibleIndex++),
             ShowAsHyperlink = false
         });
     }
-
     // -----------------------------
     //  LOAD DIRECT CHILDREN (Subclass)
     // -----------------------------
@@ -327,23 +278,18 @@ public sealed class Tbl21ClassDetailViewModel : ObservableObject
         get => _hasDirectChildren;
         set => SetProperty(ref _hasDirectChildren, value);
     }
-    private async void LoadDirectChildren()
+    private async Task LoadDirectChildrenAsync(Tbl21Class selected)
     {
         SubclassItems.Clear();
         HasDirectChildren = false;
-
-        var subclass = await _dataService.GetSubclassesByClassIdAsync(ClassSelected.ClassId);
-
+        var subclass = await _dataService.GetSubclassesByClassIdAsync(selected.ClassId);
         var visibleItems = subclass
             .Where(x => IsVisibleTaxonName(x.SubclassName))
             .ToList();
-
         if (visibleItems.Count == 0)
             return;
-
         var parentLeft = ClassItems.Count > 0 ? ClassItems[0].HeaderMargin.Left : 8;
         var childMargin = new Thickness(parentLeft + 8, 0, 0, 0);
-
         foreach (var item in visibleItems)
         {
             SubclassItems.Add(new TaxonomyLine<Tbl24Subclass>
@@ -353,113 +299,60 @@ public sealed class Tbl21ClassDetailViewModel : ObservableObject
                 ShowAsHyperlink = false
             });
         }
-
         HasDirectChildren = true;
     }
-
     // -----------------------------
     //  LOAD REFERENCES
     // -----------------------------
-    private async void LoadReferences()
+    private async Task LoadReferencesAsync(Tbl21Class selected)
     {
         // -------------------------
         // EXPERT REFERENCES
         // -------------------------
-        var experts = await _dataService.GetExpertReferencesByClassIdAsync(ClassSelected.ClassId);
+        var experts = await _dataService.GetExpertReferencesByClassIdAsync(selected.ClassId);
         foreach (var item in experts)
             ReferenceExpertItems.Add(item);
-
         // -------------------------
         // SOURCE REFERENCES
         // -------------------------
-        var sources = await _dataService.GetSourceReferencesByClassIdAsync(ClassSelected.ClassId);
+        var sources = await _dataService.GetSourceReferencesByClassIdAsync(selected.ClassId);
         foreach (var item in sources)
             ReferenceSourceItems.Add(item);
-
         // -------------------------
         // AUTHOR REFERENCES
         // -------------------------
-        var authors = await _dataService.GetAuthorReferencesByClassIdAsync(ClassSelected.ClassId);
+        var authors = await _dataService.GetAuthorReferencesByClassIdAsync(selected.ClassId);
         foreach (var item in authors)
             ReferenceAuthorItems.Add(item);
     }
-
     // -----------------------------
     //  LOAD COMMENTS
     // -----------------------------
-    private async void LoadComments()
+    private async Task LoadCommentsAsync(Tbl21Class selected)
     {
-        var comments = await _dataService.GetCommentsByClassIdAsync(ClassSelected.ClassId);
+        var comments = await _dataService.GetCommentsByClassIdAsync(selected.ClassId);
         foreach (var item in comments)
             CommentItems.Add(item);
     }
-
-    // -----------------------------              
+    // -----------------------------
     //  PDF EXPORT
     // -----------------------------
     private async Task ExportPdfAsync()
     {
-        if (ClassSelected == null || ClassSelected.ClassId == 0)
+        var selected = ClassSelected;
+        if (selected == null || selected.ClassId == 0)
             return;
-
-        try
+        var name = PdfExportService.SanitizeFileNamePart(selected.ClassName);
+        var suggestedFileName = $"Class_Detail_{name}_{DateTime.Now:yyyyMMdd_HHmmss}";
+        await App.GetService<IPdfExportService>().ExportAsync(async () =>
         {
-            var model = await Tbl21ClassesDocumentDataSource.GetClassDetailsAsync(ClassSelected.ClassId);
-
-            if (model == null)
-            {
-                var loc = Localizer.Get();
-
-                var infoDialog = new ContentDialog
-                {
-                    Title = loc.GetLocalizedString("Dialog_Info"),
-                    Content = loc.GetLocalizedString("PdfExport_Hidden"),
-                    CloseButtonText = loc.GetLocalizedString("Dialog_Ok"),
-                    XamlRoot = App.MainPageInstance.Content.XamlRoot
-                };
-
-                await infoDialog.ShowAsync();
-                return;
-            }
-
-            var document = new Tbl21ClassesDocument(model);
-
-            var desktopPath = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
-            var safeTitle = string.IsNullOrWhiteSpace(ClassSelected.ClassName)
-                ? $"Class_{ClassSelected.ClassId}"
-                : string.Concat(ClassSelected.ClassName.Split(Path.GetInvalidFileNameChars()));
-
-            var fileName = $"{safeTitle}_{ClassSelected.ClassId}.pdf";
-            var filePath = Path.Combine(desktopPath, fileName);
-
-            document.GeneratePdf(filePath);
-
-            var loc1 = Localizer.Get();
-
-            var successDialog = new ContentDialog
-            {
-                Title = loc1.GetLocalizedString("PdfExport_Success_Title"),
-                Content = string.Format(loc1.GetLocalizedString("PdfExport_Success"), filePath),
-                CloseButtonText = loc1.GetLocalizedString("Dialog_Ok"),
-                XamlRoot = App.MainPageInstance.Content.XamlRoot
-            };
-
-            await successDialog.ShowAsync();
-        }
-        catch (Exception ex)
-        {
-            System.Diagnostics.Debug.WriteLine(ex.ToString());
-            var loc = Localizer.Get();
-
-            var errorDialog = new ContentDialog
-            {
-                Title = loc.GetLocalizedString("PdfExport_Error_Title"),
-                Content = string.Format(loc.GetLocalizedString("PdfExport_Error"), ex.ToString()),
-                CloseButtonText = loc.GetLocalizedString("Dialog_Ok"),
-                XamlRoot = App.MainPageInstance.Content.XamlRoot
-            };
-
-            await errorDialog.ShowAsync();
-        }
+            var model = await Tbl21ClassesDocumentDataSource.GetClassDetailsAsync(selected.ClassId);
+            if (model is null)
+                return null;
+            model.Info = selected.InfoForDisplay;
+            model.Memo = selected.MemoForDisplay;
+            return new Tbl21ClassesDocument(model);
+        },
+            suggestedFileName);
     }
 }

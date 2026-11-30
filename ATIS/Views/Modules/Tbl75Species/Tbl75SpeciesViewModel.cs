@@ -2,6 +2,7 @@
 using System.ComponentModel;
 using System.Windows.Input;
 using ATIS.Interfaces;
+using ATIS.Models;
 using ATIS.Services;
 using ATIS.Views.Base;
 using ATIS.Views.Modules.Hierarchy;
@@ -23,7 +24,6 @@ public class Tbl75SpeciesViewModel : BaseBossListViewModel<Models.Tbl75Species>
 {
     private readonly LookupService _lookupService;
     public ICommand SortCommand { get; }
-    public IRelayCommand BackCommand { get; }
 
     private int _currentParentId;
     private bool _wasEmptyBeforeSave;
@@ -103,7 +103,6 @@ public class Tbl75SpeciesViewModel : BaseBossListViewModel<Models.Tbl75Species>
         GeographicViewModel = new Tbl87GeographicViewModel(factory, dialog, coordinator, lookupService, user);
 
         SortCommand = new CommunityToolkit.Mvvm.Input.RelayCommand<string>(SortBy);
-        BackCommand = new CommunityToolkit.Mvvm.Input.RelayCommand(ExecuteBack);
 
         RegisterHeader("Id", "Species ID");
         RegisterHeader("Name", "Species Name");
@@ -150,19 +149,11 @@ public class Tbl75SpeciesViewModel : BaseBossListViewModel<Models.Tbl75Species>
         SelectedDetailTabIndex = index;
     });
 
-    private int _selectedDetailTabIndex;
-    public int SelectedDetailTabIndex
+    protected override void OnSelectedDetailTabIndexChanged()
     {
-        get => _selectedDetailTabIndex;
-        set
-        {
-            if (SetProperty(ref _selectedDetailTabIndex, value))
-            {
-                UpdateButtonStates();
-                OnPropertyChanged(nameof(ShowImageTabLoadingOverlay));
-                _ = HandleSelectedTabChangedAsync(value);
-            }
-        }
+        UpdateButtonStates();
+        OnPropertyChanged(nameof(ShowImageTabLoadingOverlay));
+        _ = HandleSelectedTabChangedAsync(SelectedDetailTabIndex);
     }
 
     private int _loadedImageSpeciesId;
@@ -208,9 +199,6 @@ public class Tbl75SpeciesViewModel : BaseBossListViewModel<Models.Tbl75Species>
     }
 
     public bool IsNameParentSelected => NameViewModel.SelectedItem != null;
-    public bool IsDetailVisible => SelectedItem != null;
-    public bool IsEditMode => SelectedItem != null;
-    public bool HasItems => Items != null && Items.Count > 0;
 
     // ---------------------------------------------------------                  
     // LOAD ASYNC (Boss)
@@ -404,6 +392,7 @@ public class Tbl75SpeciesViewModel : BaseBossListViewModel<Models.Tbl75Species>
 
         if (saved != null)
         {
+            SimpleLog.Info($"Species gespeichert. SpeciesId={saved.SpeciesId}.");
             _lookupService.InvalidateAllCaches();
         }
         return saved;
@@ -440,6 +429,7 @@ public class Tbl75SpeciesViewModel : BaseBossListViewModel<Models.Tbl75Species>
         }
 
         await Data.DeleteSpeciesAsync(item.SpeciesId);
+        SimpleLog.Info($"Species gelöscht. SpeciesId={item.SpeciesId}.");
         return true;
     }
 
@@ -455,20 +445,4 @@ public class Tbl75SpeciesViewModel : BaseBossListViewModel<Models.Tbl75Species>
     // ---------------------------------------------------------
     // BACK
     // ---------------------------------------------------------
-    private void ExecuteBack()
-    {
-        // ⭐ Back MUSS SelectedItem löschen
-        SelectedItem = null;
-
-        // ⭐ Detail schließen
-        OnPropertyChanged(nameof(IsDetailVisible));
-
-        // Parent-Modus bleibt aktiv
-        IsInParentMode = true;
-
-        SelectedDetailTabIndex = 0;
-
-        NewCommand.NotifyCanExecuteChanged();
-        RefreshCommand.NotifyCanExecuteChanged();
-    }
 }

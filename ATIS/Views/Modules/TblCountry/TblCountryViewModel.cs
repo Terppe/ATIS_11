@@ -1,6 +1,7 @@
 ﻿using System.Collections.ObjectModel;
 using System.Windows.Input;
 using ATIS.Interfaces;
+using ATIS.Models;
 using ATIS.Services;
 using ATIS.Views.Base;
 using ATIS.Views.Modules.Hierarchy;
@@ -15,7 +16,6 @@ public class TblCountryViewModel : BaseBossListViewModel<Models.TblCountry>
 {
     private readonly LookupService _lookupService;
     public ICommand SortCommand { get; }
-    public IRelayCommand BackCommand { get; }
     private int _currentParentId;
     private bool _wasEmptyBeforeSave;
     private Func<int, Task<IEnumerable<Models.TblCountry>>>? _activeLoader;
@@ -33,10 +33,9 @@ public class TblCountryViewModel : BaseBossListViewModel<Models.TblCountry>
         : base(new DataService(factory, user), dialog, coordinator)
     {
 
-     //   _lookupService = lookupService;
+        _lookupService = lookupService;
 
         SortCommand = new CommunityToolkit.Mvvm.Input.RelayCommand<string>(SortBy);
-        BackCommand = new CommunityToolkit.Mvvm.Input.RelayCommand(ExecuteBack);
 
         RegisterHeader("Id", "Id");
         RegisterHeader("Name", "Name");
@@ -71,17 +70,9 @@ public class TblCountryViewModel : BaseBossListViewModel<Models.TblCountry>
         SelectedDetailTabIndex = index;
     });
 
-    private int _selectedDetailTabIndex;
-    public int SelectedDetailTabIndex
+    protected override void OnSelectedDetailTabIndexChanged()
     {
-        get => _selectedDetailTabIndex;
-        set
-        {
-            if (SetProperty(ref _selectedDetailTabIndex, value))
-            {
-                _ = UpdateButtonStatesAsync();
-            }
-        }
+        _ = UpdateButtonStatesAsync();
     }
 
     private async Task UpdateButtonStatesAsync()
@@ -104,9 +95,6 @@ public class TblCountryViewModel : BaseBossListViewModel<Models.TblCountry>
         }
     }
 
-    public bool IsDetailVisible => SelectedItem != null;
-    public bool IsEditMode => SelectedItem != null;
-    public bool HasItems => Items != null && Items.Count > 0;
 
     // ---------------------------------------------------------                  
     // LOAD ASYNC (Boss)
@@ -121,16 +109,6 @@ public class TblCountryViewModel : BaseBossListViewModel<Models.TblCountry>
         // Für Simple-Page sinnvoll: Boss-Modus aktiv
         IsInParentMode = false;
 
-        // Lookup nur versuchen, Fehler darf UI nicht stoppen
-        try
-        {
-
-        }
-        catch (Exception ex)
-        {
-            // absichtlich weiterlaufen
-        }
-
         Items = new ObservableCollection<Models.TblCountry>();
         OnPropertyChanged(nameof(HasItems));
 
@@ -139,8 +117,10 @@ public class TblCountryViewModel : BaseBossListViewModel<Models.TblCountry>
         {
             await ReloadAsync();
         }
-        catch (Exception ex)
+        catch (Exception exception)
         {
+            SimpleLog.Error($"Failed to load countries: {exception.Message}");
+            SimpleLog.Log(exception);
             await Dialog.ShowErrorAsync("Error_Load_Title", "Error_Load_Message");
         }
     }
@@ -259,7 +239,8 @@ public class TblCountryViewModel : BaseBossListViewModel<Models.TblCountry>
 
         if (saved != null)
         {
-            _lookupService.InvalidateAllCaches();
+            SimpleLog.Info($"Country gespeichert. CountryId={saved.CountryId}.");
+            _lookupService.InvalidateCountryCache();
         }
 
         return saved;
@@ -285,6 +266,8 @@ public class TblCountryViewModel : BaseBossListViewModel<Models.TblCountry>
             return false;
 
         await Data.DeleteCountryAsync(item.CountryId);
+        _lookupService.InvalidateCountryCache();
+        SimpleLog.Info($"Country gelöscht. CountryId={item.CountryId}.");
         return true;
     }
 
@@ -300,20 +283,4 @@ public class TblCountryViewModel : BaseBossListViewModel<Models.TblCountry>
     // ---------------------------------------------------------
     // BACK
     // ---------------------------------------------------------
-    private void ExecuteBack()
-    {
-        // ⭐ Back MUSS SelectedItem löschen
-        SelectedItem = null;
-
-        // ⭐ Detail schließen
-        OnPropertyChanged(nameof(IsDetailVisible));
-
-        // Parent-Modus bleibt aktiv
-        IsInParentMode = true;
-
-        SelectedDetailTabIndex = 0;
-
-        NewCommand.NotifyCanExecuteChanged();
-        RefreshCommand.NotifyCanExecuteChanged();
-    }
 }

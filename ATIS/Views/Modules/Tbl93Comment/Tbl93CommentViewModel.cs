@@ -1,5 +1,6 @@
 ﻿using System.Collections.ObjectModel;
 using ATIS.Interfaces;
+using ATIS.Models;
 using ATIS.Services;
 using ATIS.Views.Base;
 using ATIS.Views.Modules.Hierarchy;
@@ -658,11 +659,11 @@ public class Tbl93CommentViewModel : BaseBossListViewModel<Models.Tbl93Comment>
 
 
         var saved = await Data.UpsertCommentAsync(item);
+        if (saved == null)
+            return null;
 
-        if (saved != null)
-        {
-            _lookupService.InvalidateAllCaches();  // Nötig??
-        }
+        SimpleLog.Info($"Comment gespeichert. CommentId={saved.CommentId}.");
+        _lookupService.InvalidateAllCaches();
 
         if (_activeLoader != null)
         {
@@ -670,7 +671,7 @@ public class Tbl93CommentViewModel : BaseBossListViewModel<Models.Tbl93Comment>
             Items = new ObservableCollection<Models.Tbl93Comment>(list);
         }
 
-        SelectedItem = Items.FirstOrDefault(x => x.CommentId == saved.CommentId);
+        SelectedItem = Items?.FirstOrDefault(x => x.CommentId == saved.CommentId);
         SearchText = saved.Info;
 
         return saved;
@@ -687,6 +688,7 @@ public class Tbl93CommentViewModel : BaseBossListViewModel<Models.Tbl93Comment>
             return false;
 
         await Data.DeleteCommentAsync(item.CommentId);
+        SimpleLog.Info($"Comment gelöscht. CommentId={item.CommentId}.");
         return true;
     }
     #endregion

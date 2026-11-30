@@ -1,6 +1,5 @@
 ﻿using System.Configuration;
 using System.Net.Sockets;
-using ATIS.Helpers;
 using ATIS.Interfaces;
 using ATIS.Models;
 using ATIS.Services;
@@ -47,7 +46,8 @@ public partial class MainViewModel : ObservableObject
     private readonly LookupService _lookupService;
     private readonly HierarchyCoordinator _coordinator;
 
-    public string DbExist_SQLActiv { get; set; }
+    public string DbExist_SQLActiv { get; set; } = string.Empty;
+
     // -----------------------------
     // Taxonomie-ViewModels
     // -----------------------------
@@ -140,57 +140,31 @@ public partial class MainViewModel : ObservableObject
     public async Task InitAsync()
     {
         IsLoading = true;
-
+        SimpleLog.Info("Checking connection to SQL Server and database ATIS34.");
         await CheckSql_DbAsync();
-        // Logging etc.
-
-        SimpleLog.Info("MainWindow logging started.");
+        SimpleLog.Info("Check database completed.");
         IsLoading = false;
     }
 
     private async Task CheckSql_DbAsync()
     {
-        var serverName = ConfigurationManager.AppSettings.Get("ServerName");
+        var dataSource = DbServerSettings.DataSource
+                         ?? $"{ConfigurationManager.AppSettings.Get("ServerName")},{ConfigurationManager.AppSettings.Get("Port")}";
 
-        if (!int.TryParse(
-                ConfigurationManager.AppSettings.Get("Port"),
-                out var port))
+        // Benannte Instanzen (Server\Instanz) haben keinen festen Port, dort genügt der Verbindungstest
+        var parts = dataSource.Split(',');
+        if (!dataSource.Contains('\\'))
         {
-            SimpleLog.Error("Ungültiger Port in AppSettings.");
+            var port = parts.Length > 1 && int.TryParse(parts[1], out var p) ? p : 1433;
 
-            return;
+            if (!CheckForServer(parts[0], port))
+            {
+                return;
+            }
         }
 
-        if (!CheckForServer(serverName, port))
-        {
-            return;
-        }
-
-        await CheckDatabaseExistAsync(serverName);
+        await CheckDatabaseExistAsync(dataSource);
     }
-
-    //private Task CheckSql_DbAsync()
-    //{
-    //    if (!CheckForServer(ConfigurationManager.AppSettings.Get("ServerName"),
-    //            Convert.ToInt32(ConfigurationManager.AppSettings.Get("Port"))))
-    //    {
-    //        //           TbDataBase.Text = StringsRes.SqlServerNotRunning;
-    //    }
-    //    else
-    //    {
-    //        if (!CheckDatabaseExist(ConfigurationManager.AppSettings.Get("ServerName")))
-    //        {
-    //            //              TbDataBase.Text = StringsRes.DatabaseNotFound;
-    //            ;
-    //        }
-    //    }
-
-    //    return Task.CompletedTask;
-    //}
-
-
-    //------------------------Check Server and Database-------------------------------
-
     private async Task<bool> CheckDatabaseExistAsync(string? db)
     {
         try
@@ -212,24 +186,26 @@ public partial class MainViewModel : ObservableObject
                     "Server_Exist_Title",
                     "Server_Exist_Question");
 
-                SimpleLog.Error($"Datenbank nicht erreichbar: {db}");
+                SimpleLog.Error(
+                    $"Database not reachable: Server='{db}', Database=ATIS34.");
 
-                DbExist_SQLActiv = $"Datenbank nicht erreichbar: {db}";
+                DbExist_SQLActiv = $"Database not reachable: {db}";
 
                 return false;
             }
             //noch bearbeiten
             var loc1 = Localizer.Get();
-            DbExist_SQLActiv = loc1.GetLocalizedString("SQL_Server_Ok");
-        //    DbExist_SQLActiv = $"SQL-Server ok: {db}";
-
+            DbExist_SQLActiv = loc1.GetLocalizedString("SQL_Server_Ok") + $" {db}";
+            SimpleLog.Info($"Database reachable: Server='{db}', Database=ATIS34.");
             return true;
         }
         catch (SqlException ex)
         {
-            SimpleLog.Error($"SQL-Server nicht verbunden: {db} - {ex}");
+            SimpleLog.Error($"SQL connection error: Server='{db}', Database=ATIS34.");
+            SimpleLog.Log(ex);
 
-            DbExist_SQLActiv = $"SQL-Server nicht verbunden: {db}";
+            var loc2 = Localizer.Get();
+            DbExist_SQLActiv = loc2.GetLocalizedString("SQL_Server_Not_Connected") + $" {db}";
 
             await _dialogService.ShowYesNoAsync(
                 "Server_Exist_Title",
@@ -263,70 +239,12 @@ public partial class MainViewModel : ObservableObject
         }
         catch (SqlException e)
         {
-            _ = AllDialogs.ErrorMessageDialogAsync(e.ToString());
-
-            _ = AllDialogs.NoServerConnectWarnMessageDialogAsync();
-            //MessageBox.Show(CultRes.StringsRes.NoConnectServer, e.Message,
-            //    MessageBoxButton.YesNo, System.Windows.MessageBoxImage.Question);
-
             SimpleLog.Error("Server not connected" + e.Message);
 
             return false;
         }
     }
 
-    // Check if database exist or SQLServer not running
-    private bool CheckDatabaseExist(string db)
-    {
-        var ret = false;
-
-        try
-        {
-            using var context = new AtisDbContext();
-            var dbExists = context.Database.CanConnect();
-
-            if (!dbExists)
-            {
-                // MessageBox.Show(CultRes.StringsRes.NoConnectServer + " " + db, $"CultRes.StringsRes.NoConnectServer: {db}");
-                if (db != null)
-                {
-                    _dialogService.ShowErrorAsync("Server_Connect_Title", "Server_Connect_Message");
-                    //          _ = AllDialogs.WarningNoDatabaseWithSqlServerSelectedMessageDialogAsync(db);
-                }
-                _dialogService.ShowYesNoAsync("Server_Exist_Title", "Server_Exist_Question");
-                //MessageBox.Show($"Database does not exist", "SQL-Server ok " + db,
-                //    MessageBoxButton.YesNo, System.Windows.MessageBoxImage.Question);
-                if (true)
-                {
-                    DbExist_SQLActiv = $"Database does not exist - SQL - Server ok: {db}";
-
-                    ret = false;
-                }
-
-                SimpleLog.Error("Database does not exist - SQL - Server ok");
-            }
-            else
-            {
-                DbExist_SQLActiv = $"SQL-Server ok: {db}";
-               // TbDataBase.Foreground = new SolidColorBrush(Colors.Green);
-                ret = true;
-            }
-        }
-        catch (SqlException e)
-        {
-            _ = AllDialogs.ErrorMessageDialogAsync(e.ToString());
-
-            //  _ = AllDialogs.NoServerConnectWarnMessageDialogAsync();
-            //MessageBox.Show($"CultRes.StringsRes.NoConnectServer: {db}", e.Message,
-            //    MessageBoxButton.YesNo, System.Windows.MessageBoxImage.Question);
-            _dialogService.ShowYesNoAsync("Server_Exist_Title", "Server_Exist_Question");
-
-            SimpleLog.Error($"Server not connected: {db}");
-            ret = false;
-        }
-
-        return ret;
-    }
 
 
     public void OnAutoSuggestBoxTextChanged(AutoSuggestBox sender, AutoSuggestBoxTextChangedEventArgs args)

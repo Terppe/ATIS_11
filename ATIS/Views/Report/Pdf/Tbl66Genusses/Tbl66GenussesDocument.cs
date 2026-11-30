@@ -13,9 +13,7 @@ public class Tbl66GenussesDocument : IDocument
 {
     private Tbl66GenussesPdfModel Model { get; }
     private static string Loc(string key) => Localizer.Get().GetLocalizedString(key);
-
-    private static int _tabLeftRel;
-    private static int _tabRightRel = Convert.ToInt32(ConfigurationManager.AppSettings.Get("ReportPdfRightTab")); //150
+    private static readonly int _tabRightRel = Convert.ToInt32(ConfigurationManager.AppSettings.Get("ReportPdfRightTab")); //150
     private const int TabLeftRel4 = 4;
     private const int TabLeftRel8 = 8;
     private static int _tabLeftLastRel;
@@ -493,9 +491,13 @@ public class Tbl66GenussesDocument : IDocument
                 columns.RelativeColumn();
             });
 
+            var firstRecord = true;
             foreach (var item in Tbl66GenussesDocumentDataSource.ExpertsCollection)
             {
-                for (var i = 0; i < 4; i++)
+                if (!firstRecord)
+                    table.Cell().ColumnSpan(3).PaddingLeft(TabLeftRel8).PaddingBottom(4).LineHorizontal(0.5f).LineColor(Colors.Grey.Lighten2);
+                firstRecord = false;
+                for (var i = 0; i < 5; i++)
                 {
                     if (i == 0)
                     {
@@ -512,10 +514,16 @@ public class Tbl66GenussesDocument : IDocument
                     if (i == 2)
                     {
                         table.Cell().Text("");
-                        table.Cell().Text(Loc("Referencefor"));
-                        table.Cell().Text(item.Info ?? string.Empty);
+                        table.Cell().Text(Loc("Memo"));
+                        table.Cell().Text(item.MemoForDisplay ?? string.Empty);
                     }
                     if (i == 3)
+                    {
+                        table.Cell().Text("");
+                        table.Cell().Text(Loc("Referencefor"));
+                        table.Cell().Text(item.InfoForDisplay ?? string.Empty);
+                    }
+                    if (i == 4)
                     {
                         table.Cell().Text(" ");
                         table.Cell().Text(" ");
@@ -547,9 +555,13 @@ public class Tbl66GenussesDocument : IDocument
                 columns.RelativeColumn();
             });
 
+            var firstRecord = true;
             foreach (var item in Tbl66GenussesDocumentDataSource.SourcesCollection)
             {
-                for (var i = 0; i < 5; i++)
+                if (!firstRecord)
+                    table.Cell().ColumnSpan(3).PaddingLeft(TabLeftRel8).PaddingBottom(4).LineHorizontal(0.5f).LineColor(Colors.Grey.Lighten2);
+                firstRecord = false;
+                for (var i = 0; i < 6; i++)
                 {
                     if (i == 0)
                     {
@@ -567,15 +579,21 @@ public class Tbl66GenussesDocument : IDocument
                     {
                         table.Cell().Text("");
                         table.Cell().Text(Loc("Notes"));
-                        table.Cell().Text(item.Tbl90RefSources?.Notes ?? string.Empty);
+                        table.Cell().Text(item.Tbl90RefSources?.NotesForDisplay ?? string.Empty);
                     }
                     if (i == 3)
                     {
                         table.Cell().Text("");
-                        table.Cell().Text(Loc("Referencefor"));
-                        table.Cell().Text(item.Info ?? string.Empty);
+                        table.Cell().Text(Loc("Memo"));
+                        table.Cell().Text(item.MemoForDisplay ?? string.Empty);
                     }
                     if (i == 4)
+                    {
+                        table.Cell().Text("");
+                        table.Cell().Text(Loc("Referencefor"));
+                        table.Cell().Text(item.InfoForDisplay ?? string.Empty);
+                    }
+                    if (i == 5)
                     {
                         table.Cell().Text(" ");
                         table.Cell().Text(" ");
@@ -607,9 +625,13 @@ public class Tbl66GenussesDocument : IDocument
                 columns.RelativeColumn();
             });
 
+            var firstRecord = true;
             foreach (var item in Tbl66GenussesDocumentDataSource.AuthorsCollection)
             {
-                for (var i = 0; i < 11; i++)
+                if (!firstRecord)
+                    table.Cell().ColumnSpan(3).PaddingLeft(TabLeftRel8).PaddingBottom(4).LineHorizontal(0.5f).LineColor(Colors.Grey.Lighten2);
+                firstRecord = false;
+                for (var i = 0; i < 12; i++)
                 {
                     if (i == 0)
                     {
@@ -668,10 +690,16 @@ public class Tbl66GenussesDocument : IDocument
                     if (i == 9)
                     {
                         table.Cell().Text("");
-                        table.Cell().Text(Loc("Referencefor"));
-                        table.Cell().Text(item.Info ?? string.Empty);
+                        table.Cell().Text(Loc("Memo"));
+                        table.Cell().Text(item.MemoForDisplay ?? string.Empty);
                     }
                     if (i == 10)
+                    {
+                        table.Cell().Text("");
+                        table.Cell().Text(Loc("Referencefor"));
+                        table.Cell().Text(item.InfoForDisplay ?? string.Empty);
+                    }
+                    if (i == 11)
                     {
                         table.Cell().Text(" ");
                         table.Cell().Text(" ");
@@ -703,21 +731,25 @@ public class Tbl66GenussesDocument : IDocument
                 columns.RelativeColumn();
             });
 
+            var firstRecord = true;
             foreach (var item in Tbl66GenussesDocumentDataSource.CommentsCollection)
             {
+                if (!firstRecord)
+                    table.Cell().ColumnSpan(3).PaddingLeft(TabLeftRel8).PaddingBottom(4).LineHorizontal(0.5f).LineColor(Colors.Grey.Lighten2);
+                firstRecord = false;
                 for (var i = 0; i < 3; i++)
                 {
                     if (i == 0)
                     {
                         table.Cell().Text("");
                         table.Cell().Text(Loc("Info"));
-                        table.Cell().Text(item.Info ?? string.Empty);
+                        table.Cell().Text(item.InfoForDisplay ?? string.Empty);
                     }
                     if (i == 1)
                     {
                         table.Cell().Text("");
                         table.Cell().Text(Loc("Memo"));
-                        table.Cell().Text(item.Memo ?? string.Empty);
+                        table.Cell().Text(item.MemoForDisplay ?? string.Empty);
                     }
                     if (i == 2)
                     {

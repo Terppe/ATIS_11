@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
 	<OutputType>WinExe</OutputType>
-	<TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+	<TargetFramework>net11.0-windows10.0.26100.0</TargetFramework>
 	<TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
 	<RootNamespace>ATIS</RootNamespace>
 	<ApplicationManifest>app.manifest</ApplicationManifest>
@@ -23,12 +23,11 @@
 
 		<IsAotCompatible>False</IsAotCompatible>
 	<ApplicationIcon>Assets\icon.ico</ApplicationIcon>
-	<!--<Version>10.6.0.2610</Version>-->
 
-    <!-- 🔥 HIER: XAML-Debug-Break deaktivieren -->
-    <DefineConstants>DISABLE_XAML_GENERATED_BREAK_ON_UNHANDLED_EXCEPTION</DefineConstants>
+		<!-- 🔥 HIER: XAML-Debug-Break deaktivieren -->
+		<DefineConstants>DISABLE_XAML_GENERATED_BREAK_ON_UNHANDLED_EXCEPTION</DefineConstants>
 
-    <!--Remove git hash from assembly informational version in .NET >= 8, Example: false = 1.0.0, true = 1.0.0+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-->
+		<!--Remove git hash from assembly informational version in .NET >= 8, Example: false = 1.0.0, true = 1.0.0+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-->
 	<IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
 
 	<PublishSingleFile>true</PublishSingleFile>
@@ -46,33 +45,40 @@
 	</Target>
 
 	<ItemGroup>
+		<PackageReference Include="BergamotTranslatorSharp" Version="0.7.0" />
 		<PackageReference Include="CommunityToolkit.Common" Version="8.4.2" />
 		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
-		<PackageReference Include="CommunityToolkit.WinUI.UI.Controls.DataGrid" Version="7.1.2" />
-		<PackageReference Include="log4net" Version="3.5.0" />
-		<PackageReference Include="MailKit" Version="4.18.2" />
-		<PackageReference Include="Mapsui.WinUI" Version="5.1.0" />
-		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.14" />
-		<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.14" />
-		<PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.14" />
-		<PackageReference Include="Microsoft.Extensions.Localization" Version="10.0.14" />
-		<PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.2705" />
-		<PackageReference Include="Microsoft.WindowsAppSDK" Version="2.5.1" />
+		<PackageReference Include="log4net" Version="3.6.0" />
+		<PackageReference Include="MailKit" Version="5.0.0" />
+		<PackageReference Include="Mapsui.WinUI" Version="5.2.0" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="11.0.0" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="11.0.0" />
+		<PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="11.0.0" />
+		<PackageReference Include="Microsoft.Extensions.Localization" Version="11.0.0" />
+		<PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.2957" />
+		<PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.0" />
 		<PackageReference Include="Microsoft.Xaml.Behaviors.WinUI.Managed" Version="3.0.1" />
-		<PackageReference Include="MimeKit" Version="4.18.2" />
+		<PackageReference Include="MimeKit" Version="5.0.0" />
 		<PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+		<PackageReference Include="NTextCat" Version="0.3.65" />
 		<PackageReference Include="nucs.JsonSettings" Version="2.3.2" />
 		<PackageReference Include="nucs.JsonSettings.Autosave" Version="2.3.2" />
-		<PackageReference Include="QuestPDF" Version="2026.9.1" />
-		<PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.14" />
+		<PackageReference Include="QuestPDF" Version="2026.9.2" />
+		<PackageReference Include="System.Security.Cryptography.Pkcs" Version="11.0.0" />
+		<PackageReference Include="System.Security.Cryptography.ProtectedData" Version="11.0.0" />
 		<PackageReference Include="WinUI3Localizer" Version="2.3.0" />
 	</ItemGroup>
 
-  <PropertyGroup>
-    <VersionPrefix>10.6.0</VersionPrefix>
-    <Version Condition="'$(ATIS_VERSION)' != ''">$(ATIS_VERSION)</Version>
-    <Version Condition="'$(ATIS_VERSION)' == ''">$(VersionPrefix).0</Version>
-  </PropertyGroup>
+	<PropertyGroup>
+		<VersionPrefix>11.0.0</VersionPrefix>
+		<Version Condition="'$(ATIS_VERSION)' != ''">$(ATIS_VERSION)</Version>
+		<Version Condition="'$(ATIS_VERSION)' == ''">$(VersionPrefix).0</Version>
+		<AssemblyVersion>$(Version)</AssemblyVersion>
+		<FileVersion>$(Version)</FileVersion>
+		<InformationalVersion Condition="'$(ATIS_VERSION)' != ''">$(Version)</InformationalVersion>
+		<InformationalVersion Condition="'$(ATIS_VERSION)' == '' and '$(Configuration)' == 'Debug'">$(VersionPrefix)-dev</InformationalVersion>
+		<InformationalVersion Condition="'$(ATIS_VERSION)' == '' and '$(Configuration)' != 'Debug'">$(VersionPrefix)-local</InformationalVersion>
+	</PropertyGroup>
 
 	<PropertyGroup Label="Globals">
 		<WebView2EnableCsWinRTProjection>False</WebView2EnableCsWinRTProjection>
@@ -83,19 +89,18 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4314.35" ExcludeAssets="buildTransitive" />
+		<PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4370.26" ExcludeAssets="buildTransitive" />
 	</ItemGroup>
 
-	<!--<PropertyGroup>
-		--><!-- Unterdrückt Obsolete-Warnungen global NICHT, nur für generierte Dateien --><!--
-		<NoWarn>$(NoWarn)</NoWarn>
-	</PropertyGroup>-->
-
-	<!--<PropertyGroup Condition="'$(Configuration)'=='Debug'">
-			--><!--Debug: keine Filter, alles sichtbar--><!-- 
-		 <NoWarn>$(NoWarn)</NoWarn>
-	</PropertyGroup>-->
-
+<ItemGroup>
+	<Content Include="TranslationModels\**\*">
+		<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+		<ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+	</Content>
+</ItemGroup>
+	
+	
 	<ItemGroup>
 		 <!-- WinUI generierte XAML TypeInfo-Dateien -->
 		 <Compile Update="obj\**\XamlTypeInfo.g.cs">
@@ -121,6 +126,11 @@
 		<Content Include="Strings\**\*.resw">
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 		</Content>
+		<Content Include="Defaults\websites.json">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+			<ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+		</Content>
 	</ItemGroup>
 
 	<!-- Publish Properties -->
@@ -145,25 +155,25 @@
 		<SubType>Designer</SubType>
 	</Page>
 	<Page Update="DesignSystem\Controls\DatePicker\DatePickerStyles.xaml">
-	  <SubType>Designer</SubType>
+		<SubType>Designer</SubType>
 	</Page>
 	<Page Update="DesignSystem\Controls\Flyout\MenuFlyoutStyles.xaml">
 		<SubType>Designer</SubType>
 	</Page>
 	<Page Update="DesignSystem\Controls\ListView\ListViewBrushes.xaml">
-	  <SubType>Designer</SubType>
+		<SubType>Designer</SubType>
 	</Page>
 	<Page Update="DesignSystem\Controls\ListView\ListViewStyles.xaml">
-	  <SubType>Designer</SubType>
+		<SubType>Designer</SubType>
 	</Page>
 	<Page Update="DesignSystem\Controls\TabView\TabView.xaml">
-	  <SubType>Designer</SubType>
+		<SubType>Designer</SubType>
 	</Page>
 	<Page Update="DesignSystem\Controls\TabView\TabViewStyles.xaml">
-	  <SubType>Designer</SubType>
+		<SubType>Designer</SubType>
 	</Page>
 	<Page Update="DesignSystem\Controls\TabView\TabViewBrushes.xaml">
-	  <SubType>Designer</SubType>
+		<SubType>Designer</SubType>
 	</Page>
 	<Page Update="DesignSystem\Controls\ToggleButton.xaml">
 		<SubType>Designer</SubType>
@@ -195,57 +205,7 @@
 	<Page Update="DesignSystem\Controls\DataGrid\DataGridStyles.xaml">
 		<SubType>Designer</SubType>
 	</Page>
-	<Page Update="Themes\Colors\Colors.xaml">
-		<SubType>Designer</SubType>
-	</Page>
-	<Page Update="Themes\Controls\Controls.xaml">
-		<SubType>Designer</SubType>
-	</Page>
-	<Page Update="Themes\Styles\AtisTheme.xaml">
-		<SubType>Designer</SubType>
-	</Page>
-	<Page Update="Themes\Styles\PageLayout.xaml">
-		<SubType>Designer</SubType>
-	</Page>
-<!---->		<Page Update="Themes\AppTheme.xaml">
-			<SubType>Designer</SubType>
-		</Page>
-		<Page Update="Themes\Colors\DataGridColors.xaml">
-			<SubType>Designer</SubType>
-		</Page>
-		<Page Update="Themes\Controls\BorderBase.xaml">
-			<SubType>Designer</SubType>
-		</Page>
-		<Page Update="Themes\Controls\TabViews.xaml">
-			<SubType>Designer</SubType>
-		</Page>
-		<Page Update="Themes\Controls\ListGridViews.xaml">
-			<SubType>Designer</SubType>
-		</Page>
-		<Page Update="Themes\Controls\InfoBars.xaml">
-			<SubType>Designer</SubType>
-		</Page>
-		<Page Update="Themes\Controls\NavigationViews.xaml">
-			<SubType>Designer</SubType>
-		</Page>
-		<Page Update="Themes\Controls\TextBoxes.xaml">
-			<SubType>Designer</SubType>
-		</Page>
-		<Page Update="Themes\Typography.xaml">
-			<SubType>Designer</SubType>
-		</Page>
-		<Page Update="Themes\Theme.xaml">
-			<SubType>Designer</SubType>
-		</Page>
-		<Page Update="Themes\Brushes.xaml">
-			<SubType>Designer</SubType>
-		</Page>
-		<Page Update="Themes\Border.xaml">
-			<SubType>Designer</SubType>
-		</Page>
-		<Page Update="Themes\ATISTheme.xaml">
-			<SubType>Designer</SubType>
-		</Page>
+<!---->
 	<Page Update="Views\Search\SearchItemTemplateTblFoodControl.xaml">
 		<Generator>MSBuild:Compile</Generator>
 	</Page>
@@ -258,22 +218,7 @@
 	<Page Update="Views\Main\FoodPage.xaml">
 		<Generator>MSBuild:Compile</Generator>
 	</Page>
-	<Page Update="Views\Main\SplashWindow.xaml">
-		<Generator>MSBuild:Compile</Generator>
-	</Page>
-	<Page Update="Views\Settings\SqlConnectionSettingPage.xaml">
-		<Generator>MSBuild:Compile</Generator>
-	</Page>
-	<Page Update="Views\Settings\GitUpdateSettingPage.xaml">
-		<Generator>MSBuild:Compile</Generator>
-	</Page>
 	<Page Update="Views\User\UserAreaPage.xaml">
-		<Generator>MSBuild:Compile</Generator>
-	</Page>
-	<Page Update="Views\Main\UtilityPage.xaml">
-		<Generator>MSBuild:Compile</Generator>
-	</Page>
-	<Page Update="Views\Main\SpeciesPage.xaml">
 		<Generator>MSBuild:Compile</Generator>
 	</Page>
 	<Page Update="Views\Main\MiscellaneousPage.xaml">
@@ -477,9 +422,6 @@
 	<Page Update="Views\Report\DataTemplateHeader\TemplateTbl21ClassHeaderControl.xaml">
 		<Generator>MSBuild:Compile</Generator>
 	</Page>
-	<Page Update="Views\UserControls\SqlConnectionSettingsPanelControl.xaml">
-		<Generator>MSBuild:Compile</Generator>
-	</Page>
 	</ItemGroup>
 
 	<ItemGroup>
@@ -489,48 +431,29 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<Compile Remove="Strings\StringsRes.Designer.cs" />
+		<Compile Remove="DesignSystem\Themes\**" />
+		<EmbeddedResource Remove="DesignSystem\Themes\**" />
+		<None Remove="DesignSystem\Themes\**" />
+		<Page Remove="DesignSystem\Themes\**" />
 	</ItemGroup>
 
 
 	<ItemGroup>
-		<Content Remove="Assets\flagge_D.gif" />
-		<Content Remove="Assets\flagge_FR.jpg" />
-		<Content Remove="Assets\flagge_PT.png" />
-		<Content Remove="Assets\flagge_SP.png" />
-		<Content Remove="Assets\flagge_USA.jpg" />
 		<Content Remove="Assets\Fluent\country.png" />
 		<Content Remove="Assets\Fluent\folder.png" />
-		<Content Remove="Assets\Fluent\icons8-first-flag-of-the-usa-96.png" />
 		<Content Remove="Assets\Store\SplashScreen.png" />
 	</ItemGroup>
 
-
 	<ItemGroup>
-		<EmbeddedResource Remove="Strings\StringsRes.de-DE.resx" />
-		<EmbeddedResource Remove="Strings\StringsRes.es-ES.resx" />
-		<EmbeddedResource Remove="Strings\StringsRes.fr-FR.resx" />
-		<EmbeddedResource Remove="Strings\StringsRes.resx" />
-	</ItemGroup>
-
-	<ItemGroup>
-		<None Remove="Assets\Bio.png" />
-		<None Remove="Assets\Canada.png" />
-		<None Remove="Assets\Eol.png" />
 		<None Remove="Assets\Fluent\france.png" />
 		<None Remove="Assets\Fluent\germany.png" />
 		<None Remove="Assets\Fluent\log.png" />
 		<None Remove="Assets\Fluent\spain.png" />
 		<None Remove="Assets\Fluent\usa.png" />
-		<None Remove="Assets\Life.png" />
-		<None Remove="Assets\Mexico.png" />
-		<None Remove="Assets\splash.jpg" />
-		<None Remove="Assets\Usa.png" />
 		<None Remove="DesignSystem\Components\AtisCard.xaml" />
-		<None Remove="DesignSystem\Components\Base1List1DetailPageLayout.xaml" />
-		<None Remove="DesignSystem\Components\Base4List4DetailPageLayout.xaml" />
 		<None Remove="DesignSystem\Components\LoadingOverlayControl.xaml" />
 		<None Remove="DesignSystem\Controls\ListHeader\TwoColumnHeaderControl.xaml" />
+		<None Remove="DesignSystem\Controls\TextBox\PasswordBoxFocusResources.xaml" />
 		<None Remove="DesignSystem\Layout\BaseBossPageLayout.xaml" />
 		<None Remove="DesignSystem\UserControls\AtisPageLayout.xaml" />
 		<None Remove="Views\Admin\AdminAreaPage.xaml" />
@@ -542,9 +465,6 @@
 		<None Remove="Views\Main\FoodPage.xaml" />
 		<None Remove="Views\Main\HomePage.xaml" />
 		<None Remove="Views\Main\MiscellaneousPage.xaml" />
-		<None Remove="Views\Main\SpeciesPage.xaml" />
-		<None Remove="Views\Main\SplashWindow.xaml" />
-		<None Remove="Views\Main\UtilityPage.xaml" />
 		<None Remove="Views\Modules\Tbl03Regnum\Tbl03RegnumBossControl.xaml" />
 		<None Remove="Views\Modules\Tbl03Regnum\Tbl03RegnumEditControl.xaml" />
 		<None Remove="Views\Modules\Tbl03Regnum\Tbl03RegnumPage.xaml" />
@@ -746,20 +666,24 @@
 		<None Remove="Views\Search\DetailPages\Tbl66GenusDetailPage.xaml" />
 		<None Remove="Views\Search\DetailPages\Tbl75SpeciesDetailPage.xaml" />
 		<None Remove="Views\Search\DetailPages\Tbl75SpeciesSubDetailPage.xaml" />
+		<None Remove="Views\Search\DetailPages\TblDiseaseDetailPage.xaml" />
+		<None Remove="Views\Search\DetailPages\TblFoodDetailPage.xaml" />
+		<None Remove="Views\Search\DetailPages\TblMiscellaneousDetailPage.xaml" />
 		<None Remove="Views\Search\DetailWindows\DetailWindow.xaml" />
 		<None Remove="Views\Search\SearchItemTemplateTblFoodControl.xaml" />
 		<None Remove="Views\Search\SearchPage.xaml" />
-		<None Remove="Views\Settings\GitUpdateSettingPage.xaml" />
-		<None Remove="Views\Settings\SqlConnectionSettingPage.xaml" />
-		<None Remove="Views\UserControls\SqlConnectionSettingsPanelControl.xaml" />
 		<None Remove="Views\User\UserAreaPage.xaml" />
 	</ItemGroup>
 
 	<ItemGroup>
-	<Folder Include="DesignSystem\Themes\" />
 	<Folder Include="Strings\fr-FR\" />
 	<Folder Include="Strings\es-ES\" />
-	<Folder Include="Themes\Templates\" />
+	<Folder Include="TranslationModels\en-de\" />
+	<Folder Include="TranslationModels\de-en\" />
+	<Folder Include="TranslationModels\en-fr\" />
+	<Folder Include="TranslationModels\fr-en\" />
+	<Folder Include="TranslationModels\en-es\" />
+	<Folder Include="TranslationModels\es-en\" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -783,13 +707,6 @@
 	<PropertyGroup Condition="'$(DisableHasPackageAndPublishMenuAddedByProject)'!='true' and '$(EnableMsixTooling)'=='true'">
 	<HasPackageAndPublishMenu>true</HasPackageAndPublishMenu>
 	</PropertyGroup>
-	<ItemGroup>
-		<None Include="Strings\StringsRes.de-DE.resx" />
-		<None Include="Strings\StringsRes.Designer.cs" />
-		<None Include="Strings\StringsRes.es-ES.resx" />
-		<None Include="Strings\StringsRes.fr-FR.resx" />
-		<None Include="Strings\StringsRes.resx" />
-	</ItemGroup>
 
 <ItemGroup>
 	<Content Update="Strings\de-DE\Resources.resw">
@@ -798,1023 +715,1047 @@
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Auth\ForgotPasswordView.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="DesignSystem\Controls\TextBox\PasswordBoxFocusResources.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Auth\ChangePasswordView.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Search\DetailPages\TblMiscellaneousDetailPage.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Auth\RegisterView.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Search\DetailPages\TblFoodDetailPage.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Auth\LoginView.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Search\DetailPages\TblDiseaseDetailPage.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl90Reference\Tbl90ReferencePage.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Auth\ForgotPasswordView.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl90Reference\Tbl90ReferenceBossControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Auth\ChangePasswordView.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl93Comment\Tbl93CommentPage.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Auth\RegisterView.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl93Comment\Tbl93CommentBossControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Auth\LoginView.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\TblMiscellaneous\TblMiscellaneousPage.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl90Reference\Tbl90ReferencePage.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\TblMiscellaneous\TblMiscellaneousEditControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl90Reference\Tbl90ReferenceBossControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\TblMiscellaneous\TblMiscellaneousBossControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl93Comment\Tbl93CommentPage.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\TblDisease\TblDiseasePage.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl93Comment\Tbl93CommentBossControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\TblDisease\TblDiseaseEditControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\TblMiscellaneous\TblMiscellaneousPage.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\TblDisease\TblDiseaseBossControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\TblMiscellaneous\TblMiscellaneousEditControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\TblFood\TblFoodPage.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\TblMiscellaneous\TblMiscellaneousBossControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\TblFood\TblFoodEditControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\TblDisease\TblDiseasePage.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\TblFood\TblFoodBossControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\TblDisease\TblDiseaseEditControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl87Geographic\Tbl87GeographicMapWindow.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\TblDisease\TblDiseaseBossControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl87Geographic\Tbl87GeographicMapControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\TblFood\TblFoodPage.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl81Image\Tbl81ImagePreviewControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\TblFood\TblFoodEditControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl81Image\Tbl81ImagePreviewWindow.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\TblFood\TblFoodBossControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\TblUserProfile\TblUserProfileBossControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl87Geographic\Tbl87GeographicMapWindow.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\TblUserProfile\TblUserProfileEditControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl87Geographic\Tbl87GeographicMapControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\TblUserProfile\TblUserProfilePage.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl81Image\Tbl81ImagePreviewControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\TblCountry\TblCountryEditControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl81Image\Tbl81ImagePreviewWindow.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\TblCountry\TblCountryParentControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\TblUserProfile\TblUserProfileBossControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\TblCountry\TblCountryBossControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\TblUserProfile\TblUserProfileEditControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\TblCountry\TblCountryPage.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\TblUserProfile\TblUserProfilePage.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl87Geographic\Tbl87GeographicParentControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\TblCountry\TblCountryEditControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl87Geographic\Tbl87GeographicBossControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\TblCountry\TblCountryParentControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl87Geographic\Tbl87GeographicEditControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\TblCountry\TblCountryBossControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl87Geographic\Tbl87GeographicPage.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\TblCountry\TblCountryPage.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl81Image\Tbl81ImageParentControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl87Geographic\Tbl87GeographicParentControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl81Image\Tbl81ImageBossControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl87Geographic\Tbl87GeographicBossControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl81Image\Tbl81ImageEditControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl87Geographic\Tbl87GeographicEditControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl81Image\Tbl81ImagePage.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl87Geographic\Tbl87GeographicPage.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl84Synonym\Tbl84SynonymParentControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl81Image\Tbl81ImageParentControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl84Synonym\Tbl84SynonymBossControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl81Image\Tbl81ImageBossControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl84Synonym\Tbl84SynonymEditControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl81Image\Tbl81ImageEditControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl84Synonym\Tbl84SynonymPage.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl81Image\Tbl81ImagePage.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl78Name\Tbl78NameParentControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl84Synonym\Tbl84SynonymParentControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl78Name\Tbl78NameEditControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl84Synonym\Tbl84SynonymBossControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl78Name\Tbl78NameBossControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl84Synonym\Tbl84SynonymEditControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl78Name\Tbl78NamePage.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl84Synonym\Tbl84SynonymPage.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl90RefAuthor\Tbl90RefAuthorParentControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl78Name\Tbl78NameParentControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl90RefSource\Tbl90RefSourceParentControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl78Name\Tbl78NameEditControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl90RefExpert\Tbl90RefExpertParentControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl78Name\Tbl78NameBossControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl68Speciesgroup\Tbl68SpeciesgroupParentControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl78Name\Tbl78NamePage.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl68Speciesgroup\Tbl68SpeciesgroupPage.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl90RefAuthor\Tbl90RefAuthorParentControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl68Speciesgroup\Tbl68SpeciesgroupEditControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl90RefSource\Tbl90RefSourceParentControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl68Speciesgroup\Tbl68SpeciesgroupBossControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl90RefExpert\Tbl90RefExpertParentControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Report\DataTemplateHeaderTaxoNomen\TemplateTbl75SpeciesNamesControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl68Speciesgroup\Tbl68SpeciesgroupParentControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Report\DataTemplateHeaderTaxoNomen\TemplateTbl75SpeciesSynonymsControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl68Speciesgroup\Tbl68SpeciesgroupPage.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Report\DataTemplateHeaderTaxoNomen\TemplateTbl75SpeciesSubTaxoNomenHeaderControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl68Speciesgroup\Tbl68SpeciesgroupEditControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Search\DetailPages\Tbl75SpeciesSubDetailPage.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl68Speciesgroup\Tbl68SpeciesgroupBossControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Search\DetailPages\Tbl75SpeciesDetailPage.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Report\DataTemplateHeaderTaxoNomen\TemplateTbl75SpeciesNamesControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Search\DetailPages\Tbl60SubtribusDetailPage.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Report\DataTemplateHeaderTaxoNomen\TemplateTbl75SpeciesSynonymsControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Search\DetailPages\Tbl57TribusDetailPage.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Report\DataTemplateHeaderTaxoNomen\TemplateTbl75SpeciesSubTaxoNomenHeaderControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Search\DetailPages\Tbl54SupertribusDetailPage.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Search\DetailPages\Tbl75SpeciesSubDetailPage.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Search\DetailPages\Tbl51InfrafamilyDetailPage.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Search\DetailPages\Tbl75SpeciesDetailPage.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Search\DetailPages\Tbl48SubfamilyDetailPage.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Search\DetailPages\Tbl60SubtribusDetailPage.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Search\DetailPages\Tbl45FamilyDetailPage.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Search\DetailPages\Tbl57TribusDetailPage.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Search\DetailPages\Tbl42SuperfamilyDetailPage.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Search\DetailPages\Tbl54SupertribusDetailPage.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Search\DetailPages\Tbl39InfraordoDetailPage.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Search\DetailPages\Tbl51InfrafamilyDetailPage.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Search\DetailPages\Tbl63InfratribusDetailPage.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Search\DetailPages\Tbl48SubfamilyDetailPage.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Search\DetailPages\Tbl66GenusDetailPage.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Search\DetailPages\Tbl45FamilyDetailPage.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Report\DataTemplateHyperlink\TemplateTbl57TribusWithOptionalHyperlinkControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Search\DetailPages\Tbl42SuperfamilyDetailPage.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Search\DetailPages\Tbl36SubordoDetailPage.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Search\DetailPages\Tbl39InfraordoDetailPage.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Report\DataTemplateHyperlink\TemplateTbl36SubordoWithOptionalHyperlinkControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Search\DetailPages\Tbl63InfratribusDetailPage.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Report\DataTemplateHyperlink\TemplateTbl30LegioWithOptionalHyperlinkControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Search\DetailPages\Tbl66GenusDetailPage.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Search\DetailPages\Tbl33OrdoDetailPage.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Report\DataTemplateHyperlink\TemplateTbl57TribusWithOptionalHyperlinkControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Search\DetailPages\Tbl30LegioDetailPage.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Search\DetailPages\Tbl36SubordoDetailPage.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Search\DetailPages\Tbl27InfraclassDetailPage.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Report\DataTemplateHyperlink\TemplateTbl36SubordoWithOptionalHyperlinkControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Search\DetailPages\Tbl24SubclassDetailPage.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Report\DataTemplateHyperlink\TemplateTbl30LegioWithOptionalHyperlinkControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Search\DetailPages\Tbl18SuperclassDetailPage.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Search\DetailPages\Tbl33OrdoDetailPage.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Report\ReportResources.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Search\DetailPages\Tbl30LegioDetailPage.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Search\DetailWindows\DetailWindow.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Search\DetailPages\Tbl27InfraclassDetailPage.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Search\DetailPages\Tbl21ClassDetailPage.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Search\DetailPages\Tbl24SubclassDetailPage.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Search\DetailPages\Tbl03RegnumDetailPage.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Search\DetailPages\Tbl18SuperclassDetailPage.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Search\Tbl12SubphylumDetailPage.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Report\ReportResources.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Search\Tbl06PhylumDetailPage.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Search\DetailWindows\DetailWindow.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Search\SearchPage.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Search\DetailPages\Tbl21ClassDetailPage.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl51Infrafamily\Tbl51InfrafamilyEditControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Search\DetailPages\Tbl03RegnumDetailPage.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl51Infrafamily\Tbl51InfrafamilyParentControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Search\Tbl12SubphylumDetailPage.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl51Infrafamily\Tbl51InfrafamilyBossControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Search\Tbl06PhylumDetailPage.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl51Infrafamily\Tbl51InfrafamilyPage.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Search\SearchPage.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl48Subfamily\Tbl48SubfamilyEditControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl51Infrafamily\Tbl51InfrafamilyEditControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl48Subfamily\Tbl48SubfamilyParentControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl51Infrafamily\Tbl51InfrafamilyParentControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl48Subfamily\Tbl48SubfamilyBossControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl51Infrafamily\Tbl51InfrafamilyBossControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl48Subfamily\Tbl48SubfamilyPage.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl51Infrafamily\Tbl51InfrafamilyPage.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl45Family\Tbl45FamilyEditControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl48Subfamily\Tbl48SubfamilyEditControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl45Family\Tbl45FamilyParentControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl48Subfamily\Tbl48SubfamilyParentControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl45Family\Tbl45FamilyBossControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl48Subfamily\Tbl48SubfamilyBossControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl45Family\Tbl45FamilyPage.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl48Subfamily\Tbl48SubfamilyPage.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl42Superfamily\Tbl42SuperfamilyEditControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl45Family\Tbl45FamilyEditControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl42Superfamily\Tbl42SuperfamilyParentControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl45Family\Tbl45FamilyParentControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl42Superfamily\Tbl42SuperfamilyBossControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl45Family\Tbl45FamilyBossControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl42Superfamily\Tbl42SuperfamilyPage.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl45Family\Tbl45FamilyPage.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl39Infraordo\Tbl39InfraordoEditControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl42Superfamily\Tbl42SuperfamilyEditControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl39Infraordo\Tbl39InfraordoParentControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl42Superfamily\Tbl42SuperfamilyParentControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl39Infraordo\Tbl39InfraordoBossControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl42Superfamily\Tbl42SuperfamilyBossControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl39Infraordo\Tbl39InfraordoPage.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl42Superfamily\Tbl42SuperfamilyPage.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl36Subordo\Tbl36SubordoEditControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl39Infraordo\Tbl39InfraordoEditControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl36Subordo\Tbl36SubordoParentControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl39Infraordo\Tbl39InfraordoParentControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl36Subordo\Tbl36SubordoBossControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl39Infraordo\Tbl39InfraordoBossControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl36Subordo\Tbl36SubordoPage.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl39Infraordo\Tbl39InfraordoPage.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl33Ordo\Tbl33OrdoEditControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl36Subordo\Tbl36SubordoEditControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl33Ordo\Tbl33OrdoParentControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl36Subordo\Tbl36SubordoParentControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl33Ordo\Tbl33OrdoBossControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl36Subordo\Tbl36SubordoBossControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl33Ordo\Tbl33OrdoPage.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl36Subordo\Tbl36SubordoPage.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl30Legio\Tbl30LegioEditControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl33Ordo\Tbl33OrdoEditControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl30Legio\Tbl30LegioParentControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl33Ordo\Tbl33OrdoParentControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl30Legio\Tbl30LegioBossControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl33Ordo\Tbl33OrdoBossControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl30Legio\Tbl30LegioPage.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl33Ordo\Tbl33OrdoPage.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl27Infraclass\Tbl27InfraclassEditControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl30Legio\Tbl30LegioEditControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl27Infraclass\Tbl27InfraclassParentControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl30Legio\Tbl30LegioParentControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl27Infraclass\Tbl27InfraclassBossControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl30Legio\Tbl30LegioBossControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl27Infraclass\Tbl27InfraclassPage.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl30Legio\Tbl30LegioPage.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl24Subclass\Tbl24SubclassEditControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl27Infraclass\Tbl27InfraclassEditControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl24Subclass\Tbl24SubclassParentControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl27Infraclass\Tbl27InfraclassParentControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl24Subclass\Tbl24SubclassBossControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl27Infraclass\Tbl27InfraclassBossControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl24Subclass\Tbl24SubclassPage.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl27Infraclass\Tbl27InfraclassPage.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl21Class\Tbl21ClassEditControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl24Subclass\Tbl24SubclassEditControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl21Class\Tbl21ClassParentControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl24Subclass\Tbl24SubclassParentControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl21Class\Tbl21ClassBossControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl24Subclass\Tbl24SubclassBossControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl21Class\Tbl21ClassPage.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl24Subclass\Tbl24SubclassPage.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl18Superclass\Tbl18SuperclassEditControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl21Class\Tbl21ClassEditControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl18Superclass\Tbl18SuperclassParentControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl21Class\Tbl21ClassParentControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl18Superclass\Tbl18SuperclassBossControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl21Class\Tbl21ClassBossControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl18Superclass\Tbl18SuperclassPage.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl21Class\Tbl21ClassPage.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl12Subphylum\Tbl12SubphylumParentControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl18Superclass\Tbl18SuperclassEditControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl12Subphylum\Tbl12SubphylumEditControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl18Superclass\Tbl18SuperclassParentControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl12Subphylum\Tbl12SubphylumBossControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl18Superclass\Tbl18SuperclassBossControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl12Subphylum\Tbl12SubphylumPage.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl18Superclass\Tbl18SuperclassPage.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl06Phylum\Tbl06PhylumParentControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl12Subphylum\Tbl12SubphylumParentControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl06Phylum\Tbl06PhylumEditControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl12Subphylum\Tbl12SubphylumEditControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl06Phylum\Tbl06PhylumBossControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl12Subphylum\Tbl12SubphylumBossControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl06Phylum\Tbl06PhylumPage.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl12Subphylum\Tbl12SubphylumPage.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl03Regnum\Tbl03RegnumParentControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl06Phylum\Tbl06PhylumParentControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl03Regnum\Tbl03RegnumBossControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl06Phylum\Tbl06PhylumEditControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl03Regnum\Tbl03RegnumEditControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl06Phylum\Tbl06PhylumBossControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl03Regnum\Tbl03RegnumPage.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl06Phylum\Tbl06PhylumPage.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl54Supertribus\Tbl54SupertribusParentControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl03Regnum\Tbl03RegnumParentControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl54Supertribus\Tbl54SupertribusBossControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl03Regnum\Tbl03RegnumBossControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl54Supertribus\Tbl54SupertribusEditControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl03Regnum\Tbl03RegnumEditControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl54Supertribus\Tbl54SupertribusPage.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl03Regnum\Tbl03RegnumPage.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl90RefSource\Tbl90RefSourceBossControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl54Supertribus\Tbl54SupertribusParentControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl90RefSource\Tbl90RefSourceEditControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl54Supertribus\Tbl54SupertribusBossControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl90RefExpert\Tbl90RefExpertEditControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl54Supertribus\Tbl54SupertribusEditControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl90RefExpert\Tbl90RefExpertBossControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl54Supertribus\Tbl54SupertribusPage.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl90RefAuthor\Tbl90RefAuthorEditControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl90RefSource\Tbl90RefSourceBossControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl90RefAuthor\Tbl90RefAuthorBossControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl90RefSource\Tbl90RefSourceEditControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl90RefAuthor\Tbl90RefAuthorPage.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl90RefExpert\Tbl90RefExpertEditControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl75Species\Tbl75SpeciesBossControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl90RefExpert\Tbl90RefExpertBossControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl57Tribus\Tbl57TribusParentControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl90RefAuthor\Tbl90RefAuthorEditControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl57Tribus\Tbl57TribusPage.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl90RefAuthor\Tbl90RefAuthorBossControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl57Tribus\Tbl57TribusEditControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl90RefAuthor\Tbl90RefAuthorPage.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl57Tribus\Tbl57TribusBossControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl75Species\Tbl75SpeciesBossControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl75Species\Tbl75SpeciesPage.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl57Tribus\Tbl57TribusParentControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl60Subtribus\Tbl60SubtribusParentControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl57Tribus\Tbl57TribusPage.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl75Species\Tbl75SpeciesEditControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl57Tribus\Tbl57TribusEditControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl75Species\Tbl75SpeciesParentControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl57Tribus\Tbl57TribusBossControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl66Genus\Tbl66GenusPage.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl75Species\Tbl75SpeciesPage.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl66Genus\Tbl66GenusBossControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl60Subtribus\Tbl60SubtribusParentControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl66Genus\Tbl66GenusParentControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl75Species\Tbl75SpeciesEditControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl66Genus\Tbl66GenusEditControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl75Species\Tbl75SpeciesParentControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl63Infratribus\Tbl63InfratribusParentControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl66Genus\Tbl66GenusPage.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl90Reference\Tbl90ReferenceParentControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl66Genus\Tbl66GenusBossControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="Views\Modules\Tbl90Reference\Tbl90ReferenceEditControl.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl66Genus\Tbl66GenusParentControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
-  <Page Update="DesignSystem\Layout\BaseBossPageLayout.xaml">
-    <Generator>MSBuild:Compile</Generator>
-  </Page>
+	<Page Update="Views\Modules\Tbl66Genus\Tbl66GenusEditControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
+</ItemGroup>
+
+<ItemGroup>
+	<Page Update="Views\Modules\Tbl63Infratribus\Tbl63InfratribusParentControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
+</ItemGroup>
+
+<ItemGroup>
+	<Page Update="Views\Modules\Tbl90Reference\Tbl90ReferenceParentControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
+</ItemGroup>
+
+<ItemGroup>
+	<Page Update="Views\Modules\Tbl90Reference\Tbl90ReferenceEditControl.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
+</ItemGroup>
+
+<ItemGroup>
+	<Page Update="DesignSystem\Layout\BaseBossPageLayout.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
 </ItemGroup>
 
 <ItemGroup>
@@ -1872,19 +1813,7 @@
 </ItemGroup>
 
 <ItemGroup>
-	<Page Update="DesignSystem\Components\Base4List4DetailPageLayout.xaml">
-		<Generator>MSBuild:Compile</Generator>
-	</Page>
-</ItemGroup>
-
-<ItemGroup>
 	<Page Update="Views\Modules\Tbl90RefSource\Tbl90RefSourcePage.xaml">
-		<Generator>MSBuild:Compile</Generator>
-	</Page>
-</ItemGroup>
-
-<ItemGroup>
-	<Page Update="DesignSystem\Components\Base1List1DetailPageLayout.xaml">
 		<Generator>MSBuild:Compile</Generator>
 	</Page>
 </ItemGroup>
@@ -1917,6 +1846,10 @@
 	<Page Update="Views\Main\HomePage.xaml">
 		<Generator>MSBuild:Compile</Generator>
 	</Page>
+</ItemGroup>
+
+<ItemGroup>
+	<PRIResource Remove="DesignSystem\Themes\**" />
 </ItemGroup>
 
 

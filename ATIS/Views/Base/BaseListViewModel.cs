@@ -1,5 +1,6 @@
 ﻿using System.Collections.ObjectModel;
 using ATIS.Interfaces;
+using ATIS.Models;
 using ATIS.Services;
 
 namespace ATIS.Views.Base;
@@ -9,7 +10,6 @@ public abstract class BaseListViewModel<T> : ObservableObject
 {
     protected readonly IDataService Data;
     protected readonly IDialogService Dialog;
-    public readonly LookupService LookupService;
     public event EventHandler? ScrollRequested;
 
     protected BaseListViewModel(
@@ -25,16 +25,27 @@ public abstract class BaseListViewModel<T> : ObservableObject
     // ---------------------------------------------------------
 
     protected virtual int MinimumLoadingMilliseconds => 250;
+    private int _loadingOperations;
 
     protected async Task RunWithLoadingAsync(Func<Task> action)
     {
         var started = DateTime.UtcNow;
-        IsLoading = true;
-        OnLoadingStarted();
-
         try
         {
+            if (++_loadingOperations == 1)
+            {
+                IsLoading = true;
+                OnLoadingStarted();
+            }
+
             await action();
+        }
+        catch (Exception)
+        {
+            SimpleLog.Error(
+                $"{GetType().Name}: dataaction failed.",
+                useBackgroundTask: false);
+            throw;
         }
         finally
         {
@@ -44,8 +55,17 @@ public abstract class BaseListViewModel<T> : ObservableObject
             if (elapsed < minimum)
                 await Task.Delay(minimum - elapsed);
 
-            OnLoadingFinished();
-            IsLoading = false;
+            if (--_loadingOperations == 0)
+            {
+                try
+                {
+                    OnLoadingFinished();
+                }
+                finally
+                {
+                    IsLoading = false;
+                }
+            }
         }
     }
     private bool _isLoading;
@@ -63,6 +83,8 @@ public abstract class BaseListViewModel<T> : ObservableObject
     {
     }
     public virtual Task ReloadAsync() => Task.CompletedTask;
+
+    public virtual void OnScrollRequested() => ScrollRequested?.Invoke(this, EventArgs.Empty);
 
     // ---------------------------------------------------------
     // STATE PROPERTIES

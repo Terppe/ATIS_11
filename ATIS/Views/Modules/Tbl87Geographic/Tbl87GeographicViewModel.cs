@@ -3,6 +3,7 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.Windows.Input;
 using ATIS.Interfaces;
+using ATIS.Models;
 using ATIS.Services;
 using ATIS.Views.Base;
 using ATIS.Views.Modules.Hierarchy;
@@ -21,7 +22,6 @@ public class Tbl87GeographicViewModel : BaseBossListViewModel<Models.Tbl87Geogra
 
     private readonly LookupService _lookupService;
     public ICommand SortCommand { get; }
-    public IRelayCommand BackCommand { get; }
     private int _currentParentId;
     private bool _wasEmptyBeforeSave;
     private Func<int, Task<IEnumerable<Models.Tbl87Geographic>>>? _activeLoader;
@@ -45,7 +45,6 @@ public class Tbl87GeographicViewModel : BaseBossListViewModel<Models.Tbl87Geogra
         _lookupService = lookupService;
 
         SortCommand = new CommunityToolkit.Mvvm.Input.RelayCommand<string>(SortBy);
-        BackCommand = new CommunityToolkit.Mvvm.Input.RelayCommand(ExecuteBack);
 
         RegisterHeader("Id", "Id");
         RegisterHeader("Name", "Name");
@@ -89,29 +88,12 @@ public class Tbl87GeographicViewModel : BaseBossListViewModel<Models.Tbl87Geogra
     }
     public async Task LoadCountryLookupAsync()
     {
-        try
-        {
-            System.Diagnostics.Debug.WriteLine("[VM] LoadCountryLookupAsync START");
-
-            var list = await _lookupService.GetCountryListAsync();
-            var lookup = await _lookupService.GetCountryLookupAsync();
-
-
-            CountryList.Clear();
-            foreach (var item in list)
-                CountryList.Add(item);
-
-            CountryLookup = lookup;
-            OnPropertyChanged(nameof(CountryLookup));
-            OnPropertyChanged(nameof(CountryList));
-        }
-        catch (Exception ex)
-        {
-            CountryList.Clear();
-            CountryLookup = new Dictionary<int, string?>();
-            OnPropertyChanged(nameof(CountryLookup));
-            OnPropertyChanged(nameof(CountryList));
-        }
+        var list = await _lookupService.GetCountryListAsync();
+        CountryList = new ObservableCollection<Models.TblCountry>(list);
+        CountryLookup = list.ToDictionary(x => x.CountryId, x => x.Name);
+        OnPropertyChanged(nameof(CountryLookup));
+        OnPropertyChanged(nameof(CountryList));
+        _countryLookupLoaded = true;
     }
 
     public static class ContinentLookup
@@ -155,17 +137,9 @@ public class Tbl87GeographicViewModel : BaseBossListViewModel<Models.Tbl87Geogra
         SelectedDetailTabIndex = index;
     });
 
-    private int _selectedDetailTabIndex;
-    public int SelectedDetailTabIndex
+    protected override void OnSelectedDetailTabIndexChanged()
     {
-        get => _selectedDetailTabIndex;
-        set
-        {
-            if (SetProperty(ref _selectedDetailTabIndex, value))
-            {
-                _ = UpdateButtonStatesAsync();
-            }
-        }
+        _ = UpdateButtonStatesAsync();
     }
 
     private async Task UpdateButtonStatesAsync()
@@ -185,9 +159,6 @@ public class Tbl87GeographicViewModel : BaseBossListViewModel<Models.Tbl87Geogra
         }
     }
 
-    public bool IsDetailVisible => SelectedItem != null;
-    public bool IsEditMode => SelectedItem != null;
-    public bool HasItems => Items != null && Items.Count > 0;
 
     // ---------------------------------------------------------                  
     // LOAD ASYNC (Boss)
@@ -200,25 +171,19 @@ public class Tbl87GeographicViewModel : BaseBossListViewModel<Models.Tbl87Geogra
 
         try
         {
-            await LoadSpeciesLookupAsync();
-
-            await LoadCountryLookupAsync();
+            await RunWithLoadingAsync(async () =>
+            {
+                await LoadSpeciesLookupAsync();
+                await LoadCountryLookupAsync();
+                Items = new ObservableCollection<Models.Tbl87Geographic>();
+                OnPropertyChanged(nameof(HasItems));
+                await ReloadCoreAsync();
+            });
         }
         catch (Exception ex)
         {
-            System.Diagnostics.Debug.WriteLine($"[LoadAsync -> Lookup] {ex}");
-        }
-
-        Items = new ObservableCollection<Models.Tbl87Geographic>();
-        OnPropertyChanged(nameof(HasItems));
-
-        try
-        {
-            await ReloadAsync();
-        }
-        catch (Exception ex)
-        {
-            System.Diagnostics.Debug.WriteLine($"[LoadAsync -> ReloadAsync] {ex}");
+            SimpleLog.Error("Geografische Daten konnten nicht geladen werden.");
+            SimpleLog.Log(ex);
             await Dialog.ShowErrorAsync("Error_Load_Title", "Error_Load_Message");
         }
     }
@@ -237,15 +202,27 @@ public class Tbl87GeographicViewModel : BaseBossListViewModel<Models.Tbl87Geogra
     {
         _currentParentId = parentId;
         _activeLoader = loader;
-
-        var items = await loader(parentId);
-        Items = new ObservableCollection<Models.Tbl87Geographic>(items);
-        OnPropertyChanged(nameof(HasItems));
-
-        DataSetCount = Items.Count;
-        // Liste anzeigen, Editor erst nach Auswahl eines Eintrags.
         SelectedItem = null;
         Item = null;
+        Items = new ObservableCollection<Models.Tbl87Geographic>();
+
+        try
+        {
+            await RunWithLoadingAsync(async () =>
+            {
+                await LoadCountryLookupAsync();
+                var items = await loader(parentId);
+                Items = new ObservableCollection<Models.Tbl87Geographic>(items);
+                OnPropertyChanged(nameof(HasItems));
+                DataSetCount = Items.Count;
+            });
+        }
+        catch (Exception ex)
+        {
+            SimpleLog.Error("Geografische Daten konnten nicht geladen werden.");
+            SimpleLog.Log(ex);
+            await Dialog.ShowErrorAsync("Error_Load_Title", "Error_Load_Message");
+        }
     }
 
     // ---------------------------------------------------------
@@ -271,12 +248,25 @@ public class Tbl87GeographicViewModel : BaseBossListViewModel<Models.Tbl87Geogra
         var selected = SelectedItem;
         Item = null;
 
-        if (selected != null)
+        try
         {
-            await EnsureCountryLookupLoadedAsync();
-        }
+            if (selected != null)
+            {
+                if (CountryList.Count == 0)
+                    await RunWithLoadingAsync(EnsureCountryLookupLoadedAsync);
+                else
+                    await EnsureCountryLookupLoadedAsync();
+            }
 
-        Item = selected;
+            if (ReferenceEquals(selected, SelectedItem))
+                Item = selected;
+        }
+        catch (Exception ex)
+        {
+            SimpleLog.Error("Länderliste konnte nicht geladen werden.");
+            SimpleLog.Log(ex);
+            await Dialog.ShowErrorAsync("Error_Load_Title", "Error_Load_Message");
+        }
     }
 
     private bool _countryLookupLoaded;
@@ -499,8 +489,11 @@ public class Tbl87GeographicViewModel : BaseBossListViewModel<Models.Tbl87Geogra
     // ---------------------------------------------------------
     protected override async Task<Models.Tbl87Geographic?> SaveItemAsync(Models.Tbl87Geographic item)
     {
+        if (item is null)
+            return null;
+
         System.Diagnostics.Debug.WriteLine(
-            $"[Tbl87GeographicVM] SaveItemAsync: id={item?.GeographicId}, zoom={item?.ZoomLevel}");
+            $"[Tbl87GeographicVM] SaveItemAsync: id={item.GeographicId}, zoom={item.ZoomLevel}");
 
         if (string.IsNullOrWhiteSpace(item.Info))
         {
@@ -533,6 +526,7 @@ public class Tbl87GeographicViewModel : BaseBossListViewModel<Models.Tbl87Geogra
 
         if (saved != null)
         {
+            SimpleLog.Info($"Geographic gespeichert. GeographicId={saved.GeographicId}.");
             _lookupService.InvalidateAllCaches();
         }
 
@@ -558,6 +552,7 @@ public class Tbl87GeographicViewModel : BaseBossListViewModel<Models.Tbl87Geogra
             return false;
 
         await Data.DeleteGeographicAsync(item.GeographicId);
+        SimpleLog.Info($"Geographic gelöscht. GeographicId={item.GeographicId}.");
         return true;
     }
 
@@ -573,7 +568,7 @@ public class Tbl87GeographicViewModel : BaseBossListViewModel<Models.Tbl87Geogra
     // ---------------------------------------------------------
     // BACK
     // ---------------------------------------------------------
-    private void ExecuteBack()
+    protected override void ExecuteBack()
     {
         // SelectedItem zurücksetzen -> Detail schließen
         SelectedItem = null;

@@ -1,6 +1,7 @@
 ﻿using System.Collections.ObjectModel;
 using System.Windows.Input;
 using ATIS.Interfaces;
+using ATIS.Models;
 using ATIS.Services;
 using ATIS.Views.Base;
 using ATIS.Views.Modules.Hierarchy;
@@ -19,7 +20,6 @@ public class Tbl12SubphylumViewModel : BaseBossListViewModel<Models.Tbl12Subphyl
 {
     private readonly LookupService _lookupService;
     public ICommand SortCommand { get; }
-    public IRelayCommand BackCommand { get; }
 
     private int _currentParentId;
     private bool _wasEmptyBeforeSave;
@@ -72,7 +72,6 @@ public class Tbl12SubphylumViewModel : BaseBossListViewModel<Models.Tbl12Subphyl
         SuperclassViewModel = new Tbl18SuperclassViewModel(factory, dialog, coordinator, lookupService, user);
 
         SortCommand = new CommunityToolkit.Mvvm.Input.RelayCommand<string>(SortBy);
-        BackCommand = new CommunityToolkit.Mvvm.Input.RelayCommand(ExecuteBack);
 
         RegisterHeader("Id", "Id");
         RegisterHeader("Name", "Name");
@@ -106,17 +105,9 @@ public class Tbl12SubphylumViewModel : BaseBossListViewModel<Models.Tbl12Subphyl
         SelectedDetailTabIndex = index;
     });
 
-    private int _selectedDetailTabIndex;
-    public int SelectedDetailTabIndex
+    protected override void OnSelectedDetailTabIndexChanged()
     {
-        get => _selectedDetailTabIndex;
-        set
-        {
-            if (SetProperty(ref _selectedDetailTabIndex, value))
-            {
-                UpdateButtonStates();
-            }
-        }
+        UpdateButtonStates();
     }
 
     private void UpdateButtonStates()
@@ -145,9 +136,6 @@ public class Tbl12SubphylumViewModel : BaseBossListViewModel<Models.Tbl12Subphyl
     }
 
     public bool IsSuperclassParentSelected => SuperclassViewModel.SelectedItem != null;
-    public bool IsDetailVisible => SelectedItem != null;
-    public bool IsEditMode => SelectedItem != null;
-    public bool HasItems => Items != null && Items.Count > 0;
 
     // ---------------------------------------------------------                  
     // LOAD ASYNC (Boss)
@@ -308,6 +296,7 @@ public class Tbl12SubphylumViewModel : BaseBossListViewModel<Models.Tbl12Subphyl
 
         if (saved != null)
         {
+            SimpleLog.Info($"Subphylum gespeichert. SubphylumId={saved.SubphylumId}.");
             _lookupService.InvalidateAllCaches();
         }
         return saved;
@@ -341,6 +330,7 @@ public class Tbl12SubphylumViewModel : BaseBossListViewModel<Models.Tbl12Subphyl
         }
 
         await Data.DeleteSubphylumAsync(item.SubphylumId);
+        SimpleLog.Info($"Subphylum gelöscht. SubphylumId={item.SubphylumId}.");
         return true;
     }
 
@@ -356,20 +346,4 @@ public class Tbl12SubphylumViewModel : BaseBossListViewModel<Models.Tbl12Subphyl
     // ---------------------------------------------------------
     // BACK
     // ---------------------------------------------------------
-    private void ExecuteBack()
-    {
-        // ⭐ Back MUSS SelectedItem löschen
-        SelectedItem = null;
-
-        // ⭐ Detail schließen
-        OnPropertyChanged(nameof(IsDetailVisible));
-
-        // Parent-Modus bleibt aktiv
-        IsInParentMode = true;
-
-        SelectedDetailTabIndex = 0;
-
-        NewCommand.NotifyCanExecuteChanged();
-        RefreshCommand.NotifyCanExecuteChanged();
-    }
 }

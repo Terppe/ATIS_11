@@ -14,8 +14,8 @@ public class Tbl03RegnumsDocument : IDocument
     private Tbl03RegnumsPdfModel Model { get; }
     private static string Loc(string key) => Localizer.Get().GetLocalizedString(key);
 
-    private static int _tabLeftRel;
-    private static int _tabRightRel = Convert.ToInt32(ConfigurationManager.AppSettings.Get("ReportPdfRightTab")); //150
+//    private static int _tabLeftRel;
+    private static readonly int _tabRightRel = Convert.ToInt32(ConfigurationManager.AppSettings.Get("ReportPdfRightTab")); //150
     private const int TabLeftRel4 = 4;
     private const int TabLeftRel8 = 8;
     private static int _tabLeftLastRel;
@@ -418,8 +418,12 @@ public class Tbl03RegnumsDocument : IDocument
                 columns.RelativeColumn();
             });
 
+            var firstRecord = true;
             foreach (var item in Tbl03RegnumsDocumentDataSource.ExpertsCollection)
             {
+                if (!firstRecord)
+                    table.Cell().ColumnSpan(3).PaddingLeft(TabLeftRel8).PaddingBottom(4).LineHorizontal(0.5f).LineColor(Colors.Grey.Lighten2);
+                firstRecord = false;
                 for (var i = 0; i < 4; i++)
                 {
                     if (i == 0)
@@ -472,8 +476,13 @@ public class Tbl03RegnumsDocument : IDocument
                 columns.RelativeColumn();
             });
 
+            var firstRecord = true;
             foreach (var item in Tbl03RegnumsDocumentDataSource.SourcesCollection)
             {
+                if (!firstRecord)
+                    table.Cell().ColumnSpan(3).PaddingLeft(TabLeftRel8).PaddingBottom(4).LineHorizontal(0.5f).LineColor(Colors.Grey.Lighten2);
+                firstRecord = false;
+
                 for (var i = 0; i < 5; i++)
                 {
                     if (i == 0)
@@ -532,8 +541,13 @@ public class Tbl03RegnumsDocument : IDocument
                 columns.RelativeColumn();
             });
 
+            var firstRecord = true;
             foreach (var item in Tbl03RegnumsDocumentDataSource.AuthorsCollection)
             {
+                if (!firstRecord)
+                    table.Cell().ColumnSpan(3).PaddingLeft(TabLeftRel8).PaddingBottom(4).LineHorizontal(0.5f).LineColor(Colors.Grey.Lighten2);
+                firstRecord = false;
+
                 for (var i = 0; i < 11; i++)
                 {
                     if (i == 0)

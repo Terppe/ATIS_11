@@ -1,7 +1,6 @@
 ﻿using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.Windows.Input;
-using ATIS.Helpers;
 using ATIS.Interfaces;
 using ATIS.Models;
 using ATIS.Services;
@@ -22,7 +21,6 @@ public class Tbl81ImageViewModel : BaseBossListViewModel<Models.Tbl81Image>
     private readonly FileOpenPicker _filePicker = new();
     private readonly LookupService _lookupService;
     public ICommand SortCommand { get; }
-    public IRelayCommand BackCommand { get; }
     private bool _wasEmptyBeforeSave;
     private Func<int, Task<IEnumerable<Models.Tbl81Image>>>? _activeLoader;
     private readonly Action<string> _langHandler;
@@ -45,7 +43,6 @@ public class Tbl81ImageViewModel : BaseBossListViewModel<Models.Tbl81Image>
         _lookupService = lookupService;
 
         SortCommand = new CommunityToolkit.Mvvm.Input.RelayCommand<string>(SortBy);
-        BackCommand = new CommunityToolkit.Mvvm.Input.RelayCommand(ExecuteBack);
 
         RegisterHeader("Id", "Id");
         RegisterHeader("Name", "Name");
@@ -128,17 +125,9 @@ public class Tbl81ImageViewModel : BaseBossListViewModel<Models.Tbl81Image>
         SelectedDetailTabIndex = index;
     });
 
-    private int _selectedDetailTabIndex;
-    public int SelectedDetailTabIndex
+    protected override void OnSelectedDetailTabIndexChanged()
     {
-        get => _selectedDetailTabIndex;
-        set
-        {
-            if (SetProperty(ref _selectedDetailTabIndex, value))
-            {
-                _ = UpdateButtonStatesAsync();
-            }
-        }
+        _ = UpdateButtonStatesAsync();
     }
 
     private async Task UpdateButtonStatesAsync()
@@ -160,9 +149,6 @@ public class Tbl81ImageViewModel : BaseBossListViewModel<Models.Tbl81Image>
         }
     }
 
-    public bool IsDetailVisible => SelectedItem != null;
-    public bool IsEditMode => SelectedItem != null;
-    public bool HasItems => Items != null && Items.Count > 0;
     private bool _showBusyOverlay;
     public bool ShowBusyOverlay
     {
@@ -220,6 +206,7 @@ public class Tbl81ImageViewModel : BaseBossListViewModel<Models.Tbl81Image>
             }
             catch (Exception ex)
             {
+                System.Diagnostics.Debug.WriteLine($"[LoadAsync -> ReloadAsync] {ex}");
                 await Dialog.ShowErrorAsync("Error_Load_Title", "Error_Load_Message");
             }
         }
@@ -375,19 +362,19 @@ public class Tbl81ImageViewModel : BaseBossListViewModel<Models.Tbl81Image>
     // ---------------------------------------------------------
     // Image/Video
     // ---------------------------------------------------------
-    private bool _isLoading;
-    public bool IsLoading
-    {
-        get => _isLoading;
-        set
-        {
-            if (_isLoading != value)
-            {
-                _isLoading = value;
-                OnPropertyChanged(nameof(IsLoading));
-            }
-        }
-    }
+    //private bool _isLoading;
+    //public bool IsLoading
+    //{
+    //    get => _isLoading;
+    //    set
+    //    {
+    //        if (_isLoading != value)
+    //        {
+    //            _isLoading = value;
+    //            OnPropertyChanged(nameof(IsLoading));
+    //        }
+    //    }
+    //}
 
 
     public async Task LoadFromUrlAsync(string url)
@@ -599,7 +586,7 @@ public class Tbl81ImageViewModel : BaseBossListViewModel<Models.Tbl81Image>
         }
         catch (Exception xe)
         {
-            await AllDialogs.ErrorMessageDialogAsync(xe.ToString());
+          //  await AllDialogs.ErrorMessageDialogAsync(xe.ToString());
             SimpleLog.Log(xe);
         }
     }
@@ -671,6 +658,7 @@ public class Tbl81ImageViewModel : BaseBossListViewModel<Models.Tbl81Image>
 
         if (saved != null)
         {
+            SimpleLog.Info($"Image gespeichert. ImageId={saved.ImageId}.");
             _lookupService.InvalidateAllCaches();
         }
 
@@ -696,6 +684,7 @@ public class Tbl81ImageViewModel : BaseBossListViewModel<Models.Tbl81Image>
             return false;
 
         await Data.DeleteImageAsync(item.ImageId);
+        SimpleLog.Info($"Image gelöscht. ImageId={item.ImageId}.");
         return true;
     }
 
@@ -711,7 +700,7 @@ public class Tbl81ImageViewModel : BaseBossListViewModel<Models.Tbl81Image>
     // ---------------------------------------------------------
     // BACK
     // ---------------------------------------------------------
-    private void ExecuteBack()
+    protected override void ExecuteBack()
     {
         // SelectedItem zurücksetzen -> Detail schließen
         SelectedItem = null;

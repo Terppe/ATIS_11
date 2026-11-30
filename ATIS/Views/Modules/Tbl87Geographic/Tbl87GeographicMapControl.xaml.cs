@@ -43,7 +43,7 @@ public sealed partial class Tbl87GeographicMapControl : UserControl
             ["North America/Caribbean"] = (40, -100, 4.4)
         };
 
-    private void GetContinentDefaults(string? continent, out double latitude, out double longitude, out double zoomLevel)
+    private static void GetContinentDefaults(string? continent, out double latitude, out double longitude, out double zoomLevel)
     {
         if (!string.IsNullOrWhiteSpace(continent) && _continentDefaults.TryGetValue(continent, out var value))
         {
@@ -64,53 +64,43 @@ public sealed partial class Tbl87GeographicMapControl : UserControl
         const double longitude = 0;
         const double zoomLevel = 3;
 
-        //if (Item != null)
-        //{
-        //    Item.Latitude = latitude;
-        //    Item.Longitude = longitude;
-        //    Item.ZoomLevel = zoomLevel;
-        //}
-
         CenterMap(latitude, longitude, zoomLevel);
     }
     #endregion
 
     #region Fields / state
     // ---------------------------------------------------------
-    private bool _isInitializingCombos;
-    private bool _isApplyingItem;
+    //private bool _isInitializingCombos;
+    //private bool _isApplyingItem;
+    //private bool _addPointMode;
     private bool _isRefreshingView;
     private bool _mapInitialized;
     private ILayer? _markerLayer;
     private ILayer? _lineLayer;
-    private bool _addPointMode = false;
-    private bool _replacePointMode = false;
+    private bool _replacePointMode;
     private int _selectedPointIndex = -1;
     private int _contextPointIndex = -1;
     private (double lat, double lon)? _contextWorldPosition = null;
     private readonly List<(double lat, double lon)> _editPoints = new();
     private bool _hasFallbackPoint;
     private double? _lastMarkerResolution;
-    //private bool _viewportChangedHooked;
     private bool _mapEventsHooked;
-    //private MPoint? _pointerPressedScreenPosition;
     private double? _pointerPressedX;
     private double? _pointerPressedY;
     private const double ClickTolerance = 6d;
     private Models.Tbl87Geographic? _pendingItem;
-    //public event EventHandler? MapChanged;
     #endregion
 
     #region small Helpers
 
     [System.Diagnostics.Conditional("DEBUG")]
-    private void LogDebug(string message)
+    private static void LogDebug(string message)
     {
         System.Diagnostics.Debug.WriteLine(message);
     }
 
     [System.Diagnostics.Conditional("DEBUG")]
-    private void LogGuard(string source, string reason)
+    private static void LogGuard(string source, string reason)
     {
         System.Diagnostics.Debug.WriteLine($"{source}: skip ({reason})");
     }
@@ -370,7 +360,7 @@ public sealed partial class Tbl87GeographicMapControl : UserControl
 
     #region Rendering
     // ---------------------------------------------------------
-    private List<Coordinate> OrderCoordinatesForPolygon(List<Coordinate> coordinates)
+    private static List<Coordinate> OrderCoordinatesForPolygon(List<Coordinate> coordinates)
     {
         if (coordinates == null || coordinates.Count < 3)
             return coordinates ?? new List<Coordinate>();
@@ -551,7 +541,7 @@ public sealed partial class Tbl87GeographicMapControl : UserControl
         UpdatePoints();
         MyMap.Refresh();
     }
-    private Polygon CreateCircle(double centerX, double centerY, double radius, int segments = 40)
+    private static Polygon CreateCircle(double centerX, double centerY, double radius, int segments = 40)
     {
         var coordinates = new Coordinate[segments + 1];
 
@@ -618,7 +608,7 @@ public sealed partial class Tbl87GeographicMapControl : UserControl
 
         _selectedPointIndex = -1;
         _replacePointMode = false;
-        _addPointMode = false;
+      //  _addPointMode = false;
 
         SyncItemBeforeSave();
         UpdateMapGeometry();
@@ -649,7 +639,7 @@ public sealed partial class Tbl87GeographicMapControl : UserControl
 
             _hasFallbackPoint = false;
             _replacePointMode = false;
-            _addPointMode = false;
+          //  _addPointMode = false;
 
             SyncItemBeforeSave();
             UpdateMapGeometry();
@@ -716,7 +706,7 @@ public sealed partial class Tbl87GeographicMapControl : UserControl
 
             _hasFallbackPoint = false;
             _replacePointMode = false;
-            _addPointMode = false;
+         //   _addPointMode = false;
 
             SyncItemBeforeSave();
             UpdateMapGeometry();
@@ -809,7 +799,7 @@ public sealed partial class Tbl87GeographicMapControl : UserControl
         var p = _contextWorldPosition.Value;
         AddPointAt(p.lat, p.lon);
 
-        _addPointMode = false;
+     //   _addPointMode = false;
         _replacePointMode = false;
         _selectedPointIndex = -1;
 
@@ -833,7 +823,7 @@ public sealed partial class Tbl87GeographicMapControl : UserControl
             return;
 
         _selectedPointIndex = _contextPointIndex;
-        _addPointMode = false;
+      //  _addPointMode = false;
         _replacePointMode = true;
 
         _contextPointIndex = -1;
@@ -901,117 +891,6 @@ public sealed partial class Tbl87GeographicMapControl : UserControl
 
         return points;
     }
-    //private void ContinentCombo_OnSelectionChanged(object sender, SelectionChangedEventArgs e)
-    //{
-    //    if (_isInitializingCombos)
-    //    {
-    //        LogGuard(nameof(ContinentCombo_OnSelectionChanged), "initializing");
-    //        return;
-    //    }
-
-    //    if (_isApplyingItem)
-    //    {
-    //        LogGuard(nameof(ContinentCombo_OnSelectionChanged), "applying item");
-    //        return;
-    //    }
-
-    //    if (!_mapInitialized)
-    //    {
-    //        LogGuard(nameof(ContinentCombo_OnSelectionChanged), "map not initialized");
-    //        return;
-    //    }
-
-    //    if (_pendingItem != null)
-    //    {
-    //        LogGuard(nameof(ContinentCombo_OnSelectionChanged), "pending item exists");
-    //        return;
-    //    }
-
-    //    if (ViewModel == null || Item == null)
-    //    {
-    //        LogGuard(nameof(ContinentCombo_OnSelectionChanged), "view model or item is null");
-    //        return;
-    //    }
-
-    //    // Wenn bereits echte Punkte bearbeitet wurden, nichts mehr automatisch verschieben
-    //    if (HasRealEditPoints())
-    //    {
-    //        LogGuard(nameof(CountryCombo_OnSelectionChanged), "real edit points already exist");
-    //        return;
-    //    }
-    //    var continent = (sender as ComboBox)?.SelectedItem as string;
-
-    //    if (string.IsNullOrWhiteSpace(continent))
-    //    {
-    //        CenterMapToBestLocation();
-    //        return;
-    //    }
-
-    //    GetContinentDefaults(continent, out var latitude, out var longitude, out var zoomLevel);
-
-    //    Item.Continent = continent;
-    //    Item.Latitude = latitude;
-    //    Item.Longitude = longitude;
-    //    Item.ZoomLevel = zoomLevel;
-
-    //    SetSingleFallbackPoint(latitude, longitude);
-    //    CenterMap(latitude, longitude, zoomLevel);
-    //}
-    //private void CountryCombo_OnSelectionChanged(object sender, SelectionChangedEventArgs e)
-    //{
-    //    if (_isInitializingCombos)
-    //    {
-    //        LogGuard(nameof(CountryCombo_OnSelectionChanged), "initializing");
-    //        return;
-    //    }
-
-    //    if (_isApplyingItem)
-    //    {
-    //        LogGuard(nameof(CountryCombo_OnSelectionChanged), "applying item");
-    //        return;
-    //    }
-
-    //    if (!_mapInitialized)
-    //    {
-    //        LogGuard(nameof(CountryCombo_OnSelectionChanged), "map not initialized");
-    //        return;
-    //    }
-
-    //    if (_pendingItem != null)
-    //    {
-    //        LogGuard(nameof(CountryCombo_OnSelectionChanged), "pending item exists");
-    //        return;
-    //    }
-
-    //    if (ViewModel == null || Item == null)
-    //    {
-    //        LogGuard(nameof(CountryCombo_OnSelectionChanged), "view model or item is null");
-    //        return;
-    //    }
-
-    //    if (HasRealEditPoints())
-    //    {
-    //        LogGuard(nameof(CountryCombo_OnSelectionChanged), "real edit points already exist");
-    //        return;
-    //    }
-    //    var selectedCountry = (sender as ComboBox)?.SelectedItem as Models.TblCountry;
-
-    //    if (selectedCountry == null)
-    //    {
-    //        LogGuard(nameof(CountryCombo_OnSelectionChanged), "selected country is null");
-    //        return;
-    //    }
-
-    //    Item.Country = selectedCountry.Name;
-    //    Item.Latitude = selectedCountry.Latitude;
-    //    Item.Longitude = selectedCountry.Longitude;
-    //    Item.ZoomLevel = selectedCountry.ZoomLevel.HasValue && selectedCountry.ZoomLevel.Value > 0
-    //        ? selectedCountry.ZoomLevel.Value
-    //        : 5;
-
-    //    SetSingleFallbackPoint(Item.Latitude, Item.Longitude);
-    //    CenterMap(Item.Latitude, Item.Longitude, Item.ZoomLevel);
-    //}
 
     #endregion
 
@@ -1124,7 +1003,7 @@ public sealed partial class Tbl87GeographicMapControl : UserControl
 
     #region Legacy/compat helpers (nur wenn wirklich noch benutzt)
     // ---------------------------------------------------------
-    private double ConvertLegacyZoomToResolution(double zoomLevel)
+    private static double ConvertLegacyZoomToResolution(double zoomLevel)
     {
         if (zoomLevel <= 0 || double.IsNaN(zoomLevel) || double.IsInfinity(zoomLevel))
             return 8000;
@@ -1137,7 +1016,7 @@ public sealed partial class Tbl87GeographicMapControl : UserControl
 
         return resolution;
     }
-    private double ConvertResolutionToLegacyZoom(double resolution)
+    private static double ConvertResolutionToLegacyZoom(double resolution)
     {
         if (resolution <= 0 || double.IsNaN(resolution) || double.IsInfinity(resolution))
             return 5.0;
@@ -1173,7 +1052,7 @@ public sealed partial class Tbl87GeographicMapControl : UserControl
         var control = (Tbl87GeographicMapControl)d;
         var item = e.NewValue as Models.Tbl87Geographic;
 
-        control.LogDebug($"OnItemChanged: oldId={(e.OldValue as Models.Tbl87Geographic)?.GeographicId}, newId={item?.GeographicId}");
+        LogDebug($"OnItemChanged: oldId={(e.OldValue as Models.Tbl87Geographic)?.GeographicId}, newId={item?.GeographicId}");
 
         control.ApplyItem(item);
     }
@@ -1201,19 +1080,21 @@ public sealed partial class Tbl87GeographicMapControl : UserControl
             return;
         }
 
-        _isApplyingItem = true;
-        _isInitializingCombos = true;
+        //_isApplyingItem = true;
+        //_isInitializingCombos = true;
 
-        try
-        {
-            _pendingItem = null;
-            await RefreshViewFromCurrentItemAsync();
-        }
-        finally
-        {
-            _isInitializingCombos = false;
-            _isApplyingItem = false;
-        }
+        //try
+        //{
+        //    _pendingItem = null;
+        //    await RefreshViewFromCurrentItemAsync();
+        //}
+        //finally
+        //{
+        //    _isInitializingCombos = false;
+        //     _isApplyingItem = false;
+        // }
+        _pendingItem = null;
+        await RefreshViewFromCurrentItemAsync();
     }
     #endregion
 
@@ -1293,7 +1174,7 @@ public sealed partial class Tbl87GeographicMapControl : UserControl
     {
         _selectedPointIndex = -1;
         _replacePointMode = false;
-        _addPointMode = false;
+   //     _addPointMode = false;
         UpdateMapGeometry();
         MyMap.Refresh();
     }

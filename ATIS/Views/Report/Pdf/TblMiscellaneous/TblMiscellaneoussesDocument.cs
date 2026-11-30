@@ -1,24 +1,44 @@
 ﻿using System.Configuration;
 using System.Globalization;
+using ATIS.Helpers;
 using QuestPDF.Fluent;
 using QuestPDF.Helpers;
 using QuestPDF.Infrastructure;
+using WinUI3Localizer;
 
 namespace ATIS.Views.Report.Pdf.TblMiscellaneous;
 public class TblMiscellaneoussesDocument(TblMiscellaneoussesPdfModel model) : IDocument
 {
     private TblMiscellaneoussesPdfModel Model { get; } = model;
+    private static string Loc(string key) => Localizer.Get().GetLocalizedString(key);
 
-    private static int _tabLeftRel;
-    private static int _tabRightRel = Convert.ToInt32(ConfigurationManager.AppSettings.Get("ReportPdfRightTab")); //150
-    private const int TabLeftRel4 = 4;
+  //  private static int _tabLeftRel;
+    private static readonly int _tabRightRel = Convert.ToInt32(ConfigurationManager.AppSettings.Get("ReportPdfRightTab")); //150
+  //  private const int TabLeftRel4 = 4;
     private const int TabLeftRel8 = 8;
-    private static int _tabLeftLastRel;
-    private static int _tabRightLastRel;
+ //   private static int _tabLeftLastRel;
+ //   private static int _tabRightLastRel;
     private static readonly int TabRightRel8 = _tabRightRel - 8;
     private const int TextHight = 12;
 
     public DocumentMetadata GetMetadata() => DocumentMetadata.Default;
+
+    private static string FormatValidity(bool? valid, string? validYear)
+    {
+        string status = valid switch
+        {
+            true => Loc("Valid"),
+            false => Loc("Invalid"),
+            null => string.Empty
+        };
+
+        if (string.IsNullOrWhiteSpace(status))
+            return string.IsNullOrWhiteSpace(validYear) ? string.Empty : validYear;
+
+        return string.IsNullOrWhiteSpace(validYear)
+            ? status
+            : $"{status} {Loc("Since")} {validYear}";
+    }
 
     public void Compose(IDocumentContainer container)
     {
@@ -51,10 +71,10 @@ public class TblMiscellaneoussesDocument(TblMiscellaneoussesPdfModel model) : ID
             {
                 column.Item().Text(text =>
                 {
-                    text.Span(Strings.StringsRes.Atis).FontSize(18).SemiBold();
+                    text.Span(Loc("Atis")).FontSize(18).SemiBold();
                     text.Span("  ");
-                    text.Span(Strings.StringsRes.AtisHeader).FontSize(TextHight).SemiBold();
-                    text.Span("                     ");
+                    text.Span(Loc("AtisHeader")).FontSize(TextHight).SemiBold();
+                    text.Span("                                   ");
                     text.Span(DateTime.Now.ToString(CultureInfo.InstalledUICulture)).NormalPosition();
 
                 });
@@ -62,7 +82,7 @@ public class TblMiscellaneoussesDocument(TblMiscellaneoussesPdfModel model) : ID
                 {
                     text.Span("  ");
                     text.Span("  ");
-                    text.Span($"{Model.MiscellaneousName}").FontSize(TextHight).SemiBold().Italic();
+                    text.Span(Model.MiscellaneousName ?? string.Empty).FontSize(TextHight).SemiBold().Italic();
                 });
             });
         });
@@ -72,13 +92,13 @@ public class TblMiscellaneoussesDocument(TblMiscellaneoussesPdfModel model) : ID
     {
         container.PaddingVertical(10).Column(column =>
         {
-            column.Item().Element(ComposeHeaderFood);
+            column.Item().Element(ComposeHeaderMiscellaneous);
             column.Spacing(5);
-            column.Item().Element(ComposeFoodContent);
+            column.Item().Element(ComposeMiscellaneousContent);
         });
     }
 
-    private void ComposeHeaderFood(IContainer container)
+    private void ComposeHeaderMiscellaneous(IContainer container)
     {
         container.Row(row =>
         {
@@ -86,14 +106,14 @@ public class TblMiscellaneoussesDocument(TblMiscellaneoussesPdfModel model) : ID
             {
                 column.Item().Text(text =>
                 {
-                    text.Span(Strings.StringsRes.ReportTaxonomicId);
+                    text.Span(Loc("CountId"));
                     text.Span($"{Model.CountId}");
                 });
             });
         });
     }
 
-    private void ComposeFoodContent(IContainer container)
+    private void ComposeMiscellaneousContent(IContainer container)
     {
         container.Row(row =>
         {
@@ -108,7 +128,7 @@ public class TblMiscellaneoussesDocument(TblMiscellaneoussesPdfModel model) : ID
                         columns.RelativeColumn();
                     });
                     table.Cell().Text("");
-                    table.Cell().Text(Strings.StringsRes.Miscellaneous);
+                    table.Cell().Text(Loc("Miscellaneous"));
                     table.Cell().Text($@"{Model.MiscellaneousTree?.MiscellaneousName}");
                 });
                 column.Item().Table(table =>
@@ -120,8 +140,8 @@ public class TblMiscellaneoussesDocument(TblMiscellaneoussesPdfModel model) : ID
                         columns.RelativeColumn();
                     });
                     table.Cell().Text("");
-                    table.Cell().Text(Strings.StringsRes.ReportCurrentStand);
-                    table.Cell().Text($"{Model.Valid} {Model.ValidYear}");
+                    table.Cell().Text(Loc("CurrentStanding"));
+                    table.Cell().Text(ValidityFormatter.Format(Model.Valid, Model.ValidYear));
                 });
                 column.Item().Table(table =>
                 {
@@ -132,7 +152,7 @@ public class TblMiscellaneoussesDocument(TblMiscellaneoussesPdfModel model) : ID
                         columns.RelativeColumn();
                     });
                     table.Cell().Text("");
-                    table.Cell().Text(Strings.StringsRes.ReportRecordUpdate);
+                    table.Cell().Text(Loc("RecordUpdate"));
                     table.Cell().Text($"{Model.UpdaterDate:d}");
                 });
                 column.Item().Table(table =>
@@ -144,7 +164,7 @@ public class TblMiscellaneoussesDocument(TblMiscellaneoussesPdfModel model) : ID
                         columns.RelativeColumn();
                     });
                     table.Cell().Text("");
-                    table.Cell().Text(Strings.StringsRes.ShortInfo);
+                    table.Cell().Text(Loc("ShortInfo"));
                     table.Cell().Text($"{Model.ShortInfo}");
                 });
                 column.Item().Table(table =>
@@ -156,7 +176,7 @@ public class TblMiscellaneoussesDocument(TblMiscellaneoussesPdfModel model) : ID
                         columns.RelativeColumn();
                     });
                     table.Cell().Text("");
-                    table.Cell().Text(Strings.StringsRes.Thema1);
+                    table.Cell().Text(Loc("Thema1"));
                     table.Cell().Text($"{Model.Thema1}");
                 });
                 column.Item().Table(table =>
@@ -168,7 +188,7 @@ public class TblMiscellaneoussesDocument(TblMiscellaneoussesPdfModel model) : ID
                         columns.RelativeColumn();
                     });
                     table.Cell().Text("");
-                    table.Cell().Text(Strings.StringsRes.Thema2);
+                    table.Cell().Text(Loc("Thema2"));
                     table.Cell().Text($"{Model.Thema2}");
                 });
                 column.Item().Table(table =>
@@ -180,7 +200,7 @@ public class TblMiscellaneoussesDocument(TblMiscellaneoussesPdfModel model) : ID
                         columns.RelativeColumn();
                     });
                     table.Cell().Text("");
-                    table.Cell().Text(Strings.StringsRes.Information);
+                    table.Cell().Text(Loc("Info"));
                     table.Cell().Text($"{Model.Info}");
                 });
                 column.Item().Table(table =>
@@ -192,7 +212,7 @@ public class TblMiscellaneoussesDocument(TblMiscellaneoussesPdfModel model) : ID
                         columns.RelativeColumn();
                     });
                     table.Cell().Text("");
-                    table.Cell().Text(Strings.StringsRes.Memo);
+                    table.Cell().Text(Loc("Memo"));
                     table.Cell().Text($"{Model.Memo}");
                 });
             });

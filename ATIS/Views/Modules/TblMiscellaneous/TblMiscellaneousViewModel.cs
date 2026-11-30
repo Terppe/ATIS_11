@@ -2,6 +2,7 @@
 using System.ComponentModel;
 using System.Windows.Input;
 using ATIS.Interfaces;
+using ATIS.Models;
 using ATIS.Services;
 using ATIS.Views.Base;
 using ATIS.Views.Modules.Hierarchy;
@@ -18,7 +19,6 @@ public class TblMiscellaneousViewModel : BaseBossListViewModel<Models.TblMiscell
     private Func<int, Task<IEnumerable<Models.TblMiscellaneous>>>? _activeLoader;
 
     public ICommand SortCommand { get; }
-    public IRelayCommand BackCommand { get; }
     private bool _wasEmptyBeforeSave;
     private readonly Action<string> _langHandler;
     // ---------------------------------------------------------
@@ -40,7 +40,6 @@ public class TblMiscellaneousViewModel : BaseBossListViewModel<Models.TblMiscell
         _lookupService = lookupService;
 
         SortCommand = new CommunityToolkit.Mvvm.Input.RelayCommand<string>(SortBy);
-        BackCommand = new CommunityToolkit.Mvvm.Input.RelayCommand(ExecuteBack);
 
         ImageViewModel = new Tbl81ImageViewModel(factory, dialog, coordinator, lookupService, user);
 
@@ -89,19 +88,11 @@ public class TblMiscellaneousViewModel : BaseBossListViewModel<Models.TblMiscell
         SelectedDetailTabIndex = index;
     });
 
-    private int _selectedDetailTabIndex;
-    public int SelectedDetailTabIndex
+    protected override void OnSelectedDetailTabIndexChanged()
     {
-        get => _selectedDetailTabIndex;
-        set
-        {
-            if (SetProperty(ref _selectedDetailTabIndex, value))
-            {
-                UpdateButtonStates();
-                OnPropertyChanged(nameof(ShowImageTabLoadingOverlay));
-                _ = HandleSelectedTabChangedAsync(value);
-            }
-        }
+        UpdateButtonStates();
+        OnPropertyChanged(nameof(ShowImageTabLoadingOverlay));
+        _ = HandleSelectedTabChangedAsync(SelectedDetailTabIndex);
     }
 
     private int _loadedImageMiscellaneousId;
@@ -147,9 +138,6 @@ public class TblMiscellaneousViewModel : BaseBossListViewModel<Models.TblMiscell
         }
     }
 
-    public bool IsDetailVisible => SelectedItem != null;
-    public bool IsEditMode => SelectedItem != null;
-    public bool HasItems => Items != null && Items.Count > 0;
 
     // ---------------------------------------------------------
     // LOAD ITEMS (Boss)
@@ -298,6 +286,11 @@ public class TblMiscellaneousViewModel : BaseBossListViewModel<Models.TblMiscell
 
         var saved = await Data.UpsertMiscellaneousAsync(item);
 
+        if (saved != null)
+        {
+            SimpleLog.Info($"Miscellaneous gespeichert. MiscellaneousId={saved.MiscellaneousId}.");
+            //   _lookupService.InvalidateAllCaches();
+        }
         return saved;
     }
 
@@ -322,6 +315,7 @@ public class TblMiscellaneousViewModel : BaseBossListViewModel<Models.TblMiscell
             return false;
 
         await Data.DeleteMiscellaneousAsync(item.MiscellaneousId);
+        SimpleLog.Info($"Miscellaneous gelöscht. MiscellaneousId={item.MiscellaneousId}.");
         return true;
     }
 
@@ -338,7 +332,7 @@ public class TblMiscellaneousViewModel : BaseBossListViewModel<Models.TblMiscell
     // BACK
     // ---------------------------------------------------------
 
-    private void ExecuteBack()
+    protected override void ExecuteBack()
     {
         // ⭐ Back MUSS SelectedItem löschen
         SelectedItem = null;

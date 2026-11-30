@@ -1,6 +1,7 @@
 ﻿using System.Collections.ObjectModel;
 using ATIS.Interfaces;
 using ATIS.Models;
+using ATIS.Services;
 
 
 //    Tbl06PhylumsDocumentDataSourceSkriptdatum:  15.06.2024  12:32    
@@ -10,7 +11,7 @@ namespace ATIS.Views.Report.Pdf.Tbl06Phylums;
 public abstract class Tbl06PhylumsDocumentDataSource : ObservableObject
 {
 
-    private static Tbl03Regnum _regnumSingle = new();
+    private static Tbl03Regnum? _regnumSingle;
     private static Tbl06Phylum _phylumSingle = new();
 
 
@@ -34,8 +35,9 @@ public abstract class Tbl06PhylumsDocumentDataSource : ObservableObject
 
         _phylumSingle = phylumSingle;
 
-        if (_phylumSingle?.RegnumId != 0)
-            _regnumSingle = await dataService.GetRegnumByIdAsync(_phylumSingle.RegnumId);
+        if (_phylumSingle.RegnumId is int regnumId && regnumId != 0)
+            _regnumSingle = await dataService.GetRegnumByIdAsync(regnumId);
+
         SubphylumsCollection = new ObservableCollection<Tbl12Subphylum>(
                     (await dataService.GetSubphylumsByPhylumIdAsync(phylumId))
                     .Where(x => IsVisibleTaxonName(x.SubphylumName)));
@@ -51,6 +53,14 @@ public abstract class Tbl06PhylumsDocumentDataSource : ObservableObject
 
         CommentsCollection = new ObservableCollection<Tbl93Comment>(
             await dataService.GetCommentsByPhylumIdAsync(phylumId));
+
+        await OfflineTranslationFields.TranslateAsync(
+            App.GetService<OfflineTranslationService>(),
+            new ITranslatableTaxon?[] { _phylumSingle, _regnumSingle },
+            ExpertsCollection,
+            SourcesCollection,
+            AuthorsCollection,
+            CommentsCollection);
 
         return new Tbl06PhylumsPdfModel
         {
@@ -72,7 +82,9 @@ public abstract class Tbl06PhylumsDocumentDataSource : ObservableObject
             Updater = _phylumSingle.Updater,
             UpdaterDate = _phylumSingle.UpdaterDate,
 
-            RegnumTree = GenrateModels.GenRegnums.GenerateRegnums(_regnumSingle),
+            RegnumTree = _regnumSingle is null
+                ? null
+                : GenrateModels.GenRegnums.GenerateRegnums(_regnumSingle),
             PhylumTree = GenrateModels.GenPhylums.GeneratePhylums(_phylumSingle),
         };
     }
@@ -94,7 +106,7 @@ public abstract class Tbl06PhylumsDocumentDataSource : ObservableObject
     public static void ClearAllCollections()
     {
         _phylumSingle = new Tbl06Phylum();
-        _regnumSingle = new Tbl03Regnum();
+        _regnumSingle = null;
 
         SubphylumsCollection?.Clear();
         PhylumsCollection?.Clear();

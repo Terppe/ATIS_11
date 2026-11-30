@@ -1,11 +1,5 @@
 ﻿using ATIS.Interfaces;
-using ATIS.Views.Report.Pdf.Tbl24Subclasses;
 using ATIS.Views.Search.DetailViewModels;
-using Microsoft.UI.Xaml.Data;
-using QuestPDF.Fluent;
-using QuestPDF.Infrastructure;
-using Windows.Storage.Pickers;
-using WinRT.Interop;
 
 //  Tbl24SubclassDetailPage.xaml.cs Skriptdatum:  15.08.2026  18:32     
 
@@ -20,7 +14,7 @@ public sealed partial class Tbl24SubclassDetailPage : Page
     public Tbl24SubclassDetailPage()
     {
         InitializeComponent();
-        _dataService = App.Services.GetRequiredService<IDataService>();
+        _dataService = App.GetService<IDataService>();
         NavigateBreadcrumbAsync = OnNavigateBreadcrumbAsync;
 
         ViewModel = new Tbl24SubclassDetailViewModel(default, _dataService);
@@ -66,93 +60,15 @@ public sealed partial class Tbl24SubclassDetailPage : Page
 
     private async void ExportPdfButton_Click(object sender, RoutedEventArgs e)
     {
-        var document = await CreateDetailDocumentAsync();
-        if (document == null)
-            return;
-
-        var subclassName = SanitizeFileNamePart(GetCurrentSubclassName());
-        var suggestedFileName = $"Subclass_Detail_{subclassName}_{DateTime.Now:yyyyMMdd_HHmmss}";
-
-        await SaveDocumentAsPdfAsync(document, suggestedFileName);
+        await ViewModel.ExportPdfCommand.ExecuteAsync(null);
     }
-
-    //für später andere nutzung, z.B. Drucken
-    //private async void PrintButton_Click(object sender, RoutedEventArgs e)
-    //{
-    //    await PrintCurrentReviewAsync();
-    //}
-
-    //private async Task PrintCurrentReviewAsync()
-    //{
-    //    var document = await CreateDetailDocumentAsync();
-    //    if (document == null)
-    //        return;
-
-    //    var subclassName = SanitizeFileNamePart(GetCurrentSubclassName());
-    //    var suggestedFileName = $"Subclass_Detail_{subclassName}_{DateTime.Now:yyyyMMdd_HHmmss}";
-
-    //    await SaveDocumentAsPdfAsync(document, suggestedFileName);
-    //}
 
     private async void Breadcrumb_Click(object sender, RoutedEventArgs e)
     {
-        if (sender is HyperlinkButton button)
+        if (sender is HyperlinkButton { DataContext: BreadcrumbItem item })
         {
-            var label = button.Content?.ToString();
-            var item = ViewModel.Breadcrumb.FirstOrDefault(x => x.Label == label);
-
-            if (item != null)
-                await ViewModel.NavigateBreadcrumbAsync(item);
+            await ViewModel.NavigateBreadcrumbAsync(item);
         }
     }
 
-    private async Task<IDocument?> CreateDetailDocumentAsync()
-    {
-        if (ViewModel?.SubclassSelected == null)
-            return null;
-
-        var pdfModel = await Tbl24SubclassesDocumentDataSource.GetSubclassDetailsAsync(ViewModel.SubclassSelected.SubclassId);
-        if (pdfModel == null)
-            return null;
-
-        return new Tbl24SubclassesDocument(pdfModel);
-    }
-
-    private string? GetCurrentSubclassName()
-    {
-        return ViewModel?.SubclassSelected?.SubclassName;
-    }
-
-    private async Task SaveDocumentAsPdfAsync(IDocument document, string suggestedFileName)
-    {
-        var savePicker = new FileSavePicker
-        {
-            SuggestedStartLocation = PickerLocationId.DocumentsLibrary,
-            SuggestedFileName = suggestedFileName
-        };
-
-        savePicker.FileTypeChoices.Add("PDF Document", new List<string> { ".pdf" });
-
-        var hwnd = WindowNative.GetWindowHandle(App.MainWindow);
-        InitializeWithWindow.Initialize(savePicker, hwnd);
-
-        var file = await savePicker.PickSaveFileAsync();
-        if (file == null)
-            return;
-
-        document.GeneratePdf(file.Path);
-    }
-
-    private static string SanitizeFileNamePart(string? value)
-    {
-        if (string.IsNullOrWhiteSpace(value))
-            return "Unknown";
-
-        var invalidChars = Path.GetInvalidFileNameChars();
-        var cleaned = new string(value
-            .Where(c => !invalidChars.Contains(c))
-            .ToArray());
-
-        return string.IsNullOrWhiteSpace(cleaned) ? "Unknown" : cleaned.Trim();
-    }
 }

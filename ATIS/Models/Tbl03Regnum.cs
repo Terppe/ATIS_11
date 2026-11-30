@@ -9,7 +9,7 @@ using WinUI3Localizer;
 
 namespace ATIS.Models;
 
-public class Tbl03Regnum : ObservableObject, IDataService.IAuditable, IHierarchicalEntity
+public class Tbl03Regnum : ObservableObject, IDataService.IAuditable, IHierarchicalEntity, ITranslatableTaxon
 {
     private Dictionary<string, List<string>> _errors = new();
 
@@ -25,6 +25,7 @@ public class Tbl03Regnum : ObservableObject, IDataService.IAuditable, IHierarchi
     // ---------------------------------------------------------
 
     [StringLength(100)]
+    [Required]
     private string? _regnumName;
     public string? RegnumName
     {
@@ -74,6 +75,7 @@ public class Tbl03Regnum : ObservableObject, IDataService.IAuditable, IHierarchi
     // CountId
     // ---------------------------------------------------------               
 
+    [Required]
     private int _countId;
     public int CountId
     {
@@ -187,13 +189,56 @@ public class Tbl03Regnum : ObservableObject, IDataService.IAuditable, IHierarchi
     // Info
     // ---------------------------------------------------------
 
-    [StringLength(1000)]
+    [StringLength(100)]
     private string? _info;
     public string? Info
     {
         get => _info;
         set => SetProperty(ref _info, value);
     }
+
+    private string? _translatedInfo;
+    [NotMapped]
+    public string? TranslatedInfo
+    {
+        get => _translatedInfo;
+        set
+        {
+            if (SetProperty(ref _translatedInfo, value))
+                OnPropertyChanged(nameof(InfoForDisplay));
+        }
+    }
+    [NotMapped]
+    public string? InfoForDisplay => TranslatedInfo ?? Info;
+
+    // ---------------------------------------------------------
+    // Memo
+    // ---------------------------------------------------------
+
+    [StringLength(1000)]
+    private string? _memo;
+    public string? Memo
+    {
+        get => _memo;
+        set => SetProperty(ref _memo, value);
+    }
+
+
+    private string? _translatedMemo;
+    [NotMapped]
+    public string? TranslatedMemo
+    {
+        get => _translatedMemo;
+        set
+        {
+            if (SetProperty(ref _translatedMemo, value))
+                OnPropertyChanged(nameof(MemoForDisplay));
+        }
+    }
+
+    [NotMapped]
+    public string? MemoForDisplay => TranslatedMemo ?? Memo;
+
 
     // ---------------------------------------------------------
     // EngName
@@ -248,7 +293,7 @@ public class Tbl03Regnum : ObservableObject, IDataService.IAuditable, IHierarchi
     // ---------------------------------------------------------
 
     [StringLength(50)]
-    private string _writer;
+    private string _writer = string.Empty;
     public string Writer
     {
         get => _writer;
@@ -267,7 +312,7 @@ public class Tbl03Regnum : ObservableObject, IDataService.IAuditable, IHierarchi
     // ---------------------------------------------------------
 
     [StringLength(50)]
-    private string _updater;
+    private string _updater = string.Empty;
     public string Updater
     {
         get => _updater;
@@ -279,18 +324,6 @@ public class Tbl03Regnum : ObservableObject, IDataService.IAuditable, IHierarchi
     {
         get => _updaterDate;
         set => SetProperty(ref _updaterDate, value);
-    }
-
-    // ---------------------------------------------------------
-    // Memo
-    // ---------------------------------------------------------
-
-    [StringLength(1000)]
-    private string? _memo;
-    public string? Memo
-    {
-        get => _memo;
-        set => SetProperty(ref _memo, value);
     }
 
     // ---------------------------------------------------------

@@ -1,6 +1,7 @@
 ﻿using System.Collections.ObjectModel;
 using System.Windows.Input;
 using ATIS.Interfaces;
+using ATIS.Models;
 using ATIS.Services;
 using ATIS.Views.Base;
 using ATIS.Views.Modules.Hierarchy;
@@ -15,7 +16,6 @@ namespace ATIS.Views.Modules.Tbl68Speciesgroup;
 public class Tbl68SpeciesgroupViewModel : BaseBossListViewModel<Models.Tbl68Speciesgroup>
 {
     public ICommand SortCommand { get; }
-    public IRelayCommand BackCommand { get; }
     private bool _wasEmptyBeforeSave;
     private readonly Action<string> _langHandler;
 
@@ -31,7 +31,6 @@ public class Tbl68SpeciesgroupViewModel : BaseBossListViewModel<Models.Tbl68Spec
         : base(new DataService(factory, user), dialog, coordinator)
     {
         SortCommand = new CommunityToolkit.Mvvm.Input.RelayCommand<string>(SortBy);
-        BackCommand = new CommunityToolkit.Mvvm.Input.RelayCommand(ExecuteBack);
 
         RegisterHeader("Id", "Id");
         RegisterHeader("Name", "Name");
@@ -60,17 +59,9 @@ public class Tbl68SpeciesgroupViewModel : BaseBossListViewModel<Models.Tbl68Spec
     // ---------------------------------------------------------               
     // UI STATE
     // ---------------------------------------------------------               
-    private int _selectedDetailTabIndex;
-    public int SelectedDetailTabIndex
+    protected override void OnSelectedDetailTabIndexChanged()
     {
-        get => _selectedDetailTabIndex;
-        set
-        {
-            if (SetProperty(ref _selectedDetailTabIndex, value))
-            {
-                UpdateButtonStates();
-            }
-        }
+        UpdateButtonStates();
     }
 
     private void UpdateButtonStates()
@@ -88,9 +79,6 @@ public class Tbl68SpeciesgroupViewModel : BaseBossListViewModel<Models.Tbl68Spec
         }
     }
 
-    public bool IsDetailVisible => SelectedItem != null;
-    public bool IsEditMode => SelectedItem != null;
-    public bool HasItems => Items != null && Items.Count > 0;
 
     // ---------------------------------------------------------                  
     // LOAD ASYNC (Boss)
@@ -176,11 +164,19 @@ public class Tbl68SpeciesgroupViewModel : BaseBossListViewModel<Models.Tbl68Spec
     {
         if (string.IsNullOrWhiteSpace(item.SpeciesgroupName))
         {
-            await Dialog.ShowErrorAsync("Error_RecordExists_Title", "Error_RecordExists_Message");
+            await Dialog.ShowErrorAsync(
+                "Error_RecordExists_Title",
+                "Error_RecordExists_Message");
             return null;
         }
 
         var saved = await Data.UpsertSpeciesgroupAsync(item);
+
+        if (saved != null)
+        {
+            SimpleLog.Info($"Speciesgroup gespeichert. SpeciesgroupId={saved.SpeciesgroupId}.");
+         //   _lookupService.InvalidateAllCaches();
+        }
 
         return saved;
     }
@@ -204,7 +200,14 @@ public class Tbl68SpeciesgroupViewModel : BaseBossListViewModel<Models.Tbl68Spec
         if (item.SpeciesgroupId == 0)
             return false;
 
+        if (await Data.SpeciesgroupHasSpeciesAsync(item.SpeciesgroupId))
+        {
+            await Dialog.ShowErrorAsync("Error_DeleteNotAllowed_Title", "Error_DeleteNotAllowed_Message");
+            return false;
+        }
+
         await Data.DeleteSpeciesgroupAsync(item.SpeciesgroupId);
+        SimpleLog.Info($"Speciesgroup gelöscht. SpeciesgroupId={item.SpeciesgroupId}.");
         return true;
     }
 
@@ -220,7 +223,7 @@ public class Tbl68SpeciesgroupViewModel : BaseBossListViewModel<Models.Tbl68Spec
     // ---------------------------------------------------------
     // BACK
     // ---------------------------------------------------------
-    private void ExecuteBack()
+    protected override void ExecuteBack()
     {
         // ⭐ Back MUSS SelectedItem löschen
         SelectedItem = null;

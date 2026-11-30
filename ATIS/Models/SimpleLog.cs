@@ -159,7 +159,7 @@ public static class SimpleLog
     /// <remarks>
     /// Default is "yyyy_MM_dd" (e.g. 2013_04_21), which leads to a daily change of the log file.
     /// </remarks>
-    private static string _dateFormat;
+    private static string _dateFormat = "yyyy_MM_dd";
 
     /// <summary>
     /// Suffix to use in file name
@@ -167,16 +167,14 @@ public static class SimpleLog
     /// <remarks>
     /// Default is the empty string, i.e. no suffix.
     /// </remarks>
-    private static string _suffix;
-
+    private static string _suffix = string.Empty;
     /// <summary>
     /// Extension to use in file name
     /// </summary>
     /// <remarks>
     /// Default is "log".
     /// </remarks>
-    private static string _extension;
-
+    private static string _extension = "log";
     /// <summary>
     /// Log level
     /// </summary>
@@ -223,7 +221,7 @@ public static class SimpleLog
     /// <summary>
     /// Last message having been logged. Used to avoid repeating messages.
     /// </summary>
-    private static string _lastMessage;
+    private static string? _lastMessage;
 
     /// <summary>
     /// How often <see cref="_lastMessage"/> repeatedly should be logged.
@@ -471,7 +469,7 @@ public static class SimpleLog
     /// <param name="writeText"><see cref="WriteText"/> for details. When null is passed here, <see cref="WriteText"/> is not set.</param>
     /// <param name="textSeparator"><see cref="TextSeparator"/> for details. When null is passed here, <see cref="TextSeparator"/> is not set.</param>
     /// <returns>Null on success, otherwise an exception with what went wrong.</returns>
-    public static Exception SetLogFile(string logDir = null, string prefix = null, string suffix = null, string extension = null, string dateFormat = null, Severity? logLevel = null, bool? startExplicitly = null, bool check = true, bool? writeText = null, string textSeparator = null)
+    public static Exception SetLogFile(string? logDir = null, string? prefix = null, string? suffix = null, string? extension = null, string? dateFormat = null, Severity? logLevel = null, bool? startExplicitly = null, bool check = true, bool? writeText = null, string? textSeparator = null)
     {
         Exception result = null!;
 
@@ -914,7 +912,7 @@ public static class SimpleLog
     /// Does not throw an exception when the log file does not exist.
     /// </remarks>
     /// <returns>The log file as text document or null when it does not exist.</returns>
-    public static string GetLogFileAsText()
+    public static string? GetLogFileAsText()
     {
         return GetLogFileAsText(DateTime.Now);
     }
@@ -927,7 +925,7 @@ public static class SimpleLog
     /// </remarks>
     /// <param name="dateTime">The date and time to get the log file for. Use DateTime.Now to get the current log file.</param>
     /// <returns>The log file as text document or null when it does not exist.</returns>
-    public static string GetLogFileAsText(DateTime dateTime)
+    public static string? GetLogFileAsText(DateTime dateTime)
     {
         var fileName = GetFileName(dateTime);
         if (!File.Exists(fileName))

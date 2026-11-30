@@ -1,5 +1,4 @@
-﻿using System.Collections;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using ATIS.Interfaces;
 using ATIS.Views.Base;
@@ -19,7 +18,8 @@ public class Tbl75Species : ObservableObject, IDataService.IAuditable, IHierarch
     // ---------------------------------------------------------
     // SpeciesName (Pflicht)
     // ---------------------------------------------------------
-    [StringLength(100)] private string? _speciesName;
+    [StringLength(100)]
+    private string? _speciesName;
 
     public string? SpeciesName
     {
@@ -37,7 +37,8 @@ public class Tbl75Species : ObservableObject, IDataService.IAuditable, IHierarch
     // ---------------------------------------------------------
     // Subspecies
     // ---------------------------------------------------------
-    [StringLength(100)] private string? _subspecies;
+    [StringLength(100)]
+    private string? _subspecies;
 
     public string? Subspecies
     {
@@ -55,7 +56,8 @@ public class Tbl75Species : ObservableObject, IDataService.IAuditable, IHierarch
     // ---------------------------------------------------------
     // Divers
     // ---------------------------------------------------------
-    [StringLength(100)] private string? _divers;
+    [StringLength(100)]
+    private string? _divers;
 
     public string? Divers
     {
@@ -171,7 +173,28 @@ public class Tbl75Species : ObservableObject, IDataService.IAuditable, IHierarch
     // ---------------------------------------------------------
     // MemoSpecies
     // ---------------------------------------------------------
-    [StringLength(1000)] public string? MemoSpecies { get; set; }
+    [StringLength(1000)]
+    private string? _memospecies;
+    public string? MemoSpecies
+    {
+        get => _memospecies;
+        set => SetProperty(ref _memospecies, value);
+    }
+
+    private string? _translatedMemoSpecies;
+    [NotMapped]
+    public string? TranslatedMemoSpecies
+    {
+        get => _translatedMemoSpecies;
+        set
+        {
+            if (SetProperty(ref _translatedMemoSpecies, value))
+                OnPropertyChanged(nameof(MemoSpeciesForDisplay));
+        }
+    }
+
+    [NotMapped]
+    public string? MemoSpeciesForDisplay => TranslatedMemoSpecies ?? MemoSpecies;
 
     // ---------------------------------------------------------
     // TradeName
@@ -353,8 +376,28 @@ public class Tbl75Species : ObservableObject, IDataService.IAuditable, IHierarch
     // ---------------------------------------------------------
     // MemoFoods
     // ---------------------------------------------------------
+
     [StringLength(1000)]
-    public string? MemoFoods { get; set; }
+    private string? _memofoods;
+    public string? MemoFoods
+    {
+        get => _memofoods;
+        set => SetProperty(ref _memofoods, value);
+    }
+    private string? _translatedMemoFoods;
+    [NotMapped]
+    public string? TranslatedMemoFoods
+    {
+        get => _translatedMemoFoods;
+        set
+        {
+            if (SetProperty(ref _translatedMemoFoods, value))
+                OnPropertyChanged(nameof(MemoFoodsForDisplay));
+        }
+    }
+
+    [NotMapped]
+    public string? MemoFoodsForDisplay => TranslatedMemoFoods ?? MemoFoods;
 
     // ---------------------------------------------------------
     // Difficult1–4
@@ -371,9 +414,51 @@ public class Tbl75Species : ObservableObject, IDataService.IAuditable, IHierarch
     public bool? RegionMiddle { get; set; }
     public bool? RegionBottom { get; set; }
 
-    [StringLength(1000)] public string? MemoRegion { get; set; }
+    [StringLength(1000)]
+    private string? _memoRegion;
+    public string? MemoRegion
+    {
+        get => _memoRegion;
+        set => SetProperty(ref _memoRegion, value);
+    }
+    private string? _translatedMemoRegion;
+    [NotMapped]
+    public string? TranslatedMemoRegion
+    {
+        get => _translatedMemoRegion;
+        set
+        {
+            if (SetProperty(ref _translatedMemoRegion, value))
+                OnPropertyChanged(nameof(MemoRegionForDisplay));
+        }
+    }
 
-    [StringLength(1000)] public string? MemoTech { get; set; }
+    [NotMapped]
+    public string? MemoRegionForDisplay => TranslatedMemoRegion ?? MemoRegion;
+
+    // ---------------------------------------------------------
+    [StringLength(1000)]
+
+    private string? _memoTech;
+    public string? MemoTech
+    {
+        get => _memoTech;
+        set => SetProperty(ref _memoTech, value);
+    }
+    private string? _translatedMemoTech;
+    [NotMapped]
+    public string? TranslatedMemoTech
+    {
+        get => _translatedMemoTech;
+        set
+        {
+            if (SetProperty(ref _translatedMemoTech, value))
+                OnPropertyChanged(nameof(MemoTechForDisplay));
+        }
+    }
+
+    [NotMapped]
+    public string? MemoTechForDisplay => TranslatedMemoTech ?? MemoTech;
 
     // ---------------------------------------------------------
     // Wasserwerte (Range)
@@ -391,42 +476,300 @@ public class Tbl75Species : ObservableObject, IDataService.IAuditable, IHierarch
     public int? CarboHardness2 { get; set; }
 
     // ---------------------------------------------------------
-    // Audit
+    // Writer
     // ---------------------------------------------------------
-    [StringLength(50)] public string? Writer { get; set; }
-    public DateTime WriterDate { get; set; }
 
-    [StringLength(50)] public string? Updater { get; set; }
-    public DateTime UpdaterDate { get; set; }
+    private string _writer = string.Empty;
+    [StringLength(50)]
+    public string Writer
+    {
+        get => _writer;
+        set => SetProperty(ref _writer, value);
+    }
+
+    private DateTime _writerDate;
+    public DateTime WriterDate
+    {
+        get => _writerDate;
+        set => SetProperty(ref _writerDate, value);
+    }
+
+    // ---------------------------------------------------------
+    // Updater
+    // ---------------------------------------------------------
+
+    private string _updater = string.Empty;
+    [StringLength(50)]
+    public string Updater
+    {
+        get => _updater;
+        set => SetProperty(ref _updater, value);
+    }
+
+    private DateTime _updaterDate;
+    public DateTime UpdaterDate
+    {
+        get => _updaterDate;
+        set => SetProperty(ref _updaterDate, value);
+    }
+
 
     // ---------------------------------------------------------
     // Memo-Felder
     // ---------------------------------------------------------
-    [StringLength(1000)] public string? MemoHusbandry { get; set; }
-    [StringLength(1000)] public string? MemoBreeding { get; set; }
-    [StringLength(1000)] public string? MemoBuilt { get; set; }
-    [StringLength(1000)] public string? MemoColor { get; set; }
-    [StringLength(1000)] public string? MemoSozial { get; set; }
-    [StringLength(1000)] public string? MemoDomorphism { get; set; }
-    [StringLength(1000)] public string? MemoSpecial { get; set; }
+    [StringLength(1000)]
 
+    private string? _memoHusbandry;
+    public string? MemoHusbandry
+    {
+        get => _memoHusbandry;
+        set => SetProperty(ref _memoHusbandry, value);
+    }
+    private string? _translatedMemoHusbandry;
+    [NotMapped]
+    public string? TranslatedMemoHusbandry
+    {
+        get => _translatedMemoHusbandry;
+        set
+        {
+            if (SetProperty(ref _translatedMemoHusbandry, value))
+                OnPropertyChanged(nameof(MemoHusbandryForDisplay));
+        }
+    }
+
+    [NotMapped]
+    public string? MemoHusbandryForDisplay => TranslatedMemoHusbandry ?? MemoHusbandry;
+
+    // ---------------------------------------------------------
+    [StringLength(1000)]
+
+    private string? _memoBreeding;
+    public string? MemoBreeding
+    {
+        get => _memoBreeding;
+        set => SetProperty(ref _memoBreeding, value);
+    }
+    private string? _translatedMemoBreeding;
+    [NotMapped]
+    public string? TranslatedMemoBreeding
+    {
+        get => _translatedMemoBreeding;
+        set
+        {
+            if (SetProperty(ref _translatedMemoBreeding, value))
+                OnPropertyChanged(nameof(MemoBreedingForDisplay));
+        }
+    }
+
+    [NotMapped]
+    public string? MemoBreedingForDisplay => TranslatedMemoBreeding ?? MemoBreeding;
+
+    // ---------------------------------------------------------
+    [StringLength(1000)]
+
+    private string? _memoBuilt;
+    public string? MemoBuilt
+    {
+        get => _memoBuilt;
+        set => SetProperty(ref _memoBuilt, value);
+    }
+    private string? _translatedMemoBuilt;
+    [NotMapped]
+    public string? TranslatedMemoBuilt
+    {
+        get => _translatedMemoBuilt;
+        set
+        {
+            if (SetProperty(ref _translatedMemoBuilt, value))
+                OnPropertyChanged(nameof(MemoBuiltForDisplay));
+        }
+    }
+
+    [NotMapped]
+    public string? MemoBuiltForDisplay => TranslatedMemoBuilt ?? MemoBuilt;
+
+    // ---------------------------------------------------------
+    [StringLength(1000)]
+
+    private string? _memoColor;
+    public string? MemoColor
+    {
+        get => _memoColor;
+        set => SetProperty(ref _memoColor, value);
+    }
+    private string? _translatedMemoColor;
+    [NotMapped]
+    public string? TranslatedMemoColor
+    {
+        get => _translatedMemoColor;
+        set
+        {
+            if (SetProperty(ref _translatedMemoColor, value))
+                OnPropertyChanged(nameof(MemoColorForDisplay));
+        }
+    }
+
+    [NotMapped]
+    public string? MemoColorForDisplay => TranslatedMemoColor ?? MemoColor;
+
+    // ---------------------------------------------------------
+    [StringLength(1000)]
+
+    private string? _memoSozial;
+    public string? MemoSozial
+    {
+        get => _memoSozial;
+        set => SetProperty(ref _memoSozial, value);
+    }
+    private string? _translatedMemoSozial;
+    [NotMapped]
+    public string? TranslatedMemoSozial
+    {
+        get => _translatedMemoSozial;
+        set
+        {
+            if (SetProperty(ref _translatedMemoSozial, value))
+                OnPropertyChanged(nameof(MemoSozialForDisplay));
+        }
+    }
+
+    [NotMapped]
+    public string? MemoSozialForDisplay => TranslatedMemoSozial ?? MemoSozial;
+
+    // ---------------------------------------------------------
+    [StringLength(1000)]
+
+    private string? _memoDomorphism;
+    public string? MemoDomorphism
+    {
+        get => _memoDomorphism;
+        set => SetProperty(ref _memoDomorphism, value);
+    }
+    private string? _translatedMemoDomorphism;
+    [NotMapped]
+    public string? TranslatedMemoDomorphism
+    {
+        get => _translatedMemoDomorphism;
+        set
+        {
+            if (SetProperty(ref _translatedMemoDomorphism, value))
+                OnPropertyChanged(nameof(MemoDomorphismForDisplay));
+        }
+    }
+
+    [NotMapped]
+    public string? MemoDomorphismForDisplay => TranslatedMemoDomorphism ?? MemoDomorphism;
+    // ---------------------------------------------------------
+    [StringLength(1000)]
+
+    private string? _memoSpecial;
+    public string? MemoSpecial
+    {
+        get => _memoSpecial;
+        set => SetProperty(ref _memoSpecial, value);
+    }
+    private string? _translatedMemoSpecial;
+    [NotMapped]
+    public string? TranslatedMemoSpecial
+    {
+        get => _translatedMemoSpecial;
+        set
+        {
+            if (SetProperty(ref _translatedMemoSpecial, value))
+                OnPropertyChanged(nameof(MemoSpecialForDisplay));
+        }
+    }
+
+    [NotMapped]
+    public string? MemoSpecialForDisplay => TranslatedMemoSpecial ?? MemoSpecial;
+
+    // ---------------------------------------------------------
     public int? BasinHeight { get; set; }
     public decimal? PlantLength { get; set; }
+    // ---------------------------------------------------------
+    [StringLength(1000)]
 
-    [StringLength(1000)] public string? MemoReproduction { get; set; }
-    [StringLength(1000)] public string? MemoCulture { get; set; }
-    [StringLength(1000)] public string? MemoGlobal { get; set; }
+    private string? _memoReproduction;
+    public string? MemoReproduction
+    {
+        get => _memoReproduction;
+        set => SetProperty(ref _memoReproduction, value);
+    }
+    private string? _translatedMemoReproduction;
+    [NotMapped]
+    public string? TranslatedMemoReproduction
+    {
+        get => _translatedMemoReproduction;
+        set
+        {
+            if (SetProperty(ref _translatedMemoReproduction, value))
+                OnPropertyChanged(nameof(MemoReproductionForDisplay));
+        }
+    }
+
+    [NotMapped]
+    public string? MemoReproductionForDisplay => TranslatedMemoReproduction ?? MemoReproduction;
+
+    // ---------------------------------------------------------
+    [StringLength(1000)]
+
+    private string? _memoCulture;
+    public string? MemoCulture
+    {
+        get => _memoCulture;
+        set => SetProperty(ref _memoCulture, value);
+    }
+    private string? _translatedMemoCulture;
+    [NotMapped]
+    public string? TranslatedMemoCulture
+    {
+        get => _translatedMemoCulture;
+        set
+        {
+            if (SetProperty(ref _translatedMemoCulture, value))
+                OnPropertyChanged(nameof(MemoCultureForDisplay));
+        }
+    }
+
+    [NotMapped]
+    public string? MemoCultureForDisplay => TranslatedMemoCulture ?? MemoCulture;
+
+    // ---------------------------------------------------------
+    [StringLength(1000)]
+
+    private string? _memoGlobal;
+    public string? MemoGlobal
+    {
+        get => _memoGlobal;
+        set => SetProperty(ref _memoGlobal, value);
+    }
+    private string? _translatedMemoGlobal;
+    [NotMapped]
+    public string? TranslatedMemoGlobal
+    {
+        get => _translatedMemoGlobal;
+        set
+        {
+            if (SetProperty(ref _translatedMemoGlobal, value))
+                OnPropertyChanged(nameof(MemoGlobalForDisplay));
+        }
+    }
+
+    [NotMapped]
+    public string? MemoGlobalForDisplay => TranslatedMemoGlobal ?? MemoGlobal;
+
 
     // ---------------------------------------------------------
     // Creature (Pflicht)
     // ---------------------------------------------------------
     [StringLength(100)]
-    private string _creature = string.Empty;
+    private string? _creature = string.Empty;
     public string? Creature
     {
         get => _creature;
         set { SetProperty(ref _creature, value); ValidateCreature(); }
     }
+    [NotMapped] public bool IsPlant => Creature == "Plantae";
     [NotMapped] public string? CreatureError { get; set; }
     [NotMapped] public bool HasCreatureError { get; set; }
 
@@ -582,7 +925,7 @@ public class Tbl75Species : ObservableObject, IDataService.IAuditable, IHierarch
         ClearErrors(nameof(GenusId));
         var loc = Localizer.Get();
 
-        if (GenusId == null || GenusId <= 0)
+        if (GenusId <= 0)
             AddError(nameof(GenusId), loc.GetLocalizedString("Error_GenusId_Required"));
 
         UpdateErrorProperty(nameof(GenusId));
@@ -603,7 +946,7 @@ public class Tbl75Species : ObservableObject, IDataService.IAuditable, IHierarch
         ClearErrors(nameof(CountId));
         var loc = Localizer.Get();
 
-        if (CountId == null || CountId <= 0)
+        if (CountId <= 0)
             AddError(nameof(CountId), loc.GetLocalizedString("Error_CountId_Required"));
 
         UpdateErrorProperty(nameof(CountId));
@@ -632,7 +975,7 @@ public class Tbl75Species : ObservableObject, IDataService.IAuditable, IHierarch
         if (year < 1500 || year > 2100)
             AddError(nameof(ValidYear), loc.GetLocalizedString("Error_ValidYear_Range"));
 
-Notify:
+        Notify:
         UpdateErrorProperty(nameof(ValidYear));
     }
 
@@ -659,7 +1002,7 @@ Notify:
         if (year < 1500 || year > 2100)
             AddError(nameof(AuthorYear), loc.GetLocalizedString("Error_AuthorYear_Range"));
 
-Notify:
+        Notify:
         UpdateErrorProperty(nameof(AuthorYear));
     }
 
@@ -697,7 +1040,7 @@ Notify:
         if (year < 1500 || year > 2100)
             AddError(nameof(ImportingYear), loc.GetLocalizedString("Error_ImportingYear_Range"));
 
-Notify:
+        Notify:
         UpdateErrorProperty(nameof(ImportingYear));
     }
 
@@ -851,144 +1194,3 @@ Notify:
         return !_errors.Values.Any(list => list.Count > 0);
     }
 }
-
-
-
-//public class Tbl75Species : IHierarchicalEntity
-//{
-//    [Key]
-//    public int SpeciesId { get; set; }
-//    [Required(ErrorMessageResourceName = "RequiredSpeciesName", ErrorMessageResourceType = typeof(Strings.StringsRes))]
-//    [StringLength(100, ErrorMessageResourceName = "StringLength_100", ErrorMessageResourceType = typeof(Strings.StringsRes))]
-//    //  [MinLength(2, ErrorMessageResourceName = "MinLength_1", ErrorMessageResourceType = typeof(Strings.StringsRes))]
-//    // [MaxLength(100, ErrorMessageResourceName = "MaxLength_100", ErrorMessageResourceType = typeof(Strings.StringsRes))]
-//    public string SpeciesName { get; set; }
-//    [StringLength(100, ErrorMessageResourceName = "StringLength_100", ErrorMessageResourceType = typeof(Strings.StringsRes))]
-//    public string Subspecies { get; set; }
-//    [StringLength(100, ErrorMessageResourceName = "StringLength_100", ErrorMessageResourceType = typeof(Strings.StringsRes))]
-//    public string Divers { get; set; }
-//    public string SpeciesFullName => $"{SpeciesName} {Subspecies} {Divers}";
-//    public string GenusSpeciesFullName => $"{Tbl66Genusses.GenusName} {SpeciesName} {Subspecies} {Divers}";
-
-//    public Tbl66Genus? Genus { get; set; }
-
-//    [Required]
-//    public int GenusId { get; set; }
-//    public int SpeciesgroupId { get; set; }
-//    [Required]
-//    public int CountId { get; set; }
-//    public bool Valid { get; set; }
-//    [StringLength(4, ErrorMessageResourceName = "StringLengthYear_4", ErrorMessageResourceType = typeof(Strings.StringsRes))]
-//    public string ValidYear { get; set; }
-//    [StringLength(1000, ErrorMessageResourceName = "StringLength_Max", ErrorMessageResourceType = typeof(Strings.StringsRes))]
-//    public string MemoSpecies { get; set; }
-//    [StringLength(100, ErrorMessageResourceName = "StringLength_100", ErrorMessageResourceType = typeof(Strings.StringsRes))]
-//    public string TradeName { get; set; }
-//    [StringLength(60, ErrorMessageResourceName = "StringLength_60", ErrorMessageResourceType = typeof(Strings.StringsRes))]
-//    public string Author { get; set; }
-//    [StringLength(4, ErrorMessageResourceName = "StringLengthYear_4", ErrorMessageResourceType = typeof(Strings.StringsRes))]
-//    public string AuthorYear { get; set; }
-//    [StringLength(60, ErrorMessageResourceName = "StringLength_60", ErrorMessageResourceType = typeof(Strings.StringsRes))]
-//    public string Importer { get; set; }
-//    [StringLength(4, ErrorMessageResourceName = "StringLengthYear_4", ErrorMessageResourceType = typeof(Strings.StringsRes))]
-//    public string ImportingYear { get; set; }
-//    public bool TypeSpecies { get; set; }
-//    [StringLength(10, ErrorMessageResourceName = "StringLength_10", ErrorMessageResourceType = typeof(Strings.StringsRes))]
-//    public string LNumber { get; set; }
-//    [StringLength(50, ErrorMessageResourceName = "StringLength_50", ErrorMessageResourceType = typeof(Strings.StringsRes))]
-//    public string LOrigin { get; set; }
-//    [StringLength(10, ErrorMessageResourceName = "StringLength_10", ErrorMessageResourceType = typeof(Strings.StringsRes))]
-//    public string LdaNumber { get; set; }
-//    [StringLength(50, ErrorMessageResourceName = "StringLength_50", ErrorMessageResourceType = typeof(Strings.StringsRes))]
-//    public string LdaOrigin { get; set; }
-//    public int BasinLength { get; set; }
-//    public decimal FishLength { get; set; }
-//    public bool Karnivore { get; set; }
-//    public bool Herbivore { get; set; }
-//    public bool Limnivore { get; set; }
-//    public bool Omnivore { get; set; }
-//    [StringLength(1000, ErrorMessageResourceName = "StringLength_Max", ErrorMessageResourceType = typeof(Strings.StringsRes))]
-//    public string MemoFoods { get; set; }
-//    public bool Difficult1 { get; set; }
-//    public bool Difficult2 { get; set; }
-//    public bool Difficult3 { get; set; }
-//    public bool Difficult4 { get; set; }
-//    public bool RegionTop { get; set; }
-//    public bool RegionMiddle { get; set; }
-//    public bool RegionBottom { get; set; }
-//    [StringLength(1000, ErrorMessageResourceName = "StringLength_Max", ErrorMessageResourceType = typeof(Strings.StringsRes))]
-//    public string MemoRegion { get; set; }
-//    [StringLength(1000, ErrorMessageResourceName = "StringLength_Max", ErrorMessageResourceType = typeof(Strings.StringsRes))]
-//    public string MemoTech { get; set; }
-//    public decimal Ph1 { get; set; }
-//    public decimal Ph2 { get; set; }
-//    public int Temp1 { get; set; }
-//    public int Temp2 { get; set; }
-//    public int Hardness1 { get; set; }
-//    public int Hardness2 { get; set; }
-//    public int CarboHardness1 { get; set; }
-//    public int CarboHardness2 { get; set; }
-//    [StringLength(50, ErrorMessageResourceName = "StringLength_50", ErrorMessageResourceType = typeof(Strings.StringsRes))]
-//    public string Writer { get; set; }
-//    public DateTime WriterDate { get; set; }
-//    [StringLength(50, ErrorMessageResourceName = "StringLength_50", ErrorMessageResourceType = typeof(Strings.StringsRes))]
-//    public string Updater { get; set; }
-//    public DateTime UpdaterDate { get; set; }
-//    [StringLength(1000, ErrorMessageResourceName = "StringLength_Max", ErrorMessageResourceType = typeof(Strings.StringsRes))]
-//    public string MemoHusbandry { get; set; }
-//    [StringLength(1000, ErrorMessageResourceName = "StringLength_Max", ErrorMessageResourceType = typeof(Strings.StringsRes))]
-//    public string MemoBreeding { get; set; }
-//    [StringLength(1000, ErrorMessageResourceName = "StringLength_Max", ErrorMessageResourceType = typeof(Strings.StringsRes))]
-//    public string MemoBuilt { get; set; }
-//    [StringLength(1000, ErrorMessageResourceName = "StringLength_Max", ErrorMessageResourceType = typeof(Strings.StringsRes))]
-//    public string MemoColor { get; set; }
-//    [StringLength(1000, ErrorMessageResourceName = "StringLength_Max", ErrorMessageResourceType = typeof(Strings.StringsRes))]
-//    public string MemoSozial { get; set; }
-//    [StringLength(1000, ErrorMessageResourceName = "StringLength_Max", ErrorMessageResourceType = typeof(Strings.StringsRes))]
-//    public string MemoDomorphism { get; set; }
-//    [StringLength(1000, ErrorMessageResourceName = "StringLength_Max", ErrorMessageResourceType = typeof(Strings.StringsRes))]
-//    public string MemoSpecial { get; set; }
-//    public int BasinHeight { get; set; }
-//    public decimal PlantLength { get; set; }
-//    [StringLength(1000, ErrorMessageResourceName = "StringLength_Max", ErrorMessageResourceType = typeof(Strings.StringsRes))]
-//    public string MemoReproduction { get; set; }
-//    [StringLength(1000, ErrorMessageResourceName = "StringLength_Max", ErrorMessageResourceType = typeof(Strings.StringsRes))]
-//    public string MemoCulture { get; set; }
-//    [StringLength(1000, ErrorMessageResourceName = "StringLength_Max", ErrorMessageResourceType = typeof(Strings.StringsRes))]
-//    public string MemoGlobal { get; set; }
-//    [StringLength(100, ErrorMessageResourceName = "StringLength_100", ErrorMessageResourceType = typeof(Strings.StringsRes))]
-//    public string Creature { get; set; }
-
-//    //     public byte[] RowVersion { get; set; }
-
-//    [ForeignKey("GenusId")]
-//    public virtual Tbl66Genus Tbl66Genusses { get; set; }
-//    // public virtual ICollection<Tbl66Genus> Tbl66Genusses { get; set; }
-
-
-//    [ForeignKey("SpeciesgroupId")]
-//    public virtual Tbl68Speciesgroup Tbl68Speciesgroups { get; set; }
-
-//    //public virtual ICollection<Tbl78Name> Tbl78Names { get; set; }
-//    //public virtual ICollection<Tbl81Image> Tbl81Images { get; set; }
-//    //public virtual ICollection<Tbl84Synonym> Tbl84Synonyms { get; set; }
-//    //public virtual ICollection<Tbl87Geographic> Tbl87Geographics { get; set; }
-//    //public virtual ICollection<Tbl90Reference> Tbl90References { get; set; }
-//    //public virtual ICollection<Tbl93Comment> Tbl93Comments { get; set; }
-
-//    public void SetSpeciesgroupId(object obj)
-//    {
-//        SpeciesgroupId = (int)obj;
-//    }
-
-
-//    public int GetEntityId()
-//    {
-//        throw new NotImplementedException();
-//    }
-
-//    public string GetDisplayName()
-//    {
-//        throw new NotImplementedException();
-//    }
-//}

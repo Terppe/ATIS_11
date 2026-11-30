@@ -2,6 +2,8 @@
 using System.Diagnostics;
 using System.Globalization;
 using System.Reflection;
+using System.Text.Json;
+using ATIS.Common;
 using ATIS.Infrastructure;
 using ATIS.Interfaces;
 using ATIS.Models;
@@ -47,13 +49,13 @@ using ATIS.Views.Modules.TblFood;
 using ATIS.Views.Modules.TblMiscellaneous;
 using ATIS.Views.Modules.TblUserProfile;
 using ATIS.Views.Report;
-using ATIS.Views.Search;
-using ATIS.Views.Settings;
 using ATIS.Views.User;
-using ATIS.Views.UserControls;
+using Microsoft.UI.Windowing;
 using QuestPDF.Infrastructure;
+using Windows.Graphics;
 using WinUI3Localizer;
-
+using HorizontalAlignment = Microsoft.UI.Xaml.HorizontalAlignment;
+using VerticalAlignment = Microsoft.UI.Xaml.VerticalAlignment;
 namespace ATIS;
 
 public partial class App : Application
@@ -75,11 +77,9 @@ public partial class App : Application
     public string? AppName { get; set; } = ConfigurationManager.AppSettings.Get("ApplicationName");
     public string? Copyright { get; set; } = ConfigurationManager.AppSettings.Get("Copyright");
     public static string? Cult = "";
-    private SplashWindow splash;
     public static event Action<string>? LanguageChanged;
     private static bool _closeConfirmed;
     private static bool _dialogOpen;
-
     public static MainPage? MainPageInstance { get; private set; }
     public static string AppConfigFolderPath { get; private set; } = string.Empty;
     public static string StringsFolderPath { get; private set; } = string.Empty;
@@ -102,7 +102,7 @@ public partial class App : Application
 
         UnhandledException += App_UnhandledException;
 
-    #if DEBUG
+#if DEBUG
         AppDomain.CurrentDomain.FirstChanceException += (s, e) =>
         {
             if (e.Exception is System.Net.Sockets.SocketException)
@@ -111,15 +111,23 @@ public partial class App : Application
                     $"[FirstChance] {e.Exception.GetType().Name}: {e.Exception.Message}");
             }
         };
-    #endif
-        AppDomain.CurrentDomain.UnhandledException += (s, e) =>
+#endif
+        AppDomain.CurrentDomain.UnhandledException += (_, e) =>
         {
-            System.Diagnostics.Debug.WriteLine($"[Unhandled] {e.ExceptionObject}");
+            if (e.ExceptionObject is Exception exception)
+            {
+                LogException("Nicht behandelte Prozess-Ausnahme", exception);
+            }
+            else
+            {
+                Debug.WriteLine(
+                    $"Nicht behandelte Prozess-Ausnahme: {e.ExceptionObject}");
+            }
         };
 
-        TaskScheduler.UnobservedTaskException += (s, e) =>
+        TaskScheduler.UnobservedTaskException += (_, e) =>
         {
-            System.Diagnostics.Debug.WriteLine($"[UnobservedTask] {e.Exception}");
+            LogException("Nicht beobachtete Task-Ausnahme", e.Exception);
             e.SetObserved();
         };
     }
@@ -131,99 +139,270 @@ public partial class App : Application
     // Window erstellen
     protected override async void OnLaunched(LaunchActivatedEventArgs args)
     {
-        var connected = await new AtisDbContext().Database.CanConnectAsync();
-        System.Diagnostics.Debug.WriteLine($"[DB] connected={connected}");
-
-
-        // 1. Localizer EINMAL initialisieren
+        // Sprache und Protokollierung initialisieren
+        InitializeLogging();
+        InitializeMailCredentials();
+        ApplyCulture();
         await InitializeLocalizer();
 
-        // 2. Culture setzen
-        ApplyCulture();
-
-        // 3. Window erstellen
+        // Startansicht für Datenbankprüfung und Dialoge anzeigen
         MainWindow = new Window { Title = AppName };
+        InitializeMainWindowBounds();
 
+        //     var startupRoot = new Grid();
+        var startupRoot = new Grid
+        {
+            RequestedTheme = GetSavedTheme()
+        };
+        startupRoot.Children.Add(new TextBlock
+        {
+            Text = Localizer.Get().GetLocalizedString("Check_SqlServerAndDb"),
+            HorizontalAlignment = HorizontalAlignment.Center,
+            VerticalAlignment = VerticalAlignment.Center
+        });
+
+        var loaded = new TaskCompletionSource();
+        startupRoot.Loaded += (_, _) => loaded.TrySetResult();
+
+        MainWindow.Content = startupRoot;
+        MainWindow.Activate();
+        await loaded.Task;
+
+        // Gespeicherten Server prüfen oder eine erreichbare Instanz einrichten
+        while (true)
+        {
+            var savedServer = DbServerSettings.DataSource;
+
+            if (!string.IsNullOrWhiteSpace(savedServer) &&
+                await SqlInstanceFinder.CanConnectAsync(savedServer, "ATIS34"))
+            {
+                break;
+            }
+
+            var found = await SqlInstanceFinder.FindReachableAsync("ATIS34");
+
+            if (found.Count == 1)
+            {
+                DbServerSettings.Save(found[0]);
+                break;
+            }
+
+            if (found.Count > 1)
+            {
+                if (await ChooseDbServerAsync(found))
+                {
+                    break;
+                }
+
+                Exit();
+                return;
+            }
+
+            var localInstances = SqlInstanceFinder.FindLocalInstances();
+
+            if (localInstances.Count > 0)
+            {
+                if (await ChooseDbServerAsync(localInstances))
+                {
+                    break;
+                }
+
+                Exit();
+                return;
+            }
+
+            var result = await new ContentDialog
+            {
+                XamlRoot = startupRoot.XamlRoot,
+                Title = "ATIS34 nicht erreichbar",
+                Content =
+                    "Bitte prüfen, ob der SQL-Server-Dienst läuft und " +
+                    "die Datenbank ATIS34 vorhanden ist. " +
+                    "Details stehen im ATIS-Protokoll.",
+                PrimaryButtonText = "Erneut prüfen",
+                CloseButtonText = "Beenden"
+            }.ShowAsync();
+
+            if (result != ContentDialogResult.Primary)
+            {
+                Exit();
+                return;
+            }
+        }
+
+        // Benutzerkontext vor dem Erstellen der Hauptansicht setzen
+        var customPrincipal = new CustomPrincipal();
+        AppDomain.CurrentDomain.SetThreadPrincipal(customPrincipal);
+
+        // Schließen ausschließlich über den zentralen Ablauf behandeln
         MainWindow.AppWindow.Closing += (sender, e) =>
         {
-            if (_closeConfirmed) return;
+            if (_closeConfirmed)
+            {
+                return;
+            }
+
             e.Cancel = true;
             _ = RequestCloseAsync();
         };
 
-        // 4. MainPage setzen
+        // Hauptansicht erst mit eingerichteter Datenbankverbindung laden
         MainPageInstance = new MainPage();
-        MainWindow.Content = MainPageInstance;
-        MainRoot = MainWindow.Content as FrameworkElement;
-
-        // 5 ThemeService
-        if (Services != null)
+        MainPageInstance.RequestedTheme = GetSavedTheme();
+        MainPageInstance.Loaded += (_, _) =>
         {
-            //var themeService = Services.GetService<IThemeService>();
-            //themeService?.AutoInitialize(MainWindow);
+            UIContext.Root = MainPageInstance.XamlRoot;
+        };
+
+        MainWindow.Content = MainPageInstance;
+        MainRoot = MainPageInstance;
+
+
+
+        // Automatische Updateprüfung nur im Release-Build
+#if !DEBUG
+    _ = MainPageInstance.CheckForUpdatesAsync(showStatusMessages: false);
+#endif
+
+#if !DEBUG
+    try
+    {
+        if (UpdateSettings.Load())
+        {
+            _ = MainPageInstance.CheckForUpdatesAsync(
+                showStatusMessages: false);
+        }
+    }
+    catch (Exception ex) when (ex is IOException
+                                   or UnauthorizedAccessException
+                                   or System.Security.SecurityException
+                                   or JsonException)
+    {
+        SimpleLog.Error(
+            $"Automatische Updateprüfung nicht gestartet: {ex.Message}");
+    }
+#endif
+    }
+    // ---------------------------------------------------------
+    // 2. CHOOSE SERVER
+    // ---------------------------------------------------------
+
+    private static async Task<bool> ChooseDbServerAsync(List<string> servers)
+    {
+        if (MainWindow?.Content is not FrameworkElement root ||
+            root.XamlRoot is null)
+        {
+            throw new InvalidOperationException(
+                "Das Fenster für die Serverauswahl ist nicht bereit.");
         }
 
-        // 6 Logging 
-        InitializeLogging();
+        while (true)
+        {
+            var radios = new RadioButtons
+            {
+                ItemsSource = servers,
+                SelectedIndex = 0
+            };
 
-        // 7 Splash 
-        //solange entwickelt wird // danach     await ShowSplashAsync();
+            var dialog = new ContentDialog
+            {
+                XamlRoot = root.XamlRoot,
+                Title = "SQL-Server mit ATIS34 auswählen",
+                Content = radios,
+                PrimaryButtonText = "Verbindung testen",
+                CloseButtonText = "Abbrechen",
+                DefaultButton = ContentDialogButton.Primary
+            };
 
+            if (await dialog.ShowAsync() != ContentDialogResult.Primary ||
+                radios.SelectedItem is not string selected)
+            {
+                return false;
+            }
 
-        MainWindow.Activate();
+            if (await SqlInstanceFinder.CanConnectAsync(selected, "ATIS34"))
+            {
+                DbServerSettings.Save(selected);
+                return true;
+            }
 
-
-        UIContext.Root = (MainWindow.Content as FrameworkElement)?.XamlRoot;
-
-        var customPrincipal = new CustomPrincipal();
-        AppDomain.CurrentDomain.SetThreadPrincipal(customPrincipal);
+            await new ContentDialog
+            {
+                XamlRoot = root.XamlRoot,
+                Title = "Verbindung fehlgeschlagen",
+                Content =
+                    $"ATIS34 auf „{selected}“ ist nicht erreichbar. " +
+                    "Bitte prüfen Sie den SQL-Server-Dienst und die Berechtigungen.",
+                CloseButtonText = "Zurück zur Auswahl"
+            }.ShowAsync();
+        }
     }
 
-    // ---------------------------------------------------------
-    // 2. CULTURE
-    // ---------------------------------------------------------
-    private void ApplyCulture()
+    private static void InitializeMailCredentials()
     {
-        Cult = ConfigurationManager.AppSettings.Get("Culture");
+        try
+        {
+            var migrated = new MailCredentialStore().MigrateLegacyValues(
+                ConfigurationManager.AppSettings["EncryptMailAccountPassword"],
+                ConfigurationManager.AppSettings["CryptMailPassword"]);
+            if (migrated)
+                SimpleLog.Info("Mail-Zugangsdaten wurden lokal mit Windows-DPAPI gesichert. Alte Einträge bitte aus App.config entfernen.");
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException
+                                       or System.Security.SecurityException
+                                       or System.Security.Cryptography.CryptographicException
+                                       or FormatException or InvalidOperationException)
+        {
+            SimpleLog.Error("Mail-Zugangsdaten konnten nicht geladen oder übernommen werden. Bitte das SMTP-Passwort in den Einstellungen neu speichern.");
+        }
+    }
 
+    private static void ApplyCulture()
+    {
+        Cult = CultureSettings.LoadOrMigrate(
+            AppHelper.Settings, ConfigurationManager.AppSettings.Get("Culture"));
         Thread.CurrentThread.CurrentCulture = new CultureInfo(Cult);
         Thread.CurrentThread.CurrentUICulture = new CultureInfo(Cult);
     }
 
-    public static void RaiseLanguageChanged(string lang)
-        => LanguageChanged?.Invoke(lang);
+    public static void RaiseLanguageChanged(string lang) => LanguageChanged?.Invoke(lang);
 
-    public static void SetCulture(string culture)
+    public static async Task<bool> SetCultureAsync(string culture)
     {
-        Cult = culture;
+        try
+        {
+            CultureSettings.Save(AppHelper.Settings, culture);
+        }
+        catch (Nucs.JsonSettings.JsonSettingsException ex)
+        {
+            SimpleLog.Error($"Spracheinstellung konnte nicht gespeichert werden: {ex.Message}");
+            var root = MainWindow?.Content as FrameworkElement
+                ?? throw new InvalidOperationException("Das Hauptfenster ist nicht initialisiert.", ex);
+            await new ContentDialog
+            {
+                XamlRoot = root.XamlRoot,
+                Title = "Spracheinstellung",
+                Content = "Die Sprache konnte nicht gespeichert werden. Bitte prüfen Sie den Zugriff auf settings.json.",
+                CloseButtonText = "OK"
+            }.ShowAsync();
+            return false;
+        }
+        Cult = AppHelper.Settings.Culture!;
 
-        Thread.CurrentThread.CurrentCulture = new CultureInfo(culture);
-        Thread.CurrentThread.CurrentUICulture = new CultureInfo(culture);
+        Thread.CurrentThread.CurrentCulture = new CultureInfo(Cult);
+        Thread.CurrentThread.CurrentUICulture = new CultureInfo(Cult);
 
-        Localizer.Get().SetLanguage(culture);
+        var localizer = Localizer.Get();
+        if (localizer.GetAvailableLanguages().Contains(Cult, StringComparer.OrdinalIgnoreCase))
+            await localizer.SetLanguage(Cult);
+        else
+            SimpleLog.Warning($"Keine Übersetzungen für '{Cult}' vorhanden; die bisherige Anzeigesprache bleibt erhalten.");
+        return true;
     }
 
     //---------------------------------------------------------
     //3. Window erstellen
     //---------------------------------------------------------
-    // Centralized app-close flow (WinUI 3)
-    // ------------------------------------
-    // Why this exists:
-    // - We had shutdown crashes (0xC000027B / 0xC0000005) caused by multiple close paths
-    //   and dialog/localization interactions during teardown.
-    // - Therefore, close handling is centralized in App.xaml.cs.
-    //
-    // Rules:
-    // 1) Exactly ONE AppWindow.Closing handler in the whole app (registered in App).
-    // 2) All user-initiated close actions (menu, commands, etc.) call App.RequestCloseAsync().
-    // 3) Do not show additional close dialogs in pages/viewmodels.
-    // 4) Use _dialogOpen to prevent re-entrant/double dialogs.
-    // 5) Use _closeConfirmed to allow the final close without re-prompt.
-    //
-    // Notes:
-    // - Window.Close() from menu may bypass the same UX path as titlebar close.
-    //   Always use RequestCloseAsync() for consistent behavior.
-    // - Keep this logic in App (not MainPage) to avoid duplicate subscriptions from Loaded events.
     public static async Task<bool> ConfirmCloseAsync()
     {
         if (_dialogOpen) return false;
@@ -236,10 +415,110 @@ public partial class App : Application
                 loc.GetLocalizedString("ConfirmExitTitle"),
                 loc.GetLocalizedString("ConfirmExitMessage"));
         }
+        catch (InvalidOperationException ex)
+        {
+            SimpleLog.Error($"Beenden-Dialog nicht anzeigbar: {ex.Message}");
+            return false;
+        }
         finally
         {
             _dialogOpen = false;
         }
+    }
+
+    private static void InitializeMainWindowBounds()
+    {
+        var window = MainWindow
+            ?? throw new InvalidOperationException("MainWindow wurde noch nicht erstellt.");
+
+        var appWindow = window.AppWindow;
+        var settings = AppHelper.Settings;
+
+        var hasSavedBounds =
+            settings.MainWindowX.HasValue &&
+            settings.MainWindowY.HasValue &&
+            settings.MainWindowWidth is > 0 &&
+            settings.MainWindowHeight is > 0;
+
+        var width = hasSavedBounds
+            ? settings.MainWindowWidth!.Value
+            : Convert.ToInt32(ConfigurationManager.AppSettings["MainWidth"]);
+
+        var height = hasSavedBounds
+            ? settings.MainWindowHeight!.Value
+            : Convert.ToInt32(ConfigurationManager.AppSettings["MainHeight"]);
+
+        if (width <= 0 || height <= 0)
+            throw new InvalidOperationException(
+                "MainWidth und MainHeight müssen größer als 0 sein.");
+
+        var bounds = new RectInt32(
+            hasSavedBounds ? settings.MainWindowX!.Value : 0,
+            hasSavedBounds ? settings.MainWindowY!.Value : 0,
+            width,
+            height);
+
+        var display = hasSavedBounds
+            ? DisplayArea.GetFromRect(bounds, DisplayAreaFallback.Nearest)
+            : DisplayArea.Primary;
+
+        var workArea = display.WorkArea;
+
+        // Gespeicherte Maße können für den aktuellen Monitor zu groß sein.
+        bounds.Width = Math.Min(bounds.Width, workArea.Width);
+        bounds.Height = Math.Min(bounds.Height, workArea.Height);
+
+        if (!hasSavedBounds)
+        {
+            bounds.X = workArea.X + (workArea.Width - bounds.Width) / 2;
+            bounds.Y = workArea.Y + (workArea.Height - bounds.Height) / 2;
+        }
+
+        // Auch nach Entfernen eines Monitors bleibt das Fenster erreichbar.
+        bounds.X = Math.Clamp(
+            bounds.X,
+            workArea.X,
+            workArea.X + workArea.Width - bounds.Width);
+
+        bounds.Y = Math.Clamp(
+            bounds.Y,
+            workArea.Y,
+            workArea.Y + workArea.Height - bounds.Height);
+
+        appWindow.MoveAndResize(bounds);
+
+        var normalBounds = bounds;
+
+        appWindow.Changed += (_, args) =>
+        {
+            if (!args.DidPositionChange && !args.DidSizeChange)
+                return;
+
+            if (appWindow.Presenter is not OverlappedPresenter
+                {
+                    State: OverlappedPresenterState.Restored
+                })
+                return;
+
+            var position = appWindow.Position;
+            var size = appWindow.Size;
+
+            if (size.Width <= 0 || size.Height <= 0)
+                return;
+
+            normalBounds = new RectInt32(
+                position.X, position.Y, size.Width, size.Height);
+        };
+
+        window.Closed += (_, _) =>
+        {
+            settings.MainWindowX = normalBounds.X;
+            settings.MainWindowY = normalBounds.Y;
+            settings.MainWindowWidth = normalBounds.Width;
+            settings.MainWindowHeight = normalBounds.Height;
+
+            settings.Save();
+        };
     }
 
     public static async Task RequestCloseAsync()
@@ -251,6 +530,9 @@ public partial class App : Application
         MainWindow?.DispatcherQueue.TryEnqueue(() => MainWindow.Close());
     }
 
+    // ---------------------------------------------------------
+    // 5. CONFICURE SERVICES
+    // ---------------------------------------------------------
     private static ServiceProvider ConfigureServices()
     {
         var services = new ServiceCollection();
@@ -267,6 +549,7 @@ public partial class App : Application
 
         // DIALOG SYSTEM SERVICES
         services.AddSingleton<IDialogService, DialogService>();
+        services.AddSingleton<IPdfExportService, PdfExportService>();
 
         // LOOKUP SERVICES
         services.AddScoped<LookupService>();
@@ -277,19 +560,13 @@ public partial class App : Application
         // AUTHENTICATION SERVICES
         services.AddTransient<ATIS.Interfaces.IAuthenticationService, ATIS.Services.AuthenticationService>();
 
+        // TRANSLATION SERVICES
+        services.AddSingleton<OfflineTranslationService>();
+
         // VIEWMODELS
         services.AddTransient<MainViewModel>();
         services.AddTransient<HomeViewModel>();
         services.AddTransient<AuthenticationViewModel>();
-        services.AddTransient<SearchViewModel>();
-
-        services.AddTransient<SpeciesViewModel>();
-        services.AddTransient<UtilityViewModel>();
-        services.AddTransient<GeneralSettingViewModel>();
-        services.AddTransient<ThemeSettingViewModel>();
-        services.AddTransient<AppUpdateSettingViewModel>();
-        services.AddTransient<GitUpdateSettingViewModel>();
-        services.AddTransient<AboutUsSettingViewModel>();
 
         services.AddTransient<Tbl03RegnumViewModel>();
         services.AddTransient<Tbl06PhylumViewModel>();
@@ -333,6 +610,7 @@ public partial class App : Application
 
         services.AddTransient<UserAreaViewModel>();
         services.AddTransient<AdminAreaViewModel>();
+
         services.AddTransient<ReportViewModel>();
 
 
@@ -353,7 +631,6 @@ public partial class App : Application
     // ---------------------------------------------------------
     // 5. LOCALIZATION
     // ---------------------------------------------------------
-
     private static async Task InitializeLocalizer()
     {
         // Initialize a "Strings" folder in the executables folder.
@@ -366,87 +643,145 @@ public partial class App : Application
             return;
         }
 
-        await new LocalizerBuilder()
+        var localizer = await new LocalizerBuilder()
             .AddStringResourcesFolderForLanguageDictionaries(StringsFolderPath)
 
             .SetOptions(options =>
             {
-                //    options.DefaultLanguage = "de-DE";
-                options.DefaultLanguage = ConfigurationManager.AppSettings.Get("Culture")!;
+                options.DefaultLanguage = "de-DE";
 
             })
             .Build();
+
+        if (localizer.GetAvailableLanguages().Contains(Cult!, StringComparer.OrdinalIgnoreCase))
+            await localizer.SetLanguage(Cult!);
+        else
+            SimpleLog.Warning($"Keine Übersetzungen für '{Cult}' vorhanden; Deutsch wird angezeigt.");
     }
 
     // ---------------------------------------------------------
     // 6. LOGGING
     // ---------------------------------------------------------
+
     private void InitializeLogging()
     {
-        SimpleLog.SetLogDir("C:\\Temp", true);
+        var localAppData =
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+
+        if (string.IsNullOrWhiteSpace(localAppData))
+            throw new InvalidOperationException("Der lokale App-Datenordner ist nicht verfügbar.");
+
+        var logDirectory = Path.Combine(localAppData, "ATIS", "Logs");
+
+        var directoryError = SimpleLog.SetLogDir(logDirectory, createIfNotExisting: true);
+        if (directoryError is not null)
+            throw directoryError;
+
         SimpleLog.SetLogFile(
-            logDir: "C:\\Temp\\LogAtis",
+            logDir: logDirectory,
             prefix: $"Atis_Log_{AppVersion}_",
-            writeText: true);
-        SimpleLog.Info("ATIS Application started");
+            writeText: true,
+            check: false);
+
+        var writeError = SimpleLog.Info(
+            "ATIS-Protokollierung initialisiert.",
+            useBackgroundTask: false);
+
+        if (writeError is not null)
+            throw writeError;
     }
 
     // ---------------------------------------------------------
-    // 7. Splash
+    // 8. UNHANDLED EXCEPTIONS
     // ---------------------------------------------------------
 
-    private async Task ShowSplashAsync()
+    private void App_UnhandledException(
+        object sender,
+        Microsoft.UI.Xaml.UnhandledExceptionEventArgs e)
     {
-        splash = new SplashWindow();
-     //   splash.CenterOnScreen();
-     //   splash.IsAlwaysOnTop = true;
-        splash.Activate();
-        await Task.Delay(5000);
-        splash.Close();
+        LogException("Nicht behandelte UI-Ausnahme", e.Exception);
+
+        // e.Handled bleibt false; der unerwartete Fehler wird nicht verschluckt.
     }
 
-    // ---------------------------------------------------------
-    // 9. UNHANDLED EXCEPTIONS
-    // ---------------------------------------------------------
-
-    private void App_UnhandledException(object sender, Microsoft.UI.Xaml.UnhandledExceptionEventArgs e)
+    private static void LogException(string context, Exception exception)
     {
-        // Wir verhindern App-Absturz
-        e.Handled = true;
-
-        // Logging
-        LogException(e.Exception);
-    }
-    private void LogException(Exception ex)
-    {
-        Debug.WriteLine("========================================");
-        Debug.WriteLine($"🔥 UNHANDLED EXCEPTION [{DateTime.Now:HH:mm:ss}]");
-        Debug.WriteLine("========================================");
-
-        while (ex != null)
+        try
         {
-            Debug.WriteLine($"➡ {ex.GetType().Name}: {ex.Message}");
-            Debug.WriteLine(ex.StackTrace);
-            ex = ex.InnerException;
-            if (ex != null)
-                Debug.WriteLine("---- INNER EXCEPTION ----");
+            SimpleLog.Error(context, useBackgroundTask: false);
+
+            var loggingError = SimpleLog.Log(exception, useBackgroundTask: false);
+
+            if (loggingError is not null)
+            {
+                Debug.WriteLine(
+                    $"Protokollieren fehlgeschlagen ({context}): {loggingError}");
+            }
+        }
+        catch (Exception loggingException)
+        {
+            Debug.WriteLine(
+                $"Protokollieren fehlgeschlagen ({context}): {loggingException}");
         }
 
-        Debug.WriteLine("========================================");
+        Debug.WriteLine($"[{context}] {exception}");
     }
+
     // ---------------------------------------------------------
-    // 10. Helper
+    // 9. Helper
     // ---------------------------------------------------------
 
     public static T GetService<T>() where T : class
     {
-        return Services.GetRequiredService<T>();
+        if (Services != null)
+        {
+            return Services.GetRequiredService<T>();
+        }
+        throw new InvalidOperationException("The service provider has not been initialized.");
     }
 
-    //public static IThemeService GetThemeService()
-    //{
-    //    return Services.GetRequiredService<IThemeService>();
-    //}
+    // ---------------------------------------------------------
+    // 10. Theme
+    // ---------------------------------------------------------
 
+    public static ElementTheme GetSavedTheme()
+    {
+        return AppHelper.Settings.Theme switch
+        {
+            "Default" => ElementTheme.Default,
+            "Light" => ElementTheme.Light,
+            "Dark" => ElementTheme.Dark,
+            var theme => throw new InvalidOperationException(
+                $"Unbekanntes gespeichertes App-Design: {theme}")
+        };
+    }
+
+    public static void SaveTheme(string theme)
+    {
+        var requestedTheme = theme switch
+        {
+            "Default" => ElementTheme.Default,
+            "Light" => ElementTheme.Light,
+            "Dark" => ElementTheme.Dark,
+            _ => throw new InvalidOperationException($"Unbekanntes App-Design: {theme}")
+        };
+
+        var root = MainWindow?.Content as FrameworkElement
+                   ?? throw new InvalidOperationException("Das Hauptfenster ist nicht initialisiert.");
+
+        var previous = AppHelper.Settings.Theme;
+        AppHelper.Settings.Theme = theme;
+
+        try
+        {
+            AppHelper.Settings.Save();
+        }
+        catch
+        {
+            AppHelper.Settings.Theme = previous;
+            throw;
+        }
+
+        root.RequestedTheme = requestedTheme;
+    }
 }
-

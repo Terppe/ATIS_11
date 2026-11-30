@@ -1,8 +1,9 @@
 ﻿using System.Configuration;
-using System.Globalization;
+using System.Reflection;
+using System.Text.Json;
+using ATIS.Helpers;
 using ATIS.Interfaces;
 using ATIS.Models;
-using ATIS.Strings;
 using ATIS.Views.Admin;
 using ATIS.Views.Auth;
 using ATIS.Views.Modules.Tbl03Regnum;
@@ -44,11 +45,10 @@ using ATIS.Views.Modules.TblUserProfile;
 using ATIS.Views.Search;
 using ATIS.Views.Settings;
 using ATIS.Views.User;
+using CommunityToolkit.Mvvm.DependencyInjection;
 using Microsoft.UI;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml.Media;
-using Windows.ApplicationModel;
-using Windows.Management.Deployment;
 using WinRT.Interop;
 using WinUI3Localizer;
 
@@ -56,10 +56,10 @@ namespace ATIS.Views.Main;
 
 public sealed partial class MainPage : Page
 {
-    private AppWindow _appWindow;
     public MainViewModel ViewModel { get; set; }
     private string _currentPageTag { get; set; }
     private IDialogService dialog;
+    public string? WinAppSdkVersion { get; set; } = ConfigurationManager.AppSettings.Get("WinAppSDK");
 
     public MainPage()
     {
@@ -67,7 +67,8 @@ public sealed partial class MainPage : Page
         dialog = App.GetService<IDialogService>();
 
         InitializeComponent();
-        System.Diagnostics.Debug.WriteLine($"DataContext ({this.GetType().Name}): {this.DataContext?.GetType().Name}");
+        NavFrame.Navigating += NavFrame_Navigating;
+        UpdateUserAreaVisibility();
 
         NavFrame.Navigate(typeof(HomePage)); // ← garantiert sofort sichtbar
 
@@ -92,12 +93,49 @@ public sealed partial class MainPage : Page
         App.MainWindow?.ExtendsContentIntoTitleBar = true;
         App.MainWindow?.SetTitleBar(AppTitleBar);
 
-        var hWnd = WindowNative.GetWindowHandle(App.MainWindow);
-        var windowId = Win32Interop.GetWindowIdFromWindow(hWnd);
-        _appWindow = AppWindow.GetFromWindowId(windowId);
-
         await ViewModel.InitAsync();
+
+        //Version
+        TbVersion.Text = BuildInfo.Text;
     }
+
+    private static bool IsPublicPage(Type pageType)
+    {
+        return pageType == typeof(HomePage) ||
+               pageType == typeof(SearchPage) ||
+               pageType.Namespace ==
+               typeof(ATIS.Views.Search.DetailPages.TblDiseaseDetailPage).Namespace;
+    }
+
+    private async void NavFrame_Navigating(
+        object sender, NavigatingCancelEventArgs e)
+    {
+        if (CanOpenPage(e.SourcePageType))
+            return;
+
+        e.Cancel = true;
+
+        await dialog.ShowErrorAsync(
+            "Error_NoPermission_Title",
+            "Error_NoPermission_Message");
+    }
+    private void UpdateUserAreaVisibility()
+    {
+        NavUser_Area.Visibility =
+            App.GetService<IUserService>().IsAuthenticated
+                ? Visibility.Visible
+                : Visibility.Collapsed;
+
+        NavAdmin_Area.Visibility =
+            Permission.HasAccess("Administrator")
+                ? Visibility.Visible
+                : Visibility.Collapsed;
+
+        NavView.IsSettingsVisible = Permission.HasAccess("Administrator");
+
+        ControlsSearchBox.ItemsSource = null;
+    }
+
     private void AppTitleBar_OnBackRequested(Microsoft.UI.Xaml.Controls.TitleBar sender, object args)
     {
         if (NavFrame.CanGoBack)
@@ -111,33 +149,20 @@ public sealed partial class MainPage : Page
         NavView.IsPaneOpen = !NavView.IsPaneOpen;
     }
 
+    private void AutoSuggestBox_QuerySubmitted(AutoSuggestBox sender, AutoSuggestBoxQuerySubmittedEventArgs args)
+    {
+        NavFrame.Navigate(typeof(SearchPage), args.QueryText);
+    }
 
     private void NavFrame_Navigated(object sender, NavigationEventArgs e)
     {
         AppTitleBar.IsBackButtonVisible = NavFrame.CanGoBack;
-    }
 
-    private void ThemeButton_Click(object sender, RoutedEventArgs e)
-    {
-        //ThemeService.ChangeThemeWithoutSave(App.MainWindow);
-    }
-
-    private void AutoSuggestBox_QuerySubmitted(AutoSuggestBox sender, AutoSuggestBoxQuerySubmittedEventArgs args)
-    {
-        _ = args.QueryText;
-
-        App.SearchQuickString = args.QueryText;
-
-        NavFrame.Navigate(typeof(SearchPage));
-    }
-
-    private void AutoSuggestBox_TextChanged(AutoSuggestBox sender, AutoSuggestBoxTextChangedEventArgs args)
-    {
-        //var viewModel = NavFrame.GetPageViewModel();
-   //     if (viewModel != null && viewModel is ITitleBarAutoSuggestBoxAware titleBarAutoSuggestBoxAware)
-        //{
-        //    titleBarAutoSuggestBoxAware.OnAutoSuggestBoxTextChanged(sender, args);
-        //}
+        if (e.SourcePageType == typeof(SearchPage))
+        {
+            _currentPageTag = typeof(SearchPage).FullName!;
+            NavView.SelectedItem = NavSearch;
+        }
     }
 
     private void SearchSearchBox_OnLoaded(object sender, RoutedEventArgs e)
@@ -167,7 +192,7 @@ public sealed partial class MainPage : Page
                     await ForgotPassword();
                     break;
                 case "update":
-                    await CheckForUpdatesButton_Click(sender, e);
+                    await CheckForUpdatesAsync();
                     break;
                 case "logout":
                     await LogOut();
@@ -184,86 +209,112 @@ public sealed partial class MainPage : Page
 
 
     //--------------------------------------------------------------------
-    private void MenuFlyoutLanguage_Click(object sender, RoutedEventArgs e)
+    private async void MenuFlyoutLanguage_Click(object sender, RoutedEventArgs e)
     {
         if (sender is MenuFlyoutItem item && item.Tag is string languageCode)
         {
-            ReloadLanguage(languageCode);
+            await ReloadLanguage(languageCode);
         }
     }
-
-    private void ReloadLanguage(string languageOverride)
+    private async Task ReloadLanguage(string languageOverride)
     {
-        // 1. Globale Culture setzen
-        Thread.CurrentThread.CurrentCulture = new CultureInfo(languageOverride);
-        Thread.CurrentThread.CurrentUICulture = new CultureInfo(languageOverride);
-
-        // 2. Dein Localizer
-        Localizer.Get().SetLanguage(languageOverride);
-        App.Cult = languageOverride;
-
+        if (!await App.SetCultureAsync(languageOverride))
+            return;
         App.RaiseLanguageChanged(languageOverride); // alle VMs informieren
 
         // 3. UI neu laden color in header
         ChangeLanguageLoginReset();
     }
-
-
     private void ChangeLanguageLoginReset()
     {
-        if (Thread.CurrentPrincipal is not CustomPrincipal customPrincipal)
-        {
-            return;
-        }
-
-        var name = customPrincipal.Identity.Email;
-        if (name != "")
+        var name = App.GetService<IUserService>().CurrentUser;
+        if (!string.IsNullOrWhiteSpace(name))
         {
             TbUser.Foreground = new SolidColorBrush(Colors.Green);
-            TbUser.Text = name + " " + StringsRes.LoggedIn;
+            TbUser.Text = name + " " + Localizer.Get().GetLocalizedString("LoggedIn");
+        }
+        else
+        {
+            SetLoggedOutStatus();
         }
     }
+    //----------------------------------------------------
 
+    private async void MenuFlyoutTheme_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is not MenuFlyoutItem { Tag: string theme })
+            return;
+
+        try
+        {
+            App.SaveTheme(theme);
+        }
+        catch (Nucs.JsonSettings.JsonSettingsException ex)
+        {
+            SimpleLog.Error($"App-Design konnte nicht gespeichert werden: {ex.Message}");
+
+            await new ContentDialog
+            {
+                XamlRoot = this.XamlRoot,
+                Title = "App-Design",
+                Content = "Das Design konnte nicht gespeichert werden. Bitte prüfen Sie den Zugriff auf settings.json.",
+                CloseButtonText = "OK"
+            }.ShowAsync();
+        }
+    }
     //----------------------------------------------------
 
     private async Task LogIn()
     {
-        var loginView = new ATIS.Views.Auth.LoginView();
+        var loc = Localizer.Get();
+
+        var loginView = new LoginView();
         var dialog = new ContentDialog
         {
-            XamlRoot = this.XamlRoot,
-            Title = "Login",
+            XamlRoot = XamlRoot,
+            Title = loc.GetLocalizedString("Login"),
+            RequestedTheme = App.MainRoot!.ActualTheme,
             Content = loginView,
-            CloseButtonText = "Schließen"
+            CloseButtonText = loc.GetLocalizedString("Close")
         };
 
-        loginView.ViewModel.LoginSucceeded += (_, _) => dialog.Hide();
-
+        loginView.ViewModel.LoginSucceeded += (_, _) =>
+        {
+            if (NavFrame.Content is UserAreaPage userArea)
+                userArea.ViewModel.ResetProfile();
+            UpdateUserAreaVisibility();
+            dialog.Hide();
+        };
         await dialog.ShowAsync();
 
         EnforceCurrentPagePermission();
+
+        if (NavFrame.Content is UserAreaPage userAreaPage)
+            await userAreaPage.ViewModel.LoadAsync();
 
         var userService = App.GetService<IUserService>();
         if (!string.IsNullOrWhiteSpace(userService.CurrentUser))
         {
             TbUser.Foreground = new SolidColorBrush(Colors.Green);
-            TbUser.Text = userService.CurrentUser + " " + "ist angemeldet";
+            TbUser.Text = userService.CurrentUser + " " + loc.GetLocalizedString("Status_Login_User_Successful");
         }
         else
         {
-            TbUser.Text = "keiner angemeldet";
+            SetLoggedOutStatus();
         }
     }
-
     private async Task Register()
     {
-        var registerView = new ATIS.Views.Auth.RegisterView();
+        var loc = Localizer.Get();
+
+        var registerView = new RegisterView();
         var dialog = new ContentDialog
         {
-            XamlRoot = this.XamlRoot,
-            Title = "Register",
+            XamlRoot = XamlRoot,
+            Title = loc.GetLocalizedString("Register"),
+            RequestedTheme = App.MainRoot!.ActualTheme,
             Content = registerView,
-            CloseButtonText = "Schließen"
+            CloseButtonText = loc.GetLocalizedString("Close")
         };
 
         registerView.ViewModel.RegisterSucceeded += (_, _) => dialog.Hide();
@@ -273,13 +324,16 @@ public sealed partial class MainPage : Page
 
     private async Task ForgotPassword()
     {
-        var view = new ATIS.Views.Auth.ForgotPasswordView();
+        var loc = Localizer.Get();
+
+        var view = new ForgotPasswordView();
         var dialog = new ContentDialog
         {
-            XamlRoot = this.XamlRoot,
-            Title = "Passwort vergessen",
+            XamlRoot = XamlRoot,
+            RequestedTheme = App.MainRoot!.ActualTheme,
+            Title = loc.GetLocalizedString("ForgotPassword"),
             Content = view,
-            CloseButtonText = "Schließen"
+            CloseButtonText = loc.GetLocalizedString("Close")
         };
 
         await dialog.ShowAsync();
@@ -287,13 +341,16 @@ public sealed partial class MainPage : Page
 
     private async Task ChangePassword()
     {
-        var view = new ATIS.Views.Auth.ChangePasswordView();
+        var loc = Localizer.Get();
+
+        var view = new ChangePasswordView();
         var dialog = new ContentDialog
         {
-            XamlRoot = this.XamlRoot,
-            Title = "Passwort ändern",
+            XamlRoot = XamlRoot,
+            Title = loc.GetLocalizedString("ChangePassword"),
+            RequestedTheme = App.MainRoot!.ActualTheme,
             Content = view,
-            CloseButtonText = "Schließen"
+            CloseButtonText = loc.GetLocalizedString("Close")
         };
 
         view.ViewModel.PasswordChangedSucceeded += (_, _) => dialog.Hide();
@@ -301,53 +358,145 @@ public sealed partial class MainPage : Page
         await dialog.ShowAsync();
     }
 
-    private static async Task CheckForUpdatesButton_Click(object sender, RoutedEventArgs e)
+    private static readonly HttpClient UpdateHttpClient = new()
     {
-        // Get the current app's package for the current user.
-        var pm = new PackageManager();
-        var currentPackage = pm.FindPackageForUser(string.Empty, Package.Current.Id.FullName);
+        Timeout = TimeSpan.FromSeconds(15)
+    };
 
-        var result = await currentPackage.CheckUpdateAvailabilityAsync();
-        switch (result.Availability)
+    public async Task CheckForUpdatesAsync(bool showStatusMessages = true)
+    {
+        var loc = Localizer.Get();
+        if (XamlRoot == null)
         {
-            case PackageUpdateAvailability.Available:
-                //         GoToUpdateAvailableUIView();
-                break;
-            case PackageUpdateAvailability.Required:
-                //          GoToUpdateRequiredUIView();
-                break;
-            case PackageUpdateAvailability.NoUpdates:
-                // Dismissable ‘Ok’ dialog.
-                //          ShowNoUpdateAvailableDialog();
-                break;
-            case PackageUpdateAvailability.Unknown:
-            default:
-                // Log and ignore error.
-                //         Logger.Log($"No update information associated with app {Package.Current.DisplayName}");
-                // Dismissable ‘Ok’ dialog.
-                //         ShowNoUpdateAvailableDialog();
-                break;
+            var loaded = new TaskCompletionSource();
+            void OnLoaded(object s, RoutedEventArgs e)
+            {
+                Loaded -= OnLoaded;
+                loaded.TrySetResult();
+            }
+
+            Loaded += OnLoaded;
+            await loaded.Task;
+        }
+
+        async Task ShowMessageAsync(string title, string message)
+        {
+            if (!showStatusMessages)
+            {
+                SimpleLog.Error($"{title}: {message}");
+                return;
+            }
+
+            try
+            {
+                var dialog = new ContentDialog
+                {
+                    XamlRoot = XamlRoot,
+                    RequestedTheme = App.MainRoot!.ActualTheme,
+                    Title = title,
+                    Content = message,
+                    CloseButtonText = loc.GetLocalizedString("Close")
+                };
+
+                await dialog.ShowAsync();
+            }
+            catch (InvalidOperationException ex)
+            {
+                SimpleLog.Error($"Dialog nicht anzeigbar: {ex.Message}");
+            }
+        }
+
+        try
+        {
+            using var request = new HttpRequestMessage(
+                HttpMethod.Get,
+                "https://api.github.com/repos/Terppe/ATIS_11/releases/latest");
+            request.Headers.UserAgent.ParseAdd("ATIS-Update-Check");
+
+            using var response = await UpdateHttpClient.SendAsync(request);
+            response.EnsureSuccessStatusCode();
+
+            using var document = JsonDocument.Parse(
+                await response.Content.ReadAsStringAsync());
+
+            var root = document.RootElement;
+            var tag = root.GetProperty("tag_name").GetString();
+            var releaseUrlText = root.GetProperty("html_url").GetString();
+
+            if (string.IsNullOrWhiteSpace(tag) ||
+                !Uri.TryCreate(releaseUrlText, UriKind.Absolute, out var releaseUrl) ||
+                releaseUrl.Scheme != Uri.UriSchemeHttps)
+            {
+                throw new InvalidDataException("GitHub hat ungültige Release-Daten geliefert.");
+            }
+
+            var currentInfo = typeof(App).Assembly
+                .GetCustomAttribute<AssemblyInformationalVersionAttribute>()
+                ?.InformationalVersion ?? "0.0.0";
+
+            var latestText = tag.TrimStart('v', 'V').Split('-', '+')[0];
+            var currentText = currentInfo.Split('-', '+')[0];
+
+            if (!Version.TryParse(latestText, out var latestVersion) ||
+                !Version.TryParse(currentText, out var currentVersion))
+            {
+                throw new InvalidDataException("Die App- oder Release-Version ist ungültig.");
+            }
+
+            if (latestVersion <= currentVersion)
+            {
+                await ShowMessageAsync("Kein Update verfügbar", $"Installiert ist bereits ATIS {currentInfo}.");
+                return;
+            }
+
+            var updateDialog = new ContentDialog
+            {
+                XamlRoot = XamlRoot,
+                Title = loc.GetLocalizedString("Update_Available"),
+                RequestedTheme = App.MainRoot!.ActualTheme,
+                Content = $"{loc.GetLocalizedString("New_Version")}: {tag}",
+                PrimaryButtonText = loc.GetLocalizedString("Open_Release"),
+                CloseButtonText = loc.GetLocalizedString("Later")
+            };
+
+            try
+            {
+                if (await updateDialog.ShowAsync() == ContentDialogResult.Primary)
+                {
+                    await Windows.System.Launcher.LaunchUriAsync(releaseUrl);
+                }
+            }
+            catch (InvalidOperationException ex)
+            {
+                SimpleLog.Error($"Update-Dialog nicht anzeigbar: {ex.Message}");
+            }
+        }
+        catch (Exception ex) when (
+            ex is HttpRequestException or TaskCanceledException or JsonException or
+            KeyNotFoundException or InvalidDataException or InvalidOperationException)
+        {
+            await ShowMessageAsync("Updateprüfung fehlgeschlagen", ex.Message);
         }
     }
-
     private Task LogOut()
     {
         App.GetService<IUserService>().Clear();
-        TbUser.Text = "keiner angemeldet";
+        if (NavFrame.Content is UserAreaPage userArea)
+            userArea.ViewModel.ResetProfile();
 
+        UpdateUserAreaVisibility();
         EnforceCurrentPagePermission();
+
+        SetLoggedOutStatus();
 
         return Task.CompletedTask;
     }
 
-    private static void SaveCulture(string cult)
+    private void SetLoggedOutStatus()
     {
-        var config = ConfigurationManager.OpenExeConfiguration(ConfigurationUserLevel.None);
-        config.AppSettings.Settings["Culture"].Value = CultureInfo.GetCultureInfoByIetfLanguageTag(cult).ToString();
-        config.Save(ConfigurationSaveMode.Modified);
-        ConfigurationManager.RefreshSection("AppSettings");
+        TbUser.Foreground = new SolidColorBrush(Colors.Red);
+        TbUser.Text = Localizer.Get().GetLocalizedString("Status_No_User_Logged_In");
     }
-
 
     private void ControlsSearchBox_QuerySubmitted(AutoSuggestBox sender, AutoSuggestBoxQuerySubmittedEventArgs args)
     {
@@ -615,6 +764,15 @@ public sealed partial class MainPage : Page
         "Administrator", "Developer", "Zoologist", "Biologist"
     };
 
+    private static bool CanOpenPage(Type pageType)
+    {
+        if (pageType == typeof(AdminAreaPage) || pageType == typeof(SettingsPage))
+            return Permission.HasAccess("Administrator");
+
+        return IsPublicPage(pageType) ||
+               App.GetService<IUserService>().IsAuthenticated;
+    }
+
     private async void NavigationView_ItemInvoked(NavigationView sender, NavigationViewItemInvokedEventArgs args)
     {
         if (args.IsSettingsInvoked)
@@ -654,6 +812,13 @@ public sealed partial class MainPage : Page
         if (NavFrame.Content is not Page currentPage) return;
 
         var pageType = currentPage.GetType();
+
+        if (!CanOpenPage(pageType))
+        {
+            NavFrame.Navigate(typeof(HomePage));
+            return;
+        }
+
         var fullName = pageType.FullName ?? string.Empty;
 
         var isModulePage = fullName.Contains(".Views.Modules.", StringComparison.OrdinalIgnoreCase);
@@ -663,15 +828,14 @@ public sealed partial class MainPage : Page
             ? roles
             : DefaultModuleRoles;
 
-        if (!Permission.HasAccess(allowedRoles))
+        if (!CanOpenPage(pageType))
         {
-            // sichere Zielseite ohne Spezialrechte:
-            NavFrame.Navigate(typeof(HomePage)); // oder StartPage/Dashboard
+            NavFrame.Navigate(typeof(HomePage));
+            return;
         }
     }
     private void NavigationView_Loaded(object sender, RoutedEventArgs e)
     {
-        //  NavFrame.Navigate(typeof(HomePage));
         // NICHT navigieren!
         NavView.SelectedItem = NavHome;
     }
@@ -719,10 +883,10 @@ public sealed partial class MainPage : Page
                     else
                     {
                         // this is the first level item
-                        var str = viewItem.Content.ToString()!.ToLowerInvariant();
-                        if (str.Contains(searchText))
+                        var text = viewItem.Content?.ToString();
+                        if (text != null && text.ToLowerInvariant().Contains(searchText))
                         {
-                            resultList.Add(viewItem.Content.ToString());
+                            resultList.Add(text);
                         }
                     }
                 }

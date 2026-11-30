@@ -1,6 +1,7 @@
 ﻿using System.Collections.ObjectModel;
 using System.Windows.Input;
 using ATIS.Interfaces;
+using ATIS.Models;
 using ATIS.Services;
 using ATIS.Views.Base;
 using ATIS.Views.Modules.Hierarchy;
@@ -16,7 +17,6 @@ public class TblUserProfileViewModel : BaseBossListViewModel<Models.TblUserProfi
 
     private readonly LookupService _lookupService;
     public ICommand SortCommand { get; }
-    public IRelayCommand BackCommand { get; }
     private int _currentParentId;
     private bool _wasEmptyBeforeSave;
     private Func<int, Task<IEnumerable<Models.TblUserProfile>>>? _activeLoader;
@@ -37,7 +37,6 @@ public class TblUserProfileViewModel : BaseBossListViewModel<Models.TblUserProfi
         _lookupService = lookupService;
 
         SortCommand = new CommunityToolkit.Mvvm.Input.RelayCommand<string>(SortBy);
-        BackCommand = new CommunityToolkit.Mvvm.Input.RelayCommand(ExecuteBack);
 
         RegisterHeader("Id", "Id");
         RegisterHeader("Name", "Name");
@@ -53,11 +52,6 @@ public class TblUserProfileViewModel : BaseBossListViewModel<Models.TblUserProfi
         //await UserProfileReferenceViewModel.LoadReferenceLookupsAsync();
     }
 
-    // ---------------------------------------------------------
-    // CHILD-VMs
-    // ---------------------------------------------------------
-    //public Tbl93CommentViewModel UserProfileCommentViewModel { get; }
-    //public Tbl90ReferenceViewModel UserProfileReferenceViewModel { get; }
 
     // ---------------------------------------------------------
     // LOOKUPS
@@ -67,29 +61,11 @@ public class TblUserProfileViewModel : BaseBossListViewModel<Models.TblUserProfi
     public Dictionary<int, string?> CountryLookup { get; private set; } = new();
     public async Task LoadCountryLookupAsync()
     {
-        try
-        {
-            System.Diagnostics.Debug.WriteLine("[VM] LoadCountryLookupAsync START");
-
-            var list = await _lookupService.GetCountryListAsync();
-            var lookup = await _lookupService.GetCountryLookupAsync();
-
-
-            CountryList.Clear();
-            foreach (var item in list)
-                CountryList.Add(item);
-
-            CountryLookup = lookup;
-            OnPropertyChanged(nameof(CountryLookup));
-            OnPropertyChanged(nameof(CountryList));
-        }
-        catch (Exception ex)
-        {
-            CountryList.Clear();
-            CountryLookup = new Dictionary<int, string?>();
-            OnPropertyChanged(nameof(CountryLookup));
-            OnPropertyChanged(nameof(CountryList));
-        }
+        var list = await _lookupService.GetCountryListAsync();
+        CountryList = new ObservableCollection<Models.TblCountry>(list);
+        CountryLookup = list.ToDictionary(x => x.CountryId, x => x.Name);
+        OnPropertyChanged(nameof(CountryLookup));
+        OnPropertyChanged(nameof(CountryList));
     }
     // ---------------------------------------------------------                  
     // SORTING HEADERS
@@ -115,17 +91,9 @@ public class TblUserProfileViewModel : BaseBossListViewModel<Models.TblUserProfi
         SelectedDetailTabIndex = index;
     });
 
-    private int _selectedDetailTabIndex;
-    public int SelectedDetailTabIndex
+    protected override void OnSelectedDetailTabIndexChanged()
     {
-        get => _selectedDetailTabIndex;
-        set
-        {
-            if (SetProperty(ref _selectedDetailTabIndex, value))
-            {
-                _ = UpdateButtonStatesAsync();
-            }
-        }
+        _ = UpdateButtonStatesAsync();
     }
 
     private async Task UpdateButtonStatesAsync()
@@ -135,8 +103,6 @@ public class TblUserProfileViewModel : BaseBossListViewModel<Models.TblUserProfi
         // Tab 0 = Boss-Modus
         IsInParentMode = SelectedDetailTabIndex != 0;
 
-        //if (SelectedDetailTabIndex == 2)
-        //    await UserProfileReferenceViewModel.LoadReferenceLookupsAsync();
 
         UpdateRefreshState();
 
@@ -153,47 +119,30 @@ public class TblUserProfileViewModel : BaseBossListViewModel<Models.TblUserProfi
         }
     }
 
-    public bool IsDetailVisible => SelectedItem != null;
-    public bool IsEditMode => SelectedItem != null;
-    public bool HasItems => Items != null && Items.Count > 0;
 
     // ---------------------------------------------------------                  
     // LOAD ASYNC (Boss)
     // ---------------------------------------------------------                  
     public async Task LoadAsync()
     {
-
-        // Boss-Start: Parent-Kontext löschen
         _activeLoader = null;
         _currentParentId = 0;
-
-        // Für Simple-Page sinnvoll: Boss-Modus aktiv
         IsInParentMode = false;
 
-        // Lookup nur versuchen, Fehler darf UI nicht stoppen
         try
         {
-
-            await LoadCountryLookupAsync();
+            await RunWithLoadingAsync(async () =>
+            {
+                await LoadCountryLookupAsync();
+                Items = new ObservableCollection<Models.TblUserProfile>();
+                OnPropertyChanged(nameof(HasItems));
+                await ReloadCoreAsync();
+            });
         }
         catch (Exception ex)
         {
-            System.Diagnostics.Debug.WriteLine($"[LoadAsync -> LoadCountryLookupAsync] {ex}");
-            // absichtlich weiterlaufen
-        }
-
-        Items = new ObservableCollection<Models.TblUserProfile>();
-        OnPropertyChanged(nameof(HasItems));
-
-        // Hauptdaten trotzdem laden
-        try
-        {
-            await ReloadAsync();
-        }
-        catch (Exception ex)
-        {
-            System.Diagnostics.Debug.WriteLine($"[LoadAsync -> ReloadAsync] {ex}");
-            // optional: Dialog zeigen
+            SimpleLog.Error("Benutzerprofile konnten nicht geladen werden.");
+            SimpleLog.Log(ex);
             await Dialog.ShowErrorAsync("Error_Load_Title", "Error_Load_Message");
         }
     }
@@ -332,6 +281,7 @@ public class TblUserProfileViewModel : BaseBossListViewModel<Models.TblUserProfi
 
         if (saved != null)
         {
+            SimpleLog.Info($"UserProfile gespeichert. UserProfileId={saved.UserProfileId}.");
             _lookupService.InvalidateAllCaches();
         }
 
@@ -357,15 +307,8 @@ public class TblUserProfileViewModel : BaseBossListViewModel<Models.TblUserProfi
         if (item.UserProfileId == 0)
             return false;
 
-        //if (await Data.UserProfileHasNULLAsync(item.UserProfileId) ||
-        //    await Data.UserProfileHasReferenceAsync(item.UserProfileId) ||
-        //    await Data.UserProfileHasCommentAsync(item.UserProfileId))
-        //{
-        //    await Dialog.ShowErrorAsync("Error_DeleteNotAllowed_Title", "Error_DeleteNotAllowed_Message");
-        //    return false;
-        //}
-
         await Data.DeleteUserProfileAsync(item.UserProfileId);
+        SimpleLog.Info($"UserProfile gelöscht. UserProfileId={item.UserProfileId}.");
         return true;
     }
 
@@ -381,20 +324,4 @@ public class TblUserProfileViewModel : BaseBossListViewModel<Models.TblUserProfi
     // ---------------------------------------------------------
     // BACK
     // ---------------------------------------------------------
-    private void ExecuteBack()
-    {
-        // ⭐ Back MUSS SelectedItem löschen
-        SelectedItem = null;
-
-        // ⭐ Detail schließen
-        OnPropertyChanged(nameof(IsDetailVisible));
-
-        // Parent-Modus bleibt aktiv
-        IsInParentMode = true;
-
-        SelectedDetailTabIndex = 0;
-
-        NewCommand.NotifyCanExecuteChanged();
-        RefreshCommand.NotifyCanExecuteChanged();
-    }
 }

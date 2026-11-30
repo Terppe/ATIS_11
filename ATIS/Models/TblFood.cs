@@ -6,7 +6,7 @@ using WinUI3Localizer;
 
 namespace ATIS.Models;
 
-public class TblFood : ObservableObject, IDataService.IAuditable, IHierarchicalEntity
+public class TblFood : ObservableObject, IDataService.IAuditable, IHierarchicalEntity, ITranslatableTaxon
 {
     private Dictionary<string, List<string>> _errors = new();
 
@@ -156,6 +156,7 @@ public class TblFood : ObservableObject, IDataService.IAuditable, IHierarchicalE
     // ---------------------------------------------------------
     // Info
     // ---------------------------------------------------------
+
     [StringLength(1000)]
     private string? _info;
     public string? Info
@@ -164,10 +165,24 @@ public class TblFood : ObservableObject, IDataService.IAuditable, IHierarchicalE
         set => SetProperty(ref _info, value);
     }
 
+    private string? _translatedInfo;
+    [NotMapped]
+    public string? TranslatedInfo
+    {
+        get => _translatedInfo;
+        set
+        {
+            if (SetProperty(ref _translatedInfo, value))
+                OnPropertyChanged(nameof(InfoForDisplay));
+        }
+    }
+    [NotMapped]
+    public string? InfoForDisplay => TranslatedInfo ?? Info;
 
     // ---------------------------------------------------------
     // Memo
     // ---------------------------------------------------------
+
     [StringLength(1000)]
     private string? _memo;
     public string? Memo
@@ -175,6 +190,23 @@ public class TblFood : ObservableObject, IDataService.IAuditable, IHierarchicalE
         get => _memo;
         set => SetProperty(ref _memo, value);
     }
+
+
+    private string? _translatedMemo;
+    [NotMapped]
+    public string? TranslatedMemo
+    {
+        get => _translatedMemo;
+        set
+        {
+            if (SetProperty(ref _translatedMemo, value))
+                OnPropertyChanged(nameof(MemoForDisplay));
+        }
+    }
+
+    [NotMapped]
+    public string? MemoForDisplay => TranslatedMemo ?? Memo;
+
 
     // ---------------------------------------------------------
     // CountId
@@ -200,8 +232,8 @@ public class TblFood : ObservableObject, IDataService.IAuditable, IHierarchicalE
     // Audit
     // ---------------------------------------------------------
     [StringLength(50)]
-    private string? _writer;
-    public string? Writer
+    private string _writer = string.Empty;
+    public string Writer
     {
         get => _writer;
         set => SetProperty(ref _writer, value);
@@ -215,8 +247,8 @@ public class TblFood : ObservableObject, IDataService.IAuditable, IHierarchicalE
     }
 
     [StringLength(50)]
-    private string? _updater;
-    public string? Updater
+    private string _updater = string.Empty;
+    public string Updater
     {
         get => _updater;
         set => SetProperty(ref _updater, value);

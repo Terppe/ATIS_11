@@ -2,6 +2,7 @@
 using System.ComponentModel;
 using System.Windows.Input;
 using ATIS.Interfaces;
+using ATIS.Models;
 using ATIS.Services;
 using ATIS.Views.Base;
 using ATIS.Views.Modules.Hierarchy;
@@ -18,7 +19,6 @@ public class TblFoodViewModel : BaseBossListViewModel<Models.TblFood>
     private Func<int, Task<IEnumerable<Models.TblFood>>>? _activeLoader;
 
     public ICommand SortCommand { get; }
-    public IRelayCommand BackCommand { get; }
     private bool _wasEmptyBeforeSave;
     private readonly Action<string> _langHandler;
     // ---------------------------------------------------------
@@ -40,7 +40,6 @@ public class TblFoodViewModel : BaseBossListViewModel<Models.TblFood>
         _lookupService = lookupService;
 
         SortCommand = new CommunityToolkit.Mvvm.Input.RelayCommand<string>(SortBy);
-        BackCommand = new CommunityToolkit.Mvvm.Input.RelayCommand(ExecuteBack);
 
         ImageViewModel = new Tbl81ImageViewModel(factory, dialog, coordinator, lookupService, user);
 
@@ -89,19 +88,11 @@ public class TblFoodViewModel : BaseBossListViewModel<Models.TblFood>
         SelectedDetailTabIndex = index;
     });
 
-    private int _selectedDetailTabIndex;
-    public int SelectedDetailTabIndex
+    protected override void OnSelectedDetailTabIndexChanged()
     {
-        get => _selectedDetailTabIndex;
-        set
-        {
-            if (SetProperty(ref _selectedDetailTabIndex, value))
-            {
-                UpdateButtonStates();
-                OnPropertyChanged(nameof(ShowImageTabLoadingOverlay));
-                _ = HandleSelectedTabChangedAsync(value);
-            }
-        }
+        UpdateButtonStates();
+        OnPropertyChanged(nameof(ShowImageTabLoadingOverlay));
+        _ = HandleSelectedTabChangedAsync(SelectedDetailTabIndex);
     }
 
     private int _loadedImageFoodId;
@@ -147,9 +138,6 @@ public class TblFoodViewModel : BaseBossListViewModel<Models.TblFood>
         }
     }
 
-    public bool IsDetailVisible => SelectedItem != null;
-    public bool IsEditMode => SelectedItem != null;
-    public bool HasItems => Items != null && Items.Count > 0;
 
     // ---------------------------------------------------------
     // LOAD ITEMS (Boss)
@@ -297,6 +285,11 @@ public class TblFoodViewModel : BaseBossListViewModel<Models.TblFood>
 
         var saved = await Data.UpsertFoodAsync(item);
 
+        if (saved != null)
+        {
+            SimpleLog.Info($"Food gespeichert. FoodId={saved.FoodId}.");
+            //   _lookupService.InvalidateAllCaches();
+        }
         return saved;
     }
 
@@ -321,6 +314,7 @@ public class TblFoodViewModel : BaseBossListViewModel<Models.TblFood>
             return false;
 
         await Data.DeleteFoodAsync(item.FoodId);
+        SimpleLog.Info($"Food gelöscht. FoodId={item.FoodId}.");
         return true;
     }
 
@@ -337,7 +331,7 @@ public class TblFoodViewModel : BaseBossListViewModel<Models.TblFood>
     // BACK
     // ---------------------------------------------------------
 
-    private void ExecuteBack()
+    protected override void ExecuteBack()
     {
         // ⭐ Back MUSS SelectedItem löschen
         SelectedItem = null;
