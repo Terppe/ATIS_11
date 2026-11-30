@@ -4164,4 +4164,1585 @@
   <data name="TextBlock_Edit_Tribus.Text" xml:space="preserve">
     <value>Editar Tribus</value>
   </data>
+  <data name="AppBarButtonAdd.Label" xml:space="preserve">
+    <value>Agregar</value>
+  </data>
+  <data name="AppBarButtonAdd.Label5" xml:space="preserve">
+    <value>Agregar</value>
+  </data>
+  <data name="AppBarButtonAdd.Label4" xml:space="preserve">
+    <value>Agregar</value>
+  </data>
+  <data name="AppBarButtonAdd.Label3" xml:space="preserve">
+    <value>Agregar</value>
+  </data>
+  <data name="AppBarButtonAdd.Label2" xml:space="preserve">
+    <value>Agregar</value>
+  </data>
+  <data name="AppBarButtonCancel.Label" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="AppBarButtonChange.Label" xml:space="preserve">
+    <value>Cambiar imagen</value>
+  </data>
+  <data name="AppBarButtonCopy.Label" xml:space="preserve">
+    <value>Copiar</value>
+  </data>
+  <data name="AppBarButtonDelete.Label" xml:space="preserve">
+    <value> - </value>
+  </data>
+  <data name="AppBarButtonEdit.Label" xml:space="preserve">
+    <value>Editar</value>
+  </data>
+  <data name="AppBarButtonSave.Label" xml:space="preserve">
+    <value>Guardar</value>
+  </data>
+  <data name="AppBarButtonSync.Label" xml:space="preserve">
+    <value>Sincronizar</value>
+  </data>
+  <data name="DataGridCheckBoxColumn_Flag.Header" xml:space="preserve">
+    <value>Indicador</value>
+  </data>
+  <data name="DataGridCheckBoxColumn_Valid.Header" xml:space="preserve">
+    <value>Válido</value>
+  </data>
+  <data name="DataGridComboBoxColumn_ClassName.Header" xml:space="preserve">
+    <value>Nombre de clase</value>
+  </data>
+  <data name="DataGridComboBoxColumn_Country.Header" xml:space="preserve">
+    <value>País</value>
+  </data>
+  <data name="DataGridComboBoxColumn_DivisionName.Header" xml:space="preserve">
+    <value>Nombre de división</value>
+  </data>
+  <data name="DataGridComboBoxColumn_DiseaseName.Header" xml:space="preserve">
+    <value>Enfermedad</value>
+  </data>
+  <data name="DataGridComboBoxColumn_FoodName.Header" xml:space="preserve">
+    <value>Alimento</value>
+  </data>
+  <data name="DataGridComboBoxColumn_MiscellaneousName.Header" xml:space="preserve">
+    <value>Varios</value>
+  </data>
+  <data name="DataGridComboBoxColumn_FamilyName.Header" xml:space="preserve">
+    <value>Nombre de familia</value>
+  </data>
+  <data name="DataGridComboBoxColumn_FiSpeciesName.Header" xml:space="preserve">
+    <value>Fish Species Name</value>
+  </data>
+  <data name="DataGridComboBoxColumn_GenusName.Header" xml:space="preserve">
+    <value>Nombre de género</value>
+  </data>
+  <data name="DataGridComboBoxColumn_ImageMimeType.Header" xml:space="preserve">
+    <value>Tipo MIME</value>
+  </data>
+  <data name="DataGridComboBoxColumn_InfraclassName.Header" xml:space="preserve">
+    <value>Nombre de infraclase</value>
+  </data>
+  <data name="DataGridComboBoxColumn_InfrafamilyName.Header" xml:space="preserve">
+    <value>Nombre de infrafamilia</value>
+  </data>
+  <data name="DataGridComboBoxColumn_InfraordoName.Header" xml:space="preserve">
+    <value>Nombre de infraorden</value>
+  </data>
+  <data name="DataGridComboBoxColumn_InfratribusName.Header" xml:space="preserve">
+    <value>Nombre de infra-tribu</value>
+  </data>
+  <data name="DataGridComboBoxColumn_LanguagesName.Header" xml:space="preserve">
+    <value>Idioma</value>
+  </data>
+  <data name="DataGridComboBoxColumn_LegioName.Header" xml:space="preserve">
+    <value>Nombre de legión</value>
+  </data>
+  <data name="DataGridComboBoxColumn_OrdoName.Header" xml:space="preserve">
+    <value>Nombre de orden</value>
+  </data>
+  <data name="DataGridComboBoxColumn_PhylumName.Header" xml:space="preserve">
+    <value>Nombre de filo</value>
+  </data>
+  <data name="DataGridComboBoxColumn_PlSpeciesName.Header" xml:space="preserve">
+    <value>Nombre de especie vegetal</value>
+  </data>
+  <data name="DataGridComboBoxColumn_RefAuthorName.Header" xml:space="preserve">
+    <value>Reference Puplication Name</value>
+  </data>
+  <data name="DataGridComboBoxColumn_RefExpertName.Header" xml:space="preserve">
+    <value>Nombre del experto de referencia</value>
+  </data>
+  <data name="DataGridComboBoxColumn_RefSourceName.Header" xml:space="preserve">
+    <value>Nombre de la fuente de referencia</value>
+  </data>
+  <data name="DataGridComboBoxColumn_RegnumName.Header" xml:space="preserve">
+    <value>Nombre de reino</value>
+  </data>
+  <data name="DataGridComboBoxColumn_SpeciesgroupName.Header" xml:space="preserve">
+    <value>Nombre de grupo de especies</value>
+  </data>
+  <data name="DataGridComboBoxColumn_SubclassName.Header" xml:space="preserve">
+    <value>Nombre de subclase</value>
+  </data>
+  <data name="DataGridComboBoxColumn_SubdivisionName.Header" xml:space="preserve">
+    <value>Nombre de subdivisión</value>
+  </data>
+  <data name="DataGridComboBoxColumn_SubfamilyName.Header" xml:space="preserve">
+    <value>Nombre de subfamilia</value>
+  </data>
+  <data name="DataGridComboBoxColumn_SubordoName.Header" xml:space="preserve">
+    <value>Nombre de suborden</value>
+  </data>
+  <data name="DataGridComboBoxColumn_SubphylumName.Header" xml:space="preserve">
+    <value>Nombre de subfilo</value>
+  </data>
+  <data name="DataGridComboBoxColumn_SubtribusName.Header" xml:space="preserve">
+    <value>Nombre de subtribu</value>
+  </data>
+  <data name="DataGridComboBoxColumn_SuperclassName.Header" xml:space="preserve">
+    <value>Nombre de superclase</value>
+  </data>
+  <data name="DataGridComboBoxColumn_SuperfamilyName.Header" xml:space="preserve">
+    <value>Nombre de superfamilia</value>
+  </data>
+  <data name="DataGridComboBoxColumn_SupertribusName.Header" xml:space="preserve">
+    <value>Nombre de supertribu</value>
+  </data>
+  <data name="DataGridComboBoxColumn_TribusName.Header" xml:space="preserve">
+    <value>Nombre de tribu</value>
+  </data>
+  <data name="DataGridTemplateColumn_Image.Header" xml:space="preserve">
+    <value>Imagen</value>
+  </data>
+  <data name="DataGridTextColumn_Author.Header" xml:space="preserve">
+    <value>Autor</value>
+  </data>
+  <data name="DataGridTextColumn_AuthorYear.Header" xml:space="preserve">
+    <value>Author Year</value>
+  </data>
+  <data name="DataGridTextColumn_ClassId.Header" xml:space="preserve">
+    <value>ID de Clase</value>
+  </data>
+  <data name="DataGridTextColumn_ClassName.Header" xml:space="preserve">
+    <value>Nombre de clase</value>
+  </data>
+  <data name="DataGridTextColumn_CommentId.Header" xml:space="preserve">
+    <value>ID de Comentario</value>
+  </data>
+  <data name="DataGridTextColumn_Continent.Header" xml:space="preserve">
+    <value>Continente</value>
+  </data>
+  <data name="DataGridTextColumn_Country.Header" xml:space="preserve">
+    <value>País</value>
+  </data>
+  <data name="DataGridTextColumn_CountryName.Header" xml:space="preserve">
+    <value>Nombre de país</value>
+  </data>
+  <data name="DataGridTextColumn_Divers.Header" xml:space="preserve">
+    <value>Varios</value>
+  </data>
+  <data name="DataGridTextColumn_DivisionId.Header" xml:space="preserve">
+    <value>ID de División</value>
+  </data>
+  <data name="DataGridTextColumn_DivisionName.Header" xml:space="preserve">
+    <value>Nombre de división</value>
+  </data>
+  <data name="DataGridTextColumn_DiseaseName.Header" xml:space="preserve">
+    <value>Nombre de enfermedad</value>
+  </data>
+  <data name="DataGridTextColumn_DiseaseId.Header" xml:space="preserve">
+    <value>ID de Enfermedad</value>
+  </data>
+  <data name="DataGridTextColumn_FamilyId.Header" xml:space="preserve">
+    <value>ID de Familia</value>
+  </data>
+  <data name="DataGridTextColumn_FamilyName.Header" xml:space="preserve">
+    <value>Nombre de familia</value>
+  </data>
+  <data name="DataGridTextColumn_FoodName.Header" xml:space="preserve">
+    <value>Nombre de alimento</value>
+  </data>
+  <data name="DataGridTextColumn_FoodId.Header" xml:space="preserve">
+    <value>ID de Alimento</value>
+  </data>
+  <data name="DataGridTextColumn_MiscellaneousName.Header" xml:space="preserve">
+    <value>Nombre de varios</value>
+  </data>
+  <data name="DataGridTextColumn_MiscellaneousId.Header" xml:space="preserve">
+    <value>ID de Varios</value>
+  </data>
+  <data name="DataGridTextColumn_FirstName.Header" xml:space="preserve">
+    <value>Nombre</value>
+  </data>
+  <data name="DataGridTextColumn_FiSpeciesId.Header" xml:space="preserve">
+    <value>ID de Especie</value>
+  </data>
+  <data name="DataGridTextColumn_FiSpeciesName.Header" xml:space="preserve">
+    <value>Nombre de especie</value>
+  </data>
+  <data name="DataGridTextColumn_GenusId.Header" xml:space="preserve">
+    <value>ID de Género</value>
+  </data>
+  <data name="DataGridTextColumn_GenusName.Header" xml:space="preserve">
+    <value>Nombre de género</value>
+  </data>
+  <data name="DataGridTextColumn_GeographicId.Header" xml:space="preserve">
+    <value>ID de Geográfico</value>
+  </data>
+  <data name="DataGridTextColumn_ImageId.Header" xml:space="preserve">
+    <value>ID de Imagen</value>
+  </data>
+  <data name="DataGridTextColumn_ImageMimeType.Header" xml:space="preserve">
+    <value>Tipo MIME</value>
+  </data>
+  <data name="DataGridTextColumn_Importer.Header" xml:space="preserve">
+    <value>Importador</value>
+  </data>
+  <data name="DataGridTextColumn_ImportingYear.Header" xml:space="preserve">
+    <value>Año</value>
+  </data>
+  <data name="DataGridTextColumn_Info.Header" xml:space="preserve">
+    <value>Información</value>
+  </data>
+  <data name="DataGridTextColumn_InfraclassId.Header" xml:space="preserve">
+    <value>ID de Infraclase</value>
+  </data>
+  <data name="DataGridTextColumn_InfraclassName.Header" xml:space="preserve">
+    <value>Nombre de infraclase</value>
+  </data>
+  <data name="DataGridTextColumn_InfrafamilyId.Header" xml:space="preserve">
+    <value>ID de Infrafamilia</value>
+  </data>
+  <data name="DataGridTextColumn_InfrafamilyName.Header" xml:space="preserve">
+    <value>Nombre de infrafamilia</value>
+  </data>
+  <data name="DataGridTextColumn_InfraordoId.Header" xml:space="preserve">
+    <value>ID de Infraorden</value>
+  </data>
+  <data name="DataGridTextColumn_InfraordoName.Header" xml:space="preserve">
+    <value>Nombre de infraorden</value>
+  </data>
+  <data name="DataGridTextColumn_InfratribusId.Header" xml:space="preserve">
+    <value>ID de Infra-tribu</value>
+  </data>
+  <data name="DataGridTextColumn_InfratribusName.Header" xml:space="preserve">
+    <value>Nombre de infra-tribu</value>
+  </data>
+  <data name="DataGridTextColumn_Language.Header" xml:space="preserve">
+    <value>Idioma</value>
+  </data>
+  <data name="DataGridTextColumn_Kind.Header" xml:space="preserve">
+    <value>Tipo</value>
+  </data>
+  <data name="DataGridTextColumn_Jurisdiction.Header" xml:space="preserve">
+    <value>Jurisdicción/Origen</value>
+  </data>
+  <data name="DataGridTextColumn_LastName.Header" xml:space="preserve">
+    <value>Apellidos</value>
+  </data>
+  <data name="DataGridTextColumn_LegioId.Header" xml:space="preserve">
+    <value>ID de Legión</value>
+  </data>
+  <data name="DataGridTextColumn_LegioName.Header" xml:space="preserve">
+    <value>Nombre de legión</value>
+  </data>
+  <data name="DataGridTextColumn_NameId.Header" xml:space="preserve">
+    <value>ID de Nombre</value>
+  </data>
+  <data name="DataGridTextColumn_NameName.Header" xml:space="preserve">
+    <value>Nombre</value>
+  </data>
+  <data name="DataGridTextColumn_Notes.Header" xml:space="preserve">
+    <value>Notas</value>
+  </data>
+  <data name="DataGridTextColumn_OrdoId.Header" xml:space="preserve">
+    <value>ID de Orden</value>
+  </data>
+  <data name="DataGridTextColumn_OrdoName.Header" xml:space="preserve">
+    <value>Nombre de orden</value>
+  </data>
+  <data name="DataGridTextColumn_PhylumId.Header" xml:space="preserve">
+    <value>ID de Filo</value>
+  </data>
+  <data name="DataGridTextColumn_PhylumName.Header" xml:space="preserve">
+    <value>Nombre de filo</value>
+  </data>
+  <data name="DataGridTextColumn_PlSpeciesId.Header" xml:space="preserve">
+    <value>Plant Species ID</value>
+  </data>
+  <data name="DataGridTextColumn_PlSpeciesName.Header" xml:space="preserve">
+    <value>Nombre de especie vegetal</value>
+  </data>
+  <data name="DataGridTextColumn_RefAuthorId.Header" xml:space="preserve">
+    <value>ID del autor de referencia</value>
+  </data>
+  <data name="DataGridTextColumn_Reason.Header" xml:space="preserve">
+    <value>Motivo</value>
+  </data>
+  <data name="DataGridTextColumn_RefAuthorName.Header" xml:space="preserve">
+    <value>Ref Author Name</value>
+  </data>
+  <data name="DataGridTextColumn_ReferenceExpertId.Header" xml:space="preserve">
+    <value>Reference Expert ID</value>
+  </data>
+  <data name="DataGridTextColumn_ReferenceId.Header" xml:space="preserve">
+    <value>ID de Referencia</value>
+  </data>
+  <data name="DataGridTextColumn_RefExpertId.Header" xml:space="preserve">
+    <value>ID del experto de referencia</value>
+  </data>
+  <data name="DataGridTextColumn_RefExpertName.Header" xml:space="preserve">
+    <value>Ref Expert Name</value>
+  </data>
+  <data name="DataGridTextColumn_RefSourceId.Header" xml:space="preserve">
+    <value>ID de la fuente de referencia</value>
+  </data>
+  <data name="DataGridTextColumn_RefSourceName.Header" xml:space="preserve">
+    <value>Ref Source Name</value>
+  </data>
+  <data name="DataGridTextColumn_Regex.Header" xml:space="preserve">
+    <value>Expresión regular</value>
+  </data>
+  <data name="DataGridTextColumn_RegnumId.Header" xml:space="preserve">
+    <value>ID de Reino</value>
+  </data>
+  <data name="DataGridTextColumn_RegnumName.Header" xml:space="preserve">
+    <value>Nombre de reino</value>
+  </data>
+  <data name="DataGridTextColumn_Role.Header" xml:space="preserve">
+    <value>Rol</value>
+  </data>
+  <data name="DataGridTextColumn_ShortInfo.Header" xml:space="preserve">
+    <value>Información breve</value>
+  </data>
+  <data name="DataGridTextColumn_SpeciesgroupId.Header" xml:space="preserve">
+    <value>ID de Grupo de especies</value>
+  </data>
+  <data name="DataGridTextColumn_SpeciesgroupName.Header" xml:space="preserve">
+    <value>Nombre de grupo de especies</value>
+  </data>
+  <data name="DataGridTextColumn_SubclassId.Header" xml:space="preserve">
+    <value>ID de Subclase</value>
+  </data>
+  <data name="DataGridTextColumn_SubclassName.Header" xml:space="preserve">
+    <value>Nombre de subclase</value>
+  </data>
+  <data name="DataGridTextColumn_SubdivisionId.Header" xml:space="preserve">
+    <value>ID de Subdivisión</value>
+  </data>
+  <data name="DataGridTextColumn_SubdivisionName.Header" xml:space="preserve">
+    <value>Nombre de subdivisión</value>
+  </data>
+  <data name="DataGridTextColumn_Subegnum.Header" xml:space="preserve">
+    <value>Subegnum</value>
+  </data>
+  <data name="DataGridTextColumn_SubfamilyId.Header" xml:space="preserve">
+    <value>ID de Subfamilia</value>
+  </data>
+  <data name="DataGridTextColumn_SubfamilyName.Header" xml:space="preserve">
+    <value>Nombre de subfamilia</value>
+  </data>
+  <data name="DataGridTextColumn_SubordoName.Header" xml:space="preserve">
+    <value>Nombre de suborden</value>
+  </data>
+  <data name="DataGridTextColumn_SubordoId.Header" xml:space="preserve">
+    <value>ID de Suborden</value>
+  </data>
+  <data name="DataGridTextColumn_SubphylumId.Header" xml:space="preserve">
+    <value>ID de Subfilo</value>
+  </data>
+  <data name="DataGridTextColumn_SubphylumName.Header" xml:space="preserve">
+    <value>Nombre de subfilo</value>
+  </data>
+  <data name="DataGridTextColumn_Subspecies.Header" xml:space="preserve">
+    <value>Subespecie</value>
+  </data>
+  <data name="DataGridTextColumn_Subspeciesgroup.Header" xml:space="preserve">
+    <value>Grupo de subespecies</value>
+  </data>
+  <data name="DataGridTextColumn_SubtribusId.Header" xml:space="preserve">
+    <value>ID de Subtribu</value>
+  </data>
+  <data name="DataGridTextColumn_SubtribusName.Header" xml:space="preserve">
+    <value>Nombre de subtribu</value>
+  </data>
+  <data name="DataGridTextColumn_SuperclassId.Header" xml:space="preserve">
+    <value>ID de Superclase</value>
+  </data>
+  <data name="DataGridTextColumn_SuperclassName.Header" xml:space="preserve">
+    <value>Nombre de superclase</value>
+  </data>
+  <data name="DataGridTextColumn_SuperfamilyId.Header" xml:space="preserve">
+    <value>ID de Superfamilia</value>
+  </data>
+  <data name="DataGridTextColumn_SuperfamilyName.Header" xml:space="preserve">
+    <value>Nombre de superfamilia</value>
+  </data>
+  <data name="DataGridTextColumn_SupertribusId.Header" xml:space="preserve">
+    <value>ID de Supertribu</value>
+  </data>
+  <data name="DataGridTextColumn_SupertribusName.Header" xml:space="preserve">
+    <value>Nombre de supertribu</value>
+  </data>
+  <data name="DataGridTextColumn_SynonymId.Header" xml:space="preserve">
+    <value>ID de Sinónimo</value>
+  </data>
+  <data name="DataGridTextColumn_SynonymName.Header" xml:space="preserve">
+    <value>Nombre de sinónimo</value>
+  </data>
+  <data name="DataGridTextColumn_Symptom.Header" xml:space="preserve">
+    <value>Síntoma</value>
+  </data>
+  <data name="DataGridTextColumn_TribusId.Header" xml:space="preserve">
+    <value>ID de Tribu</value>
+  </data>
+  <data name="DataGridTextColumn_TribusName.Header" xml:space="preserve">
+    <value>Nombre de tribu</value>
+  </data>
+  <data name="DataGridTextColumn_UserProfileEmail.Header" xml:space="preserve">
+    <value>Correo electrónico</value>
+  </data>
+  <data name="DataGridTextColumn_ValidYear.Header" xml:space="preserve">
+    <value>Valid Year</value>
+  </data>
+  <data name="MenuFlyout_Copy_Class.Text" xml:space="preserve">
+    <value>Copy Class</value>
+  </data>
+  <data name="MenuFlyout_Copy_Comment.Text" xml:space="preserve">
+    <value>Copy Comment</value>
+  </data>
+  <data name="MenuFlyout_Copy_Family.Text" xml:space="preserve">
+    <value>Copy Family</value>
+  </data>
+  <data name="MenuFlyout_Copy_FiSpecies.Text" xml:space="preserve">
+    <value>Copy FiSpecies</value>
+  </data>
+  <data name="MenuFlyout_Copy_Genus.Text" xml:space="preserve">
+    <value>Copy Genus</value>
+  </data>
+  <data name="MenuFlyout_Copy_Infraclass.Text" xml:space="preserve">
+    <value>Copy Infraclass</value>
+  </data>
+  <data name="MenuFlyout_Copy_Infrafamily.Text" xml:space="preserve">
+    <value>Copy Infrafamily</value>
+  </data>
+  <data name="MenuFlyout_Copy_Infraordo.Text" xml:space="preserve">
+    <value>Copy Infraordo</value>
+  </data>
+  <data name="MenuFlyout_Copy_Infratribus.Text" xml:space="preserve">
+    <value>Copy Infratribus</value>
+  </data>
+  <data name="MenuFlyout_Copy_Legio.Text" xml:space="preserve">
+    <value>Copy Legio</value>
+  </data>
+  <data name="MenuFlyout_Copy_Ordo.Text" xml:space="preserve">
+    <value>Copy Ordo</value>
+  </data>
+  <data name="MenuFlyout_Copy_Reference_Author.Text" xml:space="preserve">
+    <value>Copy Reference Puplication</value>
+  </data>
+  <data name="MenuFlyout_Copy_Reference_Expert.Text" xml:space="preserve">
+    <value>Copy Reference Expert</value>
+  </data>
+  <data name="MenuFlyout_Copy_Reference_Source.Text" xml:space="preserve">
+    <value>Copy Reference Source</value>
+  </data>
+  <data name="MenuFlyout_Copy_Subclass.Text" xml:space="preserve">
+    <value>Copy Subclass</value>
+  </data>
+  <data name="MenuFlyout_Copy_Subfamily.Text" xml:space="preserve">
+    <value>Copy Subfamily</value>
+  </data>
+  <data name="MenuFlyout_Copy_Subordo.Text" xml:space="preserve">
+    <value>Copy Subordo</value>
+  </data>
+  <data name="MenuFlyout_Copy_Subtribus.Text" xml:space="preserve">
+    <value>Copy Subtribus</value>
+  </data>
+  <data name="MenuFlyout_Copy_Superfamily.Text" xml:space="preserve">
+    <value>Copy Superfamily</value>
+  </data>
+  <data name="MenuFlyout_Copy_Supertribus.Text" xml:space="preserve">
+    <value>Copy Supertribus</value>
+  </data>
+  <data name="MenuFlyout_Copy_Tribus.Text" xml:space="preserve">
+    <value>Copy Tribus</value>
+  </data>
+  <data name="MenuFlyout_Refresh_FiSpecies.Text" xml:space="preserve">
+    <value>Refresh FiSpecies</value>
+  </data>
+  <data name="MenuFlyout_Save_FiSpecies.Text" xml:space="preserve">
+    <value>Save FiSpecies</value>
+  </data>
+  <data name="Nav_Division.Content" xml:space="preserve">
+    <value>División</value>
+  </data>
+  <data name="Nav_Divisions.Content" xml:space="preserve">
+    <value>Divisiones</value>
+  </data>
+  <data name="Nav_PlSpecies.Content" xml:space="preserve">
+    <value>Especie</value>
+  </data>
+  <data name="Nav_PowerRename.Content" xml:space="preserve">
+    <value>Power Rename</value>
+  </data>
+  <data name="Nav_PowerToysRun.Content" xml:space="preserve">
+    <value>PowerToys Run</value>
+  </data>
+  <data name="Nav_Subdivision.Content" xml:space="preserve">
+    <value>Subdivisión</value>
+  </data>
+  <data name="Nav_Subphylum.Content" xml:space="preserve">
+    <value>Sub-Phylum/-Division</value>
+  </data>
+  <data name="TabViewItem_Author.Header" xml:space="preserve">
+    <value>Autor</value>
+  </data>
+  <data name="PivotItem_EngName.Header" xml:space="preserve">
+    <value>Inglés</value>
+  </data>
+  <data name="PivotItem_GerName.Header" xml:space="preserve">
+    <value>Francés</value>
+  </data>
+  <data name="PivotItem_SpaName.Header" xml:space="preserve">
+    <value>Spain</value>
+  </data>
+  <data name="PivotItem_Edit_Subtribus.Header" xml:space="preserve">
+    <value>Editar subtribu</value>
+  </data>
+  <data name="PivotItem_Edit_Subordo.Header" xml:space="preserve">
+    <value>Editar suborden</value>
+  </data>
+  <data name="PivotItem_Edit_Subfamily.Header" xml:space="preserve">
+    <value>Editar subfamilia</value>
+  </data>
+  <data name="PivotItem_Edit_Subclass.Header" xml:space="preserve">
+    <value>Editar subclase</value>
+  </data>
+  <data name="PivotItem_Edit_Class.Header" xml:space="preserve">
+    <value>Editar clase</value>
+  </data>
+  <data name="PivotItem_Edit_Supertribus.Header" xml:space="preserve">
+    <value>Editar supertribu</value>
+  </data>
+  <data name="PivotItem_Edit_Superclass.Header" xml:space="preserve">
+    <value>Editar superclase</value>
+  </data>
+  <data name="PivotItem_Edit_Superfamily.Header" xml:space="preserve">
+    <value>Editar superfamilia</value>
+  </data>
+  <data name="PivotItem_Edit_Superordo.Header" xml:space="preserve">
+    <value>Edit Superorder</value>
+  </data>
+  <data name="PivotItem_Edit_Tribus.Header" xml:space="preserve">
+    <value>Editar tribu</value>
+  </data>
+  <data name="PivotItem_Edit_Regnum.Header" xml:space="preserve">
+    <value>Editar reino</value>
+  </data>
+  <data name="PivotItem_Edit_Phylum.Header" xml:space="preserve">
+    <value>Editar filo</value>
+  </data>
+  <data name="PivotItem_Edit_Ordo.Header" xml:space="preserve">
+    <value>Editar orden</value>
+  </data>
+  <data name="PivotItem_Edit_Subphylum.Header" xml:space="preserve">
+    <value>Editar subfilo</value>
+  </data>
+  <data name="PivotItem_Edit_Genus.Header" xml:space="preserve">
+    <value>Editar género</value>
+  </data>
+  <data name="PivotItem_Edit_Family.Header" xml:space="preserve">
+    <value>Editar familia</value>
+  </data>
+  <data name="PivotItem_Edit_RefAuthor.Header" xml:space="preserve">
+    <value>Edit Author</value>
+  </data>
+  <data name="PivotItem_Edit_RefExpert.Header" xml:space="preserve">
+    <value>Edit Expert</value>
+  </data>
+  <data name="PivotItem_Edit_RefSource.Header" xml:space="preserve">
+    <value>Edit Source</value>
+  </data>
+  <data name="PivotItem_Edit_Species.Header" xml:space="preserve">
+    <value>Editar especie</value>
+  </data>
+  <data name="PivotItem_Edit_Infratribus.Header" xml:space="preserve">
+    <value>Editar infra-tribu</value>
+  </data>
+  <data name="PivotItem_Edit_Infrafamily.Header" xml:space="preserve">
+    <value>Editar infrafamilia</value>
+  </data>
+  <data name="PivotItem_Edit_Infraclass.Header" xml:space="preserve">
+    <value>Editar infraclase</value>
+  </data>
+  <data name="PivotItem_Edit_Infraordo.Header" xml:space="preserve">
+    <value>Editar infraorden</value>
+  </data>
+  <data name="PivotItem_References.Header" xml:space="preserve">
+    <value>Referencias</value>
+  </data>
+  <data name="PivotItem_Comments.Header" xml:space="preserve">
+    <value>Comentarios</value>
+  </data>
+  <data name="PivotItem_FraName.Header" xml:space="preserve">
+    <value>Alemán</value>
+  </data>
+  <data name="TabViewItem_Authors.Header" xml:space="preserve">
+    <value>Autores</value>
+  </data>
+  <data name="TabViewItem_Class.Header" xml:space="preserve">
+    <value>Clase</value>
+  </data>
+  <data name="TabViewItem_Classes.Header" xml:space="preserve">
+    <value>Clases</value>
+  </data>
+  <data name="TabViewItem_Comment.Header" xml:space="preserve">
+    <value>Comentario</value>
+  </data>
+  <data name="TabViewItem_Comments.Header" xml:space="preserve">
+    <value>Comentarios</value>
+  </data>
+  <data name="TabViewItem_Countries.Header" xml:space="preserve">
+    <value>Países</value>
+  </data>
+  <data name="TabViewItem_Country.Header" xml:space="preserve">
+    <value>País</value>
+  </data>
+  <data name="TabViewItem_Division.Header" xml:space="preserve">
+    <value>División</value>
+  </data>
+  <data name="TabViewItem_Divisions.Header" xml:space="preserve">
+    <value>Divisiones</value>
+  </data>
+  <data name="TabViewItem_Diseases.Header" xml:space="preserve">
+    <value>Enfermedades</value>
+  </data>
+  <data name="TabViewItem_Extras.Header" xml:space="preserve">
+    <value>Especial</value>
+  </data>
+  <data name="TabViewItem_Expert.Header" xml:space="preserve">
+    <value>Experto</value>
+  </data>
+  <data name="TabViewItem_Experts.Header" xml:space="preserve">
+    <value>Expertos</value>
+  </data>
+  <data name="TabViewItem_Families.Header" xml:space="preserve">
+    <value>Familias</value>
+  </data>
+  <data name="TabViewItem_Family.Header" xml:space="preserve">
+    <value>Familia</value>
+  </data>
+  <data name="TabViewItem_Foods.Header" xml:space="preserve">
+    <value>Alimentos</value>
+  </data>
+  <data name="TabViewItem_FiBreeding.Header" xml:space="preserve">
+    <value>Reproducción</value>
+  </data>
+  <data name="TabViewItem_FiBuilt.Header" xml:space="preserve">
+    <value>Construido</value>
+  </data>
+  <data name="TabViewItem_FiFood.Header" xml:space="preserve">
+    <value>Alimento</value>
+  </data>
+  <data name="TabViewItem_FiHusbandry.Header" xml:space="preserve">
+    <value>Cría</value>
+  </data>
+  <data name="TabViewItem_FiSpecial.Header" xml:space="preserve">
+    <value>Especial</value>
+  </data>
+  <data name="TabViewItem_FiSpecies.Header" xml:space="preserve">
+    <value>FiSpecies</value>
+  </data>
+  <data name="TabViewItem_FiSpeciesses.Header" xml:space="preserve">
+    <value>FiSpeciesses</value>
+  </data>
+  <data name="TabViewItem_FiSpecification.Header" xml:space="preserve">
+    <value>Especificación</value>
+  </data>
+  <data name="TabViewItem_FiTechnic.Header" xml:space="preserve">
+    <value>Técnica</value>
+  </data>
+  <data name="TabViewItem_Genus.Header" xml:space="preserve">
+    <value>Género</value>
+  </data>
+  <data name="TabViewItem_Genusses.Header" xml:space="preserve">
+    <value>Géneros</value>
+  </data>
+  <data name="TabViewItem_Geographic.Header" xml:space="preserve">
+    <value>Geográfico</value>
+  </data>
+  <data name="TabViewItem_Image.Header" xml:space="preserve">
+    <value>Imagen</value>
+  </data>
+  <data name="TabViewItem_Images.Header" xml:space="preserve">
+    <value>Imágenes</value>
+  </data>
+  <data name="TabViewItem_Infraclass.Header" xml:space="preserve">
+    <value>Infraclase</value>
+  </data>
+  <data name="TabViewItem_Infraclasses.Header" xml:space="preserve">
+    <value>Infraclases</value>
+  </data>
+  <data name="TabViewItem_Infrafamilies.Header" xml:space="preserve">
+    <value>Infrafamilias</value>
+  </data>
+  <data name="TabViewItem_Infrafamily.Header" xml:space="preserve">
+    <value>Infrafamilia</value>
+  </data>
+  <data name="TabViewItem_Infraordo.Header" xml:space="preserve">
+    <value>Infraordo                </value>
+  </data>
+  <data name="TabViewItem_Infraordos.Header" xml:space="preserve">
+    <value>Infraordos                </value>
+  </data>
+  <data name="TabViewItem_Infratribus.Header" xml:space="preserve">
+    <value>Infra-tribu</value>
+  </data>
+  <data name="TabViewItem_Infratribusses.Header" xml:space="preserve">
+    <value>Infra-tribus</value>
+  </data>
+  <data name="TabViewItem_Legio.Header" xml:space="preserve">
+    <value>Legión</value>
+  </data>
+  <data name="TabViewItem_Legios.Header" xml:space="preserve">
+    <value>Legiones</value>
+  </data>
+  <data name="TabViewItem_Name.Header" xml:space="preserve">
+    <value>Nombre</value>
+  </data>
+  <data name="TabViewItem_Miscellaneousses.Header" xml:space="preserve">
+    <value>Varios</value>
+  </data>
+  <data name="TabViewItem_Names.Header" xml:space="preserve">
+    <value>Nombres</value>
+  </data>
+  <data name="TabViewItem_Ordo.Header" xml:space="preserve">
+    <value>Orden</value>
+  </data>
+  <data name="TabViewItem_Ordos.Header" xml:space="preserve">
+    <value>Órdenes</value>
+  </data>
+  <data name="TabViewItem_Phylum.Header" xml:space="preserve">
+    <value>Filo</value>
+  </data>
+  <data name="TabViewItem_Phylums.Header" xml:space="preserve">
+    <value>Filos</value>
+  </data>
+  <data name="TabViewItem_PlBuilt.Header" xml:space="preserve">
+    <value>Construido</value>
+  </data>
+  <data name="TabViewItem_PlCulture.Header" xml:space="preserve">
+    <value>Cultivo</value>
+  </data>
+  <data name="TabViewItem_PlGlobal.Header" xml:space="preserve">
+    <value>Global</value>
+  </data>
+  <data name="TabViewItem_PlReproduction.Header" xml:space="preserve">
+    <value>Reproducción</value>
+  </data>
+  <data name="TabViewItem_PlSpecies.Header" xml:space="preserve">
+    <value>PlSpecies</value>
+  </data>
+  <data name="TabViewItem_PlSpeciesses.Header" xml:space="preserve">
+    <value>Especies vegetales</value>
+  </data>
+  <data name="TabViewItem_PlSpecification.Header" xml:space="preserve">
+    <value>Especificación</value>
+  </data>
+  <data name="TabViewItem_PlTechnic.Header" xml:space="preserve">
+    <value>Técnica</value>
+  </data>
+  <data name="TabViewItem_RefAuthor.Header" xml:space="preserve">
+    <value>Reference Puplication</value>
+  </data>
+  <data name="TabViewItem_RefAuthors.Header" xml:space="preserve">
+    <value>Reference Puplications</value>
+  </data>
+  <data name="TabViewItem_Reference.Header" xml:space="preserve">
+    <value>Referencia</value>
+  </data>
+  <data name="TabViewItem_References.Header" xml:space="preserve">
+    <value>Referencias</value>
+  </data>
+  <data name="TabViewItem_RefExpert.Header" xml:space="preserve">
+    <value>Experto de referencia</value>
+  </data>
+  <data name="TabViewItem_RefExperts.Header" xml:space="preserve">
+    <value>Expertos de referencia</value>
+  </data>
+  <data name="TabViewItem_RefSource.Header" xml:space="preserve">
+    <value>Fuente de referencia</value>
+  </data>
+  <data name="TabViewItem_RefSources.Header" xml:space="preserve">
+    <value>Fuentes de referencia</value>
+  </data>
+  <data name="TabViewItem_Ref_Author.Header" xml:space="preserve">
+    <value>Autor</value>
+  </data>
+  <data name="TabViewItem_Ref_Authors.Header" xml:space="preserve">
+    <value>Autores</value>
+  </data>
+  <data name="TabViewItem_Ref_Expert.Header" xml:space="preserve">
+    <value>Experto</value>
+  </data>
+  <data name="TabViewItem_Ref_Experts.Header" xml:space="preserve">
+    <value>Expertos</value>
+  </data>
+  <data name="TabViewItem_Ref_Source.Header" xml:space="preserve">
+    <value>Fuente</value>
+  </data>
+  <data name="TabViewItem_Ref_Sources.Header" xml:space="preserve">
+    <value>Fuentes</value>
+  </data>
+  <data name="TabViewItem_Regnum.Header" xml:space="preserve">
+    <value>Reino</value>
+  </data>
+  <data name="TabViewItem_Regnums.Header" xml:space="preserve">
+    <value>Reinos</value>
+  </data>
+  <data name="TabViewItem_Source.Header" xml:space="preserve">
+    <value>Fuente</value>
+  </data>
+  <data name="TabViewItem_Sources.Header" xml:space="preserve">
+    <value>Fuentes</value>
+  </data>
+  <data name="TabViewItem_Speciesgroup.Header" xml:space="preserve">
+    <value>Grupo de especies</value>
+  </data>
+  <data name="TabViewItem_Speciesgroups.Header" xml:space="preserve">
+    <value>Grupos de especies</value>
+  </data>
+  <data name="TabViewItem_Subclass.Header" xml:space="preserve">
+    <value>Subclase</value>
+  </data>
+  <data name="TabViewItem_Subclasses.Header" xml:space="preserve">
+    <value>Subclases</value>
+  </data>
+  <data name="TabViewItem_Subdivision.Header" xml:space="preserve">
+    <value>Subdivisión</value>
+  </data>
+  <data name="TabViewItem_Subdivisions.Header" xml:space="preserve">
+    <value>Subdivisiones</value>
+  </data>
+  <data name="TabViewItem_Subfamilies.Header" xml:space="preserve">
+    <value>Subfamilias</value>
+  </data>
+  <data name="TabViewItem_Subfamily.Header" xml:space="preserve">
+    <value>Subfamilia</value>
+  </data>
+  <data name="TabViewItem_Subordo.Header" xml:space="preserve">
+    <value>Suborden</value>
+  </data>
+  <data name="TabViewItem_Subordos.Header" xml:space="preserve">
+    <value>Subórdenes</value>
+  </data>
+  <data name="TabViewItem_Subphylum.Header" xml:space="preserve">
+    <value>Subfilo</value>
+  </data>
+  <data name="TabViewItem_Subphylums.Header" xml:space="preserve">
+    <value>Subfilos</value>
+  </data>
+  <data name="TabViewItem_Subtribus.Header" xml:space="preserve">
+    <value>Subtribu</value>
+  </data>
+  <data name="TabViewItem_Subtribus_Edit.Header" xml:space="preserve">
+    <value>Editar subtribu</value>
+  </data>
+  <data name="TabViewItem_Subtribusses.Header" xml:space="preserve">
+    <value>Subtribus</value>
+  </data>
+  <data name="TabViewItem_Superclass.Header" xml:space="preserve">
+    <value>Superclase</value>
+  </data>
+  <data name="TabViewItem_Superclasses.Header" xml:space="preserve">
+    <value>Superclases</value>
+  </data>
+  <data name="TabViewItem_Superfamilies.Header" xml:space="preserve">
+    <value>Superfamilias</value>
+  </data>
+  <data name="TabViewItem_Superfamily.Header" xml:space="preserve">
+    <value>Superfamilia</value>
+  </data>
+  <data name="TabViewItem_Supertribus.Header" xml:space="preserve">
+    <value>Supertribu</value>
+  </data>
+  <data name="TabViewItem_Supertribusses.Header" xml:space="preserve">
+    <value>Supertribus</value>
+  </data>
+  <data name="TabViewItem_Synonym.Header" xml:space="preserve">
+    <value>Sinónimo</value>
+  </data>
+  <data name="TabViewItem_Synonyms.Header" xml:space="preserve">
+    <value>Sinónimos</value>
+  </data>
+  <data name="TabViewItem_Tribus.Header" xml:space="preserve">
+    <value>Tribu</value>
+  </data>
+  <data name="TabViewItem_Tribusses.Header" xml:space="preserve">
+    <value>Tribus</value>
+  </data>
+  <data name="TabViewItem_UserProfile.Header" xml:space="preserve">
+    <value>UserProfile</value>
+  </data>
+  <data name="TabViewItem_UserProfiles.Header" xml:space="preserve">
+    <value>Perfiles de usuario</value>
+  </data>
+  <data name="Account_Delete_Done_Title" xml:space="preserve">
+    <value>Account Delete</value>
+  </data>
+  <data name="Account_Delete_Done_Message" xml:space="preserve">
+    <value>Account Delete done </value>
+  </data>
+  <data name="ArticelTitle" xml:space="preserve">
+    <value>Título del artículo/capítulo</value>
+  </data>
+  <data name="TextBlock_Division.Text" xml:space="preserve">
+    <value>Subdivision Division Regnum</value>
+  </data>
+  <data name="TextBlock_DivisionId.Text" xml:space="preserve">
+    <value>ID de División</value>
+  </data>
+  <data name="TextBlock_DivisionName.Text" xml:space="preserve">
+    <value>Nombre de división</value>
+  </data>
+  <data name="TextBlock_DivisionName_Regnums.Text" xml:space="preserve">
+    <value>Division/Regnums</value>
+  </data>
+  <data name="PdfExport_Success" xml:space="preserve">
+    <value>Pdf Export Successfull</value>
+  </data>
+  <data name="PdfImage_Error" xml:space="preserve">
+    <value>Pdf Export Error create Image</value>
+  </data>
+  <data name="TextBlock_PlSpeciesId.Text" xml:space="preserve">
+    <value>ID de especie vegetal</value>
+  </data>
+  <data name="TextBlock_PlSpeciesName.Text" xml:space="preserve">
+    <value>PlSpecies Name</value>
+  </data>
+  <data name="TextBlock_PlSpeciesses.Text" xml:space="preserve">
+    <value>Especies vegetales</value>
+  </data>
+  <data name="TextBlock_SubdivisionId.Text" xml:space="preserve">
+    <value>ID de Subdivisión</value>
+  </data>
+  <data name="TextBlock_SubdivisionName.Text" xml:space="preserve">
+    <value>Nombre de subdivisión</value>
+  </data>
+  <data name="TextBlock_SubdivisionName_Divisions.Text" xml:space="preserve">
+    <value>Subdivision/Divisions</value>
+  </data>
+  <data name="TextBlock_Subphylums_Subdivisions.Text" xml:space="preserve">
+    <value>Subphylums/divisions</value>
+  </data>
+  <data name="TextBox_DivisionName.Header" xml:space="preserve">
+    <value>Nombre de división</value>
+  </data>
+  <data name="MenuFlyout_Copy_Regnum.Text" xml:space="preserve">
+    <value>Copy Regnum</value>
+  </data>
+  <data name="TextBox_DivisionId.Header" xml:space="preserve">
+    <value>ID de División</value>
+  </data>
+  <data name="TabViewItem_Geographics.Header" xml:space="preserve">
+    <value>Datos geográficos</value>
+  </data>
+  <data name="AppBarButtonPDF.Label" xml:space="preserve">
+    <value>PDF</value>
+  </data>
+  <data name="AppBarButtonPdf.Content" xml:space="preserve">
+    <value>PDF</value>
+  </data>
+  <data name="TabViewItem_Search.Header" xml:space="preserve">
+    <value>Buscar</value>
+  </data>
+  <data name="TextBlock_Subdivision.Text" xml:space="preserve">
+    <value>Subdivisión</value>
+  </data>
+  <data name="AppBarButtonEmail.Label" xml:space="preserve">
+    <value>Correo electrónico</value>
+  </data>
+  <data name="AppBarButtonEol.Label" xml:space="preserve">
+    <value>EOL</value>
+  </data>
+  <data name="AppBarButtonGithub.Label" xml:space="preserve">
+    <value>Github</value>
+  </data>
+  <data name="AppBarButtonGlobalBio.Label" xml:space="preserve">
+    <value>Global Bio</value>
+  </data>
+  <data name="AppBarButtonItisCanada.Label" xml:space="preserve">
+    <value>Itis Canada</value>
+  </data>
+  <data name="AppBarButtonItisUsa.Label" xml:space="preserve">
+    <value>Itis USA</value>
+  </data>
+  <data name="AppBarButtonLife.Label" xml:space="preserve">
+    <value>Life</value>
+  </data>
+  <data name="AppBarButtonMexico.Label" xml:space="preserve">
+    <value>Mexico</value>
+  </data>
+  <data name="TextBlock_Division1.Text" xml:space="preserve">
+    <value>División</value>
+  </data>
+  <data name="ja" xml:space="preserve">
+    <value>日本語</value>
+  </data>
+  <data name="AppBarButtonBack.Label" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="AppBarButtonAddComment.Label" xml:space="preserve">
+    <value>Comentario</value>
+  </data>
+  <data name="AppBarButtonAddPhylum.Label" xml:space="preserve">
+    <value>Phylum/Division</value>
+  </data>
+  <data name="AppBarButtonAddReference.Label" xml:space="preserve">
+    <value>Referencia</value>
+  </data>
+  <data name="AppBarButtonAddRegnum.Label" xml:space="preserve">
+    <value>Reino</value>
+  </data>
+  <data name="AppBarButtonDeletePhylum.Label" xml:space="preserve">
+    <value>Filo</value>
+  </data>
+  <data name="AppBarButtonDeleteRegnum.Label" xml:space="preserve">
+    <value>Reino</value>
+  </data>
+  <data name="AppBarButtonAddSubphylum.Label" xml:space="preserve">
+    <value>Sub-Phylum/Division</value>
+  </data>
+  <data name="AppBarButtonDeleteSubphylum.Label" xml:space="preserve">
+    <value>Subfilo</value>
+  </data>
+  <data name="AppBarButtonAddSuperclass.Label" xml:space="preserve">
+    <value>Superclase</value>
+  </data>
+  <data name="MenuFlyout_View_Details_Class.Text" xml:space="preserve">
+    <value>View Details Class</value>
+  </data>
+  <data name="MenuFlyout_View_Details_Division.Text" xml:space="preserve">
+    <value>View Details Division</value>
+  </data>
+  <data name="MenuFlyout_View_Details_Phylum.Text" xml:space="preserve">
+    <value>View Details Phylum</value>
+  </data>
+  <data name="MenuFlyout_View_Details_Regnum.Text" xml:space="preserve">
+    <value>View Details Regnum</value>
+  </data>
+  <data name="MenuFlyout_View_Details_Subdivision.Text" xml:space="preserve">
+    <value>View Details Subdivision</value>
+  </data>
+  <data name="MenuFlyout_View_Details_Subphylum.Text" xml:space="preserve">
+    <value>View Details Subphylum</value>
+  </data>
+  <data name="MenuFlyout_View_Details_Superclass.Text" xml:space="preserve">
+    <value>View Details Superclass</value>
+  </data>
+  <data name="AppBarButtonAddDivision.Label" xml:space="preserve">
+    <value>División</value>
+  </data>
+  <data name="AppBarButtonAddDisease.Label" xml:space="preserve">
+    <value>Enfermedad</value>
+  </data>
+  <data name="TextBlock_Divisions.Text" xml:space="preserve">
+    <value>Divisiones</value>
+  </data>
+  <data name="TextBlock_Subdivisions.Text" xml:space="preserve">
+    <value>Subdivisiones</value>
+  </data>
+  <data name="AppBarButtonAddClass.Label" xml:space="preserve">
+    <value>Clase</value>
+  </data>
+  <data name="AppBarButtonAddInfraclass.Label" xml:space="preserve">
+    <value>Infraclase</value>
+  </data>
+  <data name="AppBarButtonAddSubclass.Label" xml:space="preserve">
+    <value>Subclase</value>
+  </data>
+  <data name="AppBarButtonAddSubdivision.Label" xml:space="preserve">
+    <value>Subdivisión</value>
+  </data>
+  <data name="AppBarButtonDeleteClass.Label" xml:space="preserve">
+    <value> Class</value>
+  </data>
+  <data name="AppBarButtonDeleteDivision.Label" xml:space="preserve">
+    <value>División</value>
+  </data>
+  <data name="AppBarButtonDeleteDisease.Label" xml:space="preserve">
+    <value>Enfermedad</value>
+  </data>
+  <data name="AppBarButtonDeleteInfraclass.Label" xml:space="preserve">
+    <value>Infraclase</value>
+  </data>
+  <data name="AppBarButtonDeleteSubdivision.Label" xml:space="preserve">
+    <value>Subdivisión</value>
+  </data>
+  <data name="AppBarButtonDeleteSuperclass.Label" xml:space="preserve">
+    <value>Superclase</value>
+  </data>
+  <data name="MenuFlyout_Add_Subdivision.Text" xml:space="preserve">
+    <value>Add Subdivision</value>
+  </data>
+  <data name="MenuFlyout_Delete_Division.Text" xml:space="preserve">
+    <value>Delete Division</value>
+  </data>
+  <data name="MenuFlyout_Delete_Subdivision.Text" xml:space="preserve">
+    <value>Delete Subdivision</value>
+  </data>
+  <data name="MenuFlyout_View_Details_Infraclass.Text" xml:space="preserve">
+    <value>View Details Infraclass</value>
+  </data>
+  <data name="MenuFlyout_View_Details_Reference.Text" xml:space="preserve">
+    <value>View Details Reference</value>
+  </data>
+  <data name="MenuFlyout_View_Details_Subclass.Text" xml:space="preserve">
+    <value>View Details Subclass</value>
+  </data>
+  <data name="AppBarButtonAddInfraordo.Label" xml:space="preserve">
+    <value>Infraorden</value>
+  </data>
+  <data name="AppBarButtonAddLegio.Label" xml:space="preserve">
+    <value>Legión</value>
+  </data>
+  <data name="AppBarButtonAddOrdo.Label" xml:space="preserve">
+    <value>Orden</value>
+  </data>
+  <data name="AppBarButtonAddSubordo.Label" xml:space="preserve">
+    <value>Suborden</value>
+  </data>
+  <data name="AppBarButtonDeleteSubclass.Label" xml:space="preserve">
+    <value>Subclase</value>
+  </data>
+  <data name="MenuFlyout_Add_Subphylum.Text" xml:space="preserve">
+    <value>Add Sub-Phylum/Division</value>
+  </data>
+  <data name="MenuFlyout_Add_Phylum.Text" xml:space="preserve">
+    <value>Add Phylum/Division</value>
+  </data>
+  <data name="MenuFlyout_View_Details_Comment.Text" xml:space="preserve">
+    <value>View Details Comment</value>
+  </data>
+  <data name="MenuFlyout_View_Details_Infraordo.Text" xml:space="preserve">
+    <value>View Details Infraordo</value>
+  </data>
+  <data name="MenuFlyout_View_Details_Legio.Text" xml:space="preserve">
+    <value>View Details Legio</value>
+  </data>
+  <data name="MenuFlyout_View_Details_Ordo.Text" xml:space="preserve">
+    <value>View Details Ordo</value>
+  </data>
+  <data name="MenuFlyout_View_Details_Subordo.Text" xml:space="preserve">
+    <value>View Details Subordo</value>
+  </data>
+  <data name="AppBarButtonAddFiSpecies.Label" xml:space="preserve">
+    <value>Fish Species</value>
+  </data>
+  <data name="AppBarButtonAddGeographic.Label" xml:space="preserve">
+    <value>Geográfico</value>
+  </data>
+  <data name="AppBarButtonAddImage.Label" xml:space="preserve">
+    <value>Imagen</value>
+  </data>
+  <data name="AppBarButtonAddName.Label" xml:space="preserve">
+    <value>Nombre</value>
+  </data>
+  <data name="AppBarButtonAddMiscellaneous.Label" xml:space="preserve">
+    <value>Varios</value>
+  </data>
+  <data name="AppBarButtonAddPlSpecies.Label" xml:space="preserve">
+    <value>Especie vegetal</value>
+  </data>
+  <data name="AppBarButtonAddSynonym.Label" xml:space="preserve">
+    <value>Sinónimo</value>
+  </data>
+  <data name="AppBarButtonDeleteFiSpecies.Label" xml:space="preserve">
+    <value>Delete Species</value>
+  </data>
+  <data name="AppBarButtonDeletePlSpecies.Label" xml:space="preserve">
+    <value>Delete Plant Species</value>
+  </data>
+  <data name="MenuFlyout_View_Details_FiSpecies.Text" xml:space="preserve">
+    <value>View Details Fish Species</value>
+  </data>
+  <data name="MenuFlyout_View_Details_PlSpecies.Text" xml:space="preserve">
+    <value>View Details Plant Species</value>
+  </data>
+  <data name="AppBarButtonAddGenus.Label" xml:space="preserve">
+    <value>Género</value>
+  </data>
+  <data name="AppBarButtonDeleteGenus.Label" xml:space="preserve">
+    <value>Género</value>
+  </data>
+  <data name="MenuFlyout_View_Details_Family.Text" xml:space="preserve">
+    <value>View Details Family</value>
+  </data>
+  <data name="MenuFlyout_View_Details_Genus.Text" xml:space="preserve">
+    <value>View Details Genus</value>
+  </data>
+  <data name="MenuFlyout_View_Details_Infrafamily.Text" xml:space="preserve">
+    <value>View Details Infrafamily</value>
+  </data>
+  <data name="MenuFlyout_View_Details_Infratribus.Text" xml:space="preserve">
+    <value>View Details Infratribus</value>
+  </data>
+  <data name="MenuFlyout_View_Details_Subfamily.Text" xml:space="preserve">
+    <value>View Details Subfamily</value>
+  </data>
+  <data name="MenuFlyout_View_Details_Subtribus.Text" xml:space="preserve">
+    <value>View Details Subtribus</value>
+  </data>
+  <data name="MenuFlyout_View_Details_Superfamily.Text" xml:space="preserve">
+    <value>View Details Superfamily</value>
+  </data>
+  <data name="MenuFlyout_View_Details_Supertribus.Text" xml:space="preserve">
+    <value>View Details Supertribus</value>
+  </data>
+  <data name="MenuFlyout_View_Details_Tribus.Text" xml:space="preserve">
+    <value>View Details Tribus</value>
+  </data>
+  <data name="AppBarButtonAddSpeciesgroup.Label" xml:space="preserve">
+    <value>Grupo de especies</value>
+  </data>
+  <data name="AppBarButtonDeleteSpeciesgroup.Label" xml:space="preserve">
+    <value>Grupo de especies</value>
+  </data>
+  <data name="MenuFlyout_View_Details_Name.Text" xml:space="preserve">
+    <value>View Details Name</value>
+  </data>
+  <data name="MenuFlyout_View_Details_Speciesgroup.Text" xml:space="preserve">
+    <value>View Details Speciesgroup</value>
+  </data>
+  <data name="AppBarButtonDeleteGeographic.Label" xml:space="preserve">
+    <value>Geográfico</value>
+  </data>
+  <data name="AppBarButtonDeleteImage.Label" xml:space="preserve">
+    <value>Imagen</value>
+  </data>
+  <data name="AppBarButtonDeleteName.Label" xml:space="preserve">
+    <value>Nombre</value>
+  </data>
+  <data name="AppBarButtonDeleteFood.Label" xml:space="preserve">
+    <value>Alimento</value>
+  </data>
+  <data name="AppBarButtonDeleteMiscellaneous.Label" xml:space="preserve">
+    <value>Varios</value>
+  </data>
+  <data name="AppBarButtonDeleteSynonym.Label" xml:space="preserve">
+    <value>Sinónimo</value>
+  </data>
+  <data name="AppBarButtonAddInfratribus.Label" xml:space="preserve">
+    <value>Infra-tribu</value>
+  </data>
+  <data name="AppBarButtonAddSubtribus.Label" xml:space="preserve">
+    <value>Subtribu</value>
+  </data>
+  <data name="AppBarButtonAddSupertribus.Label" xml:space="preserve">
+    <value>Supertribu</value>
+  </data>
+  <data name="AppBarButtonAddTribus.Label" xml:space="preserve">
+    <value>Tribu</value>
+  </data>
+  <data name="AppBarButtonDeleteInfratribus.Label" xml:space="preserve">
+    <value>Infra-tribu</value>
+  </data>
+  <data name="AppBarButtonDeleteSubtribus.Label" xml:space="preserve">
+    <value>Subtribu</value>
+  </data>
+  <data name="AppBarButtonDeleteSupertribus.Label" xml:space="preserve">
+    <value>Supertribu</value>
+  </data>
+  <data name="AppBarButtonDeleteTribus.Label" xml:space="preserve">
+    <value>Tribu</value>
+  </data>
+  <data name="AppBarButtonAddFamily.Label" xml:space="preserve">
+    <value>Familia</value>
+  </data>
+  <data name="AppBarButtonAddFood.Label" xml:space="preserve">
+    <value>Alimento</value>
+  </data>
+  <data name="AppBarButtonAddInfrafamily.Label" xml:space="preserve">
+    <value>Infrafamilia</value>
+  </data>
+  <data name="AppBarButtonAddInfraSubfamily.Label" xml:space="preserve">
+    <value>Subfamilia</value>
+  </data>
+  <data name="AppBarButtonAddInfraSuperfamily.Label" xml:space="preserve">
+    <value>Superfamilia</value>
+  </data>
+  <data name="AppBarButtonDeleteFamily.Label" xml:space="preserve">
+    <value>Familia</value>
+  </data>
+  <data name="AppBarButtonDeleteInfrafamily.Label" xml:space="preserve">
+    <value>Infrafamilia</value>
+  </data>
+  <data name="AppBarButtonDeleteInfraordo.Label" xml:space="preserve">
+    <value>Infraorden</value>
+  </data>
+  <data name="AppBarButtonDeleteLegio.Label" xml:space="preserve">
+    <value>Legión</value>
+  </data>
+  <data name="AppBarButtonDeleteOrdo.Label" xml:space="preserve">
+    <value>Orden</value>
+  </data>
+  <data name="AppBarButtonDeleteSubfamily.Label" xml:space="preserve">
+    <value>Subfamilia</value>
+  </data>
+  <data name="AppBarButtonDeleteSubordo.Label" xml:space="preserve">
+    <value>Suborden</value>
+  </data>
+  <data name="AppBarButtonDeleteSuperfamily.Label" xml:space="preserve">
+    <value>Superfamilia</value>
+  </data>
+  <data name="AppBarButtonSaveSuperfamily.Label" xml:space="preserve">
+    <value>Guardar superfamilia</value>
+  </data>
+  <data name="DataGridTemplateColumn_FiSpeciesId.Header" xml:space="preserve">
+    <value>FiSpecies ID</value>
+  </data>
+  <data name="DataGridTemplateColumn_GenusId.Header" xml:space="preserve">
+    <value>ID de Género</value>
+  </data>
+  <data name="DataGridTemplateColumn_GeographicId.Header" xml:space="preserve">
+    <value>ID de Geográfico</value>
+  </data>
+  <data name="DataGridTemplateColumn_ImageId.Header" xml:space="preserve">
+    <value>ID de Imagen</value>
+  </data>
+  <data name="DataGridTemplateColumn_NameId.Header" xml:space="preserve">
+    <value>ID de Nombre</value>
+  </data>
+  <data name="DataGridTemplateColumn_MiscellaneousId.Header" xml:space="preserve">
+    <value>ID de Varios</value>
+  </data>
+  <data name="DataGridTemplateColumn_PlSpeciesId.Header" xml:space="preserve">
+    <value>ID de especie vegetal</value>
+  </data>
+  <data name="DataGridTemplateColumn_SpeciesgroupId.Header" xml:space="preserve">
+    <value>ID de Grupo de especies</value>
+  </data>
+  <data name="DataGridTemplateColumn_SynonymId.Header" xml:space="preserve">
+    <value>ID de Sinónimo</value>
+  </data>
+  <data name="DataGridTemplateColumn_RefAuthorId.Header" xml:space="preserve">
+    <value>ID del autor de referencia</value>
+  </data>
+  <data name="DataGridTemplateColumn_RefExpertId.Header" xml:space="preserve">
+    <value>ID del experto de referencia</value>
+  </data>
+  <data name="DataGridTemplateColumn_RefSourceId.Header" xml:space="preserve">
+    <value>ID de la fuente de referencia</value>
+  </data>
+  <data name="AppBarButtonAddRefAuthor.Label" xml:space="preserve">
+    <value>Ref Puplication</value>
+  </data>
+  <data name="AppBarButtonAddRefExpert.Label" xml:space="preserve">
+    <value>Experto de referencia</value>
+  </data>
+  <data name="AppBarButtonAddRefSource.Label" xml:space="preserve">
+    <value>Fuente de referencia</value>
+  </data>
+  <data name="AppBarButtonDeleteComment.Label" xml:space="preserve">
+    <value>Comentario</value>
+  </data>
+  <data name="AppBarButtonDeleteRefAuthor.Label" xml:space="preserve">
+    <value>Ref Puplication</value>
+  </data>
+  <data name="AppBarButtonDeleteRefExpert.Label" xml:space="preserve">
+    <value>Experto de referencia</value>
+  </data>
+  <data name="AppBarButtonDeleteRefSource.Label" xml:space="preserve">
+    <value>Fuente de referencia</value>
+  </data>
+  <data name="DataGridTemplateColumn_CountryId.Header" xml:space="preserve">
+    <value>ID de País</value>
+  </data>
+  <data name="DataGridTemplateColumn_DiseaseId.Header" xml:space="preserve">
+    <value>ID de Enfermedad</value>
+  </data>
+  <data name="DataGridTemplateColumn_UserProfileId.Header" xml:space="preserve">
+    <value>UserProfile ID</value>
+  </data>
+  <data name="AppBarButtonAddCountry.Label" xml:space="preserve">
+    <value>País</value>
+  </data>
+  <data name="AppBarButtonAddUserProfile.Label" xml:space="preserve">
+    <value>Userprofile</value>
+  </data>
+  <data name="AppBarButtonDeleteCountry.Label" xml:space="preserve">
+    <value>País</value>
+  </data>
+  <data name="AppBarButtonDeleteUserProfile.Label" xml:space="preserve">
+    <value>Userprofile</value>
+  </data>
+  <data name="AppBarButtonDeleteReference.Label" xml:space="preserve">
+    <value>Referencia</value>
+  </data>
+  <data name="AppBarButtonAddSubfamily.Label" xml:space="preserve">
+    <value>Subfamilia</value>
+  </data>
+  <data name="AppBarButtonAddSuperfamily.Label" xml:space="preserve">
+    <value>Superfamilia</value>
+  </data>
+  <data name="MenuFlyout_Save_Division.Text" xml:space="preserve">
+    <value>Save Division</value>
+  </data>
+  <data name="Button_AppBarAdd.Content" xml:space="preserve">
+    <value>Agregar</value>
+  </data>
+  <data name="Button_AppBarSave.Content" xml:space="preserve">
+    <value>Guardar</value>
+  </data>
+  <data name="Button_AppBarSync.Content" xml:space="preserve">
+    <value>Actualizar</value>
+  </data>
+  <data name="Button_AppBarEdit.Content" xml:space="preserve">
+    <value>Editar</value>
+  </data>
+  <data name="Button_AppBarCancel.Content" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="Button_AppBarDelete.Content" xml:space="preserve">
+    <value>Eliminar</value>
+  </data>
+  <data name="HeaderTile_Components.Description" xml:space="preserve">
+    <value>Experience WinUI 3 quickly and easily with the help of Components, Everything you need to develop an application is gathered in one place.</value>
+  </data>
+  <data name="HeaderTile_DocCenter.Description" xml:space="preserve">
+    <value>Learn how to work with controls and styles.</value>
+  </data>
+  <data name="MainLandingsPageHeaderSubtitleText" xml:space="preserve">
+    <value>Based On WinAppSDK 1.7</value>
+  </data>
+  <data name="HeaderTile_ContextMenuExt.Description" xml:space="preserve">
+    <value>add a new ContextMenu for Windows 11/10.</value>
+  </data>
+  <data name="HeaderTile_ItisCanada.Description" xml:space="preserve">
+    <value>Basic Web-Site for Taxonomic</value>
+  </data>
+  <data name="HeaderTile_ItisUsa.Description" xml:space="preserve">
+    <value>Basic Web-Site for Taxonomic</value>
+  </data>
+  <data name="HyperlinkButton_AppCodeSamples.Content" xml:space="preserve">
+    <value>App Code Samples</value>
+  </data>
+  <data name="HyperlinkButton_CatalogOfLife.Content" xml:space="preserve">
+    <value>Catalog of Life</value>
+  </data>
+  <data name="HyperlinkButton_DeveloperCenter.Content" xml:space="preserve">
+    <value>Developer Center</value>
+  </data>
+  <data name="HyperlinkButton_Eol.Content" xml:space="preserve">
+    <value>EOL</value>
+  </data>
+  <data name="HyperlinkButton_GlobalBio.Content" xml:space="preserve">
+    <value>Global Bio</value>
+  </data>
+  <data name="HyperlinkButton_Hotline.Content" xml:space="preserve">
+    <value>Hotline</value>
+  </data>
+  <data name="HyperlinkButton_ItisCanada.Content" xml:space="preserve">
+    <value>ITIS CANADA</value>
+  </data>
+  <data name="HyperlinkButton_ItisUsa.Content" xml:space="preserve">
+    <value>ITIS USA</value>
+  </data>
+  <data name="HyperlinkButton_Mexico.Content" xml:space="preserve">
+    <value>Mexico</value>
+  </data>
+  <data name="HyperlinkButton_WindowsTemplateStudio.Content" xml:space="preserve">
+    <value>Windows Template Studio</value>
+  </data>
+  <data name="HeaderTile_CatalogOfLife.Description" xml:space="preserve">
+    <value>Sitio web taxonómico</value>
+  </data>
+  <data name="HeaderTile_Eol.Description" xml:space="preserve">
+    <value>Sitio web taxonómico</value>
+  </data>
+  <data name="HeaderTile_GlobalBio.Description" xml:space="preserve">
+    <value>Sitio web taxonómico</value>
+  </data>
+  <data name="HeaderTile_Mexico.Description" xml:space="preserve">
+    <value>Sitio web taxonómico</value>
+  </data>
+  <data name="AppBarButtonDeleteSpecies.Label" xml:space="preserve">
+    <value>Especie</value>
+  </data>
+  <data name="AppBarButtonAddSpecies.Label" xml:space="preserve">
+    <value>Especie</value>
+  </data>
+  <data name="DataGridTemplateColumn_SpeciesId.Header" xml:space="preserve">
+    <value>ID de Especie</value>
+  </data>
+  <data name="DataGridTextColumn_SpeciesName.Header" xml:space="preserve">
+    <value>Nombre de especie</value>
+  </data>
+  <data name="TabViewItem_Creatures.Header" xml:space="preserve">
+    <value>Creatures</value>
+  </data>
+  <data name="TabViewItem_Speciesses.Header" xml:space="preserve">
+    <value>Especies</value>
+  </data>
+  <data name="TabViewItem_Species.Header" xml:space="preserve">
+    <value>Especie</value>
+  </data>
+  <data name="TextBlock_PlSpecies.Text" xml:space="preserve">
+    <value>Especie vegetal</value>
+  </data>
+  <data name="DataGridTemplateColumn_FamilyId.Header" xml:space="preserve">
+    <value>ID de Familia</value>
+  </data>
+  <data name="DataGridTemplateColumn_FoodId.Header" xml:space="preserve">
+    <value>ID de Alimento</value>
+  </data>
+  <data name="DataGridTemplateColumn_ReferenceId.Header" xml:space="preserve">
+    <value>ID de Referencia</value>
+  </data>
+  <data name="DataGridTemplateColumn_CommentId.Header" xml:space="preserve">
+    <value>ID de Comentario</value>
+  </data>
+  <data name="DataGridTemplateColumn_SubfamilyId.Header" xml:space="preserve">
+    <value>ID de Subfamilia</value>
+  </data>
+  <data name="DataGridTemplateColumn_SubordoId.Header" xml:space="preserve">
+    <value>ID de Suborden</value>
+  </data>
+  <data name="DataGridTemplateColumn_InfrafamilyId.Header" xml:space="preserve">
+    <value>ID de Infrafamilia</value>
+  </data>
+  <data name="DataGridTemplateColumn_SuperfamilyId.Header" xml:space="preserve">
+    <value>ID de Superfamilia</value>
+  </data>
+  <data name="DataGridTextColumn_BookName.Header" xml:space="preserve">
+    <value>Título del libro</value>
+  </data>
+  <data name="TabViewItem_EngName.Header" xml:space="preserve">
+    <value>Inglés</value>
+  </data>
+  <data name="TabViewItem_GerName.Header" xml:space="preserve">
+    <value>Alemán</value>
+  </data>
+  <data name="TabViewItem_SpaName.Header" xml:space="preserve">
+    <value>Español</value>
+  </data>
+  <data name="TabViewItem_FraName.Header" xml:space="preserve">
+    <value>Francés</value>
+  </data>
+  <data name="DataGridComboBoxColumn_Creative.Header" xml:space="preserve">
+    <value>Organismo</value>
+  </data>
+  <data name="DataGridTextColumn_Creature.Header" xml:space="preserve">
+    <value>Organismo</value>
+  </data>
+  <data name="DataGridTextColumn_ZoomLevel.Header" xml:space="preserve">
+    <value>Zoom</value>
+  </data>
+  <data name="DataGridTextColumn_Latitude.header" xml:space="preserve">
+    <value>Latitud</value>
+  </data>
+  <data name="DataGridTextColumn_Longitude.Header" xml:space="preserve">
+    <value>Longitud</value>
+  </data>
+  <data name="AppBarButtonAdd.Label1" xml:space="preserve">
+    <value>Agregar</value>
+  </data>
 </root>
