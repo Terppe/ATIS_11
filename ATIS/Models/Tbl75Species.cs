@@ -767,7 +767,12 @@ public class Tbl75Species : ObservableObject, IDataService.IAuditable, IHierarch
     public string? Creature
     {
         get => _creature;
-        set { SetProperty(ref _creature, value); ValidateCreature(); }
+        set
+        {
+            if (SetProperty(ref _creature, value))
+                OnPropertyChanged(nameof(IsPlant));
+            ValidateCreature();
+        }
     }
     [NotMapped] public bool IsPlant => Creature == "Plantae";
     [NotMapped] public string? CreatureError { get; set; }

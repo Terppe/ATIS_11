@@ -22,6 +22,7 @@ public sealed partial class Tbl75SpeciesEditControl : UserControl
     }
     private void Tbl75SpeciesEditControl_Loaded(object sender, RoutedEventArgs e)
     {
+        EnsureSelectedTabIsVisible(ComboCreature.SelectedItem as string);
         UpdateTabButtonStates();
         UpdateDetailContentVisibility();
     }
@@ -306,104 +307,22 @@ public sealed partial class Tbl75SpeciesEditControl : UserControl
         underline.Background = new SolidColorBrush(isSelected ? Colors.DodgerBlue : Colors.Transparent);
     }
 
-    private void TabsClear()
-    {
-        ImporterTab.Visibility = Visibility.Collapsed;
-        SizeTab.Visibility = Visibility.Collapsed;
-        TechnicTab.Visibility = Visibility.Collapsed;
-        FoodTab.Visibility = Visibility.Collapsed;
-        HusbandryTab.Visibility = Visibility.Collapsed;
-        BreedingTab.Visibility = Visibility.Collapsed;
-        BuiltTab.Visibility = Visibility.Collapsed;
-        SpecialTab.Visibility = Visibility.Collapsed;
-        ReproductionTab.Visibility = Visibility.Collapsed;
-        CultureTab.Visibility = Visibility.Collapsed;
-        GlobalTab.Visibility = Visibility.Collapsed;
-    }
-
-    private void TabsAnimaliaShow()
-    {
-        ImporterTab.Visibility = Visibility.Visible;
-        SizeTab.Visibility = Visibility.Visible;
-        TechnicTab.Visibility = Visibility.Visible;
-        FoodTab.Visibility = Visibility.Visible;
-        HusbandryTab.Visibility = Visibility.Visible;
-        BreedingTab.Visibility = Visibility.Visible;
-        BuiltTab.Visibility = Visibility.Visible;
-        SpecialTab.Visibility = Visibility.Visible;
-        //ReproductionTab.Visibility = Visibility.Visible;
-        //CultureTab.Visibility = Visibility.Visible;
-        //GlobalTab.Visibility = Visibility.Visible;
-    }
-    private void TabsPlantaeShow()
-    {
-        ImporterTab.Visibility = Visibility.Visible;
-        SizeTab.Visibility = Visibility.Visible;
-        TechnicTab.Visibility = Visibility.Visible;
-        //FoodTab.Visibility = Visibility.Visible;
-        //HusbandryTab.Visibility = Visibility.Visible;
-        //BreedingTab.Visibility = Visibility.Visible;
-        BuiltTab.Visibility = Visibility.Visible;
-        SpecialTab.Visibility = Visibility.Visible;
-        ReproductionTab.Visibility = Visibility.Visible;
-        CultureTab.Visibility = Visibility.Visible;
-        GlobalTab.Visibility = Visibility.Visible;
-    }
-
     private void ComboCreature_OnSelectionChangedComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        var cmb = sender as ComboBox;
-        if (cmb == null)
-        {
+        if (!IsLoaded || sender is not ComboBox combo)
             return;
-        }
 
+        EnsureSelectedTabIsVisible(combo.SelectedItem as string);
+        UpdateTabButtonStates();
+        UpdateDetailContentVisibility();
+    }
 
-        var text = ((ComboBox)sender).SelectedItem as string;
-        switch (text)
-        {
-            case "":    //neu
-                TabsClear();
-                TabsAnimaliaShow();
-                TabsPlantaeShow();
-                break;
-            case "Animalia":
-                TabsClear();
-                TabsAnimaliaShow();
-                break;
-            case "Plantae":
-                TabsClear();
-                TabsPlantaeShow();
-                break;
-            case "Fungi":
-                TabsClear();
-                TabsAnimaliaShow();
-                break;
-            case "Archaea":
-                TabsClear();
-                TabsAnimaliaShow();
-                break;
-            case "Bacteria":
-                TabsClear();
-                TabsAnimaliaShow();
-                break;
-            case "Chromista":
-                TabsClear();
-                TabsAnimaliaShow();
-                break;
-            case "Protozoa":
-                TabsClear();
-                TabsAnimaliaShow();
-                break;
-        }
-
-        //var cmb = sender as ComboBox;
-        //if (cmb != null)
-        //{
-        //    handle = !cmb.IsDropDownOpen;
-        //}
-
-        //Handle();
+    private void EnsureSelectedTabIsVisible(string? creature)
+    {
+        bool isPlant = creature == "Plantae";
+        if ((isPlant && (SelectedTabIndex == 2 || SelectedTabIndex == 4 || SelectedTabIndex == 5)) ||
+            (!isPlant && SelectedTabIndex >= 8))
+            SelectedTabIndex = 0;
     }
 
 }

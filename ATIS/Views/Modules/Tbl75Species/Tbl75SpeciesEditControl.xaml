@@ -305,7 +305,8 @@
                         x:Name="FoodTab"
                         Click="DetailTabButton_Click"
                         Style="{StaticResource TabButtonStyle}"
-                        Tag="2">
+                        Tag="2"
+                        Visibility="{Binding Item.IsPlant, ElementName=Root, Converter={StaticResource BoolToCollapsedConverter}}">
                         <StackPanel Spacing="4">
                             <TextBlock HorizontalAlignment="Center" loc:Uids.Uid="TextBlock_Food" />
                             <Border
@@ -333,7 +334,8 @@
                         x:Name="HusbandryTab"
                         Click="DetailTabButton_Click"
                         Style="{StaticResource TabButtonStyle}"
-                        Tag="4">
+                        Tag="4"
+                        Visibility="{Binding Item.IsPlant, ElementName=Root, Converter={StaticResource BoolToCollapsedConverter}}">
                         <StackPanel Spacing="4">
                             <TextBlock HorizontalAlignment="Center" loc:Uids.Uid="TextBlock_Husbandry" />
                             <Border
@@ -347,7 +349,8 @@
                         x:Name="BreedingTab"
                         Click="DetailTabButton_Click"
                         Style="{StaticResource TabButtonStyle}"
-                        Tag="5">
+                        Tag="5"
+                        Visibility="{Binding Item.IsPlant, ElementName=Root, Converter={StaticResource BoolToCollapsedConverter}}">
                         <StackPanel Spacing="4">
                             <TextBlock HorizontalAlignment="Center" loc:Uids.Uid="TextBlock_Breeding" />
                             <Border
@@ -389,7 +392,8 @@
                         x:Name="ReproductionTab"
                         Click="DetailTabButton_Click"
                         Style="{StaticResource TabButtonStyle}"
-                        Tag="8">
+                        Tag="8"
+                        Visibility="{Binding Item.IsPlant, ElementName=Root, Converter={StaticResource BoolToVisibilityConverter}}">
                         <StackPanel Spacing="4">
                             <TextBlock HorizontalAlignment="Center" loc:Uids.Uid="TextBlock_Reproduction" />
                             <Border
@@ -403,7 +407,8 @@
                         x:Name="CultureTab"
                         Click="DetailTabButton_Click"
                         Style="{StaticResource TabButtonStyle}"
-                        Tag="9">
+                        Tag="9"
+                        Visibility="{Binding Item.IsPlant, ElementName=Root, Converter={StaticResource BoolToVisibilityConverter}}">
                         <StackPanel Spacing="4">
                             <TextBlock HorizontalAlignment="Center" loc:Uids.Uid="TextBlock_Culture" />
                             <Border
@@ -417,7 +422,8 @@
                         x:Name="GlobalTab"
                         Click="DetailTabButton_Click"
                         Style="{StaticResource TabButtonStyle}"
-                        Tag="10">
+                        Tag="10"
+                        Visibility="{Binding Item.IsPlant, ElementName=Root, Converter={StaticResource BoolToVisibilityConverter}}">
                         <StackPanel Spacing="4">
                             <TextBlock HorizontalAlignment="Center" loc:Uids.Uid="TextBlock_Global" />
                             <Border
@@ -512,28 +518,33 @@
                                 x:Name="FishLengthTextSpecies"
                                 loc:Uids.Uid="TextBox_FishLength"
                                 Style="{StaticResource AtisTextBox}"
-                                Text="{Binding Item.FishLength, ElementName=Root, Converter={StaticResource ResourceKey=NullableDecimalToStringConverter}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                Text="{Binding Item.FishLength, ElementName=Root, Converter={StaticResource ResourceKey=NullableDecimalToStringConverter}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                Visibility="{Binding Item.IsPlant, ElementName=Root, Converter={StaticResource BoolToCollapsedConverter}}" />
                             <TextBox
                                 x:Name="BasinLengthTextSpecies"
                                 loc:Uids.Uid="TextBox_BasinLength"
                                 Style="{StaticResource AtisTextBox}"
-                                Text="{Binding Item.BasinLength, ElementName=Root, Converter={StaticResource NullableIntToStringConverter}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                Text="{Binding Item.BasinLength, ElementName=Root, Converter={StaticResource NullableIntToStringConverter}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                Visibility="{Binding Item.IsPlant, ElementName=Root, Converter={StaticResource BoolToCollapsedConverter}}" />
                             <TextBox
                                 x:Name="PlantLengthTextSpecies"
                                 loc:Uids.Uid="TextBox_PlantLength"
                                 RelativePanel.RightOf="FishLengthTextSpecies"
                                 Style="{StaticResource AtisTextBox}"
-                                Text="{Binding Item.PlantLength, ElementName=Root, Converter={StaticResource ResourceKey=NullableDecimalToStringConverter}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                Text="{Binding Item.PlantLength, ElementName=Root, Converter={StaticResource ResourceKey=NullableDecimalToStringConverter}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                Visibility="{Binding Item.IsPlant, ElementName=Root, Converter={StaticResource BoolToVisibilityConverter}}" />
                             <TextBox
                                 x:Name="BasinHeightTextSpecies"
                                 loc:Uids.Uid="TextBox_BasinHeight"
                                 Style="{StaticResource AtisTextBox}"
-                                Text="{Binding Item.BasinHeight, ElementName=Root,Converter={StaticResource NullableIntToStringConverter}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                Text="{Binding Item.BasinHeight, ElementName=Root, Converter={StaticResource NullableIntToStringConverter}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                Visibility="{Binding Item.IsPlant, ElementName=Root, Converter={StaticResource BoolToVisibilityConverter}}" />
 
                             <StackPanel
                                 MinWidth="150"
                                 VerticalAlignment="Top"
-                                Spacing="2">
+                                Spacing="2"
+                                Visibility="{Binding Item.IsPlant, ElementName=Root, Converter={StaticResource BoolToCollapsedConverter}}">
                                 <TextBox
                                     x:Name="LNumberBox"
                                     loc:Uids.Uid="TextBox_LNumber"
@@ -551,7 +562,8 @@
                             <StackPanel
                                 MinWidth="150"
                                 VerticalAlignment="Top"
-                                Spacing="2">
+                                Spacing="2"
+                                Visibility="{Binding Item.IsPlant, ElementName=Root, Converter={StaticResource BoolToCollapsedConverter}}">
                                 <TextBox
                                     x:Name="LOriginBox"
                                     loc:Uids.Uid="TextBox_LOrigin"
@@ -570,7 +582,8 @@
                             <StackPanel
                                 MinWidth="150"
                                 VerticalAlignment="Top"
-                                Spacing="2">
+                                Spacing="2"
+                                Visibility="{Binding Item.IsPlant, ElementName=Root, Converter={StaticResource BoolToCollapsedConverter}}">
                                 <TextBox
                                     x:Name="LdaNumberBox"
                                     loc:Uids.Uid="TextBox_LdaNumber"
@@ -589,7 +602,8 @@
                             <StackPanel
                                 MinWidth="150"
                                 VerticalAlignment="Top"
-                                Spacing="2">
+                                Spacing="2"
+                                Visibility="{Binding Item.IsPlant, ElementName=Root, Converter={StaticResource BoolToCollapsedConverter}}">
                                 <TextBox
                                     x:Name="LdaOriginBox"
                                     loc:Uids.Uid="TextBox_LdaOrigin"
@@ -649,7 +663,8 @@
                     <Grid x:Name="TechnicGrid" Visibility="Collapsed">
                         <StackPanel Orientation="Vertical" Spacing="4">
 
-                            <StackPanel Orientation="Horizontal" Spacing="4">
+                            <StackPanel Orientation="Horizontal" Spacing="4"
+                                Visibility="{Binding Item.IsPlant, ElementName=Root, Converter={StaticResource BoolToCollapsedConverter}}">
                                 <CheckBox
                                     MinWidth="60"
                                     VerticalAlignment="Bottom"
@@ -676,7 +691,8 @@
                                     Style="{StaticResource AtisCheckBox}" />
                             </StackPanel>
 
-                            <StackPanel Orientation="Horizontal" Spacing="4">
+                            <StackPanel Orientation="Horizontal" Spacing="4"
+                                Visibility="{Binding Item.IsPlant, ElementName=Root, Converter={StaticResource BoolToCollapsedConverter}}">
                                 <CheckBox
                                     MinWidth="60"
                                     VerticalAlignment="Bottom"
@@ -703,7 +719,8 @@
                                 MaxHeight="150"
                                 loc:Uids.Uid="TextBox_MemoRegion"
                                 Style="{StaticResource AtisTextBoxWrap}"
-                                Text="{Binding Item.MemoRegion, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                Text="{Binding Item.MemoRegion, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                Visibility="{Binding Item.IsPlant, ElementName=Root, Converter={StaticResource BoolToCollapsedConverter}}" />
 
                             <StackPanel Orientation="Horizontal" Spacing="4">
                                 <TextBox
@@ -795,7 +812,8 @@
                                 MaxHeight="150"
                                 loc:Uids.Uid="TextBox_MemoColor"
                                 Style="{StaticResource AtisTextBoxWrap}"
-                                Text="{Binding Item.MemoColor, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                Text="{Binding Item.MemoColor, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                Visibility="{Binding Item.IsPlant, ElementName=Root, Converter={StaticResource BoolToCollapsedConverter}}" />
 
                             <TextBox
                                 MinWidth="200"
@@ -803,7 +821,8 @@
                                 MaxHeight="150"
                                 loc:Uids.Uid="TextBox_MemoSozial"
                                 Style="{StaticResource AtisTextBoxWrap}"
-                                Text="{Binding Item.MemoSozial, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                Text="{Binding Item.MemoSozial, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                Visibility="{Binding Item.IsPlant, ElementName=Root, Converter={StaticResource BoolToCollapsedConverter}}" />
 
                             <TextBox
                                 MinWidth="200"
@@ -811,7 +830,8 @@
                                 MaxHeight="150"
                                 loc:Uids.Uid="TextBox_MemoDomorphism"
                                 Style="{StaticResource AtisTextBoxWrap}"
-                                Text="{Binding Item.MemoDomorphism, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                Text="{Binding Item.MemoDomorphism, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                Visibility="{Binding Item.IsPlant, ElementName=Root, Converter={StaticResource BoolToCollapsedConverter}}" />
                         </StackPanel>
                     </Grid>
 
