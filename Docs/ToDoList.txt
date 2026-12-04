@@ -1502,4 +1502,4 @@ DetailVm             await OfflineTranslationFields.TranslateAsync(
 ----------------------------------------
 27.11.2026 14:30 Uhr Alle DetailVMs geändert.
 ----------------------------------------
-28.11.2026 09:30 Uhr 
+30.11.2026 09:30 Uhr Alle Compiler-Warnungen beseitigt. Umgestellt von ATIS_11 => master. Fehlermelung bei species.
