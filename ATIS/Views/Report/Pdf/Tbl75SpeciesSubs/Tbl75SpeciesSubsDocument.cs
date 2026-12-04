@@ -1293,19 +1293,6 @@ public class Tbl75SpeciesSubsDocument : IDocument
                     table.ColumnsDefinition(columns =>
                     {
                         columns.ConstantColumn(TabLeftRel8);
-                        columns.ConstantColumn(TabRightRel8);
-                        columns.RelativeColumn();
-                    });
-                    table.Cell().Text("");
-                    table.Cell().Text(Loc("TypeSpecies"));
-                    table.Cell().Text($"{Model.TypeSpecies}");
-                });
-
-                column.Item().Table(table =>
-                {
-                    table.ColumnsDefinition(columns =>
-                    {
-                        columns.ConstantColumn(TabLeftRel8);
                         columns.RelativeColumn();
                     });
                     table.Cell().Text("");
@@ -1536,54 +1523,6 @@ public class Tbl75SpeciesSubsDocument : IDocument
                         columns.RelativeColumn();
                     });
                     table.Cell().Text("");
-                    table.Cell().Text(Loc("Difficult1"));
-                    table.Cell().Text($"{Model.Difficult1}");
-                });
-                column.Item().Table(table =>
-                {
-                    table.ColumnsDefinition(columns =>
-                    {
-                        columns.ConstantColumn(TabLeftRel8);
-                        columns.ConstantColumn(TabRightRel8);
-                        columns.RelativeColumn();
-                    });
-                    table.Cell().Text("");
-                    table.Cell().Text(Loc("Difficult2"));
-                    table.Cell().Text($"{Model.Difficult2}");
-                });
-                column.Item().Table(table =>
-                {
-                    table.ColumnsDefinition(columns =>
-                    {
-                        columns.ConstantColumn(TabLeftRel8);
-                        columns.ConstantColumn(TabRightRel8);
-                        columns.RelativeColumn();
-                    });
-                    table.Cell().Text("");
-                    table.Cell().Text(Loc("Difficult3"));
-                    table.Cell().Text($"{Model.Difficult3}");
-                });
-                column.Item().Table(table =>
-                {
-                    table.ColumnsDefinition(columns =>
-                    {
-                        columns.ConstantColumn(TabLeftRel8);
-                        columns.ConstantColumn(TabRightRel8);
-                        columns.RelativeColumn();
-                    });
-                    table.Cell().Text("");
-                    table.Cell().Text(Loc("Difficult4"));
-                    table.Cell().Text($"{Model.Difficult4}");
-                });
-                column.Item().Table(table =>
-                {
-                    table.ColumnsDefinition(columns =>
-                    {
-                        columns.ConstantColumn(TabLeftRel8);
-                        columns.ConstantColumn(TabRightRel8);
-                        columns.RelativeColumn();
-                    });
-                    table.Cell().Text("");
                     table.Cell().Text(Loc("Ph12"));
                     table.Cell().Text($"{Model.Ph1}/{Model.Ph2}");
                 });
@@ -1675,6 +1614,28 @@ public class Tbl75SpeciesSubsDocument : IDocument
                         columns.RelativeColumn();
                     });
                     table.Cell().Text("");
+                    table.Cell().Text(Loc("MemoTechnic")).SemiBold();
+                });
+                column.Item().Table(table =>
+                {
+                    table.ColumnsDefinition(columns =>
+                    {
+                        columns.ConstantColumn(TabLeftRel8);
+                        columns.ConstantColumn(TabRightRel8);
+                        columns.RelativeColumn();
+                    });
+                    table.Cell().Text("");
+                    table.Cell().Text(Loc("Memo"));
+                    table.Cell().Text($"{Model.MemoTech}");
+                });
+                column.Item().Table(table =>
+                {
+                    table.ColumnsDefinition(columns =>
+                    {
+                        columns.ConstantColumn(TabLeftRel8);
+                        columns.RelativeColumn();
+                    });
+                    table.Cell().Text("");
                     table.Cell().Text(Loc("MemoBuilt")).SemiBold();
                 });
                 column.Item().Table(table =>
@@ -1697,7 +1658,7 @@ public class Tbl75SpeciesSubsDocument : IDocument
                         columns.RelativeColumn();
                     });
                     table.Cell().Text("");
-                    table.Cell().Text(Loc("MemoColor")).SemiBold();
+                    table.Cell().Text(Loc("MemoSpecial")).SemiBold();
                 });
                 column.Item().Table(table =>
                 {
@@ -1709,7 +1670,7 @@ public class Tbl75SpeciesSubsDocument : IDocument
                     });
                     table.Cell().Text("");
                     table.Cell().Text(Loc("Memo"));
-                    table.Cell().Text($"{Model.MemoColor}");
+                    table.Cell().Text($"{Model.MemoSpecial}");
                 });
                 column.Item().Table(table =>
                 {
