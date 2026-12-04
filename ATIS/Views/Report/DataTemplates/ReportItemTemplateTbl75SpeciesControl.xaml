@@ -42,85 +42,374 @@
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
+
         <TextBlock
             Margin="0,10,0,10"
+            loc:Uids.Uid="TextBlock_Technik"
             FontSize="18"
-            FontWeight="Bold"
-            Text="Technic" />
-        <!--  Übrige Lebewesen  -->
-        <!--<TextBlock
-            Grid.Row="1"
-            Grid.Column="0"
-            Margin="8,0,0,10"
-            loc:Uids.Uid="TextBlock_BasinLength"
-            Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToCollapsedConverter}}" />
-        <TextBlock
-            Grid.Row="1"
-            Grid.Column="1"
-            Text="{Binding Item.BasinLength}"
-            Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToCollapsedConverter}}" />
+            FontWeight="Bold" />
 
         <TextBlock
-            Grid.Row="2"
+            Grid.Row="1"
             Grid.Column="0"
+            Width="Auto"
             Margin="8,0,0,0"
-            loc:Uids.Uid="TextBlock_FishLength"
+            loc:Uids.Uid="TextBlock_LNummer"
             Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToCollapsedConverter}}" />
-        <TextBlock
-            Grid.Row="2"
-            Grid.Column="1"
-            Text="{Binding Item.FishLength}"
-            Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToCollapsedConverter}}" />
-
-        --><!--  Pflanzen  --><!--
-        <TextBlock
-            Grid.Row="1"
-            Grid.Column="0"
-            Margin="8,0,0,10"
-            loc:Uids.Uid="TextBlock_BasinHeight"
-            Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToVisibilityConverter}}" />
-        <TextBlock
+        <StackPanel
             Grid.Row="1"
             Grid.Column="1"
-            Text="{Binding Item.BasinHeight}"
-            Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToVisibilityConverter}}" />
+            Orientation="Horizontal"
+            Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToCollapsedConverter}}">
+            <TextBlock Width="Auto" Text="{Binding Item.LNumber}" />
+            <TextBlock Text=" / " />
+            <TextBlock
+                Width="Auto"
+                Margin="2,0,0,0"
+                Text="{Binding Item.LOrigin}" />
+        </StackPanel>
 
         <TextBlock
             Grid.Row="2"
             Grid.Column="0"
+            Width="Auto"
             Margin="8,0,0,0"
-            loc:Uids.Uid="TextBlock_PlantLength"
-            Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToVisibilityConverter}}" />
-        <TextBlock
+            loc:Uids.Uid="TextBlock_LDANummer"
+            Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToCollapsedConverter}}" />
+        <StackPanel
             Grid.Row="2"
             Grid.Column="1"
-            Text="{Binding Item.PlantLength}"
-            Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToVisibilityConverter}}" />-->
+            Orientation="Horizontal"
+            Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToCollapsedConverter}}">
+            <TextBlock Width="Auto" Text="{Binding Item.LDANumber}" />
+            <TextBlock Text=" / " />
+            <TextBlock
+                Width="Auto"
+                Margin="2,0,0,0"
+                Text="{Binding Item.LDAOrigin}" />
+        </StackPanel>
+
         <TextBlock
             Grid.Row="3"
             Grid.Column="0"
             Width="Auto"
             Margin="8,0,0,0"
-            loc:Uids.Uid="TextBlock_LNummer" />
-        <TextBlock
+            loc:Uids.Uid="TextBlock_Ph" />
+        <StackPanel
             Grid.Row="3"
             Grid.Column="1"
-            Width="Auto"
-            Text="{Binding Item.LNumber}" />
+            Orientation="Horizontal">
+            <TextBlock Width="Auto" Text="{Binding Item.Ph1}" />
+            <TextBlock Text=" / " />
+            <TextBlock
+                Width="Auto"
+                Margin="2,0,0,0"
+                Text="{Binding Item.Ph2}" />
+        </StackPanel>
+
         <TextBlock
             Grid.Row="4"
             Grid.Column="0"
             Width="Auto"
             Margin="8,0,0,0"
-            loc:Uids.Uid="TextBlock_LDANummer" />
-        <TextBlock
+            loc:Uids.Uid="TextBlock_Temp" />
+        <StackPanel
             Grid.Row="4"
             Grid.Column="1"
-            Width="Auto"
-            Text="{Binding Item.LDANumber}" />
+            Orientation="Horizontal">
+            <TextBlock Width="Auto" Text="{Binding Item.Temp1}" />
+            <TextBlock Text=" / " />
+            <TextBlock
+                Width="Auto"
+                Margin="2,0,0,0"
+                Text="{Binding Item.Temp2}" />
+        </StackPanel>
+
         <TextBlock
             Grid.Row="5"
+            Grid.Column="0"
+            Width="Auto"
+            Margin="8,0,0,0"
+            loc:Uids.Uid="TextBlock_Hardness" />
+        <StackPanel
+            Grid.Row="5"
+            Grid.Column="1"
+            Orientation="Horizontal">
+            <TextBlock Width="Auto" Text="{Binding Item.Hardness1}" />
+            <TextBlock Text=" / " />
+            <TextBlock
+                Width="Auto"
+                Margin="2,0,0,0"
+                Text="{Binding Item.Hardness2}" />
+        </StackPanel>
+
+        <TextBlock
+            Grid.Row="6"
+            Grid.Column="0"
+            Width="Auto"
+            Margin="8,0,0,0"
+            loc:Uids.Uid="TextBlock_CarboHardness" />
+        <StackPanel
+            Grid.Row="6"
+            Grid.Column="1"
+            Orientation="Horizontal">
+            <TextBlock Width="Auto" Text="{Binding Item.CarboHardness1}" />
+            <TextBlock Text=" / " />
+            <TextBlock
+                Width="Auto"
+                Margin="2,0,0,0"
+                Text="{Binding Item.CarboHardness2}" />
+        </StackPanel>
+
+        <TextBlock
+            Grid.Row="7"
+            Grid.Column="0"
+            Margin="8,0,0,0"
+            loc:Uids.Uid="TextBlock_MemoTechnic" />
+
+        <TextBlock
+            Grid.Row="7"
+            Grid.Column="1"
+            Text="{Binding Item.MemoTechForDisplay}"
+            TextWrapping="Wrap" />
+
+        <TextBlock
+            Grid.Row="8"
+            Grid.Column="0"
+            Margin="0,10,0,10"
+            loc:Uids.Uid="TextBlock_Difficulty"
+            FontSize="18"
+            FontWeight="Bold"
+            Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToCollapsedConverter}}" />
+
+        <TextBlock
+            Grid.Row="9"
+            Grid.Column="0"
+            Width="Auto"
+            Margin="8,0,0,0"
+            loc:Uids.Uid="TextBlock_Difficulty"
+            Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToCollapsedConverter}}" />
+
+        <StackPanel
+            Grid.Row="9"
+            Grid.Column="1"
+            Orientation="Horizontal"
+            Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToCollapsedConverter}}">
+
+            <TextBlock Width="Auto" loc:Uids.Uid="TextBlock_Difficult1" />
+            <TextBlock Text=" = " />
+            <TextBlock
+                Width="Auto"
+                Margin="2,0,0,0"
+                Text="{Binding Item.Difficult1}" />
+        </StackPanel>
+
+        <StackPanel
+            Grid.Row="10"
+            Grid.Column="1"
+            Orientation="Horizontal"
+            Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToCollapsedConverter}}">
+
+            <TextBlock Width="Auto" loc:Uids.Uid="TextBlock_Difficult2" />
+            <TextBlock Text=" = " />
+            <TextBlock
+                Width="Auto"
+                Margin="2,0,0,0"
+                Text="{Binding Item.Difficult2}" />
+        </StackPanel>
+        <StackPanel
+            Grid.Row="11"
+            Grid.Column="1"
+            Orientation="Horizontal"
+            Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToCollapsedConverter}}">
+
+            <TextBlock Width="Auto" loc:Uids.Uid="TextBlock_Difficult3" />
+            <TextBlock Text=" = " />
+            <TextBlock
+                Width="Auto"
+                Margin="2,0,0,0"
+                Text="{Binding Item.Difficult3}" />
+        </StackPanel>
+
+        <StackPanel
+            Grid.Row="12"
+            Grid.Column="1"
+            Orientation="Horizontal"
+            Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToCollapsedConverter}}">
+
+            <TextBlock Width="Auto" loc:Uids.Uid="TextBlock_Difficult4" />
+            <TextBlock Text=" = " />
+            <TextBlock
+                Width="Auto"
+                Margin="2,0,0,0"
+                Text="{Binding Item.Difficult4}" />
+
+        </StackPanel>
+
+        <TextBlock
+            Grid.Row="13"
+            Grid.Column="0"
+            Margin="0,0,0,10"
+            loc:Uids.Uid="TextBlock_Region"
+            FontSize="18"
+            FontWeight="Bold"
+            Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToCollapsedConverter}}" />
+
+        <TextBlock
+            Grid.Row="14"
+            Grid.Column="0"
+            Width="Auto"
+            Margin="8,0,0,0"
+            loc:Uids.Uid="TextBlock_Region"
+            Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToCollapsedConverter}}" />
+
+        <StackPanel
+            Grid.Row="14"
+            Grid.Column="1"
+            Orientation="Horizontal"
+            Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToCollapsedConverter}}">
+
+            <TextBlock Width="Auto" loc:Uids.Uid="TextBlock_RegionTop" />
+            <TextBlock Text=" = " />
+            <TextBlock
+                Width="Auto"
+                Margin="2,0,0,0"
+                Text="{Binding Item.RegionTop}" />
+            <TextBlock Text=" | " />
+
+            <TextBlock
+                Width="Auto"
+                Margin="2,0,0,0"
+                loc:Uids.Uid="TextBlock_RegionMiddle" />
+            <TextBlock Text=" = " />
+            <TextBlock
+                Width="Auto"
+                Margin="2,0,0,0"
+                Text="{Binding Item.RegionMiddle}" />
+            <TextBlock Text=" | " />
+
+            <TextBlock
+                Width="Auto"
+                Margin="2,0,0,0"
+                loc:Uids.Uid="TextBlock_RegionBottom" />
+            <TextBlock Text=" = " />
+            <TextBlock
+                Width="Auto"
+                Margin="2,0,0,0"
+                Text="{Binding Item.RegionBottom}" />
+        </StackPanel>
+
+        <TextBlock
+            Grid.Row="15"
+            Grid.Column="0"
+            Width="Auto"
+            Margin="8,0,0,0"
+            loc:Uids.Uid="TextBlock_MemoRegion"
+            Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToCollapsedConverter}}" />
+
+        <TextBlock
+            Grid.Row="15"
+            Grid.Column="1"
+            Text="{Binding Item.MemoRegionForDisplay}"
+            TextWrapping="Wrap"
+            Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToCollapsedConverter}}" />
+
+        <TextBlock
+            Grid.Row="16"
+            Grid.Column="0"
+            Margin="0,0,0,10"
+            loc:Uids.Uid="TextBlock_Foods"
+            FontSize="18"
+            FontWeight="Bold"
+            Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToCollapsedConverter}}" />
+
+        <TextBlock
+            Grid.Row="17"
+            Grid.Column="0"
+            Width="Auto"
+            Margin="8,0,0,0"
+            loc:Uids.Uid="TextBlock_FeedingType"
+            Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToCollapsedConverter}}" />
+
+        <StackPanel
+            Grid.Row="17"
+            Grid.Column="1"
+            Orientation="Horizontal"
+            Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToCollapsedConverter}}">
+
+            <TextBlock Width="Auto" loc:Uids.Uid="TextBlock_Karnivore" />
+            <TextBlock Text=" = " />
+            <TextBlock
+                Width="Auto"
+                Margin="2,0,0,0"
+                Text="{Binding Item.Karnivore}" />
+            <TextBlock Text=" | " />
+
+            <TextBlock
+                Width="Auto"
+                Margin="2,0,0,0"
+                loc:Uids.Uid="TextBlock_Herbivore" />
+            <TextBlock Text=" = " />
+            <TextBlock
+                Width="Auto"
+                Margin="2,0,0,0"
+                Text="{Binding Item.Herbivore}" />
+            <TextBlock Text=" | " />
+
+            <TextBlock
+                Width="Auto"
+                Margin="2,0,0,0"
+                loc:Uids.Uid="TextBlock_Limnivore" />
+            <TextBlock Text=" = " />
+            <TextBlock
+                Width="Auto"
+                Margin="2,0,0,0"
+                Text="{Binding Item.Limnivore}" />
+            <TextBlock Text=" | " />
+
+            <TextBlock
+                Width="Auto"
+                Margin="2,0,0,0"
+                loc:Uids.Uid="TextBlock_Omnivore" />
+            <TextBlock Text=" = " />
+            <TextBlock
+                Width="Auto"
+                Margin="2,0,0,0"
+                Text="{Binding Item.Omnivore}" />
+        </StackPanel>
+
+        <TextBlock
+            Grid.Row="18"
+            Grid.Column="0"
+            Width="Auto"
+            Margin="8,0,0,0"
+            loc:Uids.Uid="TextBlock_MemoFoods"
+            Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToCollapsedConverter}}" />
+        <TextBlock
+            Grid.Row="18"
+            Grid.Column="1"
+            Width="Auto"
+            Text="{Binding Item.MemoFoodsForDisplay}"
+            TextWrapping="Wrap"
+            Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToCollapsedConverter}}" />
+
+        <TextBlock
+            Grid.Row="20"
             Grid.Column="0"
             Margin="0,0,0,10"
             loc:Uids.Uid="TextBlock_Domorphism"
@@ -129,7 +418,7 @@
             Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToCollapsedConverter}}" />
 
         <TextBlock
-            Grid.Row="6"
+            Grid.Row="21"
             Grid.Column="0"
             Width="Auto"
             Margin="8,0,0,0"
@@ -137,36 +426,14 @@
             Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToCollapsedConverter}}" />
 
         <TextBlock
-            Grid.Row="6"
+            Grid.Row="21"
             Grid.Column="1"
             Width="Auto"
             Text="{Binding Item.MemoDomorphismForDisplay}"
             TextWrapping="Wrap"
             Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToCollapsedConverter}}" />
         <TextBlock
-            Grid.Row="7"
-            Grid.Column="0"
-            Margin="0,0,0,10"
-            loc:Uids.Uid="TextBlock_Sozial"
-            FontSize="18"
-            FontWeight="Bold"
-            Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToCollapsedConverter}}" />
-        <TextBlock
-            Grid.Row="8"
-            Grid.Column="0"
-            Width="Auto"
-            Margin="8,0,0,0"
-            loc:Uids.Uid="TextBlock_MemoSozial"
-            Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToCollapsedConverter}}" />
-        <TextBlock
-            Grid.Row="8"
-            Grid.Column="1"
-            Width="Auto"
-            Text="{Binding Item.MemoSozialForDisplay}"
-            TextWrapping="Wrap"
-            Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToCollapsedConverter}}" />
-        <TextBlock
-            Grid.Row="9"
+            Grid.Row="24"
             Grid.Column="0"
             Margin="0,0,0,10"
             loc:Uids.Uid="TextBlock_Husbandry"
@@ -174,21 +441,22 @@
             FontWeight="Bold"
             Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToCollapsedConverter}}" />
         <TextBlock
-            Grid.Row="10"
+            Grid.Row="25"
             Grid.Column="0"
             Width="Auto"
             Margin="8,0,0,0"
             loc:Uids.Uid="TextBlock_MemoHusbandry"
             Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToCollapsedConverter}}" />
         <TextBlock
-            Grid.Row="10"
+            Grid.Row="25"
             Grid.Column="1"
             Width="Auto"
             Text="{Binding Item.MemoHusbandryForDisplay}"
             TextWrapping="Wrap"
             Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToCollapsedConverter}}" />
+
         <TextBlock
-            Grid.Row="11"
+            Grid.Row="26"
             Grid.Column="0"
             Margin="0,0,0,10"
             loc:Uids.Uid="TextBlock_Breeding"
@@ -196,43 +464,111 @@
             FontWeight="Bold"
             Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToCollapsedConverter}}" />
         <TextBlock
-            Grid.Row="12"
+            Grid.Row="27"
             Grid.Column="0"
             Width="Auto"
             Margin="8,0,0,0"
             loc:Uids.Uid="TextBlock_MemoBreeding"
             Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToCollapsedConverter}}" />
         <TextBlock
-            Grid.Row="12"
+            Grid.Row="27"
             Grid.Column="1"
             Width="Auto"
             Text="{Binding Item.MemoBreedingForDisplay}"
             TextWrapping="Wrap"
             Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToCollapsedConverter}}" />
+
         <TextBlock
-            Grid.Row="13"
+            Grid.Row="28"
             Grid.Column="0"
             Margin="0,0,0,10"
-            loc:Uids.Uid="TextBlock_Foods"
+            loc:Uids.Uid="TextBlock_Colour"
             FontSize="18"
             FontWeight="Bold"
             Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToCollapsedConverter}}" />
         <TextBlock
-            Grid.Row="14"
+            Grid.Row="29"
             Grid.Column="0"
             Width="Auto"
             Margin="8,0,0,0"
-            loc:Uids.Uid="TextBlock_MemoFoods"
+            loc:Uids.Uid="TextBlock_MemoColor"
             Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToCollapsedConverter}}" />
         <TextBlock
-            Grid.Row="14"
+            Grid.Row="29"
             Grid.Column="1"
             Width="Auto"
-            Text="{Binding Item.MemoFoodsForDisplay}"
+            Text="{Binding Item.MemoColorForDisplay}"
             TextWrapping="Wrap"
             Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToCollapsedConverter}}" />
+
+
         <TextBlock
-            Grid.Row="17"
+            Grid.Row="30"
+            Grid.Column="0"
+            Margin="0,0,0,10"
+            loc:Uids.Uid="TextBlock_Sozial"
+            FontSize="18"
+            FontWeight="Bold"
+            Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToCollapsedConverter}}" />
+        <TextBlock
+            Grid.Row="31"
+            Grid.Column="0"
+            Width="Auto"
+            Margin="8,0,0,0"
+            loc:Uids.Uid="TextBlock_MemoSozial"
+            Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToCollapsedConverter}}" />
+        <TextBlock
+            Grid.Row="31"
+            Grid.Column="1"
+            Width="Auto"
+            Text="{Binding Item.MemoSozialForDisplay}"
+            TextWrapping="Wrap"
+            Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToCollapsedConverter}}" />
+
+        <TextBlock
+            Grid.Row="32"
+            Grid.Column="0"
+            Margin="0,0,0,10"
+            loc:Uids.Uid="TextBlock_Built"
+            FontSize="18"
+            FontWeight="Bold" />
+        <TextBlock
+            Grid.Row="33"
+            Grid.Column="0"
+            Width="Auto"
+            Margin="8,0,0,0"
+            loc:Uids.Uid="TextBlock_MemoBuilt" />
+        <TextBlock
+            Grid.Row="33"
+            Grid.Column="1"
+            Width="Auto"
+            Text="{Binding Item.MemoBuiltForDisplay}"
+            TextWrapping="Wrap" />
+
+        <TextBlock
+            Grid.Row="34"
+            Grid.Column="0"
+            Margin="0,0,0,10"
+            loc:Uids.Uid="TextBlock_Special"
+            FontSize="18"
+            FontWeight="Bold" />
+        <TextBlock
+            Grid.Row="35"
+            Grid.Column="0"
+            Width="Auto"
+            Margin="8,0,0,0"
+            loc:Uids.Uid="TextBlock_MemoSpecial" />
+        <TextBlock
+            Grid.Row="35"
+            Grid.Column="1"
+            Width="Auto"
+            Text="{Binding Item.MemoSpecialForDisplay}"
+            TextWrapping="Wrap" />
+
+        <!--  Plant  -->
+
+        <TextBlock
+            Grid.Row="36"
             Grid.Column="0"
             Margin="0,0,0,10"
             loc:Uids.Uid="TextBlock_Reproduction"
@@ -240,21 +576,22 @@
             FontWeight="Bold"
             Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToVisibilityConverter}}" />
         <TextBlock
-            Grid.Row="18"
+            Grid.Row="37"
             Grid.Column="0"
             Width="Auto"
             Margin="8,0,0,0"
             loc:Uids.Uid="TextBlock_MemoReproduction"
             Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToVisibilityConverter}}" />
         <TextBlock
-            Grid.Row="18"
+            Grid.Row="37"
             Grid.Column="1"
             Width="Auto"
             Text="{Binding Item.MemoReproductionForDisplay}"
             TextWrapping="Wrap"
             Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToVisibilityConverter}}" />
+
         <TextBlock
-            Grid.Row="19"
+            Grid.Row="38"
             Grid.Column="0"
             Margin="0,0,0,10"
             loc:Uids.Uid="TextBlock_Culture"
@@ -262,21 +599,22 @@
             FontWeight="Bold"
             Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToVisibilityConverter}}" />
         <TextBlock
-            Grid.Row="20"
+            Grid.Row="39"
             Grid.Column="0"
             Width="Auto"
             Margin="8,0,0,0"
             loc:Uids.Uid="TextBlock_MemoCulture"
             Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToVisibilityConverter}}" />
         <TextBlock
-            Grid.Row="20"
+            Grid.Row="39"
             Grid.Column="1"
             Width="Auto"
             Text="{Binding Item.MemoCultureForDisplay}"
             TextWrapping="Wrap"
             Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToVisibilityConverter}}" />
+
         <TextBlock
-            Grid.Row="21"
+            Grid.Row="40"
             Grid.Column="0"
             Margin="0,0,0,10"
             loc:Uids.Uid="TextBlock_Global"
@@ -284,74 +622,19 @@
             FontWeight="Bold"
             Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToVisibilityConverter}}" />
         <TextBlock
-            Grid.Row="22"
+            Grid.Row="41"
             Grid.Column="0"
             Width="Auto"
             Margin="8,0,0,0"
             loc:Uids.Uid="TextBlock_MemoGlobal"
             Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToVisibilityConverter}}" />
         <TextBlock
-            Grid.Row="22"
+            Grid.Row="41"
             Grid.Column="1"
             Width="Auto"
             Text="{Binding Item.MemoGlobalForDisplay}"
             TextWrapping="Wrap"
             Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToVisibilityConverter}}" />
-        <TextBlock
-            Grid.Row="23"
-            Grid.Column="0"
-            loc:Uids.Uid="TextBlock_RegionTop"
-            Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToCollapsedConverter}}" />
-        <TextBlock
-            Grid.Row="23"
-            Grid.Column="1"
-            Text="{Binding Item.RegionTop}"
-            Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToCollapsedConverter}}" />
 
-        <TextBlock
-            Grid.Row="24"
-            Grid.Column="0"
-            loc:Uids.Uid="TextBlock_RegionMiddle"
-            Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToCollapsedConverter}}" />
-        <TextBlock
-            Grid.Row="24"
-            Grid.Column="1"
-            Text="{Binding Item.RegionMiddle}"
-            Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToCollapsedConverter}}" />
-
-        <TextBlock
-            Grid.Row="25"
-            Grid.Column="0"
-            loc:Uids.Uid="TextBlock_RegionBottom"
-            Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToCollapsedConverter}}" />
-        <TextBlock
-            Grid.Row="25"
-            Grid.Column="1"
-            Text="{Binding Item.RegionBottom}"
-            Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToCollapsedConverter}}" />
-
-        <TextBlock
-            Grid.Row="26"
-            Grid.Column="0"
-            loc:Uids.Uid="TextBlock_MemoRegion"
-            Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToCollapsedConverter}}" />
-        <TextBlock
-            Grid.Row="26"
-            Grid.Column="1"
-            Text="{Binding Item.MemoRegionForDisplay}"
-            TextWrapping="Wrap"
-            Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToCollapsedConverter}}" />
-
-        <TextBlock
-            Grid.Row="27"
-            Grid.Column="0"
-            loc:Uids.Uid="TextBlock_MemoTechnic"
-            Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToCollapsedConverter}}" />
-        <TextBlock
-            Grid.Row="27"
-            Grid.Column="1"
-            Text="{Binding Item.MemoTechForDisplay}"
-            TextWrapping="Wrap"
-            Visibility="{Binding Item.IsPlant, Converter={StaticResource BoolToCollapsedConverter}}" />
     </Grid>
 </UserControl>

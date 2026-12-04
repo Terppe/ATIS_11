@@ -1707,6 +1707,9 @@
   <data name="TextBlock_RegionBottom.Text" xml:space="preserve">
     <value>Lower region</value>
   </data>
+  <data name="TextBlock_Region.Text" xml:space="preserve">
+    <value>Region</value>
+  </data>
   <data name="TextBlock_RegionMiddle.Text" xml:space="preserve">
     <value>Middle region</value>
   </data>
@@ -2678,6 +2681,21 @@
   </data>
   <data name="TextBlock_DirectChildren.Text" xml:space="preserve">
     <value>Direct Children:</value>
+  </data>
+  <data name="TextBlock_Difficulty.Text" xml:space="preserve">
+    <value>Difficulty</value>
+  </data>
+  <data name="TextBlock_Difficult1.Text" xml:space="preserve">
+    <value>Species for beginner experience</value>
+  </data>
+  <data name="TextBlock_Difficult2.Text" xml:space="preserve">
+    <value>Species for advanced beginner</value>
+  </data>
+  <data name="TextBlock_Difficult3.Text" xml:space="preserve">
+    <value>Species for beginner with experience</value>
+  </data>
+  <data name="TextBlock_Difficult4.Text" xml:space="preserve">
+    <value>Species for experts</value>
   </data>
   <data name="DirectChildren" xml:space="preserve">
     <value>Direct Children:</value>
