@@ -442,7 +442,4 @@ public class Tbl75SpeciesViewModel : BaseBossListViewModel<Models.Tbl75Species>
     protected override int GetId(Models.Tbl75Species item)
         => item.SpeciesId;
 
-    // ---------------------------------------------------------
-    // BACK
-    // ---------------------------------------------------------
 }

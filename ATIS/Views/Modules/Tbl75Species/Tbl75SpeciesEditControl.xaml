@@ -302,28 +302,28 @@
                     </Button>
 
                     <Button
-                        x:Name="FoodTab"
+                        x:Name="TechnicTab"
                         Click="DetailTabButton_Click"
                         Style="{StaticResource TabButtonStyle}"
                         Tag="2">
                         <StackPanel Spacing="4">
-                            <TextBlock HorizontalAlignment="Center" loc:Uids.Uid="TextBlock_Food" />
+                            <TextBlock HorizontalAlignment="Center" loc:Uids.Uid="TextBlock_Technik" />
                             <Border
-                                x:Name="FoodTabUnderline"
+                                x:Name="TechnicTabUnderline"
                                 Height="2"
                                 Background="Transparent" />
                         </StackPanel>
                     </Button>
 
                     <Button
-                        x:Name="TechnicTab"
+                        x:Name="FoodTab"
                         Click="DetailTabButton_Click"
                         Style="{StaticResource TabButtonStyle}"
                         Tag="3">
                         <StackPanel Spacing="4">
-                            <TextBlock HorizontalAlignment="Center" loc:Uids.Uid="TextBlock_Technik" />
+                            <TextBlock HorizontalAlignment="Center" loc:Uids.Uid="TextBlock_Food" />
                             <Border
-                                x:Name="TechnicTabUnderline"
+                                x:Name="FoodTabUnderline"
                                 Height="2"
                                 Background="Transparent" />
                         </StackPanel>
@@ -434,6 +434,7 @@
                     <Grid x:Name="ImporterGrid" Visibility="Collapsed">
                         <StackPanel Orientation="Vertical" Spacing="4">
                             <StackPanel Orientation="Horizontal" Spacing="4">
+
                                 <!--  Importer  -->
                                 <StackPanel
                                     MinWidth="150"
@@ -497,8 +498,8 @@
 
                             <TextBox
                                 MinWidth="200"
-                                MinHeight="75"
-                                MaxHeight="150"
+                                MinHeight="152"
+                                MaxHeight="304"
                                 loc:Uids.Uid="TextBox_MemoSpecies"
                                 Style="{StaticResource AtisTextBoxWrap}"
                                 Text="{Binding Item.MemoSpecies, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
@@ -506,150 +507,133 @@
                     </Grid>
 
                     <Grid x:Name="SizeGrid" Visibility="Collapsed">
-                        <StackPanel Orientation="Horizontal" Spacing="4">
-
-                            <TextBox
-                                x:Name="FishLengthTextSpecies"
-                                loc:Uids.Uid="TextBox_FishLength"
-                                Style="{StaticResource AtisTextBox}"
-                                Text="{Binding Item.FishLength, ElementName=Root, Converter={StaticResource ResourceKey=NullableDecimalToStringConverter}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-                            <TextBox
-                                x:Name="BasinLengthTextSpecies"
-                                loc:Uids.Uid="TextBox_BasinLength"
-                                Style="{StaticResource AtisTextBox}"
-                                Text="{Binding Item.BasinLength, ElementName=Root, Converter={StaticResource NullableIntToStringConverter}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-                            <TextBox
-                                x:Name="PlantLengthTextSpecies"
-                                loc:Uids.Uid="TextBox_PlantLength"
-                                RelativePanel.RightOf="FishLengthTextSpecies"
-                                Style="{StaticResource AtisTextBox}"
-                                Text="{Binding Item.PlantLength, ElementName=Root, Converter={StaticResource ResourceKey=NullableDecimalToStringConverter}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-                            <TextBox
-                                x:Name="BasinHeightTextSpecies"
-                                loc:Uids.Uid="TextBox_BasinHeight"
-                                Style="{StaticResource AtisTextBox}"
-                                Text="{Binding Item.BasinHeight, ElementName=Root,Converter={StaticResource NullableIntToStringConverter}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-
-                            <StackPanel
-                                MinWidth="150"
-                                VerticalAlignment="Top"
-                                Spacing="2">
-                                <TextBox
-                                    x:Name="LNumberBox"
-                                    loc:Uids.Uid="TextBox_LNumber"
-                                    Loaded="LNumberBox_OnLoaded"
-                                    Style="{StaticResource AtisTextBox}"
-                                    Text="{Binding Item.LNumber, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                    TextChanged="LNumberBox_OnTextChanged" />
-                                <TextBlock
-                                    Height="18"
-                                    FontSize="10"
-                                    Foreground="Red"
-                                    Text="{Binding Item.LNumberError, ElementName=Root}"
-                                    Visibility="{Binding Item.HasLNumberError, ElementName=Root, Converter={StaticResource BoolToVisibilityConverter}}" />
-                            </StackPanel>
-                            <StackPanel
-                                MinWidth="150"
-                                VerticalAlignment="Top"
-                                Spacing="2">
-                                <TextBox
-                                    x:Name="LOriginBox"
-                                    loc:Uids.Uid="TextBox_LOrigin"
-                                    Loaded="LOriginBox_OnLoaded"
-                                    Style="{StaticResource AtisTextBox}"
-                                    Text="{Binding Item.LOrigin, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                    TextChanged="LOriginBox_OnTextChanged" />
-                                <TextBlock
-                                    Height="18"
-                                    FontSize="10"
-                                    Foreground="Red"
-                                    Text="{Binding Item.LOriginError, ElementName=Root}"
-                                    Visibility="{Binding Item.HasLOriginError, ElementName=Root, Converter={StaticResource BoolToVisibilityConverter}}" />
-                            </StackPanel>
-
-                            <StackPanel
-                                MinWidth="150"
-                                VerticalAlignment="Top"
-                                Spacing="2">
-                                <TextBox
-                                    x:Name="LdaNumberBox"
-                                    loc:Uids.Uid="TextBox_LdaNumber"
-                                    Loaded="LdaNumberBox_OnLoaded"
-                                    Style="{StaticResource AtisTextBox}"
-                                    Text="{Binding Item.LDANumber, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                    TextChanged="LdaNumberBox_OnTextChanged" />
-                                <TextBlock
-                                    Height="18"
-                                    FontSize="10"
-                                    Foreground="Red"
-                                    Text="{Binding Item.LDANumberError, ElementName=Root}"
-                                    Visibility="{Binding Item.HasLDANumberError, ElementName=Root, Converter={StaticResource BoolToVisibilityConverter}}" />
-                            </StackPanel>
-
-                            <StackPanel
-                                MinWidth="150"
-                                VerticalAlignment="Top"
-                                Spacing="2">
-                                <TextBox
-                                    x:Name="LdaOriginBox"
-                                    loc:Uids.Uid="TextBox_LdaOrigin"
-                                    Loaded="LdaOriginBox_OnLoaded"
-                                    Style="{StaticResource AtisTextBox}"
-                                    Text="{Binding Item.LDAOrigin, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                    TextChanged="LdaOriginBox_OnTextChanged" />
-                                <TextBlock
-                                    Height="18"
-                                    FontSize="10"
-                                    Foreground="Red"
-                                    Text="{Binding Item.LDAOriginError, ElementName=Root}"
-                                    Visibility="{Binding Item.HasLDAOriginError, ElementName=Root, Converter={StaticResource BoolToVisibilityConverter}}" />
-                            </StackPanel>
-                        </StackPanel>
-                    </Grid>
-
-                    <Grid x:Name="FoodGrid" Visibility="Collapsed">
                         <StackPanel Orientation="Vertical" Spacing="4">
+
                             <StackPanel Orientation="Horizontal" Spacing="4">
-                                <CheckBox
-                                    MinWidth="60"
-                                    VerticalAlignment="Bottom"
-                                    loc:Uids.Uid="CheckBox_Karnivore"
-                                    IsChecked="{Binding Item.Karnivore, ElementName=Root, Mode=TwoWay}"
-                                    Style="{StaticResource AtisCheckBox}" />
-                                <CheckBox
-                                    MinWidth="60"
-                                    VerticalAlignment="Bottom"
-                                    loc:Uids.Uid="CheckBox_Herbivore"
-                                    IsChecked="{Binding Item.Herbivore, ElementName=Root, Mode=TwoWay}"
-                                    Style="{StaticResource AtisCheckBox}" />
-                                <CheckBox
-                                    MinWidth="60"
-                                    VerticalAlignment="Bottom"
-                                    loc:Uids.Uid="CheckBox_Limnivore"
-                                    IsChecked="{Binding Item.Limnivore, ElementName=Root, Mode=TwoWay}"
-                                    Style="{StaticResource AtisCheckBox}" />
-                                <CheckBox
-                                    MinWidth="60"
-                                    VerticalAlignment="Bottom"
-                                    loc:Uids.Uid="CheckBox_Omnivore"
-                                    IsChecked="{Binding Item.Omnivore, ElementName=Root, Mode=TwoWay}"
-                                    Style="{StaticResource AtisCheckBox}" />
+                                <TextBox
+                                    x:Name="FishLengthTextSpecies"
+                                    loc:Uids.Uid="TextBox_FishLength"
+                                    Style="{StaticResource AtisTextBox}"
+                                    Text="{Binding Item.FishLength, ElementName=Root, Converter={StaticResource ResourceKey=NullableDecimalToStringConverter}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                    Visibility="{Binding Item.IsPlant, ElementName=Root, Converter={StaticResource BoolToCollapsedConverter}}" />
+                                <TextBox
+                                    x:Name="BasinLengthTextSpecies"
+                                    loc:Uids.Uid="TextBox_BasinLength"
+                                    Style="{StaticResource AtisTextBox}"
+                                    Text="{Binding Item.BasinLength, ElementName=Root, Converter={StaticResource NullableIntToStringConverter}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                    Visibility="{Binding Item.IsPlant, ElementName=Root, Converter={StaticResource BoolToCollapsedConverter}}" />
+                                <TextBox
+                                    x:Name="PlantLengthTextSpecies"
+                                    loc:Uids.Uid="TextBox_PlantLength"
+                                    RelativePanel.RightOf="FishLengthTextSpecies"
+                                    Style="{StaticResource AtisTextBox}"
+                                    Text="{Binding Item.PlantLength, ElementName=Root, Converter={StaticResource ResourceKey=NullableDecimalToStringConverter}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                    Visibility="{Binding Item.IsPlant, ElementName=Root, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                <TextBox
+                                    x:Name="BasinHeightTextSpecies"
+                                    loc:Uids.Uid="TextBox_BasinHeight"
+                                    Style="{StaticResource AtisTextBox}"
+                                    Text="{Binding Item.BasinHeight, ElementName=Root, Converter={StaticResource NullableIntToStringConverter}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                    Visibility="{Binding Item.IsPlant, ElementName=Root, Converter={StaticResource BoolToVisibilityConverter}}" />
+
+                                <StackPanel
+                                    MinWidth="150"
+                                    VerticalAlignment="Top"
+                                    Spacing="2"
+                                    Visibility="{Binding Item.IsPlant, ElementName=Root, Converter={StaticResource BoolToCollapsedConverter}}">
+                                    <TextBox
+                                        x:Name="LNumberBox"
+                                        loc:Uids.Uid="TextBox_LNumber"
+                                        Loaded="LNumberBox_OnLoaded"
+                                        Style="{StaticResource AtisTextBox}"
+                                        Text="{Binding Item.LNumber, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                        TextChanged="LNumberBox_OnTextChanged" />
+                                    <TextBlock
+                                        Height="18"
+                                        FontSize="10"
+                                        Foreground="Red"
+                                        Text="{Binding Item.LNumberError, ElementName=Root}"
+                                        Visibility="{Binding Item.HasLNumberError, ElementName=Root, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                </StackPanel>
+
+                                <StackPanel
+                                    MinWidth="150"
+                                    VerticalAlignment="Top"
+                                    Spacing="2"
+                                    Visibility="{Binding Item.IsPlant, ElementName=Root, Converter={StaticResource BoolToCollapsedConverter}}">
+                                    <TextBox
+                                        x:Name="LOriginBox"
+                                        loc:Uids.Uid="TextBox_LOrigin"
+                                        Loaded="LOriginBox_OnLoaded"
+                                        Style="{StaticResource AtisTextBox}"
+                                        Text="{Binding Item.LOrigin, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                        TextChanged="LOriginBox_OnTextChanged" />
+                                    <TextBlock
+                                        Height="18"
+                                        FontSize="10"
+                                        Foreground="Red"
+                                        Text="{Binding Item.LOriginError, ElementName=Root}"
+                                        Visibility="{Binding Item.HasLOriginError, ElementName=Root, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                </StackPanel>
+
+                                <StackPanel
+                                    MinWidth="150"
+                                    VerticalAlignment="Top"
+                                    Spacing="2"
+                                    Visibility="{Binding Item.IsPlant, ElementName=Root, Converter={StaticResource BoolToCollapsedConverter}}">
+                                    <TextBox
+                                        x:Name="LdaNumberBox"
+                                        loc:Uids.Uid="TextBox_LdaNumber"
+                                        Loaded="LdaNumberBox_OnLoaded"
+                                        Style="{StaticResource AtisTextBox}"
+                                        Text="{Binding Item.LDANumber, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                        TextChanged="LdaNumberBox_OnTextChanged" />
+                                    <TextBlock
+                                        Height="18"
+                                        FontSize="10"
+                                        Foreground="Red"
+                                        Text="{Binding Item.LDANumberError, ElementName=Root}"
+                                        Visibility="{Binding Item.HasLDANumberError, ElementName=Root, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                </StackPanel>
+
+                                <StackPanel
+                                    MinWidth="150"
+                                    VerticalAlignment="Top"
+                                    Spacing="2"
+                                    Visibility="{Binding Item.IsPlant, ElementName=Root, Converter={StaticResource BoolToCollapsedConverter}}">
+                                    <TextBox
+                                        x:Name="LdaOriginBox"
+                                        loc:Uids.Uid="TextBox_LdaOrigin"
+                                        Loaded="LdaOriginBox_OnLoaded"
+                                        Style="{StaticResource AtisTextBox}"
+                                        Text="{Binding Item.LDAOrigin, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                        TextChanged="LdaOriginBox_OnTextChanged" />
+                                    <TextBlock
+                                        Height="18"
+                                        FontSize="10"
+                                        Foreground="Red"
+                                        Text="{Binding Item.LDAOriginError, ElementName=Root}"
+                                        Visibility="{Binding Item.HasLDAOriginError, ElementName=Root, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                </StackPanel>
+
                             </StackPanel>
                             <TextBox
                                 MinWidth="200"
-                                MinHeight="152"
-                                MaxHeight="304"
-                                loc:Uids.Uid="TextBox_MemoFoods"
+                                MinHeight="75"
+                                MaxHeight="150"
+                                loc:Uids.Uid="TextBox_MemoColor"
                                 Style="{StaticResource AtisTextBoxWrap}"
-                                Text="{Binding Item.MemoFoods, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-
+                                Text="{Binding Item.MemoColor, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                         </StackPanel>
                     </Grid>
 
                     <Grid x:Name="TechnicGrid" Visibility="Collapsed">
                         <StackPanel Orientation="Vertical" Spacing="4">
 
-                            <StackPanel Orientation="Horizontal" Spacing="4">
+                            <StackPanel
+                                Orientation="Horizontal"
+                                Spacing="4"
+                                Visibility="{Binding Item.IsPlant, ElementName=Root, Converter={StaticResource BoolToCollapsedConverter}}">
                                 <CheckBox
                                     MinWidth="60"
                                     VerticalAlignment="Bottom"
@@ -676,7 +660,10 @@
                                     Style="{StaticResource AtisCheckBox}" />
                             </StackPanel>
 
-                            <StackPanel Orientation="Horizontal" Spacing="4">
+                            <StackPanel
+                                Orientation="Horizontal"
+                                Spacing="4"
+                                Visibility="{Binding Item.IsPlant, ElementName=Root, Converter={StaticResource BoolToCollapsedConverter}}">
                                 <CheckBox
                                     MinWidth="60"
                                     VerticalAlignment="Bottom"
@@ -703,7 +690,8 @@
                                 MaxHeight="150"
                                 loc:Uids.Uid="TextBox_MemoRegion"
                                 Style="{StaticResource AtisTextBoxWrap}"
-                                Text="{Binding Item.MemoRegion, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                Text="{Binding Item.MemoRegion, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                Visibility="{Binding Item.IsPlant, ElementName=Root, Converter={StaticResource BoolToCollapsedConverter}}" />
 
                             <StackPanel Orientation="Horizontal" Spacing="4">
                                 <TextBox
@@ -739,14 +727,57 @@
                                     Style="{StaticResource AtisTextBox}"
                                     Text="{Binding Item.CarboHardness2, Converter={StaticResource NullableIntToStringConverter}, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                             </StackPanel>
+                            <StackPanel>
+                                <TextBox
+                                    MinWidth="200"
+                                    MinHeight="75"
+                                    MaxHeight="150"
+                                    loc:Uids.Uid="TextBox_MemoTech"
+                                    Style="{StaticResource AtisTextBoxWrap}"
+                                    Text="{Binding Item.MemoTech, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
 
+                    <Grid x:Name="FoodGrid" Visibility="Collapsed">
+                        <StackPanel
+                            Orientation="Vertical"
+                            Spacing="4"
+                            Visibility="{Binding Item.IsPlant, ElementName=Root, Converter={StaticResource BoolToCollapsedConverter}}">
+                            <StackPanel Orientation="Horizontal" Spacing="4">
+                                <CheckBox
+                                    MinWidth="60"
+                                    VerticalAlignment="Bottom"
+                                    loc:Uids.Uid="CheckBox_Karnivore"
+                                    IsChecked="{Binding Item.Karnivore, ElementName=Root, Mode=TwoWay}"
+                                    Style="{StaticResource AtisCheckBox}" />
+                                <CheckBox
+                                    MinWidth="60"
+                                    VerticalAlignment="Bottom"
+                                    loc:Uids.Uid="CheckBox_Herbivore"
+                                    IsChecked="{Binding Item.Herbivore, ElementName=Root, Mode=TwoWay}"
+                                    Style="{StaticResource AtisCheckBox}" />
+                                <CheckBox
+                                    MinWidth="60"
+                                    VerticalAlignment="Bottom"
+                                    loc:Uids.Uid="CheckBox_Limnivore"
+                                    IsChecked="{Binding Item.Limnivore, ElementName=Root, Mode=TwoWay}"
+                                    Style="{StaticResource AtisCheckBox}" />
+                                <CheckBox
+                                    MinWidth="60"
+                                    VerticalAlignment="Bottom"
+                                    loc:Uids.Uid="CheckBox_Omnivore"
+                                    IsChecked="{Binding Item.Omnivore, ElementName=Root, Mode=TwoWay}"
+                                    Style="{StaticResource AtisCheckBox}" />
+                            </StackPanel>
                             <TextBox
                                 MinWidth="200"
-                                MinHeight="75"
-                                MaxHeight="150"
-                                loc:Uids.Uid="TextBox_MemoTech"
+                                MinHeight="152"
+                                MaxHeight="304"
+                                loc:Uids.Uid="TextBox_MemoFoods"
                                 Style="{StaticResource AtisTextBoxWrap}"
-                                Text="{Binding Item.MemoTech, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                Text="{Binding Item.MemoFoods, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                Visibility="{Binding Item.IsPlant, ElementName=Root, Converter={StaticResource BoolToCollapsedConverter}}" />
 
                         </StackPanel>
                     </Grid>
@@ -785,25 +816,10 @@
                                 MinWidth="200"
                                 MinHeight="75"
                                 MaxHeight="150"
-                                loc:Uids.Uid="TextBox_MemoBuilt"
-                                Style="{StaticResource AtisTextBoxWrap}"
-                                Text="{Binding Item.MemoBuilt, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-
-                            <TextBox
-                                MinWidth="200"
-                                MinHeight="75"
-                                MaxHeight="150"
-                                loc:Uids.Uid="TextBox_MemoColor"
-                                Style="{StaticResource AtisTextBoxWrap}"
-                                Text="{Binding Item.MemoColor, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-
-                            <TextBox
-                                MinWidth="200"
-                                MinHeight="75"
-                                MaxHeight="150"
                                 loc:Uids.Uid="TextBox_MemoSozial"
                                 Style="{StaticResource AtisTextBoxWrap}"
-                                Text="{Binding Item.MemoSozial, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                Text="{Binding Item.MemoSozial, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                Visibility="{Binding Item.IsPlant, ElementName=Root, Converter={StaticResource BoolToCollapsedConverter}}" />
 
                             <TextBox
                                 MinWidth="200"
@@ -811,7 +827,16 @@
                                 MaxHeight="150"
                                 loc:Uids.Uid="TextBox_MemoDomorphism"
                                 Style="{StaticResource AtisTextBoxWrap}"
-                                Text="{Binding Item.MemoDomorphism, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                Text="{Binding Item.MemoDomorphism, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                Visibility="{Binding Item.IsPlant, ElementName=Root, Converter={StaticResource BoolToCollapsedConverter}}" />
+
+                            <TextBox
+                                MinWidth="200"
+                                MinHeight="152"
+                                MaxHeight="304"
+                                loc:Uids.Uid="TextBox_MemoBuilt"
+                                Style="{StaticResource AtisTextBoxWrap}"
+                                Text="{Binding Item.MemoBuilt, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                         </StackPanel>
                     </Grid>
 

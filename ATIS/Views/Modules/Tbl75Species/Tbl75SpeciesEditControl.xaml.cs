@@ -24,6 +24,7 @@ public sealed partial class Tbl75SpeciesEditControl : UserControl
     {
         UpdateTabButtonStates();
         UpdateDetailContentVisibility();
+        UpdateCreatureTabs(ComboCreature.SelectedItem as string);
     }
 
     // ---------------------------------------------------------
@@ -267,13 +268,37 @@ public sealed partial class Tbl75SpeciesEditControl : UserControl
         }
     }
 
+    private void UpdateCreatureTabs(string? creature)
+    {
+        var isPlant = creature == "Plantae";
 
+        TabsClear();
+
+        if (isPlant)
+            TabsPlantaeShow();
+        else
+            TabsAnimaliaShow();
+
+        // Falls der aktive Tab nicht mehr sichtbar ist, zurück zu Import.
+        if ((isPlant && (SelectedTabIndex == 2 ||
+                         SelectedTabIndex == 4 ||
+                         SelectedTabIndex == 5)) ||
+            (!isPlant && (SelectedTabIndex == 8 ||
+                          SelectedTabIndex == 9 ||
+                          SelectedTabIndex == 10)))
+        {
+            SelectedTabIndex = 0;
+        }
+
+        UpdateTabButtonStates();
+        UpdateDetailContentVisibility();
+    }
     private void UpdateTabButtonStates()
     {
         SetTabButtonStyle(ImporterTab, ImportTabUnderline, SelectedTabIndex == 0);
         SetTabButtonStyle(SizeTab, SizeTabUnderline, SelectedTabIndex == 1);
-        SetTabButtonStyle(FoodTab, FoodTabUnderline, SelectedTabIndex == 2);
-        SetTabButtonStyle(TechnicTab, TechnicTabUnderline, SelectedTabIndex == 3);
+        SetTabButtonStyle(TechnicTab, TechnicTabUnderline, SelectedTabIndex == 2);
+        SetTabButtonStyle(FoodTab, FoodTabUnderline, SelectedTabIndex == 3);
         SetTabButtonStyle(HusbandryTab, HusbandryTabUnderline, SelectedTabIndex == 4);
         SetTabButtonStyle(BreedingTab, BreedingTabUnderline, SelectedTabIndex == 5);
         SetTabButtonStyle(BuiltTab, BuiltTabUnderline, SelectedTabIndex == 6);
@@ -287,8 +312,8 @@ public sealed partial class Tbl75SpeciesEditControl : UserControl
     {
         ImporterGrid.Visibility = SelectedTabIndex == 0 ? Visibility.Visible : Visibility.Collapsed;
         SizeGrid.Visibility = SelectedTabIndex == 1 ? Visibility.Visible : Visibility.Collapsed;
-        FoodGrid.Visibility = SelectedTabIndex == 2 ? Visibility.Visible : Visibility.Collapsed;
-        TechnicGrid.Visibility = SelectedTabIndex == 3 ? Visibility.Visible : Visibility.Collapsed;
+        TechnicGrid.Visibility = SelectedTabIndex == 2 ? Visibility.Visible : Visibility.Collapsed;
+        FoodGrid.Visibility = SelectedTabIndex == 3 ? Visibility.Visible : Visibility.Collapsed;
         HusbandryGrid.Visibility = SelectedTabIndex == 4 ? Visibility.Visible : Visibility.Collapsed;
         BreedingGrid.Visibility = SelectedTabIndex == 5 ? Visibility.Visible : Visibility.Collapsed;
         BuiltGrid.Visibility = SelectedTabIndex == 6 ? Visibility.Visible : Visibility.Collapsed;
@@ -350,60 +375,69 @@ public sealed partial class Tbl75SpeciesEditControl : UserControl
         GlobalTab.Visibility = Visibility.Visible;
     }
 
-    private void ComboCreature_OnSelectionChangedComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    private void ComboCreature_OnSelectionChangedComboBox_SelectionChanged(
+        object sender, SelectionChangedEventArgs e)
     {
-        var cmb = sender as ComboBox;
-        if (cmb == null)
-        {
+
+        if (!IsLoaded || sender is not ComboBox combo)
             return;
-        }
 
-
-        var text = ((ComboBox)sender).SelectedItem as string;
-        switch (text)
-        {
-            case "":    //neu
-                TabsClear();
-                TabsAnimaliaShow();
-                TabsPlantaeShow();
-                break;
-            case "Animalia":
-                TabsClear();
-                TabsAnimaliaShow();
-                break;
-            case "Plantae":
-                TabsClear();
-                TabsPlantaeShow();
-                break;
-            case "Fungi":
-                TabsClear();
-                TabsAnimaliaShow();
-                break;
-            case "Archaea":
-                TabsClear();
-                TabsAnimaliaShow();
-                break;
-            case "Bacteria":
-                TabsClear();
-                TabsAnimaliaShow();
-                break;
-            case "Chromista":
-                TabsClear();
-                TabsAnimaliaShow();
-                break;
-            case "Protozoa":
-                TabsClear();
-                TabsAnimaliaShow();
-                break;
-        }
-
-        //var cmb = sender as ComboBox;
-        //if (cmb != null)
-        //{
-        //    handle = !cmb.IsDropDownOpen;
-        //}
-
-        //Handle();
+        UpdateCreatureTabs(combo.SelectedItem as string);
     }
+    //private void ComboCreature_OnSelectionChangedComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    //{
+    //    var cmb = sender as ComboBox;
+    //    if (cmb == null)
+    //    {
+    //        return;
+    //    }
+
+
+    //    var text = ((ComboBox)sender).SelectedItem as string;
+    //    switch (text)
+    //    {
+    //        case "":    //neu
+    //            TabsClear();
+    //            TabsAnimaliaShow();
+    //            TabsPlantaeShow();
+    //            break;
+    //        case "Animalia":
+    //            TabsClear();
+    //            TabsAnimaliaShow();
+    //            break;
+    //        case "Plantae":
+    //            TabsClear();
+    //            TabsPlantaeShow();
+    //            break;
+    //        case "Fungi":
+    //            TabsClear();
+    //            TabsAnimaliaShow();
+    //            break;
+    //        case "Archaea":
+    //            TabsClear();
+    //            TabsAnimaliaShow();
+    //            break;
+    //        case "Bacteria":
+    //            TabsClear();
+    //            TabsAnimaliaShow();
+    //            break;
+    //        case "Chromista":
+    //            TabsClear();
+    //            TabsAnimaliaShow();
+    //            break;
+    //        case "Protozoa":
+    //            TabsClear();
+    //            TabsAnimaliaShow();
+    //            break;
+    //    }
+
+    //    //var cmb = sender as ComboBox;
+    //    //if (cmb != null)
+    //    //{
+    //    //    handle = !cmb.IsDropDownOpen;
+    //    //}
+
+    //    //Handle();
+    //}
 
 }

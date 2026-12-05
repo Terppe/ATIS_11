@@ -1503,3 +1503,9 @@ DetailVm             await OfflineTranslationFields.TranslateAsync(
 27.11.2026 14:30 Uhr Alle DetailVMs geändert.
 ----------------------------------------
 30.11.2026 09:30 Uhr Alle Compiler-Warnungen beseitigt. Umgestellt von ATIS_11 => master. Fehlermelung bei species.
+----------------------------------------
+04.12.2026 09:30 Uhr Tbl75SpeciesEditControl. und PDF angepasst. jetzt noch die ganzen fixes löschen und sicherstellen,
+dass Github und Lokal gleich sind.
+Dasselbe Prinzip gilt im Report: BoolToCollapsedConverter für Nichtpflanzen, BoolToVisibilityConverter für Pflanzen.
+----------------------------------------
+05.12.2026 10:30 Uhr ReportItemTemplateTbl75SpeciesControl+ Tbl75SpeciesEditControl plant und other 

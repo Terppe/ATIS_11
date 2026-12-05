@@ -219,10 +219,19 @@
   <data name="CheckBox_Herbivore.Content" xml:space="preserve">
     <value>Herbívoro</value>
   </data>
+  <data name="TextBlock_Herbivore.text" xml:space="preserve">
+    <value>Herbívoro</value>
+  </data>
   <data name="CheckBox_Karnivore.Content" xml:space="preserve">
     <value>Carnívoro</value>
   </data>
+  <data name="TextBlock_Karnivore.Text" xml:space="preserve">
+    <value>Carnívoro</value>
+  </data>
   <data name="CheckBox_Limnivore.Content" xml:space="preserve">
+    <value>Limnívoro</value>
+  </data>
+  <data name="TextBlock_Limnivore.Text" xml:space="preserve">
     <value>Limnívoro</value>
   </data>
   <data name="CheckBox_MailNewsletter.Content" xml:space="preserve">
@@ -232,6 +241,9 @@
     <value>MaulHtml</value>
   </data>
   <data name="CheckBox_Omnivore.Content" xml:space="preserve">
+    <value>Omnívoro</value>
+  </data>
+  <data name="TextBlock_Omnivore.Text" xml:space="preserve">
     <value>Omnívoro</value>
   </data>
   <data name="CheckBox_Valid.Content" xml:space="preserve">
