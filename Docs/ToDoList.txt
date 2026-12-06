@@ -1509,3 +1509,5 @@ dass Github und Lokal gleich sind.
 Dasselbe Prinzip gilt im Report: BoolToCollapsedConverter für Nichtpflanzen, BoolToVisibilityConverter für Pflanzen.
 ----------------------------------------
 05.12.2026 10:30 Uhr ReportItemTemplateTbl75SpeciesControl+ Tbl75SpeciesEditControl plant und other 
+----------------------------------------
+05.12.2026 14:30 Uhr Löschen einiger Gidhub-Fixes.

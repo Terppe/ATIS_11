@@ -619,8 +619,8 @@
                             </StackPanel>
                             <TextBox
                                 MinWidth="200"
-                                MinHeight="75"
-                                MaxHeight="150"
+                                MinHeight="152"
+                                MaxHeight="304"
                                 loc:Uids.Uid="TextBox_MemoColor"
                                 Style="{StaticResource AtisTextBoxWrap}"
                                 Text="{Binding Item.MemoColor, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />

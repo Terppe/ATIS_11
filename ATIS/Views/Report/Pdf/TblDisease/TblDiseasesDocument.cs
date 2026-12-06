@@ -71,24 +71,19 @@ public class TblDiseasesDocument : IDocument
 
     private void ComposeHeader(IContainer container)
     {
-        //  CompHeaders.Header(container, TextHight);
-        // evtl icon
         container.Row(row =>
         {
             row.RelativeItem().Column(column =>
             {
                 column.Item().Text(text =>
                 {
-                    column.Item().Text(text =>
-                    {
-                        text.Span(Loc("Atis")).FontSize(18).SemiBold();
-                        text.Span("  ");
-                        text.Span(Loc("AtisHeader")).FontSize(TextHight).SemiBold();
-                        text.Span("                                   ");
-                        text.Span(DateTime.Now.ToString(CultureInfo.InstalledUICulture)).NormalPosition();
-                    });
-
+                    text.Span(Loc("Atis")).FontSize(18).SemiBold();
+                    text.Span("  ");
+                    text.Span(Loc("AtisHeader")).FontSize(TextHight).SemiBold();
+                    text.Span("                                   ");
+                    text.Span(DateTime.Now.ToString(CultureInfo.InstalledUICulture)).NormalPosition();
                 });
+
                 column.Item().Text(text =>
                 {
                     text.Span("  ");
@@ -98,6 +93,7 @@ public class TblDiseasesDocument : IDocument
             });
         });
     }
+
 
     private void ComposeContent(IContainer container)
     {
@@ -117,6 +113,7 @@ public class TblDiseasesDocument : IDocument
             {
                 column.Item().Text(text =>
                 {
+                    text.Span(Loc("AtisId"));
                     text.Span($"{Model.CountId}");
                 });
             });

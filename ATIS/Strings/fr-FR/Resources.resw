@@ -180,6 +180,9 @@
   <data name="Atis" xml:space="preserve">
     <value>ATIS</value>
   </data>
+  <data name="AtisID" xml:space="preserve">
+    <value>ATIS ID</value>
+  </data>
   <data name="ATIS34_Not_Accessible" xml:space="preserve">
     <value>ATIS34 est manquant sur ce serveur SQL ou les permissions d'accès sont manquantes.</value>
   </data>

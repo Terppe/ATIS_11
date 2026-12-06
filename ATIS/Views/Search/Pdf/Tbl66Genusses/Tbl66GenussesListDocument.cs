@@ -12,15 +12,9 @@ internal class Tbl66GenussesListDocument(
     Tbl66GenussesPdfModel model,
     ObservableCollection<Tbl66Genus> viewModelGenussesCollection) : IDocument
 {
-    public Tbl66GenussesPdfModel Model
-    {
-        get;
-    } = model;
+    public Tbl66GenussesPdfModel Model { get; } = model;
 
-    private ObservableCollection<Tbl66Genus> ViewModelGenussesCollection
-    {
-        get;
-    } = viewModelGenussesCollection;
+    private ObservableCollection<Tbl66Genus> ViewModelGenussesCollection { get; } = viewModelGenussesCollection;
 
     public DocumentMetadata GetMetadata() => DocumentMetadata.Default;
     public void Compose(IDocumentContainer container)

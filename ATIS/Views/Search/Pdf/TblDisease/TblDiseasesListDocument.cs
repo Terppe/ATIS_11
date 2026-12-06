@@ -12,15 +12,9 @@ internal class TblDiseasesListDocument(
     ObservableCollection<Models.TblDisease> viewModelDiseasesCollection)
     : IDocument
 {
-    public TblDiseasesPdfModel Model
-    {
-        get;
-    } = model;
+    public TblDiseasesPdfModel Model { get; } = model;
 
-    private ObservableCollection<Models.TblDisease> ViewModelDiseasesCollection
-    {
-        get;
-    } = viewModelDiseasesCollection;
+    private ObservableCollection<Models.TblDisease> ViewModelDiseasesCollection { get; } = viewModelDiseasesCollection;
 
     public DocumentMetadata GetMetadata() => DocumentMetadata.Default;
     public void Compose(IDocumentContainer container)
