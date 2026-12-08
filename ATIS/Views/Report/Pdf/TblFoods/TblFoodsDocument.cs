@@ -14,12 +14,8 @@ public class TblFoodsDocument(TblFoodsPdfModel model) : IDocument
     private TblFoodsPdfModel Model { get; } = model;
     private static string Loc(string key) => Localizer.Get().GetLocalizedString(key);
 
-  //  private static int _tabLeftRel;
     private static int _tabRightRel = Convert.ToInt32(ConfigurationManager.AppSettings.Get("ReportPdfRightTab")); //150
- //   private const int TabLeftRel4 = 4;
     private const int TabLeftRel8 = 8;
- //   private static int _tabLeftLastRel;
- //   private static int _tabRightLastRel;
     private static readonly int TabRightRel8 = _tabRightRel - 8;
     private const int TextHight = 12;
 
@@ -108,6 +104,7 @@ public class TblFoodsDocument(TblFoodsPdfModel model) : IDocument
             {
                 column.Item().Text(text =>
                 {
+                    text.Span(Loc("CountId"));
                     text.Span($"{Model.CountId}");
                 });
             });
@@ -164,8 +161,9 @@ public class TblFoodsDocument(TblFoodsPdfModel model) : IDocument
                         columns.ConstantColumn(TabRightRel8);
                         columns.RelativeColumn();
                     });
+                    table.Cell().ColumnSpan(3).PaddingLeft(TabLeftRel8).PaddingBottom(4).LineHorizontal(0.5f).LineColor(Colors.Grey.Lighten2);
                     table.Cell().Text("");
-                    table.Cell().Text(Loc("ShortInfo"));
+                    table.Cell().Text(Loc("ShortInfo")).SemiBold();
                     table.Cell().Text($"{Model.ShortInfo}");
                 });
                 column.Item().Table(table =>
@@ -176,8 +174,9 @@ public class TblFoodsDocument(TblFoodsPdfModel model) : IDocument
                         columns.ConstantColumn(TabRightRel8);
                         columns.RelativeColumn();
                     });
+                    table.Cell().ColumnSpan(3).PaddingLeft(TabLeftRel8).PaddingBottom(4).LineHorizontal(0.5f).LineColor(Colors.Grey.Lighten2);
                     table.Cell().Text("");
-                    table.Cell().Text(Loc("Symptom"));
+                    table.Cell().Text(Loc("Symptom")).SemiBold();
                     table.Cell().Text($"{Model.Symptom}");
                 });
                 column.Item().Table(table =>
@@ -188,8 +187,9 @@ public class TblFoodsDocument(TblFoodsPdfModel model) : IDocument
                         columns.ConstantColumn(TabRightRel8);
                         columns.RelativeColumn();
                     });
+                    table.Cell().ColumnSpan(3).PaddingLeft(TabLeftRel8).PaddingBottom(4).LineHorizontal(0.5f).LineColor(Colors.Grey.Lighten2);
                     table.Cell().Text("");
-                    table.Cell().Text(Loc("FoodVolume"));
+                    table.Cell().Text(Loc("FoodVolume")).SemiBold();
                     table.Cell().Text($"{Model.FoodVolume}");
                 });
                 column.Item().Table(table =>
@@ -200,8 +200,9 @@ public class TblFoodsDocument(TblFoodsPdfModel model) : IDocument
                         columns.ConstantColumn(TabRightRel8);
                         columns.RelativeColumn();
                     });
+                    table.Cell().ColumnSpan(3).PaddingLeft(TabLeftRel8).PaddingBottom(4).LineHorizontal(0.5f).LineColor(Colors.Grey.Lighten2);
                     table.Cell().Text("");
-                    table.Cell().Text(Loc("Info"));
+                    table.Cell().Text(Loc("Info")).SemiBold();
                     table.Cell().Text($"{Model.Info}");
                 });
                 column.Item().Table(table =>
@@ -212,8 +213,9 @@ public class TblFoodsDocument(TblFoodsPdfModel model) : IDocument
                         columns.ConstantColumn(TabRightRel8);
                         columns.RelativeColumn();
                     });
+                    table.Cell().ColumnSpan(3).PaddingLeft(TabLeftRel8).PaddingBottom(4).LineHorizontal(0.5f).LineColor(Colors.Grey.Lighten2);
                     table.Cell().Text("");
-                    table.Cell().Text(Loc("Memo"));
+                    table.Cell().Text(Loc("Memo")).SemiBold();
                     table.Cell().Text($"{Model.Memo}");
                 });
             });

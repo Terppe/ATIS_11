@@ -12,12 +12,8 @@ public class TblMiscellaneoussesDocument(TblMiscellaneoussesPdfModel model) : ID
     private TblMiscellaneoussesPdfModel Model { get; } = model;
     private static string Loc(string key) => Localizer.Get().GetLocalizedString(key);
 
-  //  private static int _tabLeftRel;
-    private static readonly int _tabRightRel = Convert.ToInt32(ConfigurationManager.AppSettings.Get("ReportPdfRightTab")); //150
-  //  private const int TabLeftRel4 = 4;
+   private static readonly int _tabRightRel = Convert.ToInt32(ConfigurationManager.AppSettings.Get("ReportPdfRightTab")); //150
     private const int TabLeftRel8 = 8;
- //   private static int _tabLeftLastRel;
- //   private static int _tabRightLastRel;
     private static readonly int TabRightRel8 = _tabRightRel - 8;
     private const int TextHight = 12;
 
@@ -163,8 +159,9 @@ public class TblMiscellaneoussesDocument(TblMiscellaneoussesPdfModel model) : ID
                         columns.ConstantColumn(TabRightRel8);
                         columns.RelativeColumn();
                     });
+                    table.Cell().ColumnSpan(3).PaddingLeft(TabLeftRel8).PaddingBottom(4).LineHorizontal(0.5f).LineColor(Colors.Grey.Lighten2);
                     table.Cell().Text("");
-                    table.Cell().Text(Loc("ShortInfo"));
+                    table.Cell().Text(Loc("ShortInfo")).SemiBold();
                     table.Cell().Text($"{Model.ShortInfo}");
                 });
                 column.Item().Table(table =>
@@ -175,8 +172,9 @@ public class TblMiscellaneoussesDocument(TblMiscellaneoussesPdfModel model) : ID
                         columns.ConstantColumn(TabRightRel8);
                         columns.RelativeColumn();
                     });
+                    table.Cell().ColumnSpan(3).PaddingLeft(TabLeftRel8).PaddingBottom(4).LineHorizontal(0.5f).LineColor(Colors.Grey.Lighten2);
                     table.Cell().Text("");
-                    table.Cell().Text(Loc("Thema1"));
+                    table.Cell().Text(Loc("Thema1")).SemiBold();
                     table.Cell().Text($"{Model.Thema1}");
                 });
                 column.Item().Table(table =>
@@ -187,8 +185,9 @@ public class TblMiscellaneoussesDocument(TblMiscellaneoussesPdfModel model) : ID
                         columns.ConstantColumn(TabRightRel8);
                         columns.RelativeColumn();
                     });
+                    table.Cell().ColumnSpan(3).PaddingLeft(TabLeftRel8).PaddingBottom(4).LineHorizontal(0.5f).LineColor(Colors.Grey.Lighten2);
                     table.Cell().Text("");
-                    table.Cell().Text(Loc("Thema2"));
+                    table.Cell().Text(Loc("Thema2")).SemiBold();
                     table.Cell().Text($"{Model.Thema2}");
                 });
                 column.Item().Table(table =>
@@ -199,8 +198,9 @@ public class TblMiscellaneoussesDocument(TblMiscellaneoussesPdfModel model) : ID
                         columns.ConstantColumn(TabRightRel8);
                         columns.RelativeColumn();
                     });
+                    table.Cell().ColumnSpan(3).PaddingLeft(TabLeftRel8).PaddingBottom(4).LineHorizontal(0.5f).LineColor(Colors.Grey.Lighten2);
                     table.Cell().Text("");
-                    table.Cell().Text(Loc("Info"));
+                    table.Cell().Text(Loc("Info")).SemiBold();
                     table.Cell().Text($"{Model.Info}");
                 });
                 column.Item().Table(table =>
@@ -211,8 +211,9 @@ public class TblMiscellaneoussesDocument(TblMiscellaneoussesPdfModel model) : ID
                         columns.ConstantColumn(TabRightRel8);
                         columns.RelativeColumn();
                     });
+                    table.Cell().ColumnSpan(3).PaddingLeft(TabLeftRel8).PaddingBottom(4).LineHorizontal(0.5f).LineColor(Colors.Grey.Lighten2);
                     table.Cell().Text("");
-                    table.Cell().Text(Loc("Memo"));
+                    table.Cell().Text(Loc("Memo")).SemiBold();
                     table.Cell().Text($"{Model.Memo}");
                 });
             });

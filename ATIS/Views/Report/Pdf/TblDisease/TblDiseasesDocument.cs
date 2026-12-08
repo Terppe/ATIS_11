@@ -113,7 +113,7 @@ public class TblDiseasesDocument : IDocument
             {
                 column.Item().Text(text =>
                 {
-                    text.Span(Loc("AtisId"));
+                    text.Span(Loc("CountId"));
                     text.Span($"{Model.CountId}");
                 });
             });
@@ -170,8 +170,9 @@ public class TblDiseasesDocument : IDocument
                         columns.ConstantColumn(TabRightRel8);
                         columns.RelativeColumn();
                     });
+                    table.Cell().ColumnSpan(3).PaddingLeft(TabLeftRel8).PaddingBottom(4).LineHorizontal(0.5f).LineColor(Colors.Grey.Lighten2);
                     table.Cell().Text("");
-                    table.Cell().Text(Loc("ShortInfo"));
+                    table.Cell().Text(Loc("ShortInfo")).SemiBold();
                     table.Cell().Text($"{Model.ShortInfo}");
                 });
                 column.Item().Table(table =>
@@ -182,8 +183,9 @@ public class TblDiseasesDocument : IDocument
                         columns.ConstantColumn(TabRightRel8);
                         columns.RelativeColumn();
                     });
+                    table.Cell().ColumnSpan(3).PaddingLeft(TabLeftRel8).PaddingBottom(4).LineHorizontal(0.5f).LineColor(Colors.Grey.Lighten2);
                     table.Cell().Text("");
-                    table.Cell().Text(Loc("Symptom"));
+                    table.Cell().Text(Loc("Symptom")).SemiBold();
                     table.Cell().Text($"{Model.Symptom}");
                 });
                 column.Item().Table(table =>
@@ -194,8 +196,9 @@ public class TblDiseasesDocument : IDocument
                         columns.ConstantColumn(TabRightRel8);
                         columns.RelativeColumn();
                     });
+                    table.Cell().ColumnSpan(3).PaddingLeft(TabLeftRel8).PaddingBottom(4).LineHorizontal(0.5f).LineColor(Colors.Grey.Lighten2);
                     table.Cell().Text("");
-                    table.Cell().Text(Loc("Reason"));
+                    table.Cell().Text(Loc("Reason")).SemiBold();
                     table.Cell().Text($"{Model.Reason}");
                 });
                 column.Item().Table(table =>
@@ -206,8 +209,9 @@ public class TblDiseasesDocument : IDocument
                         columns.ConstantColumn(TabRightRel8);
                         columns.RelativeColumn();
                     });
+                    table.Cell().ColumnSpan(3).PaddingLeft(TabLeftRel8).PaddingBottom(4).LineHorizontal(0.5f).LineColor(Colors.Grey.Lighten2);
                     table.Cell().Text("");
-                    table.Cell().Text(Loc("Therapie"));
+                    table.Cell().Text(Loc("Therapie")).SemiBold();
                     table.Cell().Text($"{Model.Therapie}");
                 });
                 column.Item().Table(table =>
@@ -218,8 +222,9 @@ public class TblDiseasesDocument : IDocument
                         columns.ConstantColumn(TabRightRel8);
                         columns.RelativeColumn();
                     });
+                    table.Cell().ColumnSpan(3).PaddingLeft(TabLeftRel8).PaddingBottom(4).LineHorizontal(0.5f).LineColor(Colors.Grey.Lighten2);
                     table.Cell().Text("");
-                    table.Cell().Text(Loc("Info"));
+                    table.Cell().Text(Loc("Info")).SemiBold();
                     table.Cell().Text($"{Model.Info}");
                 });
                 column.Item().Table(table =>
@@ -230,8 +235,9 @@ public class TblDiseasesDocument : IDocument
                         columns.ConstantColumn(TabRightRel8);
                         columns.RelativeColumn();
                     });
+                    table.Cell().ColumnSpan(3).PaddingLeft(TabLeftRel8).PaddingBottom(4).LineHorizontal(0.5f).LineColor(Colors.Grey.Lighten2);
                     table.Cell().Text("");
-                    table.Cell().Text(Loc("Memo"));
+                    table.Cell().Text(Loc("Memo")).SemiBold();
                     table.Cell().Text($"{Model.Memo}");
                 });
             });

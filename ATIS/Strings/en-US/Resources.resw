@@ -421,7 +421,7 @@
     <value>Regex</value>
   </data>
   <data name="CountId" xml:space="preserve">
-    <value>Count ID</value>
+    <value>Count ID : </value>
   </data>
   <data name="Country_Name" xml:space="preserve">
     <value>Name</value>

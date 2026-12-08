@@ -52,7 +52,7 @@
                 Margin="4,8,0,0"
                 ColumnDefinitions="160,*"
                 ColumnSpacing="8"
-                RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto"
+                RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto"
                 RowSpacing="8">
 
                 <Grid.Resources>

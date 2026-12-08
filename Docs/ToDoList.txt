@@ -1511,3 +1511,5 @@ Dasselbe Prinzip gilt im Report: BoolToCollapsedConverter für Nichtpflanzen, Bo
 05.12.2026 10:30 Uhr ReportItemTemplateTbl75SpeciesControl+ Tbl75SpeciesEditControl plant und other 
 ----------------------------------------
 05.12.2026 14:30 Uhr Löschen einiger Gidhub-Fixes.
+----------------------------------------
+08.12.2026 14:30 Uhr 
