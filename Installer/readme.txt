@@ -1,4 +1,4 @@
-ATIS ver. 11.0.0.7
+ATIS ver. 11.0.2.3
 
 ATIS = Aquaristik Taxonomie Information System mit Bildern und 
 Videos in 4 Sprachen.
@@ -6,7 +6,7 @@ Auf der Main Page soll ein Suchfeld sein, in dem man suchen
 kann ohne angemeldet zu sein.
 Um Eingaben in der vorhandenen Datenbank ATIS34, oder Einstellungen zu machen, 
 muss man sich einloggen als Administrator, Developer, Zoologe oder Biologe.
-MSSQLSERVER 2022
+MSSQLSERVER 2025
 Als User kann man sich auch anmelden, kann aber nicht auf die wichtigen Bereiche zugreifen.
 Das Ergebnis der Suche holt Daten aus fast allen Tabellen der Datenbank und zeigt sie mit 	
 Bildern und Videos an.

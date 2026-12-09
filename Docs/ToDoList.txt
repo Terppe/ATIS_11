@@ -1512,4 +1512,7 @@ Dasselbe Prinzip gilt im Report: BoolToCollapsedConverter für Nichtpflanzen, Bo
 ----------------------------------------
 05.12.2026 14:30 Uhr Löschen einiger Gidhub-Fixes.
 ----------------------------------------
-08.12.2026 14:30 Uhr 
+08.12.2026 14:30 Uhr Disease, Food, Miscellaneous, Detailpage und pdf.
+----------------------------------------
+09.12.2026 14:30 Uhr Release dotnet build ATIS/ATIS.csproj -c Release -p:Platform=x64 -p:ATIS_VERSION=11.0.2.3 => erfolgreich, dann
+& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" "/DMyAppVersion=11.0.2.3" "/DMyPathBin=ATIS\bin\x64\Release\net11.0-windows10.0.26100.0\win-x64\" Installer\ATIS.iss
