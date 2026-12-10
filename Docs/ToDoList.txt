@@ -1528,4 +1528,11 @@ Falls Actions „Action required“ meldet, den Lauf wie zuvor manuell starten.
 Beim download im Browser kann die SmartScreen-Warnung erscheinen. Das ist normal, weil die EXE noch nicht von Microsoft als vertrauenswürdig eingestuft wurde.
 ... Beibehalten => button löschen combo-öffne und wieder beibehalten drücken, dann wird exe erzegt.
 ----------------------------------------
-10.12.2026 14:30 Uhr Nuget 9 Updates.
+10.12.2026 14:30 Uhr Nuget 9 Updates. fehler in neuer Version VerticalScrollMode="Enabled" eingefügt bei AtisTextBoxWrap style
+Eine testVersion erzeugen und Artifact herunterladen
+git switch -c fix/textbox-scroll-test
+git add ATIS/DesignSystem/Controls/TextBox/TextBoxStyles.xaml
+git commit -m "Fix multiline TextBox scrolling"
+git push -u origin fix/textbox-scroll-test.
+
+Pull-Request und in Actions  Artifact ATIS-Setup-11.0.0.160 herunterladen

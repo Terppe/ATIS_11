@@ -230,6 +230,10 @@
         <Setter Property="HorizontalContentAlignment" Value="Stretch" />
         <Setter Property="HorizontalAlignment" Value="Stretch" />
         <Setter Property="VerticalAlignment" Value="Top" />
+        <Setter Property="ScrollViewer.HorizontalScrollMode" Value="Auto" />
+        <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Hidden" />
+        <Setter Property="ScrollViewer.VerticalScrollMode" Value="Enabled" />
+        <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Visible" />
 
         <Setter Property="Template">
             <Setter.Value>
@@ -255,9 +259,10 @@
                                 x:Name="ContentElement"
                                 Background="{x:Null}"
                                 BorderThickness="0"
-                                VerticalScrollMode="Enabled"
-                                HorizontalScrollBarVisibility="Hidden"
-                                VerticalScrollBarVisibility="Visible" />
+                                HorizontalScrollMode="{TemplateBinding ScrollViewer.HorizontalScrollMode}"
+                                HorizontalScrollBarVisibility="{TemplateBinding ScrollViewer.HorizontalScrollBarVisibility}"
+                                VerticalScrollMode="{TemplateBinding ScrollViewer.VerticalScrollMode}"
+                                VerticalScrollBarVisibility="{TemplateBinding ScrollViewer.VerticalScrollBarVisibility}"/>
                         </Border>
 
                         <VisualStateManager.VisualStateGroups>
