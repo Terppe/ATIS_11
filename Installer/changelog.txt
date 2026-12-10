@@ -1,6 +1,16 @@
 ﻿
 Updateinformationen zum Aquaristik Taxonomie Informationssystem
 
+-------------------------------- 11.0.2.4 --------------------------
+Erweiterungen:
+• Win-SDK 2.7.2.
+• F.
+• Offline-Übersetzung für ausgewählte Detailansichten und PDF-Ausgaben ergänzt.
+
+Fehlerbehebung:
+• Synonym bei Genus korrigiert.
+
+
 -------------------------------- 11.0.2.3 --------------------------
 Erweiterungen:
 • Detailansichten und PDF-Ausgabe für Disease, Food und Miscellaneous überarbeitet.
