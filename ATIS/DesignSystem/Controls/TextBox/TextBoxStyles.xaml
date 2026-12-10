@@ -255,6 +255,7 @@
                                 x:Name="ContentElement"
                                 Background="{x:Null}"
                                 BorderThickness="0"
+                                VerticalScrollMode="Enabled"
                                 HorizontalScrollBarVisibility="Hidden"
                                 VerticalScrollBarVisibility="Visible" />
                         </Border>
