@@ -1516,3 +1516,26 @@ Dasselbe Prinzip gilt im Report: BoolToCollapsedConverter für Nichtpflanzen, Bo
 ----------------------------------------
 09.12.2026 14:30 Uhr Release dotnet build ATIS/ATIS.csproj -c Release -p:Platform=x64 -p:ATIS_VERSION=11.0.2.3 => erfolgreich, dann
 & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" "/DMyAppVersion=11.0.2.3" "/DMyPathBin=ATIS\bin\x64\Release\net11.0-windows10.0.26100.0\win-x64\" Installer\ATIS.iss
+-------- Für künftige Releases empfehle ich den automatischen Weg:
+
+Änderungen und Installer-Texte auf master pushen und den grünen Build abwarten.
+Auf GitHub unter Releases → Draft a new release ein neues Tag wie v11.0.2.4 mit Ziel master erstellen und veröffentlichen. Keine Setup-Datei manuell anhängen.
+Unter Actions den Tag-Build abwarten. Er erstellt und ergänzt das Setup automatisch.
+Der Tag startet den Workflow, der das Setup erzeugt und das GitHub-Release samt Asset veröffentlicht.
+Die SmartScreen-Warnung kann bei einer neuen oder unsignierten EXE trotzdem noch erscheinen; der GitHub-Build verhindert sie nicht automatisch.
+Das veröffentlichte Setup herunterladen und testen.
+Falls Actions „Action required“ meldet, den Lauf wie zuvor manuell starten.
+Beim download im Browser kann die SmartScreen-Warnung erscheinen. Das ist normal, weil die EXE noch nicht von Microsoft als vertrauenswürdig eingestuft wurde.
+... Beibehalten => button löschen combo-öffne und wieder beibehalten drücken, dann wird exe erzegt.
+----------------------------------------
+10.12.2026 14:30 Uhr Nuget 9 Updates. fehler in neuer Version VerticalScrollMode="Enabled" eingefügt bei AtisTextBoxWrap style
+Eine testVersion erzeugen und Artifact herunterladen
+git switch -c fix/textbox-scroll-test
+git add ATIS/DesignSystem/Controls/TextBox/TextBoxStyles.xaml
+git commit -m "Fix multiline TextBox scrolling"
+git push -u origin fix/textbox-scroll-test.
+
+Pull-Request und in Actions  Artifact ATIS-Setup-11.0.0.160 herunterladen
+----------------------------------------
+11.12.2026 10:30 Uhr AtisTextBoxWrap-Scrollviewer erweitert getestet in fix/textbox-scroll-test. Pull-Request und in Actions  Artifact.
+

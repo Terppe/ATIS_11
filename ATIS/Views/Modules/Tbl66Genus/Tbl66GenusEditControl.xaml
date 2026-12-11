@@ -185,6 +185,7 @@
                     Style="{StaticResource AtisTextBox}"
                     Text="{Binding Item.Info, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
             </StackPanel>
+
             <!--  Synonym  -->
             <TextBox
                 MinWidth="200"

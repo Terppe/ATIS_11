@@ -49,23 +49,23 @@
 		<PackageReference Include="CommunityToolkit.Common" Version="8.4.2" />
 		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
 		<PackageReference Include="log4net" Version="3.6.0" />
-		<PackageReference Include="MailKit" Version="5.0.0" />
+		<PackageReference Include="MailKit" Version="5.1.0" />
 		<PackageReference Include="Mapsui.WinUI" Version="5.2.0" />
-		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="11.0.0" />
-		<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="11.0.0" />
-		<PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="11.0.0" />
-		<PackageReference Include="Microsoft.Extensions.Localization" Version="11.0.0" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="11.0.1" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="11.0.1" />
+		<PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="11.0.1" />
+		<PackageReference Include="Microsoft.Extensions.Localization" Version="11.0.1" />
 		<PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.3231" />
-		<PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.0" />
+		<PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.2" />
 		<PackageReference Include="Microsoft.Xaml.Behaviors.WinUI.Managed" Version="3.0.1" />
-		<PackageReference Include="MimeKit" Version="5.0.0" />
+		<PackageReference Include="MimeKit" Version="5.1.0" />
 		<PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
 		<PackageReference Include="NTextCat" Version="0.3.65" />
 		<PackageReference Include="nucs.JsonSettings" Version="2.3.2" />
 		<PackageReference Include="nucs.JsonSettings.Autosave" Version="2.3.2" />
 		<PackageReference Include="QuestPDF" Version="2026.9.2" />
-		<PackageReference Include="System.Security.Cryptography.Pkcs" Version="11.0.0" />
-		<PackageReference Include="System.Security.Cryptography.ProtectedData" Version="11.0.0" />
+		<PackageReference Include="System.Security.Cryptography.Pkcs" Version="11.0.1" />
+		<PackageReference Include="System.Security.Cryptography.ProtectedData" Version="11.0.1" />
 		<PackageReference Include="WinUI3Localizer" Version="2.3.0" />
 	</ItemGroup>
 
