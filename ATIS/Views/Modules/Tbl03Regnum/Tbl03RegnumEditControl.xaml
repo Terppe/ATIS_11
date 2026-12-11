@@ -176,7 +176,7 @@
                      MaxHeight="150"
                      loc:Uids.Uid="TextBox_Synonym"
                      AcceptsReturn="True"
-                     Style="{StaticResource AtisTextBox}"
+                     Style="{StaticResource AtisTextBoxWrap}"
                      Text="{Binding Item.Synonym, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                      TextWrapping="Wrap" />
 
@@ -273,7 +273,7 @@
                      MaxHeight="150"
                      loc:Uids.Uid="TextBox_Memo"
                      AcceptsReturn="True"
-                     Style="{StaticResource AtisTextBox}"
+                     Style="{StaticResource AtisTextBoxWrap}"
                      Text="{Binding Item.Memo, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                      TextWrapping="Wrap" />
 
