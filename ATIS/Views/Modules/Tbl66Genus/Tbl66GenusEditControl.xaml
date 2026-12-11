@@ -203,8 +203,16 @@
                 loc:Uids.Uid="TextBox_Synonym"
                 AcceptsReturn="True"
                 Style="{StaticResource AtisTextBox}"
-                Text="{Binding Item.Synonym, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                 TextWrapping="Wrap" />
+
+            <TextBox
+                Header="Scroll-Test"
+                MinWidth="200"
+                Height="150"
+                AcceptsReturn="True"
+                TextWrapping="Wrap"
+                ScrollViewer.VerticalScrollMode="Enabled"
+                ScrollViewer.VerticalScrollBarVisibility="Visible" />
 
             <!--  Language Tab  -->
             <Grid RowDefinitions="Auto, Auto">
