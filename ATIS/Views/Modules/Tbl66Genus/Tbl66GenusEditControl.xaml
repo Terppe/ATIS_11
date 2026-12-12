@@ -197,6 +197,8 @@
                 textBox:TextBoxFocusBorderBehavior.FocusedBorderThickness="2"
                 Text="{Binding Item.Synonym, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
                 <TextBox.Resources>
+                    <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="{ThemeResource SolidBackgroundFillColorSecondary}" />
+                    <StaticResource x:Key="TextControlBorderBrushPointerOver" ResourceKey="AtisTextBoxBorderBrush" />
                     <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="{ThemeResource SystemAccentColor}" />
                     <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="{ThemeResource SolidBackgroundFillColorSecondary}" />
                 </TextBox.Resources>
