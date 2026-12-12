@@ -524,7 +524,7 @@ public interface IDataService
     // ---------------------------------------------------------   
     Task<IEnumerable<Tbl75Species>> GetAllSpeciesAsync();
     Task<IEnumerable<Tbl75Species>> GetSpeciesWithGenusAndSpeciesgroupByIdAsync(string? search);
-    Task<IEnumerable<Tbl75Species>> SearchSpeciesByGenusAsync(string? search);
+    Task<IEnumerable<Tbl75Species>> SearchSpeciesByGenusOrIdAsync(string? search);
     Task<Tbl75Species?> GetSpeciesByIdAsync(int id);
     Task<Tbl75Species?> GetSpeciesWithGenusAndSpeciesgroupByIdAsync(int id);
     Task<Tbl75Species> UpsertSpeciesAsync(Tbl75Species entity);

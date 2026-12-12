@@ -281,20 +281,10 @@ public sealed class SearchPageViewModel : ObservableObject
                 }
             case "Species":
                 {
-                    var genera = await _dataService.SearchGenusWithInfratribusAsync(searchText);
-                    foreach (var genus in genera)
+                    var items = await _dataService.GetSpeciesWithGenusAndSpeciesgroupByIdAsync(searchText);
+                    foreach (var item in items)
                     {
-                        if (genus.GenusName?.Contains('#') == true) continue;
-                        results.Add(genus);
-                    }
-
-                    var species = await _dataService.SearchSpeciesByGenusAsync(searchText);
-                    foreach (var item in species)
-                    {
-                        if (item.GenusName?.Contains('#') == true ||
-                            item.SpeciesName?.Contains('#') == true)
-                            continue;
-
+                        if (item.SpeciesName?.Contains('#') == true) continue;
                         results.Add(item);
                     }
                     break;
@@ -410,9 +400,8 @@ public sealed class SearchPageViewModel : ObservableObject
                 new SearchPdf.Tbl63Infratribusses.Tbl63InfratribussesListDocument(new ReportPdf.Tbl63Infratribusses.Tbl63InfratribussesPdfModel(), items)),
             "Genus" => CreateListDocument<Tbl66Genus>(visibleItems, items =>
                 new SearchPdf.Tbl66Genusses.Tbl66GenussesListDocument(new ReportPdf.Tbl66Genusses.Tbl66GenussesPdfModel(), items)),
-            "Species" => new SearchPdf.Tbl75Speciesses.Tbl75SpeciessesListDocument(
-                new ReportPdf.Tbl75Speciesses.Tbl75SpeciessesPdfModel(),
-                new ObservableCollection<object>(visibleItems)),
+            "Species" => CreateListDocument<Tbl75Species>(visibleItems, items =>
+                new SearchPdf.Tbl75Speciesses.Tbl75SpeciessesListDocument(new ReportPdf.Tbl75Speciesses.Tbl75SpeciessesPdfModel(), items)),
             "Disease" => CreateListDocument<TblDisease>(visibleItems, items =>
                 new SearchPdf.TblDisease.TblDiseasesListDocument(new ReportPdf.TblDisease.TblDiseasesPdfModel(), items)),
             "Food" => CreateListDocument<TblFood>(visibleItems, items =>

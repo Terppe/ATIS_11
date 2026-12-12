@@ -11,11 +11,12 @@ namespace ATIS.Views.Search.Pdf.Tbl75Speciesses;
 
 internal class Tbl75SpeciessesListDocument(
     Tbl75SpeciessesPdfModel model,
-    ObservableCollection<object> viewModelSpeciessesCollection) : IDocument
+    ObservableCollection<Tbl75Species> viewModelSpeciessesCollection) : IDocument
 {
+
     public Tbl75SpeciessesPdfModel Model { get; } = model;
 
-    private ObservableCollection<object> ViewModelSpeciessesCollection { get; } = viewModelSpeciessesCollection;
+    private ObservableCollection<Tbl75Species> ViewModelSpeciessesCollection { get; } = viewModelSpeciessesCollection;
 
     public DocumentMetadata GetMetadata() => DocumentMetadata.Default;
 
@@ -79,15 +80,9 @@ internal class Tbl75SpeciessesListDocument(
             foreach (var item in ViewModelSpeciessesCollection)
             {
                 table.Cell().Text("");
-                table.Cell().Text(item switch
-                {
-                    Tbl66Genus genus => $"{genus.GenusName} {genus.Author} {genus.AuthorYear}",
-                    Tbl75Species species =>
-                        $"{species.GenusName} {species.SpeciesName} {species.Subspecies} {species.Divers}" +
-                        $" {species.Author} {species.AuthorYear}",
-                    _ => throw new InvalidOperationException(
-                        $"Unsupported species search result: {item.GetType().Name}")
-                });
+                table.Cell()
+                    .Text($"{item.GenusName} {item.SpeciesName} {item.Subspecies} {item.Divers}" +
+                          $" {item.Author} {item.AuthorYear}");
             }
         });
     }

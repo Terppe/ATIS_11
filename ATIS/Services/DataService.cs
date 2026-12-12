@@ -5537,7 +5537,7 @@ public partial class DataService : ObservableObject, IDataService
             .ToListAsync();
     }
 
-    public async Task<IEnumerable<Tbl75Species>> SearchSpeciesByGenusAsync(string? search)
+    public async Task<IEnumerable<Tbl75Species>> SearchSpeciesByGenusOrIdAsync(string? search)
     {
         if (string.IsNullOrWhiteSpace(search))
             return Enumerable.Empty<Tbl75Species>();
@@ -5551,29 +5551,26 @@ public partial class DataService : ObservableObject, IDataService
             .Include(x => x.Speciesgroup)
             .AsNoTracking();
 
-        if (int.TryParse(search, out var genusId))
+        if (int.TryParse(search, out var id))
         {
             return await query
-                .Where(x => x.GenusId == genusId ||
-                            (x.Genus != null &&
-                             x.Genus.GenusName != null &&
-                             x.Genus.GenusName.StartsWith(search)))
-                .OrderBy(x => x.Genus!.GenusName)
-                .ThenBy(x => x.SpeciesName)
-                .ThenBy(x => x.Subspecies)
+                .Where(e => e.SpeciesId == id ||
+                            (e.Genus != null && e.Genus.GenusName != null &&
+                             e.Genus.GenusName.StartsWith(search)))
+                .OrderBy(e => e.Genus!.GenusName)
+                .ThenBy(e => e.SpeciesName)
+                .ThenBy(e => e.Subspecies)
                 .ToListAsync();
         }
 
         return await query
-            .Where(x => x.Genus != null &&
-                        x.Genus.GenusName != null &&
-                        x.Genus.GenusName.StartsWith(search))
-            .OrderBy(x => x.Genus!.GenusName)
-            .ThenBy(x => x.SpeciesName)
-            .ThenBy(x => x.Subspecies)
+            .Where(e => e.Genus != null && e.Genus.GenusName != null &&
+                        e.Genus.GenusName.StartsWith(search))
+            .OrderBy(e => e.Genus!.GenusName)
+            .ThenBy(e => e.SpeciesName)
+            .ThenBy(e => e.Subspecies)
             .ToListAsync();
     }
-
     // ---------------------------------------------------------                  
     // UpsertSpeciesAsync(Tbl75Species uiEntity)
     // ---------------------------------------------------------                 
