@@ -1,12 +1,12 @@
 using System.Runtime.CompilerServices;
 using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Controls;
+using WinUITextBox = Microsoft.UI.Xaml.Controls.TextBox;
 
 namespace ATIS.DesignSystem.Controls.TextBox;
 
 public static class TextBoxFocusBorderBehavior
 {
-    private static readonly ConditionalWeakTable<TextBox, FocusBorderState> States = new();
+    private static readonly ConditionalWeakTable<WinUITextBox, FocusBorderState> States = new();
 
     public static readonly DependencyProperty FocusedBorderThicknessProperty =
         DependencyProperty.RegisterAttached(
@@ -25,7 +25,7 @@ public static class TextBoxFocusBorderBehavior
         DependencyObject element,
         DependencyPropertyChangedEventArgs args)
     {
-        if (element is not TextBox textBox)
+        if (element is not WinUITextBox textBox)
             return;
 
         if (States.TryGetValue(textBox, out var previousState))
@@ -46,7 +46,7 @@ public static class TextBoxFocusBorderBehavior
         state.Attach();
     }
 
-    private sealed class FocusBorderState(TextBox textBox, Thickness focusedThickness)
+    private sealed class FocusBorderState(WinUITextBox textBox, Thickness focusedThickness)
     {
         private readonly Thickness _normalThickness = textBox.BorderThickness;
 
