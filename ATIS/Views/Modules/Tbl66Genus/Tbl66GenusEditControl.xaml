@@ -4,6 +4,7 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:loc="using:WinUI3Localizer"
+    xmlns:textBox="using:ATIS.DesignSystem.Controls.TextBox"
     x:Name="Root">
 
     <!--  Tbl66GenusEditControl Skriptdatum:  18.08.2026  10:32  -->
@@ -193,7 +194,13 @@
                 MaxHeight="150"
                 loc:Uids.Uid="TextBox_Synonym"
                 Style="{StaticResource AtisTextBoxWrap}"
-                Text="{Binding Item.Synonym, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                textBox:TextBoxFocusBorderBehavior.FocusedBorderThickness="2"
+                Text="{Binding Item.Synonym, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                <TextBox.Resources>
+                    <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="{ThemeResource SystemAccentColor}" />
+                    <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="{ThemeResource SolidBackgroundFillColorSecondary}" />
+                </TextBox.Resources>
+            </TextBox>
 
             <!--  Language Tab  -->
             <Grid RowDefinitions="Auto, Auto">
