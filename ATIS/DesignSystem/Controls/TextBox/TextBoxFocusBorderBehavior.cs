@@ -48,7 +48,8 @@ public static class TextBoxFocusBorderBehavior
 
     private sealed class FocusBorderState(WinUITextBox textBox, Thickness focusedThickness)
     {
-        private readonly Thickness _normalThickness = textBox.BorderThickness;
+        private object? _previousLocalThickness;
+        private bool _isApplied;
 
         public void Attach()
         {
@@ -56,20 +57,41 @@ public static class TextBoxFocusBorderBehavior
             textBox.LostFocus += OnLostFocus;
 
             if (textBox.FocusState != FocusState.Unfocused)
-                textBox.BorderThickness = focusedThickness;
+                Apply();
         }
 
         public void Detach()
         {
             textBox.GotFocus -= OnGotFocus;
             textBox.LostFocus -= OnLostFocus;
-            textBox.BorderThickness = _normalThickness;
+            Restore();
         }
 
-        private void OnGotFocus(object sender, RoutedEventArgs args) =>
-            textBox.BorderThickness = focusedThickness;
+        private void Apply()
+        {
+            if (_isApplied)
+                return;
 
-        private void OnLostFocus(object sender, RoutedEventArgs args) =>
-            textBox.BorderThickness = _normalThickness;
+            _previousLocalThickness = textBox.ReadLocalValue(WinUITextBox.BorderThicknessProperty);
+            textBox.BorderThickness = focusedThickness;
+            _isApplied = true;
+        }
+
+        private void Restore()
+        {
+            if (!_isApplied)
+                return;
+
+            if (_previousLocalThickness == DependencyProperty.UnsetValue)
+                textBox.ClearValue(WinUITextBox.BorderThicknessProperty);
+            else
+                textBox.SetValue(WinUITextBox.BorderThicknessProperty, _previousLocalThickness);
+
+            _isApplied = false;
+        }
+
+        private void OnGotFocus(object sender, RoutedEventArgs args) => Apply();
+
+        private void OnLostFocus(object sender, RoutedEventArgs args) => Restore();
     }
 }
