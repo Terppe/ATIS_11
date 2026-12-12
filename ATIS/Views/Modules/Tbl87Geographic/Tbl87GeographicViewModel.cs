@@ -1,5 +1,4 @@
 ﻿using System.Collections.ObjectModel;
-using System.ComponentModel;
 using System.Diagnostics;
 using System.Windows.Input;
 using ATIS.Interfaces;
@@ -302,29 +301,14 @@ public class Tbl87GeographicViewModel : BaseBossListViewModel<Models.Tbl87Geogra
             if (ReferenceEquals(_item, value))
                 return;
 
-            if (_item != null)
-                _item.PropertyChanged -= Item_PropertyChanged;
-
             if (SetProperty(ref _item, value))
             {
-                if (_item != null)
-                    _item.PropertyChanged += Item_PropertyChanged;
-
                 OnPropertyChanged(nameof(HasActiveItem));
-                OnPropertyChanged(nameof(CanSave));
                 OnPropertyChanged(nameof(CanDelete));
             }
         }
     }
     public bool HasActiveItem => Item != null;
-    public bool CanSave
-    {
-        get
-        {
-            Debug.WriteLine($"[Geo] CanSave => Item null? {Item == null}");
-            return Item != null && !string.IsNullOrWhiteSpace(Item.Info);
-        }
-    }
 
     public bool CanDelete
     {
@@ -333,12 +317,6 @@ public class Tbl87GeographicViewModel : BaseBossListViewModel<Models.Tbl87Geogra
             Debug.WriteLine($"[Geo] CanDelete => Item null? {Item == null}");
             return Item != null && Item.GeographicId != 0;
         }
-    }
-
-    private void Item_PropertyChanged(object? sender, PropertyChangedEventArgs e)
-    {
-        if (e.PropertyName == nameof(Models.Tbl87Geographic.Info))
-            OnPropertyChanged(nameof(CanSave));
     }
 
     public void PrepareViewState()

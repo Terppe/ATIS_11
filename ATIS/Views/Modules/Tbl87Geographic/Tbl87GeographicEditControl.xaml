@@ -53,7 +53,6 @@
 
                     <!--  SAVE  -->
                     <Button Command="{Binding SaveCommand}"
-                            IsEnabled="{Binding CanSave}"
                             Style="{StaticResource AtisSecondaryButton}">
                         <StackPanel Orientation="Horizontal"
                                     Spacing="6">

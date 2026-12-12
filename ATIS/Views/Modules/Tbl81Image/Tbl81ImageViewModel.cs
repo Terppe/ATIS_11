@@ -636,15 +636,15 @@ public class Tbl81ImageViewModel : BaseBossListViewModel<Models.Tbl81Image>
 
     protected override async Task<Models.Tbl81Image?> SaveItemAsync(Models.Tbl81Image item)
     {
-        if (item.Filestream == null || item.Filestream.Length == 0)
-        {
-            await Dialog.ShowErrorAsync("Error_NoFile_Title", "Error_NoFile_Message");
-            return null;
-        }
-
         if (string.IsNullOrWhiteSpace(item.Info))
         {
             await Dialog.ShowErrorAsync("Error_MissingInfo_Title", "Error_MissingInfo_Message");
+            return null;
+        }
+
+        if (item.Filestream == null || item.Filestream.Length == 0)
+        {
+            await Dialog.ShowErrorAsync("Error_NoFile_Title", "Error_NoFile_Message");
             return null;
         }
 
