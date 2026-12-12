@@ -302,6 +302,12 @@ public class Tbl84SynonymViewModel : BaseBossListViewModel<Models.Tbl84Synonym>
     // ---------------------------------------------------------
     protected override async Task<Models.Tbl84Synonym?> SaveItemAsync(Models.Tbl84Synonym item)
     {
+        if (string.IsNullOrWhiteSpace(item.Info))
+        {
+            await Dialog.ShowErrorAsync("Error_MissInfo_Title", "Error_MissInfo_Message");
+            return null;
+        }
+
         if (string.IsNullOrWhiteSpace(item.SynonymName))
         {
             await Dialog.ShowErrorAsync("Error_RecordExists_Title", "Error_RecordExists_Message");
