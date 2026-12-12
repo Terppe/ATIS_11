@@ -335,6 +335,12 @@ public class Tbl78NameViewModel : BaseBossListViewModel<Models.Tbl78Name>
     // ---------------------------------------------------------
     protected override async Task<Models.Tbl78Name?> SaveItemAsync(Models.Tbl78Name item)
     {
+        if (string.IsNullOrWhiteSpace(item.Info))
+        {
+            await Dialog.ShowErrorAsync("Error_MissInfo_Title", "Error_MissInfo_Message");
+            return null;
+        }
+
         if (string.IsNullOrWhiteSpace(item.NameName))
         {
             await Dialog.ShowErrorAsync("Error_RecordExists_Title", "Error_RecordExists_Message");

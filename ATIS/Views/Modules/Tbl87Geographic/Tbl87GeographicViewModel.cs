@@ -302,29 +302,29 @@ public class Tbl87GeographicViewModel : BaseBossListViewModel<Models.Tbl87Geogra
             if (ReferenceEquals(_item, value))
                 return;
 
-            if (_item != null)
-                _item.PropertyChanged -= Item_PropertyChanged;
+            //if (_item != null)
+            //    _item.PropertyChanged -= Item_PropertyChanged;
 
             if (SetProperty(ref _item, value))
             {
-                if (_item != null)
-                    _item.PropertyChanged += Item_PropertyChanged;
+                //if (_item != null)
+                //    _item.PropertyChanged += Item_PropertyChanged;
 
                 OnPropertyChanged(nameof(HasActiveItem));
-                OnPropertyChanged(nameof(CanSave));
+                //OnPropertyChanged(nameof(CanSave));
                 OnPropertyChanged(nameof(CanDelete));
             }
         }
     }
     public bool HasActiveItem => Item != null;
-    public bool CanSave
-    {
-        get
-        {
-            Debug.WriteLine($"[Geo] CanSave => Item null? {Item == null}");
-            return Item != null && !string.IsNullOrWhiteSpace(Item.Info);
-        }
-    }
+    //public bool CanSave
+    //{
+    //    get
+    //    {
+    //        Debug.WriteLine($"[Geo] CanSave => Item null? {Item == null}");
+    //        return Item != null && !string.IsNullOrWhiteSpace(Item.Info);
+    //    }
+    //}
 
     public bool CanDelete
     {
@@ -335,11 +335,11 @@ public class Tbl87GeographicViewModel : BaseBossListViewModel<Models.Tbl87Geogra
         }
     }
 
-    private void Item_PropertyChanged(object? sender, PropertyChangedEventArgs e)
-    {
-        if (e.PropertyName == nameof(Models.Tbl87Geographic.Info))
-            OnPropertyChanged(nameof(CanSave));
-    }
+    //private void Item_PropertyChanged(object? sender, PropertyChangedEventArgs e)
+    //{
+    //    if (e.PropertyName == nameof(Models.Tbl87Geographic.Info))
+    //        OnPropertyChanged(nameof(CanSave));
+    //}
 
     public void PrepareViewState()
     {

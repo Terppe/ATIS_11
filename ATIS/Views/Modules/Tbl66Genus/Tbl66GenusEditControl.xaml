@@ -3,6 +3,7 @@
     x:Class="ATIS.Views.Modules.Tbl66Genus.Tbl66GenusEditControl"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:textBox="using:ATIS.DesignSystem.Controls.TextBox"
     xmlns:loc="using:WinUI3Localizer"
     x:Name="Root">
 
@@ -193,7 +194,31 @@
                 MaxHeight="150"
                 loc:Uids.Uid="TextBox_Synonym"
                 Style="{StaticResource AtisTextBoxWrap}"
-                Text="{Binding Item.Synonym, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                textBox:TextBoxFocusBorderBehavior.FocusedBorderThickness="2"
+                Text="{Binding Item.Synonym, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                <TextBox.Resources>
+                    <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="{ThemeResource SolidBackgroundFillColorSecondary}" />
+                    <StaticResource x:Key="TextControlBorderBrushPointerOver" ResourceKey="AtisTextBoxBorderBrush" />
+                    <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="{ThemeResource SystemAccentColor}" />
+                    <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="{ThemeResource SolidBackgroundFillColorSecondary}" />
+                </TextBox.Resources>
+            </TextBox>
+
+            <!--<TextBox
+            MinWidth="200"
+            MinHeight="75"
+            MaxHeight="150"
+            loc:Uids.Uid="TextBox_Synonym"
+            Style="{StaticResource AtisTextBoxWrap}"
+            Text="{Binding Item.Synonym, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+            <TextBox.Resources>
+            <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="{ThemeResource SolidBackgroundFillColorSecondary}" />
+            <StaticResource x:Key="TextControlBorderBrushPointerOver" ResourceKey="AtisTextBoxBorderBrush" />
+            <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="{ThemeResource SystemAccentColor}" />
+            <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="{ThemeResource SolidBackgroundFillColorSecondary}" />
+            </TextBox.Resources>
+            </TextBox>-->
+
 
             <!--  Language Tab  -->
             <Grid RowDefinitions="Auto, Auto">

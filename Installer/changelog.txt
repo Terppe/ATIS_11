@@ -1,13 +1,21 @@
 ﻿
 Updateinformationen zum Aquaristik Taxonomie Informationssystem
 
+-------------------------------- 11.0.2.5 --------------------------
+Erweiterungen:
+• Update über GitHub erfolgreich ausgeführt beim Kunden.
+• Suchmodus bei Art geändert in Gattung und Anzeige von Arten.
+
+Fehlerbehebung:
+• Scrollen in mehrzeiligen Eingabefeldern korrigiert ohne eigenes Template.
+• Meldung bei fehlender Info beim Speichern. Species (Name, Image, Synonym, Geographic
+
 -------------------------------- 11.0.2.4 --------------------------
 Erweiterungen:
 • Win-SDK 2.7.2.
 
 Fehlerbehebung:
 • Scrollen in mehrzeiligen Eingabefeldern korrigiert.
-
 
 -------------------------------- 11.0.2.3 --------------------------
 Erweiterungen:

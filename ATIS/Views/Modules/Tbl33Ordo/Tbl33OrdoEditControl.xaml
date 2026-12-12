@@ -183,10 +183,8 @@
                 MinHeight="75"
                 MaxHeight="150"
                 loc:Uids.Uid="TextBox_Synonym"
-                AcceptsReturn="True"
                 Style="{StaticResource AtisTextBoxWrap}"
-                Text="{Binding Item.Synonym, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                TextWrapping="Wrap" />
+                Text="{Binding Item.Synonym, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
 
             <!--  Language Tab  -->
             <Grid RowDefinitions="Auto, Auto">

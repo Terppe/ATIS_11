@@ -1538,4 +1538,6 @@ git push -u origin fix/textbox-scroll-test.
 Pull-Request und in Actions  Artifact ATIS-Setup-11.0.0.160 herunterladen
 ----------------------------------------
 11.12.2026 10:30 Uhr AtisTextBoxWrap-Scrollviewer erweitert getestet in fix/textbox-scroll-test. Pull-Request und in Actions  Artifact.
-
+release 11.0.2.4 erzeugt.
+----------------------------------------
+12.12.2026 09:30 Uhr hatten wir eine WinUI-Standard-TextBox ohne eigenes Template getestet; Scrollen und Optik funktionierten mit lokalen Ressourcen.

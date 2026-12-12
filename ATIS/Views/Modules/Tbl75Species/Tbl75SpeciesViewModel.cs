@@ -254,7 +254,7 @@ public class Tbl75SpeciesViewModel : BaseBossListViewModel<Models.Tbl75Species>
             return await _activeLoader(_currentParentId);
 
         if (!string.IsNullOrWhiteSpace(SearchText))
-            return await Data.GetSpeciesWithGenusAndSpeciesgroupByIdAsync(SearchText);
+            return await Data.SearchSpeciesByGenusOrIdAsync(SearchText);
 
         return Items ?? Enumerable.Empty<Models.Tbl75Species>();
     }
@@ -402,7 +402,7 @@ public class Tbl75SpeciesViewModel : BaseBossListViewModel<Models.Tbl75Species>
     {
         if (_wasEmptyBeforeSave && IsBossMode)
         {
-            SearchText = item.SpeciesName;
+            SearchText = item.SpeciesId.ToString();
             IsInParentMode = false;
         }
 

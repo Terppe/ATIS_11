@@ -5536,6 +5536,48 @@ public partial class DataService : ObservableObject, IDataService
             .OrderBy(e => e.SpeciesName)
             .ToListAsync();
     }
+
+    // ---------------------------------------------------------                  
+    // SearchSpeciesByGenusAsync(string? search)
+    // ---------------------------------------------------------
+
+    public async Task<IEnumerable<Tbl75Species>> SearchSpeciesByGenusOrIdAsync(string? search)
+    {
+        if (string.IsNullOrWhiteSpace(search))
+            return Enumerable.Empty<Tbl75Species>();
+
+        search = search.Trim();
+
+        await using var context = _factory.CreateDbContext();
+
+        var query = context.Tbl75Speciesses
+            .Include(x => x.Genus)
+            .Include(x => x.Speciesgroup)
+            .AsNoTracking();
+
+        if (int.TryParse(search, out var id))
+        {
+            return await query
+                .Where(e => e.SpeciesId == id ||
+                            (e.Genus != null && e.Genus.GenusName != null &&
+                             e.Genus.GenusName.StartsWith(search)))
+                .OrderBy(e => e.Genus!.GenusName)
+                .ThenBy(e => e.SpeciesName)
+                .ThenBy(e => e.Subspecies)
+                .ThenBy(x => x.Divers)
+                .ToListAsync();
+        }
+
+        return await query
+            .Where(e => e.Genus != null && e.Genus.GenusName != null &&
+                        e.Genus.GenusName.StartsWith(search))
+            .OrderBy(e => e.Genus!.GenusName)
+            .ThenBy(e => e.SpeciesName)
+            .ThenBy(e => e.Subspecies)
+            .ThenBy(x => x.Divers)
+            .ToListAsync();
+    }
+
     // ---------------------------------------------------------                  
     // UpsertSpeciesAsync(Tbl75Species uiEntity)
     // ---------------------------------------------------------                 

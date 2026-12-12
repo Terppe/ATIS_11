@@ -1,5 +1,6 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
+
     <ResourceDictionary.ThemeDictionaries>
 
         <!--  LIGHT MODE  -->
@@ -36,6 +37,8 @@
             <SolidColorBrush x:Key="AtisButtonPrimaryForeground" Color="White" />
             <SolidColorBrush x:Key="AtisButtonPrimaryBorder" Color="#005A9E" />
 
+            <!--  TextBoxWrap  -->
+            <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="{ThemeResource SystemAccentColor}" />
         </ResourceDictionary>
 
         <!--  DARK MODE  -->
@@ -93,6 +96,7 @@
             <SolidColorBrush x:Key="AtisSuccessBrushDark" Color="#0B5A0B" />
             <SolidColorBrush x:Key="AtisSuccessBrushLow" Color="#11107C10" />
             <SolidColorBrush x:Key="AtisSuccessBrushLowDark" Color="#22107C10" />
+
 
 
         </ResourceDictionary>
