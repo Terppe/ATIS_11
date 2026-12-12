@@ -281,7 +281,7 @@ public sealed class SearchPageViewModel : ObservableObject
                 }
             case "Species":
                 {
-                    var items = await _dataService.GetSpeciesWithGenusAndSpeciesgroupByIdAsync(searchText);
+                    var items = await _dataService.SearchSpeciesByGenusAsync(searchText);
                     foreach (var item in items)
                     {
                         if (item.SpeciesName?.Contains('#') == true) continue;

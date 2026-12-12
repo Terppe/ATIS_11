@@ -5536,6 +5536,29 @@ public partial class DataService : ObservableObject, IDataService
             .OrderBy(e => e.SpeciesName)
             .ToListAsync();
     }
+
+    public async Task<IEnumerable<Tbl75Species>> SearchSpeciesByGenusAsync(string? search)
+    {
+        if (string.IsNullOrWhiteSpace(search))
+            return Enumerable.Empty<Tbl75Species>();
+
+        search = search.Trim();
+
+        await using var context = _factory.CreateDbContext();
+
+        return await context.Tbl75Speciesses
+            .Include(x => x.Genus)
+            .Include(x => x.Speciesgroup)
+            .AsNoTracking()
+            .Where(x => x.Genus != null &&
+                        x.Genus.GenusName != null &&
+                        x.Genus.GenusName.StartsWith(search))
+            .OrderBy(x => x.Genus!.GenusName)
+            .ThenBy(x => x.SpeciesName)
+            .ThenBy(x => x.Subspecies)
+            .ToListAsync();
+    }
+
     // ---------------------------------------------------------                  
     // UpsertSpeciesAsync(Tbl75Species uiEntity)
     // ---------------------------------------------------------                 
