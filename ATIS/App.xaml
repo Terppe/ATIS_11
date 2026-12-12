@@ -14,6 +14,13 @@
 
 
             </ResourceDictionary.MergedDictionaries>
+
+            <!--  Keep WinUI's standard TextBox template; align its focus and hover visuals with ATIS.  -->
+            <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="{ThemeResource SystemAccentColor}" />
+            <Thickness x:Key="TextControlBorderThemeThicknessFocused">2</Thickness>
+            <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="{ThemeResource SolidBackgroundFillColorSecondary}" />
+            <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="{ThemeResource SolidBackgroundFillColorSecondary}" />
+            <StaticResource x:Key="TextControlBorderBrushPointerOver" ResourceKey="AtisTextBoxBorderBrush" />
         </ResourceDictionary>
     </Application.Resources>
 </Application>
