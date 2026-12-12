@@ -5546,10 +5546,25 @@ public partial class DataService : ObservableObject, IDataService
 
         await using var context = _factory.CreateDbContext();
 
-        return await context.Tbl75Speciesses
+        var query = context.Tbl75Speciesses
             .Include(x => x.Genus)
             .Include(x => x.Speciesgroup)
-            .AsNoTracking()
+            .AsNoTracking();
+
+        if (int.TryParse(search, out var genusId))
+        {
+            return await query
+                .Where(x => x.GenusId == genusId ||
+                            (x.Genus != null &&
+                             x.Genus.GenusName != null &&
+                             x.Genus.GenusName.StartsWith(search)))
+                .OrderBy(x => x.Genus!.GenusName)
+                .ThenBy(x => x.SpeciesName)
+                .ThenBy(x => x.Subspecies)
+                .ToListAsync();
+        }
+
+        return await query
             .Where(x => x.Genus != null &&
                         x.Genus.GenusName != null &&
                         x.Genus.GenusName.StartsWith(search))
