@@ -13,8 +13,10 @@
             <!--  TextBox-Aliasse (einfach kopiert, kein Color-Binding nötig)  -->
             <SolidColorBrush x:Key="AtisTextBoxBackgroundBrush" Color="#F5F5F5" />
             <!--<SolidColorBrush x:Key="AtisTextBoxBackgroundBrush" Color="#F5F5F5" />-->
-            <SolidColorBrush x:Key="AtisTextBoxForegroundBrush" Color="#000000" />
-            <SolidColorBrush x:Key="AtisTextBoxBorderBrush" Color="#C8C8C8" />
+            <!--<SolidColorBrush x:Key="AtisTextBoxForegroundBrush" Color="#000000" />-->
+            <!--<SolidColorBrush x:Key="AtisTextBoxBorderBrush" Color="#C8C8C8" />-->
+            <Color x:Key="AtisTextBoxBorderColor">#C8C8C8</Color>
+            <SolidColorBrush x:Key="AtisTextBoxBorderBrush" Color="{StaticResource AtisTextBoxBorderColor}" />
             <SolidColorBrush x:Key="AtisTextBoxHoverBorderBrush" Color="#9A9A9A" />
             <!--  Standard-TextControl-Brushes  -->
             <SolidColorBrush x:Key="TextControlBackground" Color="White" />
@@ -52,7 +54,9 @@
             <SolidColorBrush x:Key="AtisTextBoxBackgroundBrush" Color="#363636" />
             <!--<SolidColorBrush x:Key="AtisTextBoxBackgroundBrush" Color="#2A2A2A" />-->
             <SolidColorBrush x:Key="AtisTextBoxForegroundBrush" Color="#FFFFFF" />
-            <SolidColorBrush x:Key="AtisTextBoxBorderBrush" Color="#3A3A3A" />
+            <!--<SolidColorBrush x:Key="AtisTextBoxBorderBrush" Color="#3A3A3A" />-->
+            <Color x:Key="AtisTextBoxBorderColor">#3A3A3A</Color>
+            <SolidColorBrush x:Key="AtisTextBoxBorderBrush" Color="{StaticResource AtisTextBoxBorderColor}" />
             <SolidColorBrush x:Key="AtisTextBoxHoverBorderBrush" Color="#5A5A5A" />
             <!--  Normal States  -->
             <SolidColorBrush x:Key="TextControlBackground" Color="#1E1E1E" />

@@ -48,11 +48,15 @@ public static class TextBoxFocusBorderBehavior
     {
         private object? _previousLocalThickness;
         private bool _isApplied;
-
+        private readonly ResourceDictionary _resources = new()
+        {
+            Source = new Uri("ms-appx:///DesignSystem/Controls/TextBox/TextBoxWrapResources.xaml")
+        };
         public void Attach()
         {
             textBox.GotFocus += OnGotFocus;
             textBox.LostFocus += OnLostFocus;
+            textBox.Resources.MergedDictionaries.Add(_resources);
 
             if (textBox.FocusState != FocusState.Unfocused)
                 Apply();
@@ -63,6 +67,7 @@ public static class TextBoxFocusBorderBehavior
             textBox.GotFocus -= OnGotFocus;
             textBox.LostFocus -= OnLostFocus;
             Restore();
+            textBox.Resources.MergedDictionaries.Remove(_resources);
         }
 
         private void Apply()

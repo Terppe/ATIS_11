@@ -7,8 +7,9 @@ Erweiterungen:
 • Suchmodus bei Art geändert in Gattung und Anzeige von Arten.
 
 Fehlerbehebung:
-• Scrollen in mehrzeiligen Eingabefeldern korrigiert ohne eigenes Template.
-• Meldung bei fehlender Info beim Speichern. Species (Name, Image, Synonym, Geographic
+• Scrollen in mehrzeiligen Eingabefeldern korrigiert ohne eigenes Template
+  mit TextBoxFocusBorderBehavior.
+• Meldung bei fehlender Info beim Speichern. Species (Name, Image, Synonym, Geographic)
 
 -------------------------------- 11.0.2.4 --------------------------
 Erweiterungen:
