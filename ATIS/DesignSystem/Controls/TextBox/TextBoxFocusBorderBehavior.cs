@@ -1,6 +1,5 @@
 using System.Runtime.CompilerServices;
 using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Media;
 using WinUITextBox = Microsoft.UI.Xaml.Controls.TextBox;
 
 namespace ATIS.DesignSystem.Controls.TextBox;
@@ -51,13 +50,16 @@ public static class TextBoxFocusBorderBehavior
     {
         private object? _previousLocalThickness;
         private bool _isApplied;
-        private readonly Dictionary<string, object?> _previousResources = new();
+        private readonly ResourceDictionary _resources = new()
+        {
+            Source = new Uri("ms-appx:///DesignSystem/Controls/TextBox/TextBoxWrapResources.xaml")
+        };
 
         public void Attach()
         {
             textBox.GotFocus += OnGotFocus;
             textBox.LostFocus += OnLostFocus;
-            ApplyTextBoxResources();
+            textBox.Resources.MergedDictionaries.Add(_resources);
 
             if (textBox.FocusState != FocusState.Unfocused)
                 Apply();
@@ -68,48 +70,7 @@ public static class TextBoxFocusBorderBehavior
             textBox.GotFocus -= OnGotFocus;
             textBox.LostFocus -= OnLostFocus;
             Restore();
-            RestoreTextBoxResources();
-        }
-
-        private void ApplyTextBoxResources()
-        {
-            SetLocalResource("TextControlBackgroundPointerOver", textBox.Background);
-            SetLocalResource("TextControlBorderBrushPointerOver", textBox.BorderBrush);
-            SetLocalResource("TextControlBorderBrushFocused", GetAccentBrush());
-            SetLocalResource("TextControlBackgroundFocused", textBox.Background);
-        }
-
-        private void SetLocalResource(string key, object value)
-        {
-            if (!_previousResources.ContainsKey(key))
-            {
-                textBox.Resources.TryGetValue(key, out var previous);
-                _previousResources[key] = previous;
-            }
-
-            textBox.Resources[key] = value;
-        }
-
-        private void RestoreTextBoxResources()
-        {
-            foreach (var (key, previous) in _previousResources)
-            {
-                if (previous is null)
-                    textBox.Resources.Remove(key);
-                else
-                    textBox.Resources[key] = previous;
-            }
-
-            _previousResources.Clear();
-        }
-
-        private static SolidColorBrush GetAccentBrush()
-        {
-            if (Application.Current.Resources.TryGetValue("SystemAccentColor", out var accent) &&
-                accent is Windows.UI.Color accentColor)
-                return new SolidColorBrush(accentColor);
-
-            return new SolidColorBrush(Microsoft.UI.Colors.DodgerBlue);
+            textBox.Resources.MergedDictionaries.Remove(_resources);
         }
 
         private void Apply()
