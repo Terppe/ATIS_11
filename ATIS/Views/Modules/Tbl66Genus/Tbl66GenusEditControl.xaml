@@ -7,6 +7,15 @@
     xmlns:textBox="using:ATIS.DesignSystem.Controls.TextBox"
     x:Name="Root">
 
+    <UserControl.Resources>
+        <Style
+            x:Key="SynonymWrapTestStyle"
+            BasedOn="{StaticResource AtisTextBoxWrap}"
+            TargetType="TextBox">
+            <Setter Property="textBox:TextBoxFocusBorderBehavior.FocusedBorderThickness" Value="2" />
+        </Style>
+    </UserControl.Resources>
+
     <!--  Tbl66GenusEditControl Skriptdatum:  18.08.2026  10:32  -->
 
     <Border
@@ -193,8 +202,7 @@
                 MinHeight="75"
                 MaxHeight="150"
                 loc:Uids.Uid="TextBox_Synonym"
-                Style="{StaticResource AtisTextBoxWrap}"
-                textBox:TextBoxFocusBorderBehavior.FocusedBorderThickness="2"
+                Style="{StaticResource SynonymWrapTestStyle}"
                 Text="{Binding Item.Synonym, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
                 <TextBox.Resources>
                     <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="{ThemeResource SolidBackgroundFillColorSecondary}" />
