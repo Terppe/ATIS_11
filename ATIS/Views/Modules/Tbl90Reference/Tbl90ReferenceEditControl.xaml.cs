@@ -18,6 +18,21 @@ public sealed partial class Tbl90ReferenceEditControl : UserControl
     {
         UpdateTabButtonStates();
         UpdateDetailContentVisibility();
+        UpdateComboVisibility();
+        FocusInfoForNewItem();
+    }
+
+    private void FocusInfoForNewItem()
+    {
+        var item = Item;
+        if (item == null || item.ReferenceId != 0)
+            return;
+
+        DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () =>
+        {
+            if (IsLoaded && ReferenceEquals(Item, item) && item.ReferenceId == 0)
+                InfoBox.Focus(FocusState.Programmatic);
+        });
     }
 
 
@@ -102,6 +117,7 @@ public sealed partial class Tbl90ReferenceEditControl : UserControl
             return;
 
         control.UpdateComboVisibility();
+        control.FocusInfoForNewItem();
     }
     //private static async void OnItemChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     //{
