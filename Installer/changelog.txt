@@ -7,7 +7,6 @@ Erweiterungen:
 
 Fehlerbehebung:
 • Combobox mit langem Inhalt AtisScrollableComboBox erstellt.
-• 
 
 -------------------------------- 11.0.2.6 --------------------------
 Fehlerbehebung:
