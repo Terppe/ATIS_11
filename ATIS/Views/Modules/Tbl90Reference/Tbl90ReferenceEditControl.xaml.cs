@@ -18,8 +18,22 @@ public sealed partial class Tbl90ReferenceEditControl : UserControl
     {
         UpdateTabButtonStates();
         UpdateDetailContentVisibility();
+        UpdateComboVisibility();
+        FocusInfoForNewItem();
     }
 
+    private void FocusInfoForNewItem()
+    {
+        var item = Item;
+        if (item == null || item.ReferenceId != 0)
+            return;
+
+        DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () =>
+        {
+            if (IsLoaded && ReferenceEquals(Item, item) && item.ReferenceId == 0)
+                InfoBox.Focus(FocusState.Programmatic);
+        });
+    }
 
     private async void DetailTabButton_Click(object sender, RoutedEventArgs e)
     {
@@ -102,13 +116,8 @@ public sealed partial class Tbl90ReferenceEditControl : UserControl
             return;
 
         control.UpdateComboVisibility();
+        control.FocusInfoForNewItem();
     }
-    //private static async void OnItemChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
-    //{
-    //    var control = (Tbl90ReferenceEditControl)d;
-    //    if (!control.IsLoaded) return;
-    //    control.UpdateAllValidationStates();
-    //}
 
     // ---------------------------------------------------------
     //  Validation State Updates
@@ -136,27 +145,6 @@ public sealed partial class Tbl90ReferenceEditControl : UserControl
             typeof(Tbl90ReferenceViewModel),
             typeof(Tbl90ReferenceEditControl),
             new PropertyMetadata(null));
-
-    // ---------------------------------------------------------
-    //  VisualState-Update (1:1 wie Comment)
-    // ---------------------------------------------------------
-
-    //private void UpdateValidationState(TextBox box, bool hasError)
-    //{
-    //    if (box == null)
-    //        return;
-
-    //    if (hasError)
-    //    {
-    //        VisualStateManager.GoToState(box, "Invalid", true);
-    //        return;
-    //    }
-
-    //    if (box.FocusState == FocusState.Pointer || box.FocusState == FocusState.Keyboard)
-    //        VisualStateManager.GoToState(box, "Focused", true);
-    //    else
-    //        VisualStateManager.GoToState(box, "Normal", true);
-    //}
 
     // ---------------------------------------------------------
     //  ValidYear
@@ -199,6 +187,7 @@ public sealed partial class Tbl90ReferenceEditControl : UserControl
             ExpertPanel.Visibility = Visibility.Visible;
             SourcePanel.Visibility = Visibility.Visible;
             AuthorPanel.Visibility = Visibility.Visible;
+            InfoBox.Focus(FocusState.Programmatic);
             return;
         }
 

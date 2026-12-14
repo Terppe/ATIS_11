@@ -181,6 +181,7 @@
                 <!--  RefAuthor  -->
                 <ComboBox x:Name="RefAuthorCombo"
                           Grid.Column="1"
+                          MinWidth="800"
                           VerticalAlignment="Top"
                           loc:Uids.Uid="ComboBox_RefAuthorName"
                           ItemsSource="{Binding RefAuthorsList}"
