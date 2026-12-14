@@ -157,44 +157,49 @@
                 </StackPanel>
             </StackPanel>
 
-            <StackPanel x:Name="AuthorPanel"
-                        Orientation="Horizontal"
-                        Spacing="4">
-                <!--  RefAuthorId  -->
-                <TextBox Width="120"
-                         loc:Uids.Uid="TextBox_ReferenceAuthorId"
-                         IsReadOnly="True"
-                         Style="{StaticResource AtisTextBox}"
-                         Text="{Binding Item.RefAuthorId, Mode=OneWay, ElementName=Root}" />
+            <ScrollViewer x:Name="AuthorPanel"
+                          HorizontalScrollBarVisibility="Auto"
+                          HorizontalScrollMode="Enabled"
+                          VerticalScrollBarVisibility="Disabled"
+                          VerticalScrollMode="Disabled">
+                <StackPanel Orientation="Horizontal"
+                            Spacing="4">
+                    <!--  RefAuthorId  -->
+                    <TextBox Width="120"
+                             loc:Uids.Uid="TextBox_ReferenceAuthorId"
+                             IsReadOnly="True"
+                             Style="{StaticResource AtisTextBox}"
+                             Text="{Binding Item.RefAuthorId, Mode=OneWay, ElementName=Root}" />
 
-                <!--  RefAuthor  -->
-                <StackPanel MinWidth="150"
-                            VerticalAlignment="Top"
-                            Spacing="2">
-                    <TextBlock Visibility="Collapsed" />
-                    <ComboBox x:Name="RefAuthorCombo"
-                              MinWidth="600"
-                              VerticalAlignment="Center"
-                              loc:Uids.Uid="ComboBox_RefAuthorName"
-                              ItemsSource="{Binding RefAuthorsList}"
-                              SelectedValue="{Binding Item.RefAuthorId, Mode=TwoWay, ElementName=Root}"
-                              SelectedValuePath="RefAuthorId"
-                              SelectionChanged="OnRefAuthorChanged"
-                              Style="{StaticResource AtisComboBox}">
-                        <ComboBox.ItemTemplate>
-                            <DataTemplate>
-                                <TextBlock>
-                                    <Run Text="{Binding RefAuthorName}" />
-                                    <Run Text=" || " />
-                                    <Run Text="{Binding BookName}" />
-                                    <Run Text=" || " />
-                                    <Run Text="{Binding Page1}" />
-                                </TextBlock>
-                            </DataTemplate>
-                        </ComboBox.ItemTemplate>
-                    </ComboBox>
+                    <!--  RefAuthor  -->
+                    <StackPanel MinWidth="150"
+                                VerticalAlignment="Top"
+                                Spacing="2">
+                        <TextBlock Visibility="Collapsed" />
+                        <ComboBox x:Name="RefAuthorCombo"
+                                  MinWidth="600"
+                                  VerticalAlignment="Center"
+                                  loc:Uids.Uid="ComboBox_RefAuthorName"
+                                  ItemsSource="{Binding RefAuthorsList}"
+                                  SelectedValue="{Binding Item.RefAuthorId, Mode=TwoWay, ElementName=Root}"
+                                  SelectedValuePath="RefAuthorId"
+                                  SelectionChanged="OnRefAuthorChanged"
+                                  Style="{StaticResource AtisComboBox}">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock>
+                                        <Run Text="{Binding RefAuthorName}" />
+                                        <Run Text=" || " />
+                                        <Run Text="{Binding BookName}" />
+                                        <Run Text=" || " />
+                                        <Run Text="{Binding Page1}" />
+                                    </TextBlock>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </StackPanel>
                 </StackPanel>
-            </StackPanel>
+            </ScrollViewer>
 
             <!--  Info mit Validierung  -->
             <StackPanel MinWidth="300"
