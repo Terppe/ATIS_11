@@ -176,12 +176,23 @@
                               MinWidth="600"
                               VerticalAlignment="Center"
                               loc:Uids.Uid="ComboBox_RefAuthorName"
-                              DisplayMemberPath="RefAuthorName"
                               ItemsSource="{Binding RefAuthorsList}"
                               SelectedValue="{Binding Item.RefAuthorId, Mode=TwoWay, ElementName=Root}"
                               SelectedValuePath="RefAuthorId"
                               SelectionChanged="OnRefAuthorChanged"
-                              Style="{StaticResource AtisComboBox}" />
+                              Style="{StaticResource AtisComboBox}">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock>
+                                    <Run Text="{Binding RefAuthorName}" />
+                                    <Run Text=" || " />
+                                    <Run Text="{Binding BookName}" />
+                                    <Run Text=" || " />
+                                    <Run Text="{Binding Page1}" />
+                                </TextBlock>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
                 </StackPanel>
             </StackPanel>
 
