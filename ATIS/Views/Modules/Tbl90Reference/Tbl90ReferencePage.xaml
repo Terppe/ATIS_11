@@ -107,8 +107,14 @@
                         <!--  Inhalte  -->
                         <Grid Grid.Row="0">
 
-                            <ScrollViewer x:Name="EditReferenceContent" Padding="1">
-                                <tbl90Reference:Tbl90ReferenceEditControl Item="{Binding SelectedItem, Mode=TwoWay}" ViewModel="{x:Bind ViewModel}" />
+                            <ScrollViewer
+                                x:Name="EditReferenceContent"
+                                HorizontalContentAlignment="Stretch"
+                                HorizontalScrollBarVisibility="Disabled"
+                                HorizontalScrollMode="Disabled">
+                                <Grid Width="{Binding ViewportWidth, ElementName=EditReferenceContent, Mode=OneWay}" Padding="1">
+                                    <tbl90Reference:Tbl90ReferenceEditControl Item="{Binding SelectedItem, Mode=TwoWay}" ViewModel="{x:Bind ViewModel}" />
+                                </Grid>
                             </ScrollViewer>
                         </Grid>
                     </Grid>
