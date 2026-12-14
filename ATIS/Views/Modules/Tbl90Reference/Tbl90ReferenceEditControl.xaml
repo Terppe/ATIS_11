@@ -157,21 +157,22 @@
                 </StackPanel>
             </StackPanel>
 
-            <ScrollViewer x:Name="AuthorPanel"
-                          HorizontalScrollBarVisibility="Auto"
-                          HorizontalScrollMode="Enabled"
-                          VerticalScrollBarVisibility="Disabled"
-                          VerticalScrollMode="Disabled">
-                <StackPanel Orientation="Horizontal"
-                            Spacing="4">
-                    <!--  RefAuthorId  -->
-                    <TextBox Width="120"
-                             loc:Uids.Uid="TextBox_ReferenceAuthorId"
-                             IsReadOnly="True"
-                             Style="{StaticResource AtisTextBox}"
-                             Text="{Binding Item.RefAuthorId, Mode=OneWay, ElementName=Root}" />
+            <Grid x:Name="AuthorPanel"
+                  ColumnDefinitions="120,*"
+                  ColumnSpacing="4">
+                <!--  RefAuthorId  -->
+                <TextBox Grid.Column="0"
+                         loc:Uids.Uid="TextBox_ReferenceAuthorId"
+                         IsReadOnly="True"
+                         Style="{StaticResource AtisTextBox}"
+                         Text="{Binding Item.RefAuthorId, Mode=OneWay, ElementName=Root}" />
 
-                    <!--  RefAuthor  -->
+                <!--  RefAuthor  -->
+                <ScrollViewer Grid.Column="1"
+                              HorizontalScrollBarVisibility="Auto"
+                              HorizontalScrollMode="Enabled"
+                              VerticalScrollBarVisibility="Disabled"
+                              VerticalScrollMode="Disabled">
                     <StackPanel MinWidth="150"
                                 VerticalAlignment="Top"
                                 Spacing="2">
@@ -198,8 +199,8 @@
                             </ComboBox.ItemTemplate>
                         </ComboBox>
                     </StackPanel>
-                </StackPanel>
-            </ScrollViewer>
+                </ScrollViewer>
+            </Grid>
 
             <!--  Info mit Validierung  -->
             <StackPanel MinWidth="300"
