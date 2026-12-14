@@ -1,6 +1,18 @@
 ﻿
 Updateinformationen zum Aquaristik Taxonomie Informationssystem
 
+-------------------------------- 11.0.2.7 --------------------------
+Erweiterungen:
+• Fokus auf Info-Feld gesetzt bei References.
+
+Fehlerbehebung:
+• Combobox mit langem Inhalt AtisScrollableComboBox erstellt.
+• 
+
+-------------------------------- 11.0.2.6 --------------------------
+Fehlerbehebung:
+• Die benötigte .NET-Laufzeit wird im x64-Installer mitgeliefert.
+
 -------------------------------- 11.0.2.5 --------------------------
 Erweiterungen:
 • Update über GitHub erfolgreich ausgeführt beim Kunden.

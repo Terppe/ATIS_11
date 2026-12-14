@@ -110,6 +110,7 @@
                             <ScrollViewer x:Name="EditReferenceContent" Padding="1">
                                 <tbl90Reference:Tbl90ReferenceEditControl Item="{Binding SelectedItem, Mode=TwoWay}" ViewModel="{x:Bind ViewModel}" />
                             </ScrollViewer>
+
                         </Grid>
                     </Grid>
                 </layout:BaseBossPageLayout.DetailContent>

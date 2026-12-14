@@ -177,19 +177,17 @@
                     Style="{StaticResource AtisTextBox}"
                     Text="{Binding Item.RefAuthorId, Mode=OneWay, ElementName=Root}" />
 
-                <!--  RefAuthor  -->
 
-                <ComboBox
-                    x:Name="RefAuthorCombo"
-                    MinWidth="800"
-                    Grid.Column="1"
-                    VerticalAlignment="Top"
-                    loc:Uids.Uid="ComboBox_RefAuthorName"
-                    ItemsSource="{Binding RefAuthorsList}"
-                    SelectedValue="{Binding Item.RefAuthorId, Mode=TwoWay, ElementName=Root}"
-                    SelectedValuePath="RefAuthorId"
-                    SelectionChanged="OnRefAuthorChanged"
-                    Style="{StaticResource AtisScrollableComboBox}">
+                <!--  RefAuthor  -->
+                <ComboBox x:Name="RefAuthorCombo"
+                          Grid.Column="1"
+                          VerticalAlignment="Top"
+                          loc:Uids.Uid="ComboBox_RefAuthorName"
+                          ItemsSource="{Binding RefAuthorsList}"
+                          SelectedValue="{Binding Item.RefAuthorId, Mode=TwoWay, ElementName=Root}"
+                          SelectedValuePath="RefAuthorId"
+                          SelectionChanged="OnRefAuthorChanged"
+                          Style="{StaticResource AtisScrollableComboBox}">
                     <ComboBox.ItemTemplate>
                         <DataTemplate>
                             <TextBlock>
@@ -202,7 +200,6 @@
                         </DataTemplate>
                     </ComboBox.ItemTemplate>
                 </ComboBox>
-
             </Grid>
 
             <!--  Info mit Validierung  -->

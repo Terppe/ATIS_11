@@ -16,7 +16,7 @@
 #define MyPathStart SourcePath + "..\"
 #define MyPathDev ""
 #ifndef MyPathBin
-  #define MyPathBin "ATIS\bin\x64\Release\net10.0-windows10.0.26100.0\win-x64\"
+  #define MyPathBin "ATIS\bin\x64\Release\net11.0-windows10.0.26100.0\win-x64\"
 #endif
 
 [Setup]
@@ -32,13 +32,8 @@ AppSupportURL={#MyAppURL}
 AppUpdatesURL={#MyAppURL}
 DefaultDirName={autopf}\{#MyAppName}
 
-; "ArchitecturesAllowed=x64compatible" specifies that Setup cannot run
-; on anything but x64 and Windows 11 on Arm.
+; Allow x64 Windows and Windows 11 on Arm via x64 emulation.
 ArchitecturesAllowed=x64compatible
-; "ArchitecturesInstallIn64BitMode=x64compatible" requests that the
-; install be done in "64-bit mode" on x64 or Windows 11 on Arm,
-; meaning it should use the native 64-bit Program Files directory and
-; the 64-bit view of the registry.
 ArchitecturesInstallIn64BitMode=x64compatible
 ChangesAssociations=yes
 DisableProgramGroupPage=yes
