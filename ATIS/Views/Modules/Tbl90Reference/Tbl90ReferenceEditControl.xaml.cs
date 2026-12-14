@@ -35,6 +35,20 @@ public sealed partial class Tbl90ReferenceEditControl : UserControl
         });
     }
 
+    private void FocusInfoForNewItem()
+    {
+        var item = Item;
+        if (item == null || item.ReferenceId != 0)
+            return;
+
+        DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () =>
+        {
+            if (IsLoaded && ReferenceEquals(Item, item) && item.ReferenceId == 0)
+                InfoBox.Focus(FocusState.Programmatic);
+        });
+    }
+
+
     private async void DetailTabButton_Click(object sender, RoutedEventArgs e)
     {
         if (sender is Button button &&
