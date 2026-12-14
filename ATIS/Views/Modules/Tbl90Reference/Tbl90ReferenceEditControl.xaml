@@ -168,120 +168,38 @@
                          Text="{Binding Item.RefAuthorId, Mode=OneWay, ElementName=Root}" />
 
                 <!--  RefAuthor  -->
-                <Grid x:Name="RefAuthorHost" Grid.Column="1">
-                    <ComboBox x:Name="RefAuthorCombo"
-                              Width="{Binding ActualWidth, ElementName=RefAuthorHost, Mode=OneWay}"
-                              VerticalAlignment="Top"
-                              loc:Uids.Uid="ComboBox_RefAuthorName"
-                              ItemsSource="{Binding RefAuthorsList}"
-                              SelectedValue="{Binding Item.RefAuthorId, Mode=TwoWay, ElementName=Root}"
-                              SelectedValuePath="RefAuthorId"
-                              SelectionChanged="OnRefAuthorChanged"
-                              Style="{StaticResource AtisComboBox}">
-                        <ComboBox.Template>
-                            <ControlTemplate TargetType="ComboBox">
-                                <Grid x:Name="RootGrid">
-                                    <Grid RowDefinitions="Auto,Auto">
-                                        <TextBlock x:Name="HeaderElement"
-                                                   Grid.Row="0"
-                                                   Margin="0,0,0,4"
-                                                   Foreground="{ThemeResource AtisTextBoxForegroundBrush}"
-                                                   Text="{TemplateBinding Header}" />
-                                        <Border x:Name="RootBorder"
-                                                Grid.Row="1"
-                                                MinHeight="32"
-                                                Padding="{TemplateBinding Padding}"
-                                                Background="{TemplateBinding Background}"
-                                                BorderBrush="{TemplateBinding BorderBrush}"
-                                                BorderThickness="{TemplateBinding BorderThickness}"
-                                                CornerRadius="6"
-                                                FocusVisualPrimaryThickness="0"
-                                                FocusVisualSecondaryThickness="0">
-                                            <Grid ColumnDefinitions="*,Auto">
-                                                <ScrollViewer HorizontalScrollBarVisibility="Auto"
-                                                              HorizontalScrollMode="Enabled"
-                                                              VerticalScrollBarVisibility="Disabled"
-                                                              VerticalScrollMode="Disabled">
-                                                    <ContentPresenter x:Name="ContentPresenter"
-                                                                      VerticalAlignment="Center" />
-                                                </ScrollViewer>
-                                                <FontIcon Grid.Column="1"
-                                                          Margin="4,0,10,0"
-                                                          VerticalAlignment="Center"
-                                                          FontSize="12"
-                                                          Foreground="{ThemeResource AtisTextBoxForegroundBrush}"
-                                                          Glyph="&#xE70D;" />
-                                            </Grid>
-                                        </Border>
-                                    </Grid>
-                                    <Popup x:Name="Popup">
-                                        <Border MaxWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}"
-                                                Padding="4"
-                                                Background="{ThemeResource AtisTextBoxBackgroundBrush}"
-                                                BorderBrush="{ThemeResource AtisTextBoxBorderBrush}"
-                                                BorderThickness="1"
-                                                CornerRadius="6">
-                                            <ScrollViewer HorizontalScrollBarVisibility="Auto"
-                                                          HorizontalScrollMode="Enabled"
-                                                          VerticalScrollBarVisibility="Auto">
-                                                <ItemsPresenter />
-                                            </ScrollViewer>
-                                        </Border>
-                                    </Popup>
-                                    <VisualStateManager.VisualStateGroups>
-                                        <VisualStateGroup x:Name="CommonStates">
-                                            <VisualState x:Name="Normal">
-                                                <VisualState.Setters>
-                                                    <Setter Target="RootBorder.Padding" Value="4,2" />
-                                                    <Setter Target="RootBorder.BorderThickness" Value="1" />
-                                                </VisualState.Setters>
-                                            </VisualState>
-                                            <VisualState x:Name="PointerOver">
-                                                <VisualState.Setters>
-                                                    <Setter Target="RootBorder.Padding" Value="4,2" />
-                                                    <Setter Target="RootBorder.BorderBrush" Value="#0067C0" />
-                                                    <Setter Target="RootBorder.BorderThickness" Value="2" />
-                                                </VisualState.Setters>
-                                            </VisualState>
-                                            <VisualState x:Name="Focused">
-                                                <VisualState.Setters>
-                                                    <Setter Target="RootBorder.BorderBrush" Value="#0067C0" />
-                                                    <Setter Target="RootBorder.BorderThickness" Value="2" />
-                                                </VisualState.Setters>
-                                            </VisualState>
-                                            <VisualState x:Name="Disabled">
-                                                <VisualState.Setters>
-                                                    <Setter Target="RootBorder.Background" Value="{ThemeResource AtisTextBoxDisabledBackgroundBrush}" />
-                                                    <Setter Target="RootBorder.BorderBrush" Value="{ThemeResource AtisTextBoxDisabledBorderBrush}" />
-                                                    <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource AtisTextBoxDisabledForegroundBrush}" />
-                                                </VisualState.Setters>
-                                            </VisualState>
-                                        </VisualStateGroup>
-                                        <VisualStateGroup x:Name="PopupStates">
-                                            <VisualState x:Name="Closed" />
-                                            <VisualState x:Name="Opened">
-                                                <VisualState.Setters>
-                                                    <Setter Target="Popup.IsOpen" Value="True" />
-                                                </VisualState.Setters>
-                                            </VisualState>
-                                        </VisualStateGroup>
-                                    </VisualStateManager.VisualStateGroups>
-                                </Grid>
-                            </ControlTemplate>
-                        </ComboBox.Template>
-                        <ComboBox.ItemTemplate>
-                            <DataTemplate>
-                                <TextBlock>
-                                    <Run Text="{Binding RefAuthorName}" />
-                                    <Run Text=" || " />
-                                    <Run Text="{Binding BookName}" />
-                                    <Run Text=" || " />
-                                    <Run Text="{Binding Page1}" />
-                                </TextBlock>
-                            </DataTemplate>
-                        </ComboBox.ItemTemplate>
-                    </ComboBox>
-                </Grid>
+                <ScrollViewer Grid.Column="1"
+                              HorizontalScrollBarVisibility="Auto"
+                              HorizontalScrollMode="Enabled"
+                              VerticalScrollBarVisibility="Disabled"
+                              VerticalScrollMode="Disabled">
+                    <StackPanel MinWidth="150"
+                                VerticalAlignment="Top"
+                                Spacing="2">
+                        <TextBlock Visibility="Collapsed" />
+                        <ComboBox x:Name="RefAuthorCombo"
+                                  MinWidth="600"
+                                  VerticalAlignment="Center"
+                                  loc:Uids.Uid="ComboBox_RefAuthorName"
+                                  ItemsSource="{Binding RefAuthorsList}"
+                                  SelectedValue="{Binding Item.RefAuthorId, Mode=TwoWay, ElementName=Root}"
+                                  SelectedValuePath="RefAuthorId"
+                                  SelectionChanged="OnRefAuthorChanged"
+                                  Style="{StaticResource AtisComboBox}">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock>
+                                        <Run Text="{Binding RefAuthorName}" />
+                                        <Run Text=" || " />
+                                        <Run Text="{Binding BookName}" />
+                                        <Run Text=" || " />
+                                        <Run Text="{Binding Page1}" />
+                                    </TextBlock>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </StackPanel>
+                </ScrollViewer>
             </Grid>
 
             <!--  Info mit Validierung  -->
