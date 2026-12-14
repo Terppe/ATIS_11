@@ -1541,3 +1541,7 @@ Pull-Request und in Actions  Artifact ATIS-Setup-11.0.0.160 herunterladen
 release 11.0.2.4 erzeugt.
 ----------------------------------------
 12.12.2026 09:30 Uhr hatten wir eine WinUI-Standard-TextBox ohne eigenes Template getestet; Scrollen und Optik funktionierten mit lokalen Ressourcen.
+----------------------------------------
+13.12.2026 15:30 Uhr ATIS 11.0.2.6 Release erzeugt. da 11.0.2.5 ohne NET-Laufzeit 11.0.0 für x64 war.
+----------------------------------------
+14.12.2026 18:30 Uhr Constrain scrolling to reference author combo box and Name+Bookname+Page1 und in Styles bei BomboBox eingebaut.AtisScrollableComboBox.

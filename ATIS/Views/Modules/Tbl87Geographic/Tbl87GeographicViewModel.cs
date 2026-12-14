@@ -390,7 +390,7 @@ public class Tbl87GeographicViewModel : BaseBossListViewModel<Models.Tbl87Geogra
             SpeciesId = _currentParentId,
             Latitude = 20,
             Longitude = 0,
-            ZoomLevel = 3
+            ZoomLevel = 4
         };
     }
     // ---------------------------------------------------------

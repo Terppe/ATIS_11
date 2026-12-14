@@ -6941,7 +6941,12 @@ public partial class DataService : ObservableObject, IDataService
 
         return await context.Tbl90RefAuthors
             .AsNoTracking()
-            .OrderBy(e => e.RefAuthorName)
+            .OrderBy(x => x.RefAuthorName)
+            .ThenBy(y => y.ArticelTitle)
+            .ThenBy(y => y.BookName)
+            .ThenBy(y => y.Page1)
+            .ThenBy(y => y.Publisher)
+            .ThenBy(y => y.PublicationPlace)
             .ToListAsync();
     }
 

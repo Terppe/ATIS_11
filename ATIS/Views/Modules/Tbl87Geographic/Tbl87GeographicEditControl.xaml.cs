@@ -35,7 +35,7 @@ public sealed partial class Tbl87GeographicEditControl : UserControl
 
         latitude = 20;
         longitude = 0;
-        zoomLevel = 3;
+        zoomLevel = 4;
     }
 
     #endregion
