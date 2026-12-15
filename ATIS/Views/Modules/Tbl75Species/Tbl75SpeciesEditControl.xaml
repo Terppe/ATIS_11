@@ -500,6 +500,7 @@
                                 MinWidth="200"
                                 MinHeight="152"
                                 MaxHeight="304"
+                                Margin="0,0,24,0"
                                 loc:Uids.Uid="TextBox_MemoSpecies"
                                 Style="{StaticResource AtisTextBoxWrap}"
                                 Text="{Binding Item.MemoSpecies, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />

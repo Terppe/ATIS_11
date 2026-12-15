@@ -188,7 +188,8 @@
                         loc:Uids.Uid="AutoSuggestBox_Main_Search"
                         Loaded="SearchSearchBox_OnLoaded"
                         QueryIcon="Find"
-                        QuerySubmitted="AutoSuggestBox_QuerySubmitted" />
+                        QuerySubmitted="AutoSuggestBox_QuerySubmitted"
+                        Style="{StaticResource AtisAutoSuggestBox}" />
 
                     <TextBlock
                         x:Name="TbUser"

@@ -13,6 +13,22 @@ public sealed partial class Tbl84SynonymEditControl : UserControl
     public Tbl84SynonymEditControl()
     {
         InitializeComponent();
+        Loaded += OnControlLoaded;
+    }
+
+    private void OnControlLoaded(object sender, RoutedEventArgs e) => FocusInfoForNewItem();
+
+    private void FocusInfoForNewItem()
+    {
+        var item = Item;
+        if (item == null || item.SynonymId != 0)
+            return;
+
+        DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () =>
+        {
+            if (IsLoaded && ReferenceEquals(Item, item) && item.SynonymId == 0)
+                InfoBox.Focus(FocusState.Programmatic);
+        });
     }
 
     // ---------------------------------------------------------
@@ -38,6 +54,8 @@ public sealed partial class Tbl84SynonymEditControl : UserControl
         var item = e.NewValue as Models.Tbl84Synonym;
 
         control.ApplyItem(item);
+        if (control.IsLoaded)
+            control.FocusInfoForNewItem();
     }
 
     // ---------------------------------------------------------                    

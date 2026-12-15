@@ -17,6 +17,22 @@ public sealed partial class Tbl81ImageEditControl : UserControl
     public Tbl81ImageEditControl()
     {
         InitializeComponent();
+        Loaded += OnControlLoaded;
+    }
+
+    private void OnControlLoaded(object sender, RoutedEventArgs e) => FocusInfoForNewItem();
+
+    private void FocusInfoForNewItem()
+    {
+        var item = Item;
+        if (item == null || item.ImageId != 0)
+            return;
+
+        DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () =>
+        {
+            if (IsLoaded && ReferenceEquals(Item, item) && item.ImageId == 0)
+                InfoBox.Focus(FocusState.Programmatic);
+        });
     }
 
     // ---------------------------------------------------------
@@ -43,6 +59,8 @@ public sealed partial class Tbl81ImageEditControl : UserControl
         var item = e.NewValue as Models.Tbl81Image;
 
         control.ApplyItem(item);
+        if (control.IsLoaded)
+            control.FocusInfoForNewItem();
     }
 
     // ---------------------------------------------------------                    

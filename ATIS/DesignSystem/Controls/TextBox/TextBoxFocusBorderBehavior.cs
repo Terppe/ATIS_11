@@ -5,7 +5,7 @@ namespace ATIS.DesignSystem.Controls.TextBox;
 
 public static class TextBoxFocusBorderBehavior
 {
-    private static readonly ConditionalWeakTable<WinUITextBox, FocusBorderState> States = new();
+    private static readonly ConditionalWeakTable<Control, FocusBorderState> States = new();
     public static readonly DependencyProperty FocusedBorderThicknessProperty =
         DependencyProperty.RegisterAttached(
             "FocusedBorderThickness",
@@ -23,13 +23,14 @@ public static class TextBoxFocusBorderBehavior
         DependencyObject element,
         DependencyPropertyChangedEventArgs args)
     {
-        if (element is not WinUITextBox textBox)
+        if (element is not WinUITextBox && element is not PasswordBox && element is not AutoSuggestBox)
             return;
 
-        if (States.TryGetValue(textBox, out var previousState))
+        var control = (Control)element;
+        if (States.TryGetValue(control, out var previousState))
         {
             previousState.Detach();
-            States.Remove(textBox);
+            States.Remove(control);
         }
 
         var focusedThickness = (Thickness)args.NewValue;
@@ -39,12 +40,12 @@ public static class TextBoxFocusBorderBehavior
             focusedThickness.Bottom == 0)
             return;
 
-        var state = new FocusBorderState(textBox, focusedThickness);
-        States.Add(textBox, state);
+        var state = new FocusBorderState(control, focusedThickness);
+        States.Add(control, state);
         state.Attach();
     }
 
-    private sealed class FocusBorderState(WinUITextBox textBox, Thickness focusedThickness)
+    private sealed class FocusBorderState(Control control, Thickness focusedThickness)
     {
         private object? _previousLocalThickness;
         private bool _isApplied;
@@ -54,20 +55,20 @@ public static class TextBoxFocusBorderBehavior
         };
         public void Attach()
         {
-            textBox.GotFocus += OnGotFocus;
-            textBox.LostFocus += OnLostFocus;
-            textBox.Resources.MergedDictionaries.Add(_resources);
+            control.GotFocus += OnGotFocus;
+            control.LostFocus += OnLostFocus;
+            control.Resources.MergedDictionaries.Add(_resources);
 
-            if (textBox.FocusState != FocusState.Unfocused)
+            if (control.FocusState != FocusState.Unfocused)
                 Apply();
         }
 
         public void Detach()
         {
-            textBox.GotFocus -= OnGotFocus;
-            textBox.LostFocus -= OnLostFocus;
+            control.GotFocus -= OnGotFocus;
+            control.LostFocus -= OnLostFocus;
             Restore();
-            textBox.Resources.MergedDictionaries.Remove(_resources);
+            control.Resources.MergedDictionaries.Remove(_resources);
         }
 
         private void Apply()
@@ -75,8 +76,8 @@ public static class TextBoxFocusBorderBehavior
             if (_isApplied)
                 return;
 
-            _previousLocalThickness = textBox.ReadLocalValue(WinUITextBox.BorderThicknessProperty);
-            textBox.BorderThickness = focusedThickness;
+            _previousLocalThickness = control.ReadLocalValue(Control.BorderThicknessProperty);
+            control.BorderThickness = focusedThickness;
             _isApplied = true;
         }
 
@@ -86,9 +87,9 @@ public static class TextBoxFocusBorderBehavior
                 return;
 
             if (_previousLocalThickness == DependencyProperty.UnsetValue)
-                textBox.ClearValue(WinUITextBox.BorderThicknessProperty);
+                control.ClearValue(Control.BorderThicknessProperty);
             else
-                textBox.SetValue(WinUITextBox.BorderThicknessProperty, _previousLocalThickness);
+                control.SetValue(Control.BorderThicknessProperty, _previousLocalThickness);
 
             _isApplied = false;
         }

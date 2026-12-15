@@ -17,6 +17,7 @@ public sealed partial class Tbl93CommentEditControl : UserControl
     {
         UpdateTabButtonStates();
         UpdateDetailContentVisibility();
+        FocusInfoForNewItem();
     }
 
     private static async void OnItemChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
@@ -24,8 +25,21 @@ public sealed partial class Tbl93CommentEditControl : UserControl
         var control = (Tbl93CommentEditControl)d;
         if (!control.IsLoaded) return;
         control.UpdateAllValidationStates();
+        control.FocusInfoForNewItem();
     }
 
+    private void FocusInfoForNewItem()
+    {
+        var item = Item;
+        if (item == null || item.CommentId != 0)
+            return;
+
+        DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () =>
+        {
+            if (IsLoaded && ReferenceEquals(Item, item) && item.CommentId == 0)
+                InfoBox.Focus(FocusState.Programmatic);
+        });
+    }
     private async void DetailTabButton_Click(object sender, RoutedEventArgs e)
     {
         if (sender is Button button &&
@@ -35,6 +49,7 @@ public sealed partial class Tbl93CommentEditControl : UserControl
             SelectedTabIndex = index;
             UpdateTabButtonStates();
             UpdateDetailContentVisibility();
+
         }
     }
     private void SetTabButtonStyle(Button button, Border underline, bool isSelected)
