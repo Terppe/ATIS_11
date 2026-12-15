@@ -123,7 +123,7 @@ public sealed partial class Tbl93CommentEditControl : UserControl
 
     private void UpdateAllValidationStates()
     {
-        UpdateValidationState(ValidYearBox, Item?.HasValidYearError ?? false);
+       // UpdateValidationState(ValidYearBox, Item?.HasValidYearError ?? false);
         UpdateValidationState(InfoBox, Item?.HasInfoError ?? false);
     }
 
@@ -131,11 +131,11 @@ public sealed partial class Tbl93CommentEditControl : UserControl
     //  ValidYear
     // ---------------------------------------------------------
 
-    private void ValidYearBox_OnLoaded(object sender, RoutedEventArgs e)
-        => UpdateValidationState(ValidYearBox, Item?.HasValidYearError ?? false);
+    //private void ValidYearBox_OnLoaded(object sender, RoutedEventArgs e)
+    //    => UpdateValidationState(ValidYearBox, Item?.HasValidYearError ?? false);
 
-    private void ValidYearBox_OnTextChanged(object sender, TextChangedEventArgs e)
-        => UpdateValidationState(ValidYearBox, Item?.HasValidYearError ?? false);
+    //private void ValidYearBox_OnTextChanged(object sender, TextChangedEventArgs e)
+    //    => UpdateValidationState(ValidYearBox, Item?.HasValidYearError ?? false);
 
     // ---------------------------------------------------------
     //  Info

@@ -111,32 +111,32 @@
                     Text="{Binding Item.GenusSpeciesFullName, ElementName=Root, Mode=OneWay}" />
 
                 <!--  Valid  -->
-                <CheckBox
-                    MinWidth="60"
-                    VerticalAlignment="Bottom"
-                    loc:Uids.Uid="CheckBox_Valid"
-                    IsChecked="{Binding Item.Valid, ElementName=Root, Mode=TwoWay}"
-                    Style="{StaticResource AtisCheckBox}" />
+                <!--<CheckBox
+                MinWidth="60"
+                VerticalAlignment="Bottom"
+                loc:Uids.Uid="CheckBox_Valid"
+                IsChecked="{Binding Item.Valid, ElementName=Root, Mode=TwoWay}"
+                Style="{StaticResource AtisCheckBox}" />-->
 
                 <!--  ValidYear  -->
-                <StackPanel
-                    MinWidth="60"
-                    VerticalAlignment="Top"
-                    Spacing="2">
-                    <TextBox
-                        x:Name="ValidYearBox"
-                        loc:Uids.Uid="TextBox_ValidYear"
-                        Loaded="ValidYearBox_OnLoaded"
-                        Style="{StaticResource AtisTextBox}"
-                        Text="{Binding Item.ValidYear, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                        TextChanged="ValidYearBox_OnTextChanged" />
-                    <TextBlock
-                        Height="16"
-                        FontSize="10"
-                        Foreground="Red"
-                        Text="{Binding Item.ValidYearError, ElementName=Root}"
-                        Visibility="{Binding Item.HasValidYearError, ElementName=Root, Converter={StaticResource BoolToVisibilityConverter}}" />
-                </StackPanel>
+                <!--<StackPanel
+                MinWidth="60"
+                VerticalAlignment="Top"
+                Spacing="2">
+                <TextBox
+                x:Name="ValidYearBox"
+                loc:Uids.Uid="TextBox_ValidYear"
+                Loaded="ValidYearBox_OnLoaded"
+                Style="{StaticResource AtisTextBox}"
+                Text="{Binding Item.ValidYear, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                TextChanged="ValidYearBox_OnTextChanged" />
+                <TextBlock
+                Height="16"
+                FontSize="10"
+                Foreground="Red"
+                Text="{Binding Item.ValidYearError, ElementName=Root}"
+                Visibility="{Binding Item.HasValidYearError, ElementName=Root, Converter={StaticResource BoolToVisibilityConverter}}" />
+                </StackPanel>-->
 
                 <!--  Language  -->
                 <ComboBox
@@ -156,16 +156,45 @@
             </StackPanel>
 
             <!--  Info  -->
-            <TextBox
-                loc:Uids.Uid="TextBox_Info"
-                Style="{StaticResource AtisTextBox}"
-                Text="{Binding Item.Info, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+            <!--<StackPanel
+                MinWidth="300"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                Spacing="2">
+                <TextBox
+                    loc:Uids.Uid="TextBox_Info"
+                    Style="{StaticResource AtisTextBox}"
+                    Text="{Binding Item.Info, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+            </StackPanel>-->
+
+            <!--  Info mit Validierung  -->
+            <StackPanel
+                MinWidth="300"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                Spacing="2">
+
+                <TextBox
+                    x:Name="InfoBox"
+                    loc:Uids.Uid="TextBox_Info"
+                    Loaded="InfoBox_OnLoaded"
+                    Style="{StaticResource AtisTextBox}"
+                    Text="{Binding Item.Info, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ElementName=Root}"
+                    TextChanged="InfoBox_OnTextChanged" />
+
+                <TextBlock
+                    Height="16"
+                    FontSize="10"
+                    Foreground="Red"
+                    Text="{Binding Item.InfoError, Mode=OneWay, ElementName=Root}"
+                    Visibility="{Binding Item.HasInfoError, Mode=OneWay, ElementName=Root, Converter={StaticResource BoolToVisibilityConverter}}" />
+            </StackPanel>
 
             <!--  Memo  -->
             <TextBox
                 MinWidth="200"
-                MinHeight="75"
-                MaxHeight="150"
+                MinHeight="152"
+                MaxHeight="304"
                 loc:Uids.Uid="TextBox_Memo"
                 Style="{StaticResource AtisTextBoxWrap}"
                 Text="{Binding Item.Memo, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />

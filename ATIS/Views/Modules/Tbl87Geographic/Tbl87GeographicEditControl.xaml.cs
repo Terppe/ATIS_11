@@ -128,7 +128,7 @@ public sealed partial class Tbl87GeographicEditControl : UserControl
     private Control? GetNextInputFocus()
     {
         if (Item == null)
-            return InfoTextBox; // oder null, je nachdem was du willst
+            return InfoBox; // oder null, je nachdem was du willst
 
         // Priorität:
         // 1. Info muss gefüllt sein
@@ -136,7 +136,7 @@ public sealed partial class Tbl87GeographicEditControl : UserControl
         // 3. sonst ContinentCombo
         // 4. sonst Info (Fallback)
         if (string.IsNullOrWhiteSpace(Item.Info))
-            return InfoTextBox;
+            return InfoBox;
 
         if (string.IsNullOrWhiteSpace(Item.Country))
             return CountryCombo;
@@ -367,15 +367,15 @@ public sealed partial class Tbl87GeographicEditControl : UserControl
 
     #region VALID YEAR VALIDATION
     // ---------------------------------------------------------                   
-    private void ValidYearBox_OnTextChanged(object sender, TextChangedEventArgs e)
-    {
-        UpdateValidationState(ValidYearBox, Item?.HasValidYearError ?? false);
-    }
+    //private void ValidYearBox_OnTextChanged(object sender, TextChangedEventArgs e)
+    //{
+    //    UpdateValidationState(ValidYearBox, Item?.HasValidYearError ?? false);
+    //}
 
-    private void ValidYearBox_OnLoaded(object sender, RoutedEventArgs e)
-    {
-        UpdateValidationState(ValidYearBox, Item?.HasValidYearError ?? false);
-    }
+    //private void ValidYearBox_OnLoaded(object sender, RoutedEventArgs e)
+    //{
+    //    UpdateValidationState(ValidYearBox, Item?.HasValidYearError ?? false);
+    //}
     #endregion
 
     #region AUTHOR YEAR VALIDATION
@@ -391,6 +391,17 @@ public sealed partial class Tbl87GeographicEditControl : UserControl
         UpdateValidationState(AuthorYearBox, Item?.HasAuthorYearError ?? false);
     }
     #endregion
+
+
+    // ---------------------------------------------------------
+    //  Info
+    // ---------------------------------------------------------
+
+    private void InfoBox_OnLoaded(object sender, RoutedEventArgs e)
+        => UpdateValidationState(InfoBox, Item?.HasInfoError ?? false);
+
+    private void InfoBox_OnTextChanged(object sender, TextChangedEventArgs e)
+        => UpdateValidationState(InfoBox, Item?.HasInfoError ?? false);
 
     #region HTTP VALIDATION
     // ---------------------------------------------------------                   

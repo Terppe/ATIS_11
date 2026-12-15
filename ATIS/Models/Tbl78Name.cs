@@ -99,17 +99,41 @@ public class Tbl78Name : ObservableObject, IDataService.IAuditable, IHierarchica
         }
     }
 
-    private string? _info;
+    // ---------------------------------------------------------
+    // Info
+    // ---------------------------------------------------------
+
     [StringLength(100)]
+    private string? _info;
     public string? Info
     {
         get => _info;
+        set => SetProperty(ref _info, value);
+    }
+
+    private string? _translatedInfo;
+    [NotMapped]
+    public string? TranslatedInfo
+    {
+        get => _translatedInfo;
         set
         {
-            if (SetProperty(ref _info, value))
-                ValidateInfo();
+            if (SetProperty(ref _translatedInfo, value))
+                OnPropertyChanged(nameof(InfoForDisplay));
         }
     }
+    [NotMapped]
+    public string? InfoForDisplay => TranslatedInfo ?? Info;
+
+
+    //private string? _infoError;
+    //[NotMapped]
+    //public string? InfoError
+    //{
+    //    get => _infoError;
+    //    set => SetProperty(ref _infoError, value);
+    //}
+
 
     private string? _memo;
     [StringLength(1000)]

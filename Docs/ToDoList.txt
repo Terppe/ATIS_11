@@ -1545,3 +1545,10 @@ release 11.0.2.4 erzeugt.
 13.12.2026 15:30 Uhr ATIS 11.0.2.6 Release erzeugt. da 11.0.2.5 ohne NET-Laufzeit 11.0.0 für x64 war.
 ----------------------------------------
 14.12.2026 18:30 Uhr Constrain scrolling to reference author combo box and Name+Bookname+Page1 und in Styles bei BomboBox eingebaut.AtisScrollableComboBox.
+**************************************************
+Für künftig: Vor neuen Änderungen zuerst git status und git pull --ff-only ausführen, sofern keine lokalen Änderungen im Weg stehen.
+Während ich Änderungen pushe, am besten kurz warten und danach erneut aktualisieren. Vor dem Taggen prüfen, dass lokal der gewünschte Commit aktiv ist.
+**************************************************
+Auf version 11.0.2.7 upgedatet. AtisPasswordBox grauer Border 2 ändern in 1 fehlt noch. Versuch wie bei AtisTextBoxWrap mit TextBoxFocusBorderBehavior klappte noch nicht
+----------------------------------------
+15.12.2026 13:30 Uhr TextBoxes inside Species(Comment-Geographic) MinHeight+MaxHeight

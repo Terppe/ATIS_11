@@ -93,16 +93,27 @@ public sealed partial class Tbl78NameEditControl : UserControl
     // ---------------------------------------------------------                   
     // VALID YEAR VALIDATION
     // ---------------------------------------------------------                   
+    //private void ValidYearBox_OnTextChanged(object sender, TextChangedEventArgs e)
+    //{
+    //    UpdateValidationState(ValidYearBox, Item?.HasValidYearError ?? false);
+    //}
 
-    private void ValidYearBox_OnTextChanged(object sender, TextChangedEventArgs e)
-    {
-        UpdateValidationState(ValidYearBox, Item?.HasValidYearError ?? false);
-    }
+    //private void ValidYearBox_OnLoaded(object sender, RoutedEventArgs e)
+    //{
+    //    UpdateValidationState(ValidYearBox, Item?.HasValidYearError ?? false);
+    //}
 
-    private void ValidYearBox_OnLoaded(object sender, RoutedEventArgs e)
-    {
-        UpdateValidationState(ValidYearBox, Item?.HasValidYearError ?? false);
-    }
+    // ---------------------------------------------------------
+    //  Info
+    // ---------------------------------------------------------
+
+    private void InfoBox_OnLoaded(object sender, RoutedEventArgs e)
+        => UpdateValidationState(InfoBox, Item?.HasInfoError ?? false);
+
+    private void InfoBox_OnTextChanged(object sender, TextChangedEventArgs e)
+        => UpdateValidationState(InfoBox, Item?.HasInfoError ?? false);
+
+    // ---------------------------------------------------------
 
     private void ComboLanguage_OnSelectionChanged(object sender, SelectionChangedEventArgs e)
     {
@@ -126,14 +137,6 @@ public sealed partial class Tbl78NameEditControl : UserControl
             case "SPA":
                 break;
         }
-
-        //var cmb = sender as ComboBox;
-        //if (cmb != null)
-        //{
-        //    handle = !cmb.IsDropDownOpen;
-        //}
-
-        //Handle();
     }
 }
 

@@ -94,15 +94,15 @@ public sealed partial class Tbl84SynonymEditControl : UserControl
     // VALID YEAR VALIDATION
     // ---------------------------------------------------------                   
 
-    private void ValidYearBox_OnTextChanged(object sender, TextChangedEventArgs e)
-    {
-        UpdateValidationState(ValidYearBox, Item?.HasValidYearError ?? false);
-    }
+    //private void ValidYearBox_OnTextChanged(object sender, TextChangedEventArgs e)
+    //{
+    //    UpdateValidationState(ValidYearBox, Item?.HasValidYearError ?? false);
+    //}
 
-    private void ValidYearBox_OnLoaded(object sender, RoutedEventArgs e)
-    {
-        UpdateValidationState(ValidYearBox, Item?.HasValidYearError ?? false);
-    }
+    //private void ValidYearBox_OnLoaded(object sender, RoutedEventArgs e)
+    //{
+    //    UpdateValidationState(ValidYearBox, Item?.HasValidYearError ?? false);
+    //}
 
     // ---------------------------------------------------------                   
     // AUTHOR YEAR VALIDATION
@@ -118,5 +118,14 @@ public sealed partial class Tbl84SynonymEditControl : UserControl
         UpdateValidationState(AuthorYearBox, Item?.HasAuthorYearError ?? false);
     }
 
+    // ---------------------------------------------------------
+    //  Info
+    // ---------------------------------------------------------
+
+    private void InfoBox_OnLoaded(object sender, RoutedEventArgs e)
+        => UpdateValidationState(InfoBox, Item?.HasInfoError ?? false);
+
+    private void InfoBox_OnTextChanged(object sender, TextChangedEventArgs e)
+        => UpdateValidationState(InfoBox, Item?.HasInfoError ?? false);
 
 }

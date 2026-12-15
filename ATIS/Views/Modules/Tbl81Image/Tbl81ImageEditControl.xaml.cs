@@ -153,16 +153,26 @@ public sealed partial class Tbl81ImageEditControl : UserControl
     // ValidYear VALIDATION
     // ---------------------------------------------------------                   
 
-    private void ValidYearBox_OnTextChanged(object sender, TextChangedEventArgs e)
-    {
-        UpdateValidationState(ValidYearBox, Item?.HasValidYearError ?? false);
-    }
+    //private void ValidYearBox_OnTextChanged(object sender, TextChangedEventArgs e)
+    //{
+    //    UpdateValidationState(ValidYearBox, Item?.HasValidYearError ?? false);
+    //}
 
-    private void ValidYearBox_OnLoaded(object sender, RoutedEventArgs e)
-    {
-        UpdateValidationState(ValidYearBox, Item?.HasValidYearError ?? false);
-    }
+    //private void ValidYearBox_OnLoaded(object sender, RoutedEventArgs e)
+    //{
+    //    UpdateValidationState(ValidYearBox, Item?.HasValidYearError ?? false);
+    //}
 
+    // ---------------------------------------------------------
+    //  Info
+    // ---------------------------------------------------------
+
+    private void InfoBox_OnLoaded(object sender, RoutedEventArgs e)
+        => UpdateValidationState(InfoBox, Item?.HasInfoError ?? false);
+
+    private void InfoBox_OnTextChanged(object sender, TextChangedEventArgs e)
+        => UpdateValidationState(InfoBox, Item?.HasInfoError ?? false);
+    // ---------------------------------------------------------
 
     private void ComboImageMimeType_OnSelectionChanged(object sender, SelectionChangedEventArgs e)
     {

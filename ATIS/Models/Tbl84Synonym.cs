@@ -112,17 +112,49 @@ public class Tbl84Synonym : ObservableObject, IDataService.IAuditable, IHierarch
         }
     }
 
-    private string? _info;
+    // ---------------------------------------------------------
+    // Info
+    // ---------------------------------------------------------
+
     [StringLength(100)]
+    private string? _info;
     public string? Info
     {
         get => _info;
+        set => SetProperty(ref _info, value);
+    }
+
+    private string? _translatedInfo;
+    [NotMapped]
+    public string? TranslatedInfo
+    {
+        get => _translatedInfo;
         set
         {
-            if (SetProperty(ref _info, value))
-                ValidateInfo();
+            if (SetProperty(ref _translatedInfo, value))
+                OnPropertyChanged(nameof(InfoForDisplay));
         }
     }
+    [NotMapped]
+    public string? InfoForDisplay => TranslatedInfo ?? Info;
+
+
+    //private string? _infoError;
+    //[NotMapped]
+    //public string? InfoError
+    //{
+    //    get => _infoError;
+    //    set => SetProperty(ref _infoError, value);
+    //}
+
+    //private bool _hasInfoError;
+    //[NotMapped]
+    //public bool HasInfoError
+    //{
+    //    get => _hasInfoError;
+    //    set => SetProperty(ref _hasInfoError, value);
+    //}
+
 
     [StringLength(50)]
     public string Writer { get; set; } = string.Empty;

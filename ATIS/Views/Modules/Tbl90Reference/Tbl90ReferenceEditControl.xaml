@@ -73,12 +73,12 @@
                     Text="{Binding Item.ReferenceId, ElementName=Root, Mode=OneWay}" />
 
                 <!--  Valid  -->
-                <CheckBox
-                    MinWidth="60"
-                    VerticalAlignment="Bottom"
-                    loc:Uids.Uid="CheckBox_Valid"
-                    IsChecked="{Binding Item.Valid, Mode=TwoWay, ElementName=Root, UpdateSourceTrigger=PropertyChanged}"
-                    Style="{StaticResource AtisCheckBox}" />
+                <!--<CheckBox
+                MinWidth="60"
+                VerticalAlignment="Bottom"
+                loc:Uids.Uid="CheckBox_Valid"
+                IsChecked="{Binding Item.Valid, Mode=TwoWay, ElementName=Root, UpdateSourceTrigger=PropertyChanged}"
+                Style="{StaticResource AtisCheckBox}" />-->
 
                 <!--  ValidYear  -->
                 <StackPanel
@@ -179,16 +179,17 @@
 
 
                 <!--  RefAuthor  -->
-                <ComboBox x:Name="RefAuthorCombo"
-                          Grid.Column="1"
-                          MinWidth="800"
-                          VerticalAlignment="Top"
-                          loc:Uids.Uid="ComboBox_RefAuthorName"
-                          ItemsSource="{Binding RefAuthorsList}"
-                          SelectedValue="{Binding Item.RefAuthorId, Mode=TwoWay, ElementName=Root}"
-                          SelectedValuePath="RefAuthorId"
-                          SelectionChanged="OnRefAuthorChanged"
-                          Style="{StaticResource AtisScrollableComboBox}">
+                <ComboBox
+                    x:Name="RefAuthorCombo"
+                    Grid.Column="1"
+                    MinWidth="800"
+                    VerticalAlignment="Top"
+                    loc:Uids.Uid="ComboBox_RefAuthorName"
+                    ItemsSource="{Binding RefAuthorsList}"
+                    SelectedValue="{Binding Item.RefAuthorId, Mode=TwoWay, ElementName=Root}"
+                    SelectedValuePath="RefAuthorId"
+                    SelectionChanged="OnRefAuthorChanged"
+                    Style="{StaticResource AtisScrollableComboBox}">
                     <ComboBox.ItemTemplate>
                         <DataTemplate>
                             <TextBlock>
@@ -614,13 +615,11 @@
             <!--  Memo  -->
             <TextBox
                 MinWidth="200"
-                MinHeight="75"
-                MaxHeight="150"
+                MinHeight="152"
+                MaxHeight="304"
                 loc:Uids.Uid="TextBox_Memo"
-                AcceptsReturn="True"
                 Style="{StaticResource AtisTextBoxWrap}"
-                Text="{Binding Item.Memo, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                TextWrapping="Wrap" />
+                Text="{Binding Item.Memo, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
         </StackPanel>
     </Border>
 </UserControl>

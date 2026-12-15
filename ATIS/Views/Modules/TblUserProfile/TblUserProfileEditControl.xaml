@@ -281,10 +281,11 @@
                     Text="{Binding Item.City, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
 
                 <!--  Street1  -->
-                <TextBox MinWidth="150"
-                         loc:Uids.Uid="TextBox_Street1"
-                         Style="{StaticResource AtisTextBox}"
-                         Text="{Binding Item.Street1, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBox
+                    MinWidth="150"
+                    loc:Uids.Uid="TextBox_Street1"
+                    Style="{StaticResource AtisTextBox}"
+                    Text="{Binding Item.Street1, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
 
                 <!--  Street2  -->
                 <TextBox
@@ -293,16 +294,18 @@
                     Text="{Binding Item.Street2, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
 
                 <!--  Tel  -->
-                <TextBox MinWidth="150"
-                         loc:Uids.Uid="TextBox_Tel"
-                         Style="{StaticResource AtisTextBox}"
-                         Text="{Binding Item.Tel, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBox
+                    MinWidth="150"
+                    loc:Uids.Uid="TextBox_Tel"
+                    Style="{StaticResource AtisTextBox}"
+                    Text="{Binding Item.Tel, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
 
                 <!--  Mobil  -->
-                <TextBox MinWidth="150"
-                         loc:Uids.Uid="TextBox_Mobil"
-                         Style="{StaticResource AtisTextBox}"
-                         Text="{Binding Item.Mobil, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBox
+                    MinWidth="150"
+                    loc:Uids.Uid="TextBox_Mobil"
+                    Style="{StaticResource AtisTextBox}"
+                    Text="{Binding Item.Mobil, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
 
                 <!--  Fax  -->
                 <!--<TextBox
@@ -340,10 +343,11 @@
             <StackPanel Orientation="Horizontal" Spacing="4">
 
                 <!--  Color  -->
-                <TextBox MinWidth="100"
-                         loc:Uids.Uid="TextBox_Colour"
-                         Style="{StaticResource AtisTextBox}"
-                         Text="{Binding Item.Colour, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBox
+                    MinWidth="100"
+                    loc:Uids.Uid="TextBox_Colour"
+                    Style="{StaticResource AtisTextBox}"
+                    Text="{Binding Item.Colour, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
 
                 <!--  ImageMimeType  -->
                 <ComboBox
