@@ -24,7 +24,7 @@ public static class TextBoxFocusBorderBehavior
         DependencyObject element,
         DependencyPropertyChangedEventArgs args)
     {
-        if (element is not WinUITextBox && element is not PasswordBox)
+        if (element is not WinUITextBox && element is not PasswordBox && element is not AutoSuggestBox)
             return;
 
         var control = (Control)element;
