@@ -381,6 +381,12 @@
   <data name="Confirm_Title" xml:space="preserve">
     <value>Bestätigung</value>
   </data>
+  <data name="Confirm_Logout_Title" xml:space="preserve">
+    <value>Abmelden</value>
+  </data>
+  <data name="Confirm_Logout_Unsaved_Message" xml:space="preserve">
+    <value>Beim Abmelden werden nicht gespeicherte Eingaben in geöffneten Bearbeitungsseiten verworfen. Möchten Sie sich abmelden?</value>
+  </data>
   <data name="Confirm_Save_Title" xml:space="preserve">
     <value>Änderungen speichern</value>
   </data>

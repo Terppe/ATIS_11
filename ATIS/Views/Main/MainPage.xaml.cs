@@ -59,6 +59,7 @@ public sealed partial class MainPage : Page
     public MainViewModel ViewModel { get; set; }
     private string _currentPageTag { get; set; }
     private IDialogService dialog;
+    private readonly HashSet<Page> _cachedEditingPages = new();
     public string? WinAppSdkVersion { get; set; } = ConfigurationManager.AppSettings.Get("WinAppSDK");
 
     public MainPage()
@@ -157,6 +158,9 @@ public sealed partial class MainPage : Page
     private void NavFrame_Navigated(object sender, NavigationEventArgs e)
     {
         AppTitleBar.IsBackButtonVisible = NavFrame.CanGoBack;
+
+        if (e.Content is Page page && page.NavigationCacheMode != NavigationCacheMode.Disabled)
+            _cachedEditingPages.Add(page);
 
         if (e.SourcePageType == typeof(SearchPage))
         {
@@ -478,18 +482,37 @@ public sealed partial class MainPage : Page
             await ShowMessageAsync("Updateprüfung fehlgeschlagen", ex.Message);
         }
     }
-    private Task LogOut()
+    private async Task LogOut()
     {
+        if (_cachedEditingPages.Count > 0 &&
+            !await dialog.ShowYesNoAsync("Confirm_Logout_Title", "Confirm_Logout_Unsaved_Message"))
+            return;
+
+        var userArea = NavFrame.Content as UserAreaPage;
+        if (_cachedEditingPages.Count > 0)
+        {
+            if (!NavFrame.Navigate(typeof(HomePage)))
+                return;
+
+            _currentPageTag = typeof(HomePage).FullName!;
+            NavView.SelectedItem = NavHome;
+
+            foreach (var page in _cachedEditingPages)
+                page.NavigationCacheMode = NavigationCacheMode.Disabled;
+
+            _cachedEditingPages.Clear();
+            NavFrame.BackStack.Clear();
+            NavFrame.ForwardStack.Clear();
+            AppTitleBar.IsBackButtonVisible = false;
+        }
+
         App.GetService<IUserService>().Clear();
-        if (NavFrame.Content is UserAreaPage userArea)
-            userArea.ViewModel.ResetProfile();
+        userArea?.ViewModel.ResetProfile();
 
         UpdateUserAreaVisibility();
         EnforceCurrentPagePermission();
 
         SetLoggedOutStatus();
-
-        return Task.CompletedTask;
     }
 
     private void SetLoggedOutStatus()

@@ -381,6 +381,12 @@
   <data name="Confirm_Title" xml:space="preserve">
     <value>Confirmación</value>
   </data>
+  <data name="Confirm_Logout_Title" xml:space="preserve">
+    <value>Cerrar sesión</value>
+  </data>
+  <data name="Confirm_Logout_Unsaved_Message" xml:space="preserve">
+    <value>Al cerrar sesión se descartarán los cambios sin guardar en las páginas de edición abiertas. ¿Desea cerrar sesión?</value>
+  </data>
   <data name="Confirm_Save_Title" xml:space="preserve">
     <value>Guardar cambios</value>
   </data>
