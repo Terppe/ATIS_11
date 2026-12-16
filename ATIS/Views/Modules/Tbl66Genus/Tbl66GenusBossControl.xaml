@@ -18,11 +18,6 @@
         <GridLength x:Key="Extra4WidthResource">100</GridLength>
         <GridLength x:Key="Extra5WidthResource">250</GridLength>
         <GridLength x:Key="Extra6WidthResource">80</GridLength>
-        <Style x:Key="GenusListViewItemStyle"
-               BasedOn="{StaticResource AtisListViewItemStyle}"
-               TargetType="ListViewItem">
-            <Setter Property="Margin" Value="0,0,20,0" />
-        </Style>
     </UserControl.Resources>
 
     <Grid Padding="2"
@@ -88,7 +83,7 @@
                   BorderThickness="1"
                   CornerRadius="4"
                   IsItemClickEnabled="True"
-                  ItemContainerStyle="{StaticResource GenusListViewItemStyle}"
+                  ItemContainerStyle="{StaticResource AtisBossListViewItemStyle}"
                   ItemsSource="{Binding Items}"
                   RightTapped="GenusListView_RightTapped"
                   SelectedItem="{Binding SelectedItem, Mode=TwoWay}"

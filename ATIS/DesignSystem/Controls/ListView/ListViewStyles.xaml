@@ -128,6 +128,13 @@
     </Style>
 
     <!--  Nur für Taxo-Hierarchy: maximale Kompaktheit  -->
+    <Style
+        x:Key="AtisBossListViewItemStyle"
+        BasedOn="{StaticResource AtisListViewItemStyle}"
+        TargetType="ListViewItem">
+        <Setter Property="Margin" Value="0,0,20,0" />
+    </Style>
+
     <Style x:Key="AtisListViewItemStyleCompactTaxo" TargetType="ListViewItem">
         <Setter Property="MinHeight" Value="0" />
         <Setter Property="Padding" Value="0" />
