@@ -106,7 +106,7 @@
                   CornerRadius="4"
                   IsItemClickEnabled="True"
                   ItemClick="GenusListView_ItemClick"
-                  ItemContainerStyle="{StaticResource AtisListViewItemStyle}"
+                  ItemContainerStyle="{StaticResource AtisListViewItemStyleWithScrollBarSpace}"
                   ItemsSource="{Binding Items}"
                   RightTapped="GenusListView_RightTapped"
                   SelectedItem="{Binding SelectedItem, Mode=TwoWay}"

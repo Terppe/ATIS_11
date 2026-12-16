@@ -91,7 +91,7 @@
                   BorderThickness="1"
                   CornerRadius="4"
                   IsItemClickEnabled="True"
-                  ItemContainerStyle="{StaticResource AtisBossListViewItemStyle}"
+                  ItemContainerStyle="{StaticResource AtisListViewItemStyleWithScrollBarSpace}"
                   ItemsSource="{Binding Items}"
                   RightTapped="SpeciesListView_RightTapped"
                   SelectedItem="{Binding SelectedItem, Mode=TwoWay}"

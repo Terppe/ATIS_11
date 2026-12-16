@@ -129,7 +129,7 @@
 
     <!--  Nur für Taxo-Hierarchy: maximale Kompaktheit  -->
     <Style
-        x:Key="AtisBossListViewItemStyle"
+        x:Key="AtisListViewItemStyleWithScrollBarSpace"
         BasedOn="{StaticResource AtisListViewItemStyle}"
         TargetType="ListViewItem">
         <Setter Property="Margin" Value="0,0,20,0" />
