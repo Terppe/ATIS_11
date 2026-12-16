@@ -104,7 +104,7 @@
             CornerRadius="4"
             IsItemClickEnabled="True"
             ItemClick="RefSourceListView_ItemClick"
-            ItemContainerStyle="{StaticResource AtisListViewItemStyle}"
+            ItemContainerStyle="{StaticResource AtisListViewItemStyleWithScrollBarSpace}"
             ItemsSource="{Binding Items}"
             RightTapped="RefSourceListView_RightTapped"
             SelectedItem="{Binding SelectedItem, Mode=TwoWay}"

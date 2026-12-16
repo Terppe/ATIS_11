@@ -124,8 +124,9 @@
                     Spacing="2">
                     <TextBlock Visibility="Collapsed" />
                     <ComboBox
-                        x:Name="RefExpertCombo" Margin="0,0,8,0"
+                        x:Name="RefExpertCombo"
                         MinWidth="200"
+                        Margin="0,0,8,0"
                         loc:Uids.Uid="ComboBox_RefExpertName"
                         DisplayMemberPath="RefExpertName"
                         ItemsSource="{Binding RefExpertsList}"
@@ -155,8 +156,9 @@
                     Spacing="2">
                     <TextBlock Visibility="Collapsed" />
                     <ComboBox
-                        x:Name="RefSourceCombo" Margin="0,0,8,0"
+                        x:Name="RefSourceCombo"
                         MinWidth="500"
+                        Margin="0,0,8,0"
                         VerticalAlignment="Center"
                         loc:Uids.Uid="ComboBox_RefSourceName"
                         DisplayMemberPath="RefSourceName"

@@ -52,7 +52,7 @@
                         </StackPanel>
                     </Button>
 
-                    <Button  Command="{Binding DeleteCommand}" Style="{StaticResource AtisSecondaryButton}">
+                    <Button Command="{Binding DeleteCommand}" Style="{StaticResource AtisSecondaryButton}">
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <FontIcon Glyph="&#xE74D;" />
                             <TextBlock loc:Uids.Uid="TextBlock_Delete" />
