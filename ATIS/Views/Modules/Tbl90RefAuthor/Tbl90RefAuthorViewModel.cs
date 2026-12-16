@@ -20,6 +20,7 @@ public class Tbl90RefAuthorViewModel : BaseBossListViewModel<Models.Tbl90RefAuth
     public ICommand SortCommand { get; }
     private bool _wasEmptyBeforeSave;
     private readonly Action<string> _langHandler;
+    private readonly LookupService _lookupService;
 
     // ---------------------------------------------------------                   
     // CTOR
@@ -32,6 +33,7 @@ public class Tbl90RefAuthorViewModel : BaseBossListViewModel<Models.Tbl90RefAuth
         IUserService user)
         : base(new DataService(factory, user), dialog, coordinator)
     {
+        _lookupService = lookupService;
 
         SortCommand = new CommunityToolkit.Mvvm.Input.RelayCommand<string>(SortBy);
 
@@ -180,7 +182,8 @@ public class Tbl90RefAuthorViewModel : BaseBossListViewModel<Models.Tbl90RefAuth
         if (saved != null)
         {
             SimpleLog.Info($"RefAuthor gespeichert. RefAuthorId={saved.RefAuthorId}.");
-         //   _lookupService.InvalidateAllCaches();
+            //   _lookupService.InvalidateAllCaches();
+            _lookupService.InvalidateRefAuthorCache();
         }
 
         return saved;
@@ -206,6 +209,7 @@ public class Tbl90RefAuthorViewModel : BaseBossListViewModel<Models.Tbl90RefAuth
             return false;
 
         await Data.DeleteRefAuthorAsync(item.RefAuthorId);
+        _lookupService.InvalidateRefAuthorCache();
         SimpleLog.Info($"RefAuthor gelöscht. RefAuthorId={item.RefAuthorId}.");
         return true;
     }
