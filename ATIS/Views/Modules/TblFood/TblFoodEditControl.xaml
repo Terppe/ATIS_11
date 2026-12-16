@@ -58,7 +58,10 @@
                     </Button>
 
                     <!--  DELETE  -->
-                    <Button Command="{Binding DeleteCommand}" Style="{StaticResource AtisSecondaryButton}">
+                    <Button
+                        Margin="0,0,8,0"
+                        Command="{Binding DeleteCommand}"
+                        Style="{StaticResource AtisSecondaryButton}">
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <FontIcon Glyph="&#xE74D;" />
                             <TextBlock loc:Uids.Uid="TextBlock_Delete" />
@@ -154,6 +157,7 @@
                 MinWidth="200"
                 MinHeight="75"
                 MaxHeight="150"
+                Margin="0,0,8,0"
                 loc:Uids.Uid="TextBox_FoodVolume"
                 Style="{StaticResource AtisTextBoxWrap}"
                 Text="{Binding Item.FoodVolume, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
@@ -163,6 +167,7 @@
                 MinWidth="200"
                 MinHeight="75"
                 MaxHeight="150"
+                Margin="0,0,8,0"
                 loc:Uids.Uid="TextBox_Symptom"
                 Style="{StaticResource AtisTextBoxWrap}"
                 Text="{Binding Item.Symptom, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
@@ -172,6 +177,7 @@
                 MinWidth="200"
                 MinHeight="75"
                 MaxHeight="150"
+                Margin="0,0,8,0"
                 loc:Uids.Uid="TextBox_Info"
                 Style="{StaticResource AtisTextBoxWrap}"
                 Text="{Binding Item.Info, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
@@ -181,6 +187,7 @@
                 MinWidth="200"
                 MinHeight="75"
                 MaxHeight="150"
+                Margin="0,0,8,0"
                 loc:Uids.Uid="TextBox_Memo"
                 Style="{StaticResource AtisTextBoxWrap}"
                 Text="{Binding Item.Memo, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />

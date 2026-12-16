@@ -58,7 +58,10 @@
                     </Button>
 
                     <!--  DELETE  -->
-                    <Button Command="{Binding DeleteCommand}" Style="{StaticResource AtisSecondaryButton}">
+                    <Button
+                        Margin="0,0,8,0"
+                        Command="{Binding DeleteCommand}"
+                        Style="{StaticResource AtisSecondaryButton}">
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <FontIcon Glyph="&#xE74D;" />
                             <TextBlock loc:Uids.Uid="TextBlock_Delete" />
@@ -185,7 +188,7 @@
                     <x:String>Protozoa</x:String>
                 </ComboBox>
             </StackPanel>
-            <!--  Valid + ValidYear + Author + AuthorYear  -->
+            <!--  Author + AuthorYear + Valid  -->
             <StackPanel Orientation="Horizontal" Spacing="4">
 
                 <!--  Author + AuthorYear  -->
@@ -227,24 +230,24 @@
                     Style="{StaticResource AtisCheckBox}" />
 
                 <!--  ValidYear  -->
-                <StackPanel
-                    MinWidth="60"
-                    VerticalAlignment="Top"
-                    Spacing="2">
-                    <TextBox
-                        x:Name="ValidYearBox"
-                        loc:Uids.Uid="TextBox_ValidYear"
-                        Loaded="ValidYearBox_OnLoaded"
-                        Style="{StaticResource AtisTextBox}"
-                        Text="{Binding Item.ValidYear, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                        TextChanged="ValidYearBox_OnTextChanged" />
-                    <TextBlock
-                        Height="16"
-                        FontSize="10"
-                        Foreground="Red"
-                        Text="{Binding Item.ValidYearError, ElementName=Root}"
-                        Visibility="{Binding Item.HasValidYearError, ElementName=Root, Converter={StaticResource BoolToVisibilityConverter}}" />
-                </StackPanel>
+                <!--<StackPanel
+                MinWidth="60"
+                VerticalAlignment="Top"
+                Spacing="2">
+                <TextBox
+                x:Name="ValidYearBox"
+                loc:Uids.Uid="TextBox_ValidYear"
+                Loaded="ValidYearBox_OnLoaded"
+                Style="{StaticResource AtisTextBox}"
+                Text="{Binding Item.ValidYear, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                TextChanged="ValidYearBox_OnTextChanged" />
+                <TextBlock
+                Height="16"
+                FontSize="10"
+                Foreground="Red"
+                Text="{Binding Item.ValidYearError, ElementName=Root}"
+                Visibility="{Binding Item.HasValidYearError, ElementName=Root, Converter={StaticResource BoolToVisibilityConverter}}" />
+                </StackPanel>-->
 
                 <!--  Speciesgroup Combo  -->
                 <StackPanel
@@ -483,6 +486,7 @@
                                 Spacing="2">
                                 <TextBox
                                     x:Name="TradeNameBox"
+                                    Margin="0,0,8,0"
                                     loc:Uids.Uid="TextBox_TradeName"
                                     Loaded="TradeNameBox_OnLoaded"
                                     Style="{StaticResource AtisTextBox}"
@@ -500,7 +504,7 @@
                                 MinWidth="200"
                                 MinHeight="152"
                                 MaxHeight="304"
-                                Margin="0,0,24,0"
+                                Margin="0,0,8,0"
                                 loc:Uids.Uid="TextBox_MemoSpecies"
                                 Style="{StaticResource AtisTextBoxWrap}"
                                 Text="{Binding Item.MemoSpecies, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
@@ -622,6 +626,7 @@
                                 MinWidth="200"
                                 MinHeight="152"
                                 MaxHeight="304"
+                                Margin="0,0,8,0"
                                 loc:Uids.Uid="TextBox_MemoColor"
                                 Style="{StaticResource AtisTextBoxWrap}"
                                 Text="{Binding Item.MemoColor, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
@@ -689,6 +694,7 @@
                                 MinWidth="200"
                                 MinHeight="75"
                                 MaxHeight="150"
+                                Margin="0,0,8,0"
                                 loc:Uids.Uid="TextBox_MemoRegion"
                                 Style="{StaticResource AtisTextBoxWrap}"
                                 Text="{Binding Item.MemoRegion, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
@@ -733,6 +739,7 @@
                                     MinWidth="200"
                                     MinHeight="75"
                                     MaxHeight="150"
+                                    Margin="0,0,8,0"
                                     loc:Uids.Uid="TextBox_MemoTech"
                                     Style="{StaticResource AtisTextBoxWrap}"
                                     Text="{Binding Item.MemoTech, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
@@ -775,6 +782,7 @@
                                 MinWidth="200"
                                 MinHeight="152"
                                 MaxHeight="304"
+                                Margin="0,0,8,0"
                                 loc:Uids.Uid="TextBox_MemoFoods"
                                 Style="{StaticResource AtisTextBoxWrap}"
                                 Text="{Binding Item.MemoFoods, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
@@ -790,6 +798,7 @@
                                 MinWidth="200"
                                 MinHeight="152"
                                 MaxHeight="304"
+                                Margin="0,0,8,0"
                                 loc:Uids.Uid="TextBox_MemoHusbandry"
                                 Style="{StaticResource AtisTextBoxWrap}"
                                 Text="{Binding Item.MemoHusbandry, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
@@ -804,6 +813,7 @@
                                 MinWidth="200"
                                 MinHeight="152"
                                 MaxHeight="304"
+                                Margin="0,0,8,0"
                                 loc:Uids.Uid="TextBox_MemoBreeding"
                                 Style="{StaticResource AtisTextBoxWrap}"
                                 Text="{Binding Item.MemoBreeding, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
@@ -817,6 +827,7 @@
                                 MinWidth="200"
                                 MinHeight="75"
                                 MaxHeight="150"
+                                Margin="0,0,8,0"
                                 loc:Uids.Uid="TextBox_MemoSozial"
                                 Style="{StaticResource AtisTextBoxWrap}"
                                 Text="{Binding Item.MemoSozial, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
@@ -826,6 +837,7 @@
                                 MinWidth="200"
                                 MinHeight="75"
                                 MaxHeight="150"
+                                Margin="0,0,8,0"
                                 loc:Uids.Uid="TextBox_MemoDomorphism"
                                 Style="{StaticResource AtisTextBoxWrap}"
                                 Text="{Binding Item.MemoDomorphism, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
@@ -835,6 +847,7 @@
                                 MinWidth="200"
                                 MinHeight="152"
                                 MaxHeight="304"
+                                Margin="0,0,8,0"
                                 loc:Uids.Uid="TextBox_MemoBuilt"
                                 Style="{StaticResource AtisTextBoxWrap}"
                                 Text="{Binding Item.MemoBuilt, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
@@ -846,6 +859,7 @@
                             MinWidth="200"
                             MinHeight="152"
                             MaxHeight="304"
+                            Margin="0,0,8,0"
                             loc:Uids.Uid="TextBox_MemoSpecial"
                             Style="{StaticResource AtisTextBoxWrap}"
                             Text="{Binding Item.MemoSpecial, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
@@ -859,6 +873,7 @@
                                 MinWidth="200"
                                 MinHeight="152"
                                 MaxHeight="304"
+                                Margin="0,0,8,0"
                                 loc:Uids.Uid="TextBox_MemoReproduction"
                                 Style="{StaticResource AtisTextBoxWrap}"
                                 Text="{Binding Item.MemoReproduction, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
@@ -873,6 +888,7 @@
                                 MinWidth="200"
                                 MinHeight="152"
                                 MaxHeight="304"
+                                Margin="0,0,8,0"
                                 loc:Uids.Uid="TextBox_MemoCulture"
                                 Style="{StaticResource AtisTextBoxWrap}"
                                 Text="{Binding Item.MemoCulture, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
@@ -887,6 +903,7 @@
                                 MinWidth="200"
                                 MinHeight="152"
                                 MaxHeight="304"
+                                Margin="0,0,8,0"
                                 loc:Uids.Uid="TextBox_MemoGlobal"
                                 Style="{StaticResource AtisTextBoxWrap}"
                                 Text="{Binding Item.MemoGlobal, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />

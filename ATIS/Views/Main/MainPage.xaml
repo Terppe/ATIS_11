@@ -180,6 +180,7 @@
                         Foreground="Green"
                         TextWrapping="NoWrap"
                         Visibility="Visible" />
+
                     <AutoSuggestBox
                         Name="SearchSearchBox"
                         Width="200"
@@ -226,6 +227,7 @@
             PaneDisplayMode="Left">
             <NavigationView.Header />
             <NavigationView.AutoSuggestBox>
+
                 <AutoSuggestBox
                     x:Name="ControlsSearchBox"
                     MinWidth="200"
@@ -235,6 +237,7 @@
                     KeyboardAcceleratorPlacementMode="Hidden"
                     QueryIcon="Find"
                     QuerySubmitted="ControlsSearchBox_QuerySubmitted"
+                    Style="{StaticResource AtisAutoSuggestBox}"
                     TextChanged="ControlsSearchBox_TextChanged" />
             </NavigationView.AutoSuggestBox>
 

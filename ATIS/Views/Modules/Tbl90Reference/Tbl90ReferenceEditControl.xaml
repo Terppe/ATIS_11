@@ -52,7 +52,10 @@
                         </StackPanel>
                     </Button>
 
-                    <Button Command="{Binding DeleteCommand}" Style="{StaticResource AtisSecondaryButton}">
+                    <Button
+                        Margin="0,0,8,0"
+                        Command="{Binding DeleteCommand}"
+                        Style="{StaticResource AtisSecondaryButton}">
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <FontIcon Glyph="&#xE74D;" />
                             <TextBlock loc:Uids.Uid="TextBlock_Delete" />
@@ -121,7 +124,7 @@
                     Spacing="2">
                     <TextBlock Visibility="Collapsed" />
                     <ComboBox
-                        x:Name="RefExpertCombo"
+                        x:Name="RefExpertCombo" Margin="0,0,8,0"
                         MinWidth="200"
                         loc:Uids.Uid="ComboBox_RefExpertName"
                         DisplayMemberPath="RefExpertName"
@@ -152,7 +155,7 @@
                     Spacing="2">
                     <TextBlock Visibility="Collapsed" />
                     <ComboBox
-                        x:Name="RefSourceCombo"
+                        x:Name="RefSourceCombo" Margin="0,0,8,0"
                         MinWidth="500"
                         VerticalAlignment="Center"
                         loc:Uids.Uid="ComboBox_RefSourceName"
@@ -183,6 +186,7 @@
                     x:Name="RefAuthorCombo"
                     Grid.Column="1"
                     MinWidth="800"
+                    Margin="0,0,8,0"
                     VerticalAlignment="Top"
                     loc:Uids.Uid="ComboBox_RefAuthorName"
                     ItemsSource="{Binding RefAuthorsList}"
@@ -617,6 +621,7 @@
                 MinWidth="200"
                 MinHeight="152"
                 MaxHeight="304"
+                Margin="0,0,8,0"
                 loc:Uids.Uid="TextBox_Memo"
                 Style="{StaticResource AtisTextBoxWrap}"
                 Text="{Binding Item.Memo, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />

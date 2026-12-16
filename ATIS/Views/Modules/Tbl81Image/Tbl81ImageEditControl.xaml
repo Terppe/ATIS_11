@@ -95,6 +95,7 @@
                     </Button>
 
                     <Button
+                        Margin="0,0,0,0"
                         Click="OpenPreviewButton_Click"
                         IsEnabled="{Binding CanSave}"
                         Style="{StaticResource AtisSecondaryButton}">
@@ -129,30 +130,30 @@
 
                 <!--  Valid  -->
                 <!--<CheckBox
-                    MinWidth="60"
-                    VerticalAlignment="Bottom"
-                    loc:Uids.Uid="CheckBox_Valid"
-                    IsChecked="{Binding Item.Valid, ElementName=Root, Mode=TwoWay}"
-                    Style="{StaticResource AtisCheckBox}" />-->
+                MinWidth="60"
+                VerticalAlignment="Bottom"
+                loc:Uids.Uid="CheckBox_Valid"
+                IsChecked="{Binding Item.Valid, ElementName=Root, Mode=TwoWay}"
+                Style="{StaticResource AtisCheckBox}" />-->
 
                 <!--  ValidYear  -->
                 <!--<StackPanel
-                    MinWidth="60"
-                    VerticalAlignment="Top"
-                    Spacing="2">
-                    <TextBox
-                        x:Name="ValidYearBox"
-                        loc:Uids.Uid="TextBox_ValidYear"
-                        Loaded="ValidYearBox_OnLoaded"
-                        Style="{StaticResource AtisTextBox}"
-                        Text="{Binding Item.ValidYear, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                        TextChanged="ValidYearBox_OnTextChanged" />
-                    <TextBlock
-                        Height="16"
-                        FontSize="10"
-                        Foreground="Red"
-                        Text="{Binding Item.ValidYearError, ElementName=Root}"
-                        Visibility="{Binding Item.HasValidYearError, ElementName=Root, Converter={StaticResource BoolToVisibilityConverter}}" />
+                MinWidth="60"
+                VerticalAlignment="Top"
+                Spacing="2">
+                <TextBox
+                x:Name="ValidYearBox"
+                loc:Uids.Uid="TextBox_ValidYear"
+                Loaded="ValidYearBox_OnLoaded"
+                Style="{StaticResource AtisTextBox}"
+                Text="{Binding Item.ValidYear, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                TextChanged="ValidYearBox_OnTextChanged" />
+                <TextBlock
+                Height="16"
+                FontSize="10"
+                Foreground="Red"
+                Text="{Binding Item.ValidYearError, ElementName=Root}"
+                Visibility="{Binding Item.HasValidYearError, ElementName=Root, Converter={StaticResource BoolToVisibilityConverter}}" />
                 </StackPanel>-->
 
                 <!--  ImageMimeType  -->
@@ -215,10 +216,10 @@
 
             <!--  Info  -->
             <!--<TextBox
-                MinWidth="300"
-                loc:Uids.Uid="TextBox_Info"
-                Style="{StaticResource AtisTextBox}"
-                Text="{Binding Item.Info, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />-->
+            MinWidth="300"
+            loc:Uids.Uid="TextBox_Info"
+            Style="{StaticResource AtisTextBox}"
+            Text="{Binding Item.Info, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />-->
 
             <!--  Info mit Validierung  -->
             <StackPanel
@@ -249,6 +250,7 @@
                 MinWidth="200"
                 MinHeight="152"
                 MaxHeight="304"
+                Margin="0,0,8,0"
                 loc:Uids.Uid="TextBox_Memo"
                 Style="{StaticResource AtisTextBoxWrap}"
                 Text="{Binding Item.Memo, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />

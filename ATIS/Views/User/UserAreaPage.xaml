@@ -46,7 +46,10 @@
                         </Button>
 
                         <!--  DELETE  -->
-                        <Button Command="{Binding DeleteCommand}" Style="{StaticResource AtisSecondaryButton}">
+                        <Button
+                            Margin="0,0,8,0"
+                            Command="{Binding DeleteCommand}"
+                            Style="{StaticResource AtisSecondaryButton}">
                             <StackPanel Orientation="Horizontal" Spacing="6">
                                 <FontIcon Glyph="&#xE74D;" />
                                 <TextBlock loc:Uids.Uid="TextBlock_Delete" />
@@ -285,16 +288,18 @@
                         Text="{Binding Item.Company, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
 
                     <!--  Tel  -->
-                    <TextBox MinWidth="100"
-                             loc:Uids.Uid="TextBox_Tel"
-                             Style="{StaticResource AtisTextBox}"
-                             Text="{Binding Item.Tel, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBox
+                        MinWidth="100"
+                        loc:Uids.Uid="TextBox_Tel"
+                        Style="{StaticResource AtisTextBox}"
+                        Text="{Binding Item.Tel, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
 
                     <!--  Mobil  -->
-                    <TextBox MinWidth="100"
-                             loc:Uids.Uid="TextBox_Mobil"
-                             Style="{StaticResource AtisTextBox}"
-                             Text="{Binding Item.Mobil, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBox
+                        MinWidth="100"
+                        loc:Uids.Uid="TextBox_Mobil"
+                        Style="{StaticResource AtisTextBox}"
+                        Text="{Binding Item.Mobil, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
 
                     <!--  Fax  -->
                     <!--<TextBox
@@ -375,6 +380,7 @@
                     MinWidth="200"
                     MinHeight="175"
                     MaxHeight="250"
+                    Margin="0,0,8,0"
                     loc:Uids.Uid="TextBox_Memo"
                     Style="{StaticResource AtisTextBoxWrap}"
                     Text="{Binding Item.Memo, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />

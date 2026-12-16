@@ -52,7 +52,7 @@
                         </StackPanel>
                     </Button>
 
-                    <Button Command="{Binding DeleteCommand}" Style="{StaticResource AtisSecondaryButton}">
+                    <Button  Command="{Binding DeleteCommand}" Style="{StaticResource AtisSecondaryButton}">
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <FontIcon Glyph="&#xE74D;" />
                             <TextBlock loc:Uids.Uid="TextBlock_Delete" />
@@ -509,11 +509,10 @@
                 MinWidth="200"
                 MinHeight="152"
                 MaxHeight="304"
+                Margin="0,0,8,0"
                 loc:Uids.Uid="TextBox_Memo"
-                AcceptsReturn="True"
                 Style="{StaticResource AtisTextBoxWrap}"
-                Text="{Binding Item.Memo, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                TextWrapping="Wrap" />
+                Text="{Binding Item.Memo, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
 
         </StackPanel>
     </Border>

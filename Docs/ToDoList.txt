@@ -1552,3 +1552,7 @@ Während ich Änderungen pushe, am besten kurz warten und danach erneut aktualis
 Auf version 11.0.2.7 upgedatet. AtisPasswordBox grauer Border 2 ändern in 1 fehlt noch. Versuch wie bei AtisTextBoxWrap mit TextBoxFocusBorderBehavior klappte noch nicht
 ----------------------------------------
 15.12.2026 13:30 Uhr TextBoxes inside Species(Comment-Geographic) MinHeight+MaxHeight
+----------------------------------------
+16.12.2026 13:30 Uhr AtisTextBoxWrap-Felder mit Margin erweitert.Combobox mit langem Inhalt AtisScrollableComboBox erstellt.
+AtisPasswordBox und AutoSuggestBox auf Style AtisTextBox umgestellt.
+CRUD bei Tbl90RefExpert, Tbl90RefSource, Tbl90RefAuthor überarbeitet.

@@ -61,7 +61,10 @@
                     </Button>
 
                     <!--  DELETE  -->
-                    <Button Command="{Binding DeleteCommand}" Style="{StaticResource AtisSecondaryButton}">
+                    <Button
+                        Margin="0,0,8,0"
+                        Command="{Binding DeleteCommand}"
+                        Style="{StaticResource AtisSecondaryButton}">
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <FontIcon Glyph="&#xE74D;" />
                             <TextBlock loc:Uids.Uid="TextBlock_Delete" />
@@ -157,14 +160,14 @@
 
             <!--  Info  -->
             <!--<StackPanel
-                MinWidth="300"
-                HorizontalAlignment="Left"
-                VerticalAlignment="Top"
-                Spacing="2">
-                <TextBox
-                    loc:Uids.Uid="TextBox_Info"
-                    Style="{StaticResource AtisTextBox}"
-                    Text="{Binding Item.Info, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+            MinWidth="300"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Top"
+            Spacing="2">
+            <TextBox
+            loc:Uids.Uid="TextBox_Info"
+            Style="{StaticResource AtisTextBox}"
+            Text="{Binding Item.Info, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
             </StackPanel>-->
 
             <!--  Info mit Validierung  -->
@@ -195,6 +198,7 @@
                 MinWidth="200"
                 MinHeight="152"
                 MaxHeight="304"
+                Margin="0,0,8,0"
                 loc:Uids.Uid="TextBox_Memo"
                 Style="{StaticResource AtisTextBoxWrap}"
                 Text="{Binding Item.Memo, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />

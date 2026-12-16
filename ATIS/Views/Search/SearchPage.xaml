@@ -407,7 +407,9 @@
                 PlaceholderText="Search"
                 QueryIcon="Find"
                 QuerySubmitted="OnSearchQuerySubmitted"
+                Style="{StaticResource AtisAutoSuggestBox}"
                 Text="{x:Bind ViewModel.SearchText, Mode=TwoWay}" />
+
             <Button Click="OnPrintListClick" IsEnabled="{x:Bind ViewModel.CanPrintList, Mode=OneWay}">
                 <StackPanel Orientation="Horizontal" Spacing="6">
                     <FontIcon Glyph="&#xE749;" />

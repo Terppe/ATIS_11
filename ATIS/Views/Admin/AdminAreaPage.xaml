@@ -91,6 +91,7 @@
                             IsEnabled="{Binding IsInParentMode, Converter={StaticResource InverseBoolConverter}}"
                             QueryIcon="Find"
                             QuerySubmitted="SearchBox_OnQuerySubmitted"
+                            Style="{StaticResource AtisAutoSuggestBox}"
                             Text="{Binding SearchText, Mode=TwoWay}" />
 
                     </Grid>

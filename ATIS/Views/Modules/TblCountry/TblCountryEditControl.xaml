@@ -61,7 +61,10 @@
                     </Button>
 
                     <!--  DELETE  -->
-                    <Button Command="{Binding DeleteCommand}" Style="{StaticResource AtisSecondaryButton}">
+                    <Button
+                        Margin="0,0,8,0"
+                        Command="{Binding DeleteCommand}"
+                        Style="{StaticResource AtisSecondaryButton}">
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <FontIcon Glyph="&#xE74D;" />
                             <TextBlock loc:Uids.Uid="TextBlock_Delete" />

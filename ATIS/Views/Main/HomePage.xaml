@@ -66,7 +66,9 @@
                                         VerticalContentAlignment="Center"
                                         loc:Uids.Uid="SearchBox_Search"
                                         QueryIcon="Find"
-                                        QuerySubmitted="HomeSearchBox_QuerySubmitted" />
+                                        QuerySubmitted="HomeSearchBox_QuerySubmitted"
+                                        Style="{StaticResource AtisAutoSuggestBox}" />
+
                                     <Button
                                         Grid.Column="1"
                                         MinHeight="46"
@@ -348,9 +350,7 @@
 
                                     <ItemsControl.ItemTemplate>
                                         <DataTemplate>
-                                            <HyperlinkButton
-                                                Content="{Binding Name, Mode=OneWay}"
-                                                NavigateUri="{Binding Uri, Mode=OneWay}" />
+                                            <HyperlinkButton Content="{Binding Name, Mode=OneWay}" NavigateUri="{Binding Uri, Mode=OneWay}" />
                                         </DataTemplate>
                                     </ItemsControl.ItemTemplate>
                                 </ItemsControl>
