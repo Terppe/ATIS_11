@@ -20,6 +20,7 @@ public class Tbl90RefSourceViewModel : BaseBossListViewModel<Models.Tbl90RefSour
     public ICommand SortCommand { get; }
     private bool _wasEmptyBeforeSave;
     private readonly Action<string> _langHandler;
+    private readonly LookupService _lookupService;
 
     // ---------------------------------------------------------                   
     // CTOR
@@ -32,6 +33,7 @@ public class Tbl90RefSourceViewModel : BaseBossListViewModel<Models.Tbl90RefSour
         IUserService user)
         : base(new DataService(factory, user), dialog, coordinator)
     {
+        _lookupService = lookupService;
 
         SortCommand = new CommunityToolkit.Mvvm.Input.RelayCommand<string>(SortBy);
 
@@ -178,7 +180,7 @@ public class Tbl90RefSourceViewModel : BaseBossListViewModel<Models.Tbl90RefSour
         if (saved != null)
         {
             SimpleLog.Info($"RefSource gespeichert. RefSourceId={saved.RefSourceId}.");
-            //   _lookupService.InvalidateAllCaches();
+            _lookupService.InvalidateRefSourceCache();
         }
 
         return saved;
@@ -204,6 +206,7 @@ public class Tbl90RefSourceViewModel : BaseBossListViewModel<Models.Tbl90RefSour
             return false;
 
         await Data.DeleteRefSourceAsync(item.RefSourceId);
+        _lookupService.InvalidateRefSourceCache();
         SimpleLog.Info($"RefSource gelöscht. RefSourceId={item.RefSourceId}.");
         return true;
     }

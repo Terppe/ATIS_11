@@ -17,6 +17,7 @@ public class Tbl90RefExpertViewModel : BaseBossListViewModel<Models.Tbl90RefExpe
     public ICommand SortCommand { get; }
     private bool _wasEmptyBeforeSave;
     private readonly Action<string> _langHandler;
+    private readonly LookupService _lookupService;
 
     // ---------------------------------------------------------                   
     // CTOR
@@ -25,9 +26,11 @@ public class Tbl90RefExpertViewModel : BaseBossListViewModel<Models.Tbl90RefExpe
         IDbContextFactory<AtisDbContext> factory,
         IDialogService dialog,
         HierarchyCoordinator coordinator,
+        LookupService lookupService,
         IUserService user)
         : base(new DataService(factory, user), dialog, coordinator)
     {
+        _lookupService = lookupService;
 
         SortCommand = new CommunityToolkit.Mvvm.Input.RelayCommand<string>(SortBy);
 
@@ -175,7 +178,7 @@ public class Tbl90RefExpertViewModel : BaseBossListViewModel<Models.Tbl90RefExpe
         if (saved != null)
         {
             SimpleLog.Info($"RefExpert gespeichert. RefExpertId={saved.RefExpertId}.");
-            //   _lookupService.InvalidateAllCaches();
+            _lookupService.InvalidateRefExpertCache();
         }
 
         return saved;
@@ -202,6 +205,7 @@ public class Tbl90RefExpertViewModel : BaseBossListViewModel<Models.Tbl90RefExpe
             return false;
 
         await Data.DeleteRefExpertAsync(item.RefExpertId);
+        _lookupService.InvalidateRefExpertCache();
         SimpleLog.Info($"RefExpert gelöscht. RefExpertId={item.RefExpertId}.");
         return true;
     }
