@@ -12,6 +12,7 @@ public sealed partial class Tbl90RefAuthorPage : Page
     // ---------------------------------------------------------
     public Tbl90RefAuthorPage()
     {
+        NavigationCacheMode = NavigationCacheMode.Required;
         InitializeComponent();
 
         ViewModel = App.GetService<Tbl90RefAuthorViewModel>();
