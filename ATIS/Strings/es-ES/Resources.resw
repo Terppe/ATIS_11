@@ -255,6 +255,9 @@
   <data name="ConfirmExitMessage" xml:space="preserve">
     <value>¿Desea cerrar la aplicación?</value>
   </data>
+  <data name="ConfirmExitUnsavedMessage" xml:space="preserve">
+    <value>Al cerrar la aplicación se descartarán los cambios sin guardar en las páginas de edición abiertas. ¿Desea cerrar la aplicación?</value>
+  </data>
   <data name="Confirm_Delete_Title" xml:space="preserve">
     <value>Eliminar registro</value>
   </data>

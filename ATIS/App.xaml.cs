@@ -411,9 +411,12 @@ public partial class App : Application
         {
             var loc = Localizer.Get();
             var dialog = GetService<IDialogService>();
+            var messageKey = MainPageInstance?.HasCachedEditingPages == true
+                ? "ConfirmExitUnsavedMessage"
+                : "ConfirmExitMessage";
             return await dialog.ShowConfirmAsync(
                 loc.GetLocalizedString("ConfirmExitTitle"),
-                loc.GetLocalizedString("ConfirmExitMessage"));
+                loc.GetLocalizedString(messageKey));
         }
         catch (InvalidOperationException ex)
         {

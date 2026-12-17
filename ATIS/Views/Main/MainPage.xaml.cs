@@ -60,6 +60,7 @@ public sealed partial class MainPage : Page
     private string _currentPageTag { get; set; }
     private IDialogService dialog;
     private readonly HashSet<Page> _cachedEditingPages = new();
+    public bool HasCachedEditingPages => _cachedEditingPages.Count > 0;
     public string? WinAppSdkVersion { get; set; } = ConfigurationManager.AppSettings.Get("WinAppSDK");
 
     public MainPage()
