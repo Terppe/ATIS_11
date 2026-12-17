@@ -7,12 +7,14 @@ public sealed partial class Tbl81ImagePage : Page
 {
 
     public Tbl81ImageViewModel ViewModel { get; }
+    private bool _hasCompletedInitialLoad;
 
     // ---------------------------------------------------------
     // CONSTRUCTOR
     // ---------------------------------------------------------
     public Tbl81ImagePage()
     {
+        NavigationCacheMode = NavigationCacheMode.Required;
         InitializeComponent();
 
         ViewModel = App.GetService<Tbl81ImageViewModel>();
@@ -34,6 +36,7 @@ public sealed partial class Tbl81ImagePage : Page
 
         await Task.Delay(50);
         SearchBox.Focus(FocusState.Programmatic);
+        _hasCompletedInitialLoad = true;
 
     }
 
@@ -43,6 +46,14 @@ public sealed partial class Tbl81ImagePage : Page
     private async void SearchBox_OnQuerySubmitted(AutoSuggestBox sender, AutoSuggestBoxQuerySubmittedEventArgs args)
     {
         await ViewModel.ApplyFilterAsync(sender.Text);
+    }
+
+    protected override async void OnNavigatedTo(NavigationEventArgs e)
+    {
+        base.OnNavigatedTo(e);
+
+        if (_hasCompletedInitialLoad)
+            await ViewModel.LoadSpeciesLookupAsync();
     }
 
 

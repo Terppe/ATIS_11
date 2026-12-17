@@ -14,6 +14,8 @@ namespace ATIS.Views.Modules.TblDisease;
 public sealed partial class TblDiseasePage : Page
 {
     public TblDiseaseViewModel ViewModel { get; }
+    private bool _hasCompletedInitialLoad;
+    private bool _isObservingImageViewModel;
 
     // ---------------------------------------------------------
     // CONSTRUCTOR
@@ -21,6 +23,7 @@ public sealed partial class TblDiseasePage : Page
 
     public TblDiseasePage()
     {
+        NavigationCacheMode = NavigationCacheMode.Required;
         InitializeComponent();
 
         ViewModel = App.GetService<TblDiseaseViewModel>();
@@ -45,12 +48,11 @@ public sealed partial class TblDiseasePage : Page
         await Task.Delay(50);
         SearchBox.Focus(FocusState.Programmatic);
 
-        Vm.ImageViewModel.PropertyChanged += ImageViewModel_PropertyChanged;
-
         UpdateImageTabs(Vm.ImageViewModel.SelectedItem != null);
         PrepareCurrentTabState();
         UpdateTabButtonStates();
         UpdateDetailContentVisibility();
+        _hasCompletedInitialLoad = true;
 
     }
 
@@ -133,10 +135,30 @@ public sealed partial class TblDiseasePage : Page
     // ---------------------------------------------------------         
     // NAVIGATED FROM
     // ---------------------------------------------------------
+    protected override void OnNavigatedTo(NavigationEventArgs e)
+    {
+        base.OnNavigatedTo(e);
+
+        if (!_isObservingImageViewModel)
+        {
+            Vm.ImageViewModel.PropertyChanged += ImageViewModel_PropertyChanged;
+            _isObservingImageViewModel = true;
+        }
+
+        if (_hasCompletedInitialLoad)
+        {
+            UpdateImageTabs(Vm.ImageViewModel.SelectedItem != null);
+            PrepareCurrentTabState();
+        }
+    }
+
     protected override void OnNavigatedFrom(NavigationEventArgs e)
     {
-        if (DataContext is TblDiseaseViewModel vm)
-            vm.ImageViewModel.PropertyChanged -= ImageViewModel_PropertyChanged;
+        if (_isObservingImageViewModel)
+        {
+            Vm.ImageViewModel.PropertyChanged -= ImageViewModel_PropertyChanged;
+            _isObservingImageViewModel = false;
+        }
 
         base.OnNavigatedFrom(e);
     }

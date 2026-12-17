@@ -18,6 +18,7 @@ public sealed partial class TblCountryPage : Page
     // ---------------------------------------------------------
     public TblCountryPage()
     {
+        NavigationCacheMode = NavigationCacheMode.Required;
         ViewModel = App.GetService<TblCountryViewModel>();
         InitializeComponent();
         DataContext = ViewModel;

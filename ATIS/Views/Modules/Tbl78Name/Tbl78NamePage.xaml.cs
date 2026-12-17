@@ -7,12 +7,14 @@ public sealed partial class Tbl78NamePage : Page
 {
 
     public Tbl78NameViewModel ViewModel { get; }
+    private bool _hasCompletedInitialLoad;
 
     // ---------------------------------------------------------
     // CONSTRUCTOR
     // ---------------------------------------------------------
     public Tbl78NamePage()
     {
+        NavigationCacheMode = NavigationCacheMode.Required;
         InitializeComponent();
 
         ViewModel = App.GetService<Tbl78NameViewModel>();
@@ -33,6 +35,7 @@ public sealed partial class Tbl78NamePage : Page
 
         await Task.Delay(50);
         SearchBox.Focus(FocusState.Programmatic);
+        _hasCompletedInitialLoad = true;
     }
 
     // ---------------------------------------------------------                   
@@ -41,6 +44,14 @@ public sealed partial class Tbl78NamePage : Page
     private async void SearchBox_OnQuerySubmitted(AutoSuggestBox sender, AutoSuggestBoxQuerySubmittedEventArgs args)
     {
         await ViewModel.ApplyFilterAsync(sender.Text);
+    }
+
+    protected override async void OnNavigatedTo(NavigationEventArgs e)
+    {
+        base.OnNavigatedTo(e);
+
+        if (_hasCompletedInitialLoad)
+            await ViewModel.LoadSpeciesLookupAsync();
     }
 
 }

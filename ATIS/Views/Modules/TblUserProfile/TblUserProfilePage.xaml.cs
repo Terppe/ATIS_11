@@ -10,12 +10,14 @@ public sealed partial class TblUserProfilePage : Page
 {
 
     public TblUserProfileViewModel ViewModel { get; }
+    private bool _hasCompletedInitialLoad;
 
     // ---------------------------------------------------------
     // CONSTRUCTOR
     // ---------------------------------------------------------
     public TblUserProfilePage()
     {
+        NavigationCacheMode = NavigationCacheMode.Required;
         ViewModel = App.GetService<TblUserProfileViewModel>();
         InitializeComponent();
         DataContext = ViewModel;
@@ -39,6 +41,7 @@ public sealed partial class TblUserProfilePage : Page
 
         UpdateTabButtonStates();
         UpdateDetailContentVisibility();
+        _hasCompletedInitialLoad = true;
     }
 
     // ---------------------------------------------------------                   
@@ -92,6 +95,14 @@ public sealed partial class TblUserProfilePage : Page
     private void UpdateDetailContentVisibility()
     {
         EditUserProfileContent.Visibility = Vm.SelectedDetailTabIndex == 0 ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    protected override async void OnNavigatedTo(NavigationEventArgs e)
+    {
+        base.OnNavigatedTo(e);
+
+        if (_hasCompletedInitialLoad)
+            await Vm.LoadCountryLookupAsync();
     }
 
     // ---------------------------------------------------------                  
