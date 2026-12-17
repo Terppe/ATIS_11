@@ -5,14 +5,15 @@ namespace ATIS.Views.Modules.Tbl87Geographic;
 
 public sealed partial class Tbl87GeographicPage : Page
 {
-
     public Tbl87GeographicViewModel ViewModel { get; }
+    private bool _hasCompletedInitialLoad;
 
     // ---------------------------------------------------------
     // CONSTRUCTOR
     // ---------------------------------------------------------
     public Tbl87GeographicPage()
     {
+        NavigationCacheMode = NavigationCacheMode.Required;
         ViewModel = App.GetService<Tbl87GeographicViewModel>();
         InitializeComponent();
         DataContext = ViewModel;
@@ -33,7 +34,7 @@ public sealed partial class Tbl87GeographicPage : Page
 
         await Task.Delay(50);
         SearchBox.Focus(FocusState.Programmatic);
-
+        _hasCompletedInitialLoad = true;
     }
 
     // ---------------------------------------------------------                   
@@ -44,6 +45,16 @@ public sealed partial class Tbl87GeographicPage : Page
         await ViewModel.ApplyFilterAsync(sender.Text);
     }
 
+    protected override async void OnNavigatedTo(NavigationEventArgs e)
+    {
+        base.OnNavigatedTo(e);
+
+        if (!_hasCompletedInitialLoad)
+            return;
+
+        await ViewModel.LoadSpeciesLookupAsync();
+        await ViewModel.LoadCountryLookupAsync();
+    }
 
 
 }

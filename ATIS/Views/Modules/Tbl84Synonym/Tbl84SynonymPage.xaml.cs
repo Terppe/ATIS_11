@@ -4,14 +4,15 @@ namespace ATIS.Views.Modules.Tbl84Synonym;
 
 public sealed partial class Tbl84SynonymPage : Page
 {
-
     public Tbl84SynonymViewModel ViewModel { get; }
+    private bool _hasCompletedInitialLoad;
 
     // ---------------------------------------------------------
     // CONSTRUCTOR
     // ---------------------------------------------------------
     public Tbl84SynonymPage()
     {
+        NavigationCacheMode = NavigationCacheMode.Required;
         InitializeComponent();
 
         ViewModel = App.GetService<Tbl84SynonymViewModel>();
@@ -33,7 +34,7 @@ public sealed partial class Tbl84SynonymPage : Page
 
         await Task.Delay(50);
         SearchBox.Focus(FocusState.Programmatic);
-
+        _hasCompletedInitialLoad = true;
     }
 
     // ---------------------------------------------------------                   
@@ -44,6 +45,13 @@ public sealed partial class Tbl84SynonymPage : Page
         await ViewModel.ApplyFilterAsync(sender.Text);
     }
 
+    protected override async void OnNavigatedTo(NavigationEventArgs e)
+    {
+        base.OnNavigatedTo(e);
+
+        if (_hasCompletedInitialLoad)
+            await ViewModel.LoadSpeciesLookupAsync();
+    }
 
 
 }

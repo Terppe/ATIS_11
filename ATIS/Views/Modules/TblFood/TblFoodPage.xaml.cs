@@ -4,16 +4,12 @@ using Microsoft.UI;
 using Microsoft.UI.Text;
 using Microsoft.UI.Xaml.Media;
 
-// To learn more about WinUI, the WinUI project structure,
-// and more about our project templates, see: http://aka.ms/winui-project-info.
 
 namespace ATIS.Views.Modules.TblFood;
-/// <summary>
-/// An empty page that can be used on its own or navigated to within a Frame.
-/// </summary>
 public sealed partial class TblFoodPage : Page
-{
-    public TblFoodViewModel ViewModel { get; }
+{ public TblFoodViewModel ViewModel { get; }
+    private bool _hasCompletedInitialLoad;
+    private bool _isObservingImageViewModel;
 
     // ---------------------------------------------------------
     // CONSTRUCTOR
@@ -21,6 +17,7 @@ public sealed partial class TblFoodPage : Page
 
     public TblFoodPage()
     {
+        NavigationCacheMode = NavigationCacheMode.Required;
         InitializeComponent();
 
         ViewModel = App.GetService<TblFoodViewModel>();
@@ -45,13 +42,11 @@ public sealed partial class TblFoodPage : Page
         await Task.Delay(50);
         SearchBox.Focus(FocusState.Programmatic);
 
-        Vm.ImageViewModel.PropertyChanged += ImageViewModel_PropertyChanged;
-
         UpdateImageTabs(Vm.ImageViewModel.SelectedItem != null);
         PrepareCurrentTabState();
         UpdateTabButtonStates();
         UpdateDetailContentVisibility();
-
+        _hasCompletedInitialLoad = true;
     }
 
     // ---------------------------------------------------------                   
@@ -142,11 +137,30 @@ public sealed partial class TblFoodPage : Page
     // ---------------------------------------------------------         
     // NAVIGATED FROM
     // ---------------------------------------------------------
+    protected override void OnNavigatedTo(NavigationEventArgs e)
+    {
+        base.OnNavigatedTo(e);
+
+        if (!_isObservingImageViewModel)
+        {
+            Vm.ImageViewModel.PropertyChanged += ImageViewModel_PropertyChanged;
+            _isObservingImageViewModel = true;
+        }
+
+        if (_hasCompletedInitialLoad)
+        {
+            UpdateImageTabs(Vm.ImageViewModel.SelectedItem != null);
+            PrepareCurrentTabState();
+        }
+    }
+
     protected override void OnNavigatedFrom(NavigationEventArgs e)
     {
-        if (DataContext is TblFoodViewModel vm)
-            vm.ImageViewModel.PropertyChanged -= ImageViewModel_PropertyChanged;
-
+        if (_isObservingImageViewModel)
+        {
+            Vm.ImageViewModel.PropertyChanged -= ImageViewModel_PropertyChanged;
+            _isObservingImageViewModel = false;
+        }
         base.OnNavigatedFrom(e);
     }
 

@@ -2,14 +2,15 @@
 namespace ATIS.Views.Modules.Tbl90Reference;
 public sealed partial class Tbl90ReferencePage : Page
 {
-
     public Tbl90ReferenceViewModel ViewModel { get; }
+    private bool _hasCompletedInitialLoad;
 
     // ---------------------------------------------------------
     // CONSTRUCTOR
     // ---------------------------------------------------------
     public Tbl90ReferencePage()
     {
+        NavigationCacheMode = NavigationCacheMode.Required;
         InitializeComponent();
 
         ViewModel = App.GetService<Tbl90ReferenceViewModel>();
@@ -30,6 +31,7 @@ public sealed partial class Tbl90ReferencePage : Page
 
         await Task.Delay(50);
         SearchBox.Focus(FocusState.Programmatic);
+        _hasCompletedInitialLoad = true;
     }
 
     // ---------------------------------------------------------                   
@@ -37,8 +39,15 @@ public sealed partial class Tbl90ReferencePage : Page
     // ---------------------------------------------------------                   
     private async void SearchBox_OnQuerySubmitted(AutoSuggestBox sender, AutoSuggestBoxQuerySubmittedEventArgs args)
     {
-
         await ViewModel.ApplyFilterAsync(sender.Text);
+    }
+
+    protected override async void OnNavigatedTo(NavigationEventArgs e)
+    {
+        base.OnNavigatedTo(e);
+
+        if (_hasCompletedInitialLoad)
+            await ViewModel.LoadReferenceLookupsAsync();
     }
 
 }

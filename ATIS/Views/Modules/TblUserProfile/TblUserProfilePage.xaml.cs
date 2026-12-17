@@ -8,14 +8,15 @@ namespace ATIS.Views.Modules.TblUserProfile;
 
 public sealed partial class TblUserProfilePage : Page
 {
-
     public TblUserProfileViewModel ViewModel { get; }
+    private bool _hasCompletedInitialLoad;
 
     // ---------------------------------------------------------
     // CONSTRUCTOR
     // ---------------------------------------------------------
     public TblUserProfilePage()
     {
+        NavigationCacheMode = NavigationCacheMode.Required;
         ViewModel = App.GetService<TblUserProfileViewModel>();
         InitializeComponent();
         DataContext = ViewModel;
@@ -39,6 +40,7 @@ public sealed partial class TblUserProfilePage : Page
 
         UpdateTabButtonStates();
         UpdateDetailContentVisibility();
+        _hasCompletedInitialLoad = true;
     }
 
     // ---------------------------------------------------------                   
@@ -94,29 +96,12 @@ public sealed partial class TblUserProfilePage : Page
         EditUserProfileContent.Visibility = Vm.SelectedDetailTabIndex == 0 ? Visibility.Visible : Visibility.Collapsed;
     }
 
-    // ---------------------------------------------------------                  
-    // PROPERTY CHANGED
-    // ---------------------------------------------------------                  
-    //private void NULLViewModel_PropertyChanged(object? sender, PropertyChangedEventArgs e)
-    //{
-    //    if (e.PropertyName == nameof(NULLViewModel.SelectedItem))
-    //    {
-    //        DispatcherQueue.TryEnqueue(() =>
-    //            UpdateNULLTabs(Vm.NULLViewModel.SelectedItem != null));
-    //    }
-    //}
-
-    // ---------------------------------------------------------         
-    // NAVIGATED FROM
-    // ---------------------------------------------------------
-    protected override void OnNavigatedFrom(NavigationEventArgs e)
+    protected override async void OnNavigatedTo(NavigationEventArgs e)
     {
-        //if (DataContext is TblUserProfileViewModel vm)
-        //    vm.NULLViewModel.PropertyChanged -= NULLViewModel_PropertyChanged;
+        base.OnNavigatedTo(e);
 
-        base.OnNavigatedFrom(e);
+        if (_hasCompletedInitialLoad)
+            await Vm.LoadCountryLookupAsync();
     }
-
-
 
 }

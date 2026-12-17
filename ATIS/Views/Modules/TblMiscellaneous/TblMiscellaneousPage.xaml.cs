@@ -1,23 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.IO;
-using System.Linq;
-using System.Runtime.InteropServices.WindowsRuntime;
+﻿using System.ComponentModel;
 using ATIS.Views.Modules.Tbl81Image;
-using ATIS.Views.Modules.TblFood;
 using Microsoft.UI;
 using Microsoft.UI.Text;
-using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Controls.Primitives;
-using Microsoft.UI.Xaml.Data;
-using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
-using Microsoft.UI.Xaml.Navigation;
-using MimeKit;
-using Windows.Foundation;
-using Windows.Foundation.Collections;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -30,6 +15,8 @@ namespace ATIS.Views.Modules.TblMiscellaneous;
 public sealed partial class TblMiscellaneousPage : Page
 {
     public TblMiscellaneousViewModel ViewModel { get; }
+    private bool _hasCompletedInitialLoad;
+    private bool _isObservingImageViewModel;
 
     // ---------------------------------------------------------
     // CONSTRUCTOR
@@ -37,6 +24,7 @@ public sealed partial class TblMiscellaneousPage : Page
 
     public TblMiscellaneousPage()
     {
+        NavigationCacheMode = NavigationCacheMode.Required;
         InitializeComponent();
 
         ViewModel = App.GetService<TblMiscellaneousViewModel>();
@@ -61,13 +49,12 @@ public sealed partial class TblMiscellaneousPage : Page
         await Task.Delay(50);
         SearchBox.Focus(FocusState.Programmatic);
 
-        Vm.ImageViewModel.PropertyChanged += ImageViewModel_PropertyChanged;
 
         UpdateImageTabs(Vm.ImageViewModel.SelectedItem != null);
         PrepareCurrentTabState();
         UpdateTabButtonStates();
         UpdateDetailContentVisibility();
-
+        _hasCompletedInitialLoad = true;
     }
 
     // ---------------------------------------------------------                   
@@ -149,11 +136,30 @@ public sealed partial class TblMiscellaneousPage : Page
     // ---------------------------------------------------------         
     // NAVIGATED FROM
     // ---------------------------------------------------------
+    protected override void OnNavigatedTo(NavigationEventArgs e)
+    {
+        base.OnNavigatedTo(e);
+
+        if (!_isObservingImageViewModel)
+        {
+            Vm.ImageViewModel.PropertyChanged += ImageViewModel_PropertyChanged;
+            _isObservingImageViewModel = true;
+        }
+
+        if (_hasCompletedInitialLoad)
+        {
+            UpdateImageTabs(Vm.ImageViewModel.SelectedItem != null);
+            PrepareCurrentTabState();
+        }
+    }
+
     protected override void OnNavigatedFrom(NavigationEventArgs e)
     {
-        if (DataContext is TblMiscellaneousViewModel vm)
-            vm.ImageViewModel.PropertyChanged -= ImageViewModel_PropertyChanged;
-
+        if (_isObservingImageViewModel)
+        {
+            Vm.ImageViewModel.PropertyChanged -= ImageViewModel_PropertyChanged;
+            _isObservingImageViewModel = false;
+        }
         base.OnNavigatedFrom(e);
     }
 
