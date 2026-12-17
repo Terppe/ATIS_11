@@ -485,8 +485,10 @@ public sealed partial class MainPage : Page
     }
     private async Task LogOut()
     {
-        if (_cachedEditingPages.Count > 0 &&
-            !await dialog.ShowYesNoAsync("Confirm_Logout_Title", "Confirm_Logout_Unsaved_Message"))
+        var messageKey = HasCachedEditingPages
+            ? "Confirm_Logout_Unsaved_Message"
+            : "Confirm_Logout_Message";
+        if (!await dialog.ShowYesNoAsync("Confirm_Logout_Title", messageKey))
             return;
 
         var userArea = NavFrame.Content as UserAreaPage;

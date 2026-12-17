@@ -384,6 +384,9 @@
   <data name="Confirm_Logout_Title" xml:space="preserve">
     <value>Abmelden</value>
   </data>
+  <data name="Confirm_Logout_Message" xml:space="preserve">
+    <value>Möchten Sie sich abmelden?</value>
+  </data>
   <data name="Confirm_Logout_Unsaved_Message" xml:space="preserve">
     <value>Beim Abmelden werden nicht gespeicherte Eingaben in geöffneten Bearbeitungsseiten verworfen. Möchten Sie sich abmelden?</value>
   </data>
