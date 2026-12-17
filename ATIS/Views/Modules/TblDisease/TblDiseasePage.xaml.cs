@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel;
+using ATIS.Models;
 using ATIS.Views.Modules.Tbl81Image;
 using Microsoft.UI;
 using Microsoft.UI.Text;
@@ -52,7 +53,7 @@ public sealed partial class TblDiseasePage : Page
         PrepareCurrentTabState();
         UpdateTabButtonStates();
         UpdateDetailContentVisibility();
-        
+        SimpleLog.Info("Diseaseansicht initialisiert.");
         _hasCompletedInitialLoad = true;
     }
 

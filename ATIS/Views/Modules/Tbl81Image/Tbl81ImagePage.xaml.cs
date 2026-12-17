@@ -1,6 +1,8 @@
 ﻿
 //    Tbl81ImagePage Skriptdatum:  13.09.2026  10:32    
 
+using ATIS.Models;
+
 namespace ATIS.Views.Modules.Tbl81Image;
 
 public sealed partial class Tbl81ImagePage : Page
@@ -35,6 +37,7 @@ public sealed partial class Tbl81ImagePage : Page
 
         await Task.Delay(50);
         SearchBox.Focus(FocusState.Programmatic);
+        SimpleLog.Info("Imageansicht initialisiert.");
         _hasCompletedInitialLoad = true;
 
     }

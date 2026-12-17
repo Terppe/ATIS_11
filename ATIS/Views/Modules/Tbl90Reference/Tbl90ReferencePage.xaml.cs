@@ -1,4 +1,6 @@
 ﻿
+using ATIS.Models;
+
 namespace ATIS.Views.Modules.Tbl90Reference;
 public sealed partial class Tbl90ReferencePage : Page
 {
@@ -31,6 +33,7 @@ public sealed partial class Tbl90ReferencePage : Page
 
         await Task.Delay(50);
         SearchBox.Focus(FocusState.Programmatic);
+        SimpleLog.Info("Referenceansicht initialisiert.");
         _hasCompletedInitialLoad = true;
     }
 

@@ -1,5 +1,7 @@
 ﻿//    Tbl84SynonymPage Skriptdatum:  13.09.2026  10:32    
 
+using ATIS.Models;
+
 namespace ATIS.Views.Modules.Tbl84Synonym;
 
 public sealed partial class Tbl84SynonymPage : Page
@@ -34,6 +36,7 @@ public sealed partial class Tbl84SynonymPage : Page
 
         await Task.Delay(50);
         SearchBox.Focus(FocusState.Programmatic);
+        SimpleLog.Info("Synonymansicht initialisiert.");
         _hasCompletedInitialLoad = true;
     }
 

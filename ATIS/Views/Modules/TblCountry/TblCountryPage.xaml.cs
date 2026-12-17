@@ -1,5 +1,6 @@
 ﻿
 using System.ComponentModel;
+using ATIS.Models;
 using Microsoft.UI;
 using Microsoft.UI.Text;
 using Microsoft.UI.Xaml.Media;
@@ -41,6 +42,7 @@ public sealed partial class TblCountryPage : Page
         SearchBox.Focus(FocusState.Programmatic);
         UpdateTabButtonStates();
         UpdateDetailContentVisibility();
+        SimpleLog.Info("Countryansicht initialisiert.");
     }
 
     // ---------------------------------------------------------                   

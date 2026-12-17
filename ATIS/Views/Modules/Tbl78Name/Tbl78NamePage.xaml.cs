@@ -1,6 +1,8 @@
 ﻿
 //    Tbl78NamePage Skriptdatum:  11.09.2026  10:32    
 
+using ATIS.Models;
+
 namespace ATIS.Views.Modules.Tbl78Name;
 
 public sealed partial class Tbl78NamePage : Page
@@ -34,6 +36,7 @@ public sealed partial class Tbl78NamePage : Page
 
         await Task.Delay(50);
         SearchBox.Focus(FocusState.Programmatic);
+        SimpleLog.Info("Nameansicht initialisiert.");
         _hasCompletedInitialLoad = true;
     }
 

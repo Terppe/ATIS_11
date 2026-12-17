@@ -1,4 +1,5 @@
-﻿using Microsoft.UI;
+﻿using ATIS.Models;
+using Microsoft.UI;
 using Microsoft.UI.Text;
 using Microsoft.UI.Xaml.Media;
 
@@ -40,6 +41,7 @@ public sealed partial class TblUserProfilePage : Page
 
         UpdateTabButtonStates();
         UpdateDetailContentVisibility();
+        SimpleLog.Info("Userprofileansicht initialisiert.");
         _hasCompletedInitialLoad = true;
     }
 

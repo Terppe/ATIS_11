@@ -6,7 +6,8 @@ Erweiterungen:
 • Fokus auf Info-Feld gesetzt bei Comments, Names, Images, Synonyms, 
   Geographics.
 • Margin bei AtisTextBoxWrab-Feldern eingefügt.
-• Cache der page auf alle erweitert.
+• Cache der Page auf alle erweitert.
+• Unsave Message für Delete und Logout.
 
 Fehlerbehebung:
 • Combobox mit langem Inhalt AtisScrollableComboBox erstellt.

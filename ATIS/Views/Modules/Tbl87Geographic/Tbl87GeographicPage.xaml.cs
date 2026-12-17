@@ -1,6 +1,8 @@
 ﻿
 //    Tbl87GeographicPage Skriptdatum:  13.09.2026  10:32    
 
+using ATIS.Models;
+
 namespace ATIS.Views.Modules.Tbl87Geographic;
 
 public sealed partial class Tbl87GeographicPage : Page
@@ -34,6 +36,7 @@ public sealed partial class Tbl87GeographicPage : Page
 
         await Task.Delay(50);
         SearchBox.Focus(FocusState.Programmatic);
+        SimpleLog.Info("Geographicansicht initialisiert.");
         _hasCompletedInitialLoad = true;
     }
 
