@@ -13,6 +13,7 @@ public sealed partial class Tbl90RefExpertPage : Page
 
     public Tbl90RefExpertPage()
     {
+        NavigationCacheMode = NavigationCacheMode.Required;
         InitializeComponent();
 
         ViewModel = App.GetService<Tbl90RefExpertViewModel>();

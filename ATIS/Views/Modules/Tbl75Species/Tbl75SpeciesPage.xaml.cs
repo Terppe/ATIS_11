@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel;
+using ATIS.Models;
 using ATIS.Views.Modules.Tbl78Name;
 using ATIS.Views.Modules.Tbl81Image;
 using ATIS.Views.Modules.Tbl84Synonym;
@@ -12,8 +13,12 @@ public sealed partial class Tbl75SpeciesPage : Page
 {
     public Tbl75SpeciesViewModel ViewModel { get; }
     private readonly Tbl75SpeciesTabController _tabs;
+    private bool _hasCompletedInitialLoad;
+    private bool _isObservingChildViewModels;
+
     public Tbl75SpeciesPage()
     {
+        NavigationCacheMode = NavigationCacheMode.Required;
         InitializeComponent();
 
         ViewModel = App.GetService<Tbl75SpeciesViewModel>();
@@ -34,18 +39,12 @@ public sealed partial class Tbl75SpeciesPage : Page
         await Task.Delay(50);
         SearchBox.Focus(FocusState.Programmatic);
 
-        Vm.NameViewModel.PropertyChanged += ViewModel_PropertyChanged;
-        Vm.ImageViewModel.PropertyChanged += ViewModel_PropertyChanged;
-        Vm.SynonymViewModel.PropertyChanged += ViewModel_PropertyChanged;
-        Vm.GeographicViewModel.PropertyChanged += ViewModel_PropertyChanged;
-
         _tabs.UpdateNameTabs(Vm.NameViewModel.SelectedItem != null);
-        //_tabs.UpdateImageTabs(Vm.ImageViewModel.SelectedItem != null);
-        //_tabs.UpdateSynonymTabs(Vm.SynonymViewModel.SelectedItem != null);
-        //_tabs.UpdateGeographicTabs(Vm.GeographicViewModel.SelectedItem != null);
         _tabs.PrepareCurrentTabState();
         _tabs.UpdateTabButtonStates();
         _tabs.UpdateDetailContentVisibility();
+        SimpleLog.Info("Speciesansicht initialisiert.");
+        _hasCompletedInitialLoad = true;
     }
 
     private async void SearchBox_OnQuerySubmitted(AutoSuggestBox sender, AutoSuggestBoxQuerySubmittedEventArgs args)
@@ -113,15 +112,32 @@ public sealed partial class Tbl75SpeciesPage : Page
 
     }
 
+    protected override async void OnNavigatedTo(NavigationEventArgs e)
+    {
+        base.OnNavigatedTo(e);
+
+        if (!_isObservingChildViewModels)
+        {
+            Vm.NameViewModel.PropertyChanged += ViewModel_PropertyChanged;
+            Vm.ImageViewModel.PropertyChanged += ViewModel_PropertyChanged;
+            Vm.SynonymViewModel.PropertyChanged += ViewModel_PropertyChanged;
+            Vm.GeographicViewModel.PropertyChanged += ViewModel_PropertyChanged;
+            _isObservingChildViewModels = true;
+        }
+
+        if (_hasCompletedInitialLoad)
+            await Vm.SpeciesReferenceViewModel.LoadReferenceLookupsAsync();
+    }
 
     protected override void OnNavigatedFrom(NavigationEventArgs e)
     {
-        if (DataContext is Tbl75SpeciesViewModel vm)
+        if (_isObservingChildViewModels)
         {
-            vm.NameViewModel.PropertyChanged -= ViewModel_PropertyChanged;
-            vm.ImageViewModel.PropertyChanged -= ViewModel_PropertyChanged;
-            vm.SynonymViewModel.PropertyChanged -= ViewModel_PropertyChanged;
-            vm.GeographicViewModel.PropertyChanged -= ViewModel_PropertyChanged;
+            Vm.NameViewModel.PropertyChanged -= ViewModel_PropertyChanged;
+            Vm.ImageViewModel.PropertyChanged -= ViewModel_PropertyChanged;
+            Vm.SynonymViewModel.PropertyChanged -= ViewModel_PropertyChanged;
+            Vm.GeographicViewModel.PropertyChanged -= ViewModel_PropertyChanged;
+            _isObservingChildViewModels = false;
         }
 
         base.OnNavigatedFrom(e);

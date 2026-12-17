@@ -1555,4 +1555,6 @@ Auf version 11.0.2.7 upgedatet. AtisPasswordBox grauer Border 2 ändern in 1 feh
 ----------------------------------------
 16.12.2026 13:30 Uhr AtisTextBoxWrap-Felder mit Margin erweitert.Combobox mit langem Inhalt AtisScrollableComboBox erstellt.
 AtisPasswordBox und AutoSuggestBox auf Style AtisTextBox umgestellt.
-CRUD bei Tbl90RefExpert, Tbl90RefSource, Tbl90RefAuthor überarbeitet.
+CRUD bei Tbl90RefExpert, Tbl90RefSource, Tbl90RefAuthor überarbeitet. cache
+----------------------------------------
+16.12.2026 15:30 Uhr Bearbeitungszustand jeder Page erhalten bleiben – einschließlich ungespeicherter Eingaben.Umstellen auf Cache der pages

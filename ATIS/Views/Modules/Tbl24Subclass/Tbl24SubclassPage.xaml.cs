@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel;
+using ATIS.Models;
 using ATIS.Views.Modules.Tbl27Infraclass;
 using Microsoft.UI;
 using Microsoft.UI.Text;
@@ -11,14 +12,15 @@ namespace ATIS.Views.Modules.Tbl24Subclass;
 
 public sealed partial class Tbl24SubclassPage : Page
 {
-
     public Tbl24SubclassViewModel ViewModel { get; }
+    private bool _hasCompletedInitialLoad;
 
     // ---------------------------------------------------------
     // CONSTRUCTOR
     // ---------------------------------------------------------
     public Tbl24SubclassPage()
     {
+        NavigationCacheMode = NavigationCacheMode.Required;
         InitializeComponent();
 
         ViewModel = App.GetService<Tbl24SubclassViewModel>();
@@ -41,12 +43,12 @@ public sealed partial class Tbl24SubclassPage : Page
         await Task.Delay(50);
         SearchBox.Focus(FocusState.Programmatic);
 
-        Vm.InfraclassViewModel.PropertyChanged += InfraclassViewModel_PropertyChanged;
-
         UpdateInfraclassTabs(Vm.InfraclassViewModel.SelectedItem != null);
         PrepareCurrentTabState();
         UpdateTabButtonStates();
         UpdateDetailContentVisibility();
+        SimpleLog.Info("Subclassansicht initialisiert.");
+        _hasCompletedInitialLoad = true;
     }
 
     // ---------------------------------------------------------                   
@@ -154,6 +156,21 @@ public sealed partial class Tbl24SubclassPage : Page
     // ---------------------------------------------------------         
     // NAVIGATED FROM
     // ---------------------------------------------------------
+    protected override async void OnNavigatedTo(NavigationEventArgs e)
+    {
+        base.OnNavigatedTo(e);
+
+        Vm.InfraclassViewModel.PropertyChanged += InfraclassViewModel_PropertyChanged;
+
+        if (!_hasCompletedInitialLoad)
+            return;
+
+        if (Vm.SelectedDetailTabIndex == 2)
+            await Vm.SubclassReferenceViewModel.LoadReferenceLookupsAsync();
+        else if (Vm.SelectedDetailTabIndex == 5)
+            await Vm.InfraclassViewModel.InfraclassReferenceViewModel.LoadReferenceLookupsAsync();
+    }
+
     protected override void OnNavigatedFrom(NavigationEventArgs e)
     {
         if (DataContext is Tbl24SubclassViewModel vm)

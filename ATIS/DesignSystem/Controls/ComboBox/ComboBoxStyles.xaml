@@ -75,7 +75,7 @@
                                 BorderThickness="1"
                                 CornerRadius="6">
 
-                                <ScrollViewer>
+                                <ScrollViewer x:Name="ScrollViewer">
                                     <ItemsPresenter />
                                 </ScrollViewer>
 
@@ -200,6 +200,7 @@
                                 BorderThickness="1"
                                 CornerRadius="6">
                                 <ScrollViewer
+                                    x:Name="ScrollViewer"
                                     HorizontalScrollBarVisibility="Auto"
                                     HorizontalScrollMode="Enabled"
                                     VerticalScrollBarVisibility="Auto">

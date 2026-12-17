@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel;
+using ATIS.Models;
 using ATIS.Views.Modules.Tbl18Superclass;
 using Microsoft.UI;
 using Microsoft.UI.Text;
@@ -11,14 +12,15 @@ namespace ATIS.Views.Modules.Tbl12Subphylum;
 
 public sealed partial class Tbl12SubphylumPage : Page
 {
-
     public Tbl12SubphylumViewModel ViewModel { get; }
+    private bool _hasCompletedInitialLoad;
 
     // ---------------------------------------------------------
     // CONSTRUCTOR
     // ---------------------------------------------------------
     public Tbl12SubphylumPage()
     {
+        NavigationCacheMode = NavigationCacheMode.Required;
         InitializeComponent();
 
         ViewModel = App.GetService<Tbl12SubphylumViewModel>();
@@ -41,12 +43,12 @@ public sealed partial class Tbl12SubphylumPage : Page
         await Task.Delay(50);
         SearchBox.Focus(FocusState.Programmatic);
 
-        Vm.SuperclassViewModel.PropertyChanged += SuperclassViewModel_PropertyChanged;
-
         UpdateSuperclassTabs(Vm.SuperclassViewModel.SelectedItem != null);
         PrepareCurrentTabState();
         UpdateTabButtonStates();
         UpdateDetailContentVisibility();
+        SimpleLog.Info("Subphylumansicht initialisiert.");
+        _hasCompletedInitialLoad = true;
     }
 
     // ---------------------------------------------------------                   
@@ -154,6 +156,21 @@ public sealed partial class Tbl12SubphylumPage : Page
     // ---------------------------------------------------------         
     // NAVIGATED FROM
     // ---------------------------------------------------------
+    protected override async void OnNavigatedTo(NavigationEventArgs e)
+    {
+        base.OnNavigatedTo(e);
+
+        Vm.SuperclassViewModel.PropertyChanged += SuperclassViewModel_PropertyChanged;
+
+        if (!_hasCompletedInitialLoad)
+            return;
+
+        if (Vm.SelectedDetailTabIndex == 2)
+            await Vm.SubphylumReferenceViewModel.LoadReferenceLookupsAsync();
+        else if (Vm.SelectedDetailTabIndex == 5)
+            await Vm.SuperclassViewModel.SuperclassReferenceViewModel.LoadReferenceLookupsAsync();
+    }
+
     protected override void OnNavigatedFrom(NavigationEventArgs e)
     {
         if (DataContext is Tbl12SubphylumViewModel vm)

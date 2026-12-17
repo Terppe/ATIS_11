@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel;
+using ATIS.Models;
 using ATIS.Views.Modules.Tbl51Infrafamily;
 using Microsoft.UI;
 using Microsoft.UI.Text;
@@ -13,12 +14,14 @@ public sealed partial class Tbl48SubfamilyPage : Page
 {
 
     public Tbl48SubfamilyViewModel ViewModel { get; }
+    private bool _hasCompletedInitialLoad;
 
     // ---------------------------------------------------------
     // CONSTRUCTOR
     // ---------------------------------------------------------
     public Tbl48SubfamilyPage()
     {
+        NavigationCacheMode = NavigationCacheMode.Required;
         InitializeComponent();
 
         ViewModel = App.GetService<Tbl48SubfamilyViewModel>();
@@ -41,12 +44,12 @@ public sealed partial class Tbl48SubfamilyPage : Page
         await Task.Delay(50);
         SearchBox.Focus(FocusState.Programmatic);
 
-        Vm.InfrafamilyViewModel.PropertyChanged += InfrafamilyViewModel_PropertyChanged;
-
         UpdateInfrafamilyTabs(Vm.InfrafamilyViewModel.SelectedItem != null);
         PrepareCurrentTabState();
         UpdateTabButtonStates();
         UpdateDetailContentVisibility();
+        SimpleLog.Info("Subfamilyansicht initialisiert.");
+        _hasCompletedInitialLoad = true;
     }
 
     // ---------------------------------------------------------                   
@@ -154,6 +157,21 @@ public sealed partial class Tbl48SubfamilyPage : Page
     // ---------------------------------------------------------         
     // NAVIGATED FROM
     // ---------------------------------------------------------
+    protected override async void OnNavigatedTo(NavigationEventArgs e)
+    {
+        base.OnNavigatedTo(e);
+
+        Vm.InfrafamilyViewModel.PropertyChanged += InfrafamilyViewModel_PropertyChanged;
+
+        if (!_hasCompletedInitialLoad)
+            return;
+
+        if (Vm.SelectedDetailTabIndex == 2)
+            await Vm.SubfamilyReferenceViewModel.LoadReferenceLookupsAsync();
+        else if (Vm.SelectedDetailTabIndex == 5)
+            await Vm.InfrafamilyViewModel.InfrafamilyReferenceViewModel.LoadReferenceLookupsAsync();
+    }
+
     protected override void OnNavigatedFrom(NavigationEventArgs e)
     {
         if (DataContext is Tbl48SubfamilyViewModel vm)

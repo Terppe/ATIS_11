@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel;
+using ATIS.Models;
 using ATIS.Views.Modules.Tbl24Subclass;
 using Microsoft.UI;
 using Microsoft.UI.Text;
@@ -11,14 +12,15 @@ namespace ATIS.Views.Modules.Tbl21Class;
 
 public sealed partial class Tbl21ClassPage : Page
 {
-
     public Tbl21ClassViewModel ViewModel { get; }
+    private bool _hasCompletedInitialLoad;
 
     // ---------------------------------------------------------
     // CONSTRUCTOR
     // ---------------------------------------------------------
     public Tbl21ClassPage()
     {
+        NavigationCacheMode = NavigationCacheMode.Required;
         InitializeComponent();
 
         ViewModel = App.GetService<Tbl21ClassViewModel>();
@@ -41,12 +43,12 @@ public sealed partial class Tbl21ClassPage : Page
         await Task.Delay(50);
         SearchBox.Focus(FocusState.Programmatic);
 
-        Vm.SubclassViewModel.PropertyChanged += SubclassViewModel_PropertyChanged;
-
         UpdateSubclassTabs(Vm.SubclassViewModel.SelectedItem != null);
         PrepareCurrentTabState();
         UpdateTabButtonStates();
         UpdateDetailContentVisibility();
+        SimpleLog.Info("Klassenansicht initialisiert.");
+        _hasCompletedInitialLoad = true;
     }
 
     // ---------------------------------------------------------                   
@@ -154,6 +156,21 @@ public sealed partial class Tbl21ClassPage : Page
     // ---------------------------------------------------------         
     // NAVIGATED FROM
     // ---------------------------------------------------------
+    protected override async void OnNavigatedTo(NavigationEventArgs e)
+    {
+        base.OnNavigatedTo(e);
+
+        Vm.SubclassViewModel.PropertyChanged += SubclassViewModel_PropertyChanged;
+
+        if (!_hasCompletedInitialLoad)
+            return;
+
+        if (Vm.SelectedDetailTabIndex == 2)
+            await Vm.ClassReferenceViewModel.LoadReferenceLookupsAsync();
+        else if (Vm.SelectedDetailTabIndex == 5)
+            await Vm.SubclassViewModel.SubclassReferenceViewModel.LoadReferenceLookupsAsync();
+    }
+
     protected override void OnNavigatedFrom(NavigationEventArgs e)
     {
         if (DataContext is Tbl21ClassViewModel vm)

@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel;
+using ATIS.Models;
 using ATIS.Views.Modules.Tbl30Legio;
 using Microsoft.UI;
 using Microsoft.UI.Text;
@@ -11,14 +12,15 @@ namespace ATIS.Views.Modules.Tbl27Infraclass;
 
 public sealed partial class Tbl27InfraclassPage : Page
 {
-
     public Tbl27InfraclassViewModel ViewModel { get; }
+    private bool _hasCompletedInitialLoad;
 
     // ---------------------------------------------------------
     // CONSTRUCTOR
     // ---------------------------------------------------------
     public Tbl27InfraclassPage()
     {
+        NavigationCacheMode = NavigationCacheMode.Required;
         InitializeComponent();
 
         ViewModel = App.GetService<Tbl27InfraclassViewModel>();
@@ -41,12 +43,12 @@ public sealed partial class Tbl27InfraclassPage : Page
         await Task.Delay(50);
         SearchBox.Focus(FocusState.Programmatic);
 
-        Vm.LegioViewModel.PropertyChanged += LegioViewModel_PropertyChanged;
-
         UpdateLegioTabs(Vm.LegioViewModel.SelectedItem != null);
         PrepareCurrentTabState();
         UpdateTabButtonStates();
         UpdateDetailContentVisibility();
+        SimpleLog.Info("Infraclassansicht initialisiert.");
+        _hasCompletedInitialLoad = true;
     }
 
     // ---------------------------------------------------------                   
@@ -154,6 +156,21 @@ public sealed partial class Tbl27InfraclassPage : Page
     // ---------------------------------------------------------         
     // NAVIGATED FROM
     // ---------------------------------------------------------
+    protected override async void OnNavigatedTo(NavigationEventArgs e)
+    {
+        base.OnNavigatedTo(e);
+
+        Vm.LegioViewModel.PropertyChanged += LegioViewModel_PropertyChanged;
+
+        if (!_hasCompletedInitialLoad)
+            return;
+
+        if (Vm.SelectedDetailTabIndex == 2)
+            await Vm.InfraclassReferenceViewModel.LoadReferenceLookupsAsync();
+        else if (Vm.SelectedDetailTabIndex == 5)
+            await Vm.LegioViewModel.LegioReferenceViewModel.LoadReferenceLookupsAsync();
+    }
+
     protected override void OnNavigatedFrom(NavigationEventArgs e)
     {
         if (DataContext is Tbl27InfraclassViewModel vm)

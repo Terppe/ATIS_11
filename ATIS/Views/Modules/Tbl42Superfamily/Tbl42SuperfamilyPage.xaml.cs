@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel;
+using ATIS.Models;
 using ATIS.Views.Modules.Tbl45Family;
 using Microsoft.UI;
 using Microsoft.UI.Text;
@@ -11,14 +12,15 @@ namespace ATIS.Views.Modules.Tbl42Superfamily;
 
 public sealed partial class Tbl42SuperfamilyPage : Page
 {
-
     public Tbl42SuperfamilyViewModel ViewModel { get; }
+    private bool _hasCompletedInitialLoad;
 
     // ---------------------------------------------------------
     // CONSTRUCTOR
     // ---------------------------------------------------------
     public Tbl42SuperfamilyPage()
     {
+        NavigationCacheMode = NavigationCacheMode.Required;
         InitializeComponent();
 
         ViewModel = App.GetService<Tbl42SuperfamilyViewModel>();
@@ -41,12 +43,12 @@ public sealed partial class Tbl42SuperfamilyPage : Page
         await Task.Delay(50);
         SearchBox.Focus(FocusState.Programmatic);
 
-        Vm.FamilyViewModel.PropertyChanged += FamilyViewModel_PropertyChanged;
-
         UpdateFamilyTabs(Vm.FamilyViewModel.SelectedItem != null);
         PrepareCurrentTabState();
         UpdateTabButtonStates();
         UpdateDetailContentVisibility();
+        SimpleLog.Info("Superfamilienansicht initialisiert.");
+        _hasCompletedInitialLoad = true;
     }
 
     // ---------------------------------------------------------                   
@@ -154,6 +156,21 @@ public sealed partial class Tbl42SuperfamilyPage : Page
     // ---------------------------------------------------------         
     // NAVIGATED FROM
     // ---------------------------------------------------------
+    protected override async void OnNavigatedTo(NavigationEventArgs e)
+    {
+        base.OnNavigatedTo(e);
+
+        Vm.FamilyViewModel.PropertyChanged += FamilyViewModel_PropertyChanged;
+
+        if (!_hasCompletedInitialLoad)
+            return;
+
+        if (Vm.SelectedDetailTabIndex == 2)
+            await Vm.SuperfamilyReferenceViewModel.LoadReferenceLookupsAsync();
+        else if (Vm.SelectedDetailTabIndex == 5)
+            await Vm.FamilyViewModel.FamilyReferenceViewModel.LoadReferenceLookupsAsync();
+    }
+
     protected override void OnNavigatedFrom(NavigationEventArgs e)
     {
         if (DataContext is Tbl42SuperfamilyViewModel vm)

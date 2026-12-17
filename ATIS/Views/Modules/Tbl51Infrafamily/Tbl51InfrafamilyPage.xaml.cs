@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel;
+using ATIS.Models;
 using ATIS.Views.Modules.Tbl54Supertribus;
 using Microsoft.UI;
 using Microsoft.UI.Text;
@@ -13,12 +14,14 @@ public sealed partial class Tbl51InfrafamilyPage : Page
 {
 
     public Tbl51InfrafamilyViewModel ViewModel { get; }
+    private bool _hasCompletedInitialLoad;
 
     // ---------------------------------------------------------
     // CONSTRUCTOR
     // ---------------------------------------------------------
     public Tbl51InfrafamilyPage()
     {
+        NavigationCacheMode = NavigationCacheMode.Required;
         InitializeComponent();
 
         ViewModel = App.GetService<Tbl51InfrafamilyViewModel>();
@@ -41,12 +44,12 @@ public sealed partial class Tbl51InfrafamilyPage : Page
         await Task.Delay(50);
         SearchBox.Focus(FocusState.Programmatic);
 
-        Vm.SupertribusViewModel.PropertyChanged += SupertribusViewModel_PropertyChanged;
-
         UpdateSupertribusTabs(Vm.SupertribusViewModel.SelectedItem != null);
         PrepareCurrentTabState();
         UpdateTabButtonStates();
         UpdateDetailContentVisibility();
+        SimpleLog.Info("Infrafamilyansicht initialisiert.");
+        _hasCompletedInitialLoad = true;
     }
 
     // ---------------------------------------------------------                   
@@ -154,6 +157,21 @@ public sealed partial class Tbl51InfrafamilyPage : Page
     // ---------------------------------------------------------         
     // NAVIGATED FROM
     // ---------------------------------------------------------
+    protected override async void OnNavigatedTo(NavigationEventArgs e)
+    {
+        base.OnNavigatedTo(e);
+
+        Vm.SupertribusViewModel.PropertyChanged += SupertribusViewModel_PropertyChanged;
+
+        if (!_hasCompletedInitialLoad)
+            return;
+
+        if (Vm.SelectedDetailTabIndex == 2)
+            await Vm.InfrafamilyReferenceViewModel.LoadReferenceLookupsAsync();
+        else if (Vm.SelectedDetailTabIndex == 5)
+            await Vm.SupertribusViewModel.SupertribusReferenceViewModel.LoadReferenceLookupsAsync();
+    }
+
     protected override void OnNavigatedFrom(NavigationEventArgs e)
     {
         if (DataContext is Tbl51InfrafamilyViewModel vm)

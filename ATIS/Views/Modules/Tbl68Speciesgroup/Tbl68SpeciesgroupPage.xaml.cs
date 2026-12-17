@@ -13,6 +13,7 @@ public sealed partial class Tbl68SpeciesgroupPage : Page
     // ---------------------------------------------------------
     public Tbl68SpeciesgroupPage()
     {
+        NavigationCacheMode = NavigationCacheMode.Required;
         InitializeComponent();
 
         ViewModel = App.GetService<Tbl68SpeciesgroupViewModel>();

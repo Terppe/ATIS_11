@@ -1,8 +1,6 @@
 ﻿using System.ComponentModel;
-using ATIS.Helpers;
-using ATIS.Interfaces;
+using ATIS.Models;
 using ATIS.Views.Modules.Tbl06Phylum;
-using log4net;
 using Microsoft.UI;
 using Microsoft.UI.Text;
 using Microsoft.UI.Xaml.Media;
@@ -15,12 +13,14 @@ namespace ATIS.Views.Modules.Tbl03Regnum;
 public sealed partial class Tbl03RegnumPage : Page
 {
     public Tbl03RegnumViewModel ViewModel { get; }
+    private bool _hasCompletedInitialLoad;
 
     // ---------------------------------------------------------
     // CONSTRUCTOR
     // ---------------------------------------------------------
     public Tbl03RegnumPage()
     {
+        NavigationCacheMode = NavigationCacheMode.Required;
         InitializeComponent();
 
         ViewModel = App.GetService<Tbl03RegnumViewModel>();
@@ -43,12 +43,12 @@ public sealed partial class Tbl03RegnumPage : Page
         await Task.Delay(50);
         SearchBox.Focus(FocusState.Programmatic);
 
-        Vm.PhylumViewModel.PropertyChanged += PhylumViewModel_PropertyChanged;
-
         UpdatePhylumTabs(Vm.PhylumViewModel.SelectedItem != null);
         PrepareCurrentTabState();
         UpdateTabButtonStates();
         UpdateDetailContentVisibility();
+        SimpleLog.Info("Regnumansicht initialisiert.");
+        _hasCompletedInitialLoad = true;
     }
 
     // ---------------------------------------------------------                   
@@ -156,6 +156,21 @@ public sealed partial class Tbl03RegnumPage : Page
     // ---------------------------------------------------------         
     // NAVIGATED FROM
     // ---------------------------------------------------------
+    protected override async void OnNavigatedTo(NavigationEventArgs e)
+    {
+        base.OnNavigatedTo(e);
+
+        Vm.PhylumViewModel.PropertyChanged += PhylumViewModel_PropertyChanged;
+
+        if (!_hasCompletedInitialLoad)
+            return;
+
+        if (Vm.SelectedDetailTabIndex == 2)
+            await Vm.RegnumReferenceViewModel.LoadReferenceLookupsAsync();
+        else if (Vm.SelectedDetailTabIndex == 5)
+            await Vm.PhylumViewModel.PhylumReferenceViewModel.LoadReferenceLookupsAsync();
+    }
+
     protected override void OnNavigatedFrom(NavigationEventArgs e)
     {
         if (DataContext is Tbl03RegnumViewModel vm)

@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel;
+using ATIS.Models;
 using ATIS.Views.Modules.Tbl60Subtribus;
 using Microsoft.UI;
 using Microsoft.UI.Text;
@@ -11,14 +12,15 @@ namespace ATIS.Views.Modules.Tbl57Tribus;
 
 public sealed partial class Tbl57TribusPage : Page
 {
-
     public Tbl57TribusViewModel ViewModel { get; }
+    private bool _hasCompletedInitialLoad;
 
     // ---------------------------------------------------------
     // CONSTRUCTOR
     // ---------------------------------------------------------
     public Tbl57TribusPage()
     {
+        NavigationCacheMode = NavigationCacheMode.Required;
         InitializeComponent();
 
         ViewModel = App.GetService<Tbl57TribusViewModel>();
@@ -41,12 +43,12 @@ public sealed partial class Tbl57TribusPage : Page
         await Task.Delay(50);
         SearchBox.Focus(FocusState.Programmatic);
 
-        Vm.SubtribusViewModel.PropertyChanged += SubtribusViewModel_PropertyChanged;
-
         UpdateSubtribusTabs(Vm.SubtribusViewModel.SelectedItem != null);
         PrepareCurrentTabState();
         UpdateTabButtonStates();
         UpdateDetailContentVisibility();
+        SimpleLog.Info("Tribusansicht initialisiert.");
+        _hasCompletedInitialLoad = true;
     }
 
     // ---------------------------------------------------------                   
@@ -154,6 +156,20 @@ public sealed partial class Tbl57TribusPage : Page
     // ---------------------------------------------------------         
     // NAVIGATED FROM
     // ---------------------------------------------------------
+    protected override async void OnNavigatedTo(NavigationEventArgs e)
+    {
+        base.OnNavigatedTo(e);
+
+        Vm.SubtribusViewModel.PropertyChanged += SubtribusViewModel_PropertyChanged;
+
+        if (!_hasCompletedInitialLoad)
+            return;
+
+        if (Vm.SelectedDetailTabIndex == 2)
+            await Vm.TribusReferenceViewModel.LoadReferenceLookupsAsync();
+        else if (Vm.SelectedDetailTabIndex == 5)
+            await Vm.SubtribusViewModel.SubtribusReferenceViewModel.LoadReferenceLookupsAsync();
+    }
     protected override void OnNavigatedFrom(NavigationEventArgs e)
     {
         if (DataContext is Tbl57TribusViewModel vm)

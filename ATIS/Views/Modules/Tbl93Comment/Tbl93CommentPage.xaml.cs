@@ -12,6 +12,7 @@ public sealed partial class Tbl93CommentPage : Page
     // ---------------------------------------------------------
     public Tbl93CommentPage()
     {
+        NavigationCacheMode = NavigationCacheMode.Required;
         InitializeComponent();
 
         ViewModel = App.GetService<Tbl93CommentViewModel>();
