@@ -17,6 +17,7 @@ public class Tbl90ReferenceViewModel : BaseBossListViewModel<Models.Tbl90Referen
     private int _currentParentId;
     private Func<int, Task<IEnumerable<Models.Tbl90Reference>>>? _activeLoader;
     private Action<Models.Tbl90Reference>? _assignParentFk;
+    private int? _lastSavedRefAuthorId;
 
     #endregion
 
@@ -664,7 +665,10 @@ public class Tbl90ReferenceViewModel : BaseBossListViewModel<Models.Tbl90Referen
 
     protected override Models.Tbl90Reference CreateNewItem()
     {
-        var r = new Models.Tbl90Reference();
+        var r = new Models.Tbl90Reference
+        {
+            RefAuthorId = _lastSavedRefAuthorId
+        };
 
         _assignParentFk?.Invoke(r);
         return r;
@@ -688,10 +692,14 @@ public class Tbl90ReferenceViewModel : BaseBossListViewModel<Models.Tbl90Referen
             return null;
         }
 
+        bool isNew = item.ReferenceId == 0;
         var saved = await Data.UpsertReferenceAsync(item);
 
         if (saved == null)
             return null;
+
+        if (isNew)
+            _lastSavedRefAuthorId = saved.RefAuthorId;
 
         SimpleLog.Info($"RefReference gespeichert. ReferenceId={saved.ReferenceId}.");
         _lookupService.InvalidateAllCaches();
