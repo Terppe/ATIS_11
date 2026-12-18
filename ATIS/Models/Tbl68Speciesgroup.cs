@@ -1,9 +1,7 @@
-﻿using System;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using ATIS.Interfaces;
 using ATIS.Views.Base;
-using ATIS.Views.Main;
 using WinUI3Localizer;
 
 namespace ATIS.Models;
@@ -30,7 +28,8 @@ public class Tbl68Speciesgroup : ObservableObject, IDataService.IAuditable, IHie
         get => _speciesgroupName;
         set
         {
-            SetProperty(ref _speciesgroupName, value);
+            if (SetProperty(ref _speciesgroupName, value))
+                OnPropertyChanged(nameof(SpeciesgroupFullName));
             ValidateSpeciesgroupName();
         }
     }
@@ -69,7 +68,8 @@ public class Tbl68Speciesgroup : ObservableObject, IDataService.IAuditable, IHie
         get => _subspeciesgroup;
         set
         {
-            SetProperty(ref _subspeciesgroup, value);
+            if (SetProperty(ref _subspeciesgroup, value))
+                OnPropertyChanged(nameof(SpeciesgroupFullName));
             ValidateSubspeciesgroup();
         }
     }
@@ -107,6 +107,7 @@ public class Tbl68Speciesgroup : ObservableObject, IDataService.IAuditable, IHie
     public string SpeciesgroupFullName => string.Join(" ",
         new[] { SpeciesgroupName, Subspeciesgroup }
             .Where(x => !string.IsNullOrWhiteSpace(x)));
+
 
     // ---------------------------------------------------------               
     // CountId

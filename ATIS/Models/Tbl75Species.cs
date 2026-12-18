@@ -142,7 +142,23 @@ public class Tbl75Species : ObservableObject, IDataService.IAuditable, IHierarch
     // ---------------------------------------------------------
     // SpeciesgroupId
     // ---------------------------------------------------------
-    public int? SpeciesgroupId { get; set; }
+    private int? _speciesgroupId;
+    public int? SpeciesgroupId
+    {
+        get => _speciesgroupId;
+        set
+        {
+            if (SetProperty(ref _speciesgroupId, value))
+                OnPropertyChanged(nameof(SpeciesgroupSelectionId));
+        }
+    }
+
+    [NotMapped]
+    public int SpeciesgroupSelectionId
+    {
+        get => SpeciesgroupId ?? 0;
+        set => SpeciesgroupId = value == 0 ? null : value;
+    }
     public Tbl68Speciesgroup? Speciesgroup { get; set; }
 
     private int? _suggestedSpeciesgroupId;

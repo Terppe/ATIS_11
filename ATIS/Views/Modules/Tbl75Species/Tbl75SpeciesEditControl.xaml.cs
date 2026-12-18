@@ -78,16 +78,6 @@ public sealed partial class Tbl75SpeciesEditControl : UserControl
         }
     }
 
-    private void ClearGenusSuggestion_Click(object sender, RoutedEventArgs e)
-    {
-        if (Item?.IsGenusSuggestion != true)
-            return;
-
-        Item.SuggestedGenusId = null;
-        GenusCombo.SelectedIndex = -1;
-        Item.GenusId = 0;
-    }
-
     private void SpeciesgroupCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
         if (Item?.SuggestedSpeciesgroupId is int suggestedId &&
@@ -97,16 +87,6 @@ public sealed partial class Tbl75SpeciesEditControl : UserControl
         {
             Item.SuggestedSpeciesgroupId = null;
         }
-    }
-
-    private void ClearSpeciesgroupSuggestion_Click(object sender, RoutedEventArgs e)
-    {
-        if (Item?.IsSpeciesgroupSuggestion != true)
-            return;
-
-        Item.SuggestedSpeciesgroupId = null;
-        SpeciesgroupCombo.SelectedIndex = -1;
-        Item.SpeciesgroupId = null;
     }
 
     // ---------------------------------------------------------                   

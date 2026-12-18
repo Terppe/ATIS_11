@@ -2763,6 +2763,9 @@
   <data name="Species" xml:space="preserve">
     <value>Especie</value>
   </data>
+  <data name="Speciesgroup_None" xml:space="preserve">
+    <value>Ningún grupo de especies</value>
+  </data>
   <data name="SpeciesGenusTab" xml:space="preserve">
     <value>Especie/género</value>
   </data>
@@ -4212,12 +4215,6 @@
   <data name="TextBlock_AuthorSuggestion.Text" xml:space="preserve">
     <value>Sugerencia: último autor guardado</value>
   </data>
-  <data name="TextBlock_GenusSuggestion.Text" xml:space="preserve">
-    <value>Sugerencia: último género guardado</value>
-  </data>
-  <data name="TextBlock_SpeciesgroupSuggestion.Text" xml:space="preserve">
-    <value>Sugerencia: último grupo de especies guardado</value>
-  </data>
   <data name="TextBlock_ExpertSuggestion.Text" xml:space="preserve">
     <value>Sugerencia: último experto guardado</value>
   </data>
@@ -4226,5 +4223,11 @@
   </data>
   <data name="Button_ClearSuggestion.Content" xml:space="preserve">
     <value>Quitar sugerencia</value>
+  </data>
+  <data name="TextBlock_GenusSuggestion.Text" xml:space="preserve">
+    <value>Sugerencia: último género guardado</value>
+  </data>
+  <data name="TextBlock_SpeciesgroupSuggestion.Text" xml:space="preserve">
+    <value>Sugerencia: último grupo de especies guardado</value>
   </data>
 </root>

@@ -2763,6 +2763,9 @@
   <data name="Species" xml:space="preserve">
     <value>Art</value>
   </data>
+  <data name="Speciesgroup_None" xml:space="preserve">
+    <value>Keine Artengruppe</value>
+  </data>
   <data name="SpeciesGenusTab" xml:space="preserve">
     <value>Art / Gattung</value>
   </data>
@@ -4212,12 +4215,6 @@
   <data name="TextBlock_AuthorSuggestion.Text" xml:space="preserve">
     <value>Vorschlag: zuletzt gespeicherter Autor</value>
   </data>
-  <data name="TextBlock_GenusSuggestion.Text" xml:space="preserve">
-    <value>Vorschlag: zuletzt gespeicherte Gattung</value>
-  </data>
-  <data name="TextBlock_SpeciesgroupSuggestion.Text" xml:space="preserve">
-    <value>Vorschlag: zuletzt gespeicherte Artengruppe</value>
-  </data>
   <data name="TextBlock_ExpertSuggestion.Text" xml:space="preserve">
     <value>Vorschlag: zuletzt gespeicherter Experte</value>
   </data>
@@ -4226,5 +4223,11 @@
   </data>
   <data name="Button_ClearSuggestion.Content" xml:space="preserve">
     <value>Vorschlag entfernen</value>
+  </data>
+  <data name="TextBlock_GenusSuggestion.Text" xml:space="preserve">
+    <value>Vorschlag: zuletzt gespeicherte Gattung</value>
+  </data>
+  <data name="TextBlock_SpeciesgroupSuggestion.Text" xml:space="preserve">
+    <value>Vorschlag: zuletzt gespeicherte Artengruppe</value>
   </data>
 </root>
