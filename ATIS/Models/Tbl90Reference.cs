@@ -59,6 +59,54 @@ public class Tbl90Reference : ObservableObject, IDataService.IAuditable, IHierar
         set => SetProperty(ref _countId, value);
     }
 
+    private int? _suggestedRefAuthorId;
+
+    [NotMapped]
+    public int? SuggestedRefAuthorId
+    {
+        get => _suggestedRefAuthorId;
+        set
+        {
+            if (SetProperty(ref _suggestedRefAuthorId, value))
+                OnPropertyChanged(nameof(IsRefAuthorSuggestion));
+        }
+    }
+
+    [NotMapped]
+    public bool IsRefAuthorSuggestion => SuggestedRefAuthorId.HasValue;
+
+    private int? _suggestedRefSourceId;
+
+    [NotMapped]
+    public int? SuggestedRefSourceId
+    {
+        get => _suggestedRefSourceId;
+        set
+        {
+            if (SetProperty(ref _suggestedRefSourceId, value))
+                OnPropertyChanged(nameof(IsRefSourceSuggestion));
+        }
+    }
+
+    [NotMapped]
+    public bool IsRefSourceSuggestion => SuggestedRefSourceId.HasValue;
+
+    private int? _suggestedRefExpertId;
+
+    [NotMapped]
+    public int? SuggestedRefExpertId
+    {
+        get => _suggestedRefExpertId;
+        set
+        {
+            if (SetProperty(ref _suggestedRefExpertId, value))
+                OnPropertyChanged(nameof(IsRefExpertSuggestion));
+        }
+    }
+
+    [NotMapped]
+    public bool IsRefExpertSuggestion => SuggestedRefExpertId.HasValue;
+
     // ---------------------------------------------------------                  
     // Valid
     // ---------------------------------------------------------                  

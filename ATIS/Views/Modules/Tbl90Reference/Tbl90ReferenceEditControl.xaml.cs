@@ -224,6 +224,14 @@ public sealed partial class Tbl90ReferenceEditControl : UserControl
     {
         if (Item == null) return;
 
+        if (e.AddedItems.Count > 0 &&
+            e.AddedItems[0] is Models.Tbl90RefExpert expert &&
+            Item.SuggestedRefExpertId.HasValue &&
+            expert.RefExpertId != Item.SuggestedRefExpertId.Value)
+        {
+            Item.SuggestedRefExpertId = null;
+        }
+
         if (Item.RefExpertId != null)
         {
             Item.RefSourceId = null;
@@ -233,9 +241,28 @@ public sealed partial class Tbl90ReferenceEditControl : UserControl
         UpdateComboVisibility();
     }
 
+    private void ClearExpertSuggestion_Click(object sender, RoutedEventArgs e)
+    {
+        if (Item == null || !Item.IsRefExpertSuggestion)
+            return;
+
+        Item.SuggestedRefExpertId = null;
+        RefExpertCombo.SelectedIndex = -1;
+        Item.RefExpertId = null;
+        UpdateComboVisibility();
+    }
+
     private void OnRefSourceChanged(object sender, SelectionChangedEventArgs e)
     {
         if (Item == null) return;
+
+        if (e.AddedItems.Count > 0 &&
+            e.AddedItems[0] is Models.Tbl90RefSource source &&
+            Item.SuggestedRefSourceId.HasValue &&
+            source.RefSourceId != Item.SuggestedRefSourceId.Value)
+        {
+            Item.SuggestedRefSourceId = null;
+        }
 
         if (Item.RefSourceId != null)
         {
@@ -246,9 +273,39 @@ public sealed partial class Tbl90ReferenceEditControl : UserControl
         UpdateComboVisibility();
     }
 
+    private void ClearSourceSuggestion_Click(object sender, RoutedEventArgs e)
+    {
+        if (Item == null || !Item.IsRefSourceSuggestion)
+            return;
+
+        Item.SuggestedRefSourceId = null;
+        RefSourceCombo.SelectedIndex = -1;
+        Item.RefSourceId = null;
+        UpdateComboVisibility();
+    }
+
+    private void ClearAuthorSuggestion_Click(object sender, RoutedEventArgs e)
+    {
+        if (Item == null || !Item.IsRefAuthorSuggestion)
+            return;
+
+        Item.SuggestedRefAuthorId = null;
+        RefAuthorCombo.SelectedIndex = -1;
+        Item.RefAuthorId = null;
+        UpdateComboVisibility();
+    }
+
     private void OnRefAuthorChanged(object sender, SelectionChangedEventArgs e)
     {
         if (Item == null) return;
+
+        if (e.AddedItems.Count > 0 &&
+            e.AddedItems[0] is Models.Tbl90RefAuthor author &&
+            Item.SuggestedRefAuthorId.HasValue &&
+            author.RefAuthorId != Item.SuggestedRefAuthorId.Value)
+        {
+            Item.SuggestedRefAuthorId = null;
+        }
 
         if (Item.RefAuthorId != null)
         {

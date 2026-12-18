@@ -1558,3 +1558,17 @@ AtisPasswordBox und AutoSuggestBox auf Style AtisTextBox umgestellt.
 CRUD bei Tbl90RefExpert, Tbl90RefSource, Tbl90RefAuthor überarbeitet. cache
 ----------------------------------------
 16.12.2026 15:30 Uhr Bearbeitungszustand jeder Page erhalten bleiben – einschließlich ungespeicherter Eingaben.Umstellen auf Cache der pages
+----------------------------------------
+17.12.2026 14:30 Uhr Neues Release
+git status
+git fetch origin
+git switch master
+git pull --ff-only origin master
+!!Prüfe vor git tag, dass der zweite git status weiterhin working tree clean meldet und master mit origin/master synchron ist.
+git status
+git tag v11.0.2.8
+git push origin v11.0.2.8
+----------------------------------------
+Nuget 2 Updates. MimeKit .
+----------------------------------------
+18.12.2026 11:30 Uhr 

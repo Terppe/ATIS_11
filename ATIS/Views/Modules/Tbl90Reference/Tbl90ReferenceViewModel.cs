@@ -17,6 +17,9 @@ public class Tbl90ReferenceViewModel : BaseBossListViewModel<Models.Tbl90Referen
     private int _currentParentId;
     private Func<int, Task<IEnumerable<Models.Tbl90Reference>>>? _activeLoader;
     private Action<Models.Tbl90Reference>? _assignParentFk;
+    private int? _lastSavedRefAuthorId;
+    private int? _lastSavedRefSourceId;
+    private int? _lastSavedRefExpertId;
 
     #endregion
 
@@ -56,14 +59,26 @@ public class Tbl90ReferenceViewModel : BaseBossListViewModel<Models.Tbl90Referen
         await Task.WhenAll(authorListTask, expertListTask, sourceListTask,
             authorLookupTask, expertLookupTask, sourceLookupTask);
 
-        RefAuthorsList.Clear();
-        foreach (var item in (await authorListTask) ?? new()) RefAuthorsList.Add(item);
+        var authors = await authorListTask;
+        if (!RefAuthorsList.SequenceEqual(authors))
+        {
+            RefAuthorsList.Clear();
+            foreach (var item in authors) RefAuthorsList.Add(item);
+        }
 
-        RefExpertsList.Clear();
-        foreach (var item in (await expertListTask) ?? new()) RefExpertsList.Add(item);
+        var experts = await expertListTask;
+        if (!RefExpertsList.SequenceEqual(experts))
+        {
+            RefExpertsList.Clear();
+            foreach (var item in experts) RefExpertsList.Add(item);
+        }
 
-        RefSourcesList.Clear();
-        foreach (var item in (await sourceListTask) ?? new()) RefSourcesList.Add(item);
+        var sources = await sourceListTask;
+        if (!RefSourcesList.SequenceEqual(sources))
+        {
+            RefSourcesList.Clear();
+            foreach (var item in sources) RefSourcesList.Add(item);
+        }
 
         RefAuthorLookup = (await authorLookupTask) ?? new();
         RefExpertLookup = (await expertLookupTask) ?? new();
@@ -652,7 +667,15 @@ public class Tbl90ReferenceViewModel : BaseBossListViewModel<Models.Tbl90Referen
 
     protected override Models.Tbl90Reference CreateNewItem()
     {
-        var r = new Models.Tbl90Reference();
+        var r = new Models.Tbl90Reference
+        {
+            RefAuthorId = _lastSavedRefAuthorId,
+            SuggestedRefAuthorId = _lastSavedRefAuthorId,
+            RefSourceId = _lastSavedRefSourceId,
+            SuggestedRefSourceId = _lastSavedRefSourceId,
+            RefExpertId = _lastSavedRefExpertId,
+            SuggestedRefExpertId = _lastSavedRefExpertId
+        };
 
         _assignParentFk?.Invoke(r);
         return r;
@@ -676,10 +699,25 @@ public class Tbl90ReferenceViewModel : BaseBossListViewModel<Models.Tbl90Referen
             return null;
         }
 
+        bool isNew = item.ReferenceId == 0;
         var saved = await Data.UpsertReferenceAsync(item);
 
         if (saved == null)
             return null;
+
+        if (isNew)
+        {
+            _lastSavedRefAuthorId = saved.RefAuthorId;
+            _lastSavedRefSourceId = saved.RefSourceId;
+            _lastSavedRefExpertId = saved.RefExpertId;
+        }
+
+        item.SuggestedRefAuthorId = null;
+        saved.SuggestedRefAuthorId = null;
+        item.SuggestedRefSourceId = null;
+        saved.SuggestedRefSourceId = null;
+        item.SuggestedRefExpertId = null;
+        saved.SuggestedRefExpertId = null;
 
         SimpleLog.Info($"RefReference gespeichert. ReferenceId={saved.ReferenceId}.");
         _lookupService.InvalidateAllCaches();
