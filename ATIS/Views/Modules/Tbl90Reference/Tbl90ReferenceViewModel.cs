@@ -19,6 +19,7 @@ public class Tbl90ReferenceViewModel : BaseBossListViewModel<Models.Tbl90Referen
     private Action<Models.Tbl90Reference>? _assignParentFk;
     private int? _lastSavedRefAuthorId;
     private int? _lastSavedRefSourceId;
+    private int? _lastSavedRefExpertId;
 
     #endregion
 
@@ -671,7 +672,9 @@ public class Tbl90ReferenceViewModel : BaseBossListViewModel<Models.Tbl90Referen
             RefAuthorId = _lastSavedRefAuthorId,
             SuggestedRefAuthorId = _lastSavedRefAuthorId,
             RefSourceId = _lastSavedRefSourceId,
-            SuggestedRefSourceId = _lastSavedRefSourceId
+            SuggestedRefSourceId = _lastSavedRefSourceId,
+            RefExpertId = _lastSavedRefExpertId,
+            SuggestedRefExpertId = _lastSavedRefExpertId
         };
 
         _assignParentFk?.Invoke(r);
@@ -706,12 +709,15 @@ public class Tbl90ReferenceViewModel : BaseBossListViewModel<Models.Tbl90Referen
         {
             _lastSavedRefAuthorId = saved.RefAuthorId;
             _lastSavedRefSourceId = saved.RefSourceId;
+            _lastSavedRefExpertId = saved.RefExpertId;
         }
 
         item.SuggestedRefAuthorId = null;
         saved.SuggestedRefAuthorId = null;
         item.SuggestedRefSourceId = null;
         saved.SuggestedRefSourceId = null;
+        item.SuggestedRefExpertId = null;
+        saved.SuggestedRefExpertId = null;
 
         SimpleLog.Info($"RefReference gespeichert. ReferenceId={saved.ReferenceId}.");
         _lookupService.InvalidateAllCaches();

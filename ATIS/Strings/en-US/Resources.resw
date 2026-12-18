@@ -4215,6 +4215,9 @@
   <data name="TextBlock_SourceSuggestion.Text" xml:space="preserve">
     <value>Suggestion: last saved source</value>
   </data>
+  <data name="TextBlock_ExpertSuggestion.Text" xml:space="preserve">
+    <value>Suggestion: last saved expert</value>
+  </data>
   <data name="Button_ClearSuggestion.Content" xml:space="preserve">
     <value>Remove suggestion</value>
   </data>

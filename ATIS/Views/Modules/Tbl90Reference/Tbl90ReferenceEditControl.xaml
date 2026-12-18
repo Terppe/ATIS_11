@@ -134,6 +134,20 @@
                         SelectedValuePath="RefExpertId"
                         SelectionChanged="OnRefExpertChanged"
                         Style="{StaticResource AtisComboBox}" />
+                    <StackPanel
+                        Orientation="Horizontal"
+                        Spacing="8"
+                        Visibility="{Binding Item.IsRefExpertSuggestion, Mode=OneWay, ElementName=Root, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <TextBlock
+                            VerticalAlignment="Center"
+                            loc:Uids.Uid="TextBlock_ExpertSuggestion"
+                            FontWeight="SemiBold"
+                            Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                        <Button
+                            loc:Uids.Uid="Button_ClearSuggestion"
+                            Click="ClearExpertSuggestion_Click"
+                            Style="{StaticResource AtisSecondaryButton}" />
+                    </StackPanel>
                 </StackPanel>
             </StackPanel>
 
