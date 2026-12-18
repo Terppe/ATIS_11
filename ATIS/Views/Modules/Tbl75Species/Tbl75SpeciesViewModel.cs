@@ -51,6 +51,7 @@ public class Tbl75SpeciesViewModel : BaseBossListViewModel<Models.Tbl75Species>
     //---------------------------------------------------------
     public ObservableCollection<Models.Tbl68Speciesgroup> SpeciesgroupList { get; private set; } = new();
     public Dictionary<int, string?> SpeciesgroupLookup { get; private set; } = new();
+    private readonly Models.Tbl68Speciesgroup _noSpeciesgroup = new();
     //---------------------------------------------------------
 
     public async Task LoadGenusLookupAsync()
@@ -74,6 +75,8 @@ public class Tbl75SpeciesViewModel : BaseBossListViewModel<Models.Tbl75Species>
         var lookup = await _lookupService.GetSpeciesgroupLookupAsync();
 
         SpeciesgroupList.Clear();
+        _noSpeciesgroup.SpeciesgroupName = Localizer.Get().GetLocalizedString("Speciesgroup_None");
+        SpeciesgroupList.Add(_noSpeciesgroup);
         foreach (var item in list)
         {
             SpeciesgroupList.Add(item);
@@ -109,7 +112,12 @@ public class Tbl75SpeciesViewModel : BaseBossListViewModel<Models.Tbl75Species>
         RegisterHeader("Id", "Species ID");
         RegisterHeader("Name", "Species Name");
 
-        _langHandler = _ => ApplyHeaders();
+        _langHandler = _ =>
+        {
+            ApplyHeaders();
+            if (SpeciesgroupList.Contains(_noSpeciesgroup))
+                _noSpeciesgroup.SpeciesgroupName = Localizer.Get().GetLocalizedString("Speciesgroup_None");
+        };
         App.LanguageChanged += _langHandler;
 
         ApplyHeaders();

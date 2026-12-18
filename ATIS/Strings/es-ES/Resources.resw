@@ -4218,6 +4218,9 @@
   <data name="TextBlock_SpeciesgroupSuggestion.Text" xml:space="preserve">
     <value>Sugerencia: último grupo de especies guardado</value>
   </data>
+  <data name="Speciesgroup_None" xml:space="preserve">
+    <value>Ningún grupo de especies</value>
+  </data>
   <data name="TextBlock_ExpertSuggestion.Text" xml:space="preserve">
     <value>Sugerencia: último experto guardado</value>
   </data>

@@ -30,7 +30,8 @@ public class Tbl68Speciesgroup : ObservableObject, IDataService.IAuditable, IHie
         get => _speciesgroupName;
         set
         {
-            SetProperty(ref _speciesgroupName, value);
+            if (SetProperty(ref _speciesgroupName, value))
+                OnPropertyChanged(nameof(SpeciesgroupFullName));
             ValidateSpeciesgroupName();
         }
     }
@@ -69,7 +70,8 @@ public class Tbl68Speciesgroup : ObservableObject, IDataService.IAuditable, IHie
         get => _subspeciesgroup;
         set
         {
-            SetProperty(ref _subspeciesgroup, value);
+            if (SetProperty(ref _subspeciesgroup, value))
+                OnPropertyChanged(nameof(SpeciesgroupFullName));
             ValidateSubspeciesgroup();
         }
     }
