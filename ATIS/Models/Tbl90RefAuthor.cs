@@ -26,7 +26,8 @@ public class Tbl90RefAuthor : ObservableObject, IDataService.IAuditable, IHierar
         get => _refAuthorName;
         set
         {
-            SetProperty(ref _refAuthorName, value);
+            if (SetProperty(ref _refAuthorName, value))
+                OnPropertyChanged(nameof(ComboBoxDisplay));
             ValidateRefAuthorName();
         }
     }
@@ -100,7 +101,11 @@ public class Tbl90RefAuthor : ObservableObject, IDataService.IAuditable, IHierar
     public string? BookName
     {
         get => _bookName;
-        set => SetProperty(ref _bookName, value);
+        set
+        {
+            if (SetProperty(ref _bookName, value))
+                OnPropertyChanged(nameof(ComboBoxDisplay));
+        }
     }
 
     // ---------------------------------------------------------
@@ -122,8 +127,15 @@ public class Tbl90RefAuthor : ObservableObject, IDataService.IAuditable, IHierar
     public string? Page1
     {
         get => _page1;
-        set => SetProperty(ref _page1, value);
+        set
+        {
+            if (SetProperty(ref _page1, value))
+                OnPropertyChanged(nameof(ComboBoxDisplay));
+        }
     }
+
+    [NotMapped]
+    public string ComboBoxDisplay => $"{RefAuthorName} || {BookName} || {Page1}";
 
     // ---------------------------------------------------------
     // Publisher
