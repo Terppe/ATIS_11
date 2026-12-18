@@ -4215,6 +4215,13 @@
   <data name="TextBlock_AuthorSuggestion.Text" xml:space="preserve">
     <value>Suggestion: last saved author</value>
   </data>
+  <data name="TextBlock_GenusSuggestion.Text" xml:space="preserve">
+    <value>Suggestion: last saved genus</value>
+  </data>
+  <data name="TextBlock_SpeciesgroupSuggestion.Text" xml:space="preserve">
+    <value>Suggestion: last saved species group</value>
+  </data>
+
   <data name="TextBlock_ExpertSuggestion.Text" xml:space="preserve">
     <value>Suggestion: last saved expert</value>
   </data>
@@ -4224,10 +4231,6 @@
   <data name="Button_ClearSuggestion.Content" xml:space="preserve">
     <value>Remove suggestion</value>
   </data>
-  <data name="TextBlock_GenusSuggestion.Text" xml:space="preserve">
-    <value>Suggestion: last saved genus</value>
-  </data>
-  <data name="TextBlock_SpeciesgroupSuggestion.Text" xml:space="preserve">
-    <value>Suggestion: last saved species group</value>
-  </data>
+
+
 </root>
