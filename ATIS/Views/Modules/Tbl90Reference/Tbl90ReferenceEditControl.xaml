@@ -173,7 +173,8 @@
             <Grid
                 x:Name="AuthorPanel"
                 ColumnDefinitions="120,*"
-                ColumnSpacing="4">
+                ColumnSpacing="4"
+                RowDefinitions="Auto,Auto">
                 <!--  RefAuthorId  -->
                 <TextBox
                     Grid.Column="0"
@@ -197,6 +198,12 @@
                     SelectedValuePath="RefAuthorId"
                     SelectionChanged="OnRefAuthorChanged"
                     Style="{StaticResource AtisScrollableComboBox}" />
+                <TextBlock
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    loc:Uids.Uid="TextBlock_AuthorSuggestion"
+                    FontWeight="SemiBold"
+                    Visibility="{Binding Item.IsRefAuthorSuggestion, Mode=OneWay, ElementName=Root, Converter={StaticResource BoolToVisibilityConverter}}" />
             </Grid>
 
             <!--  Info mit Validierung  -->

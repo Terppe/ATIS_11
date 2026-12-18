@@ -250,6 +250,14 @@ public sealed partial class Tbl90ReferenceEditControl : UserControl
     {
         if (Item == null) return;
 
+        if (e.AddedItems.Count > 0 &&
+            e.AddedItems[0] is Models.Tbl90RefAuthor author &&
+            Item.SuggestedRefAuthorId.HasValue &&
+            author.RefAuthorId != Item.SuggestedRefAuthorId.Value)
+        {
+            Item.SuggestedRefAuthorId = null;
+        }
+
         if (Item.RefAuthorId != null)
         {
             Item.RefExpertId = null;

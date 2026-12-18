@@ -4209,4 +4209,7 @@
   <data name="TextBlock_Edit_Tribus.Text" xml:space="preserve">
     <value>Editar Tribus</value>
   </data>
+  <data name="TextBlock_AuthorSuggestion.Text" xml:space="preserve">
+    <value>Sugerencia: último autor guardado</value>
+  </data>
 </root>

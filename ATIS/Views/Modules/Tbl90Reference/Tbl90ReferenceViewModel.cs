@@ -667,7 +667,8 @@ public class Tbl90ReferenceViewModel : BaseBossListViewModel<Models.Tbl90Referen
     {
         var r = new Models.Tbl90Reference
         {
-            RefAuthorId = _lastSavedRefAuthorId
+            RefAuthorId = _lastSavedRefAuthorId,
+            SuggestedRefAuthorId = _lastSavedRefAuthorId
         };
 
         _assignParentFk?.Invoke(r);
@@ -700,6 +701,9 @@ public class Tbl90ReferenceViewModel : BaseBossListViewModel<Models.Tbl90Referen
 
         if (isNew)
             _lastSavedRefAuthorId = saved.RefAuthorId;
+
+        item.SuggestedRefAuthorId = null;
+        saved.SuggestedRefAuthorId = null;
 
         SimpleLog.Info($"RefReference gespeichert. ReferenceId={saved.ReferenceId}.");
         _lookupService.InvalidateAllCaches();
