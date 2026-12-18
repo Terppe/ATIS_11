@@ -56,8 +56,12 @@ public class Tbl90ReferenceViewModel : BaseBossListViewModel<Models.Tbl90Referen
         await Task.WhenAll(authorListTask, expertListTask, sourceListTask,
             authorLookupTask, expertLookupTask, sourceLookupTask);
 
-        RefAuthorsList.Clear();
-        foreach (var item in (await authorListTask) ?? new()) RefAuthorsList.Add(item);
+        var authors = await authorListTask;
+        if (!RefAuthorsList.SequenceEqual(authors))
+        {
+            RefAuthorsList.Clear();
+            foreach (var item in authors) RefAuthorsList.Add(item);
+        }
 
         RefExpertsList.Clear();
         foreach (var item in (await expertListTask) ?? new()) RefExpertsList.Add(item);
