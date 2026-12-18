@@ -237,12 +237,31 @@ public sealed partial class Tbl90ReferenceEditControl : UserControl
     {
         if (Item == null) return;
 
+        if (e.AddedItems.Count > 0 &&
+            e.AddedItems[0] is Models.Tbl90RefSource source &&
+            Item.SuggestedRefSourceId.HasValue &&
+            source.RefSourceId != Item.SuggestedRefSourceId.Value)
+        {
+            Item.SuggestedRefSourceId = null;
+        }
+
         if (Item.RefSourceId != null)
         {
             Item.RefExpertId = null;
             Item.RefAuthorId = null;
         }
 
+        UpdateComboVisibility();
+    }
+
+    private void ClearSourceSuggestion_Click(object sender, RoutedEventArgs e)
+    {
+        if (Item == null || !Item.IsRefSourceSuggestion)
+            return;
+
+        Item.SuggestedRefSourceId = null;
+        RefSourceCombo.SelectedIndex = -1;
+        Item.RefSourceId = null;
         UpdateComboVisibility();
     }
 
