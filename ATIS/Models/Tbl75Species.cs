@@ -145,6 +145,22 @@ public class Tbl75Species : ObservableObject, IDataService.IAuditable, IHierarch
     public int? SpeciesgroupId { get; set; }
     public Tbl68Speciesgroup? Speciesgroup { get; set; }
 
+    private int? _suggestedSpeciesgroupId;
+
+    [NotMapped]
+    public int? SuggestedSpeciesgroupId
+    {
+        get => _suggestedSpeciesgroupId;
+        set
+        {
+            if (SetProperty(ref _suggestedSpeciesgroupId, value))
+                OnPropertyChanged(nameof(IsSpeciesgroupSuggestion));
+        }
+    }
+
+    [NotMapped]
+    public bool IsSpeciesgroupSuggestion => SuggestedSpeciesgroupId.HasValue;
+
     // ---------------------------------------------------------
     // CountId (Pflicht)
     // ---------------------------------------------------------

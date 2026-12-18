@@ -88,6 +88,27 @@ public sealed partial class Tbl75SpeciesEditControl : UserControl
         Item.GenusId = 0;
     }
 
+    private void SpeciesgroupCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (Item?.SuggestedSpeciesgroupId is int suggestedId &&
+            e.AddedItems.Count > 0 &&
+            e.AddedItems[0] is Models.Tbl68Speciesgroup speciesgroup &&
+            speciesgroup.SpeciesgroupId != suggestedId)
+        {
+            Item.SuggestedSpeciesgroupId = null;
+        }
+    }
+
+    private void ClearSpeciesgroupSuggestion_Click(object sender, RoutedEventArgs e)
+    {
+        if (Item?.IsSpeciesgroupSuggestion != true)
+            return;
+
+        Item.SuggestedSpeciesgroupId = null;
+        SpeciesgroupCombo.SelectedIndex = -1;
+        Item.SpeciesgroupId = null;
+    }
+
     // ---------------------------------------------------------                   
     // VALDATINHELPER
     // ---------------------------------------------------------                   

@@ -279,7 +279,22 @@
                         ItemsSource="{Binding ViewModel.SpeciesgroupList, ElementName=Root}"
                         SelectedValue="{Binding Item.SpeciesgroupId, ElementName=Root, Mode=TwoWay}"
                         SelectedValuePath="SpeciesgroupId"
+                        SelectionChanged="SpeciesgroupCombo_SelectionChanged"
                         Style="{StaticResource AtisComboBox}" />
+                    <StackPanel
+                        Orientation="Horizontal"
+                        Spacing="8"
+                        Visibility="{Binding Item.IsSpeciesgroupSuggestion, ElementName=Root, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <TextBlock
+                            VerticalAlignment="Center"
+                            loc:Uids.Uid="TextBlock_SpeciesgroupSuggestion"
+                            FontWeight="SemiBold"
+                            Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                        <Button
+                            loc:Uids.Uid="Button_ClearSuggestion"
+                            Click="ClearSpeciesgroupSuggestion_Click"
+                            Style="{StaticResource AtisSecondaryButton}" />
+                    </StackPanel>
                 </StackPanel>
 
             </StackPanel>

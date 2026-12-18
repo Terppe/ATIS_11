@@ -4215,6 +4215,9 @@
   <data name="TextBlock_GenusSuggestion.Text" xml:space="preserve">
     <value>Vorschlag: zuletzt gespeicherte Gattung</value>
   </data>
+  <data name="TextBlock_SpeciesgroupSuggestion.Text" xml:space="preserve">
+    <value>Vorschlag: zuletzt gespeicherte Artengruppe</value>
+  </data>
   <data name="TextBlock_ExpertSuggestion.Text" xml:space="preserve">
     <value>Vorschlag: zuletzt gespeicherter Experte</value>
   </data>

@@ -27,6 +27,7 @@ public class Tbl75SpeciesViewModel : BaseBossListViewModel<Models.Tbl75Species>
 
     private int _currentParentId;
     private int? _lastSavedGenusId;
+    private int? _lastSavedSpeciesgroupId;
     private bool _wasEmptyBeforeSave;
     private Func<int, Task<IEnumerable<Models.Tbl75Species>>>? _activeLoader;
     private readonly Action<string> _langHandler;
@@ -372,11 +373,14 @@ public class Tbl75SpeciesViewModel : BaseBossListViewModel<Models.Tbl75Species>
     {
         _wasEmptyBeforeSave = Items == null || Items.Count == 0;
         var suggestedGenusId = _currentParentId == 0 ? _lastSavedGenusId : null;
+        var suggestedSpeciesgroupId = _currentParentId == 0 ? _lastSavedSpeciesgroupId : null;
 
         return new Models.Tbl75Species
         {
             GenusId = suggestedGenusId ?? _currentParentId,
-            SuggestedGenusId = suggestedGenusId
+            SuggestedGenusId = suggestedGenusId,
+            SpeciesgroupId = suggestedSpeciesgroupId,
+            SuggestedSpeciesgroupId = suggestedSpeciesgroupId
         };
     }
 
@@ -397,9 +401,13 @@ public class Tbl75SpeciesViewModel : BaseBossListViewModel<Models.Tbl75Species>
         if (saved != null)
         {
             if (isNew)
+            {
                 _lastSavedGenusId = saved.GenusId;
+                _lastSavedSpeciesgroupId = saved.SpeciesgroupId;
+            }
 
             item.SuggestedGenusId = null;
+            item.SuggestedSpeciesgroupId = null;
             SimpleLog.Info($"Species gespeichert. SpeciesId={saved.SpeciesId}.");
             _lookupService.InvalidateAllCaches();
         }

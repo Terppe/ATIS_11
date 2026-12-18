@@ -4218,6 +4218,9 @@
   <data name="TextBlock_GenusSuggestion.Text" xml:space="preserve">
     <value>Suggestion : dernier genre enregistré</value>
   </data>
+  <data name="TextBlock_SpeciesgroupSuggestion.Text" xml:space="preserve">
+    <value>Suggestion : dernier groupe d’espèces enregistré</value>
+  </data>
   <data name="TextBlock_SourceSuggestion.Text" xml:space="preserve">
     <value>Suggestion : dernière source enregistrée</value>
   </data>
