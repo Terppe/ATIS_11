@@ -123,6 +123,22 @@ public class Tbl75Species : ObservableObject, IDataService.IAuditable, IHierarch
     [NotMapped] public string? GenusIdError { get; set; }
     [NotMapped] public bool HasGenusIdError { get; set; }
 
+    private int? _suggestedGenusId;
+
+    [NotMapped]
+    public int? SuggestedGenusId
+    {
+        get => _suggestedGenusId;
+        set
+        {
+            if (SetProperty(ref _suggestedGenusId, value))
+                OnPropertyChanged(nameof(IsGenusSuggestion));
+        }
+    }
+
+    [NotMapped]
+    public bool IsGenusSuggestion => SuggestedGenusId.HasValue;
+
     // ---------------------------------------------------------
     // SpeciesgroupId
     // ---------------------------------------------------------

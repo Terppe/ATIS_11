@@ -98,7 +98,22 @@
                         ItemsSource="{Binding ViewModel.GenusList, ElementName=Root}"
                         SelectedValue="{Binding Item.GenusId, ElementName=Root, Mode=TwoWay}"
                         SelectedValuePath="GenusId"
+                        SelectionChanged="GenusCombo_SelectionChanged"
                         Style="{StaticResource AtisComboBox}" />
+                    <StackPanel
+                        Orientation="Horizontal"
+                        Spacing="8"
+                        Visibility="{Binding Item.IsGenusSuggestion, ElementName=Root, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <TextBlock
+                            VerticalAlignment="Center"
+                            loc:Uids.Uid="TextBlock_GenusSuggestion"
+                            FontWeight="SemiBold"
+                            Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                        <Button
+                            loc:Uids.Uid="Button_ClearSuggestion"
+                            Click="ClearGenusSuggestion_Click"
+                            Style="{StaticResource AtisSecondaryButton}" />
+                    </StackPanel>
                     <TextBlock
                         Height="18"
                         FontSize="10"

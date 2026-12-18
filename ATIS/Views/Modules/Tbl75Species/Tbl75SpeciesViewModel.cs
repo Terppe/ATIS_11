@@ -26,6 +26,7 @@ public class Tbl75SpeciesViewModel : BaseBossListViewModel<Models.Tbl75Species>
     public ICommand SortCommand { get; }
 
     private int _currentParentId;
+    private int? _lastSavedGenusId;
     private bool _wasEmptyBeforeSave;
     private Func<int, Task<IEnumerable<Models.Tbl75Species>>>? _activeLoader;
     private readonly Action<string> _langHandler;
@@ -370,10 +371,12 @@ public class Tbl75SpeciesViewModel : BaseBossListViewModel<Models.Tbl75Species>
     protected override Models.Tbl75Species CreateNewItem()
     {
         _wasEmptyBeforeSave = Items == null || Items.Count == 0;
+        var suggestedGenusId = _currentParentId == 0 ? _lastSavedGenusId : null;
 
         return new Models.Tbl75Species
         {
-            GenusId = _currentParentId
+            GenusId = suggestedGenusId ?? _currentParentId,
+            SuggestedGenusId = suggestedGenusId
         };
     }
 
@@ -388,10 +391,15 @@ public class Tbl75SpeciesViewModel : BaseBossListViewModel<Models.Tbl75Species>
             return null;
         }
 
+        bool isNew = item.SpeciesId == 0;
         var saved = await Data.UpsertSpeciesAsync(item);
 
         if (saved != null)
         {
+            if (isNew)
+                _lastSavedGenusId = saved.GenusId;
+
+            item.SuggestedGenusId = null;
             SimpleLog.Info($"Species gespeichert. SpeciesId={saved.SpeciesId}.");
             _lookupService.InvalidateAllCaches();
         }

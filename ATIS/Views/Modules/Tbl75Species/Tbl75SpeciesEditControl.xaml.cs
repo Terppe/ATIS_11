@@ -67,6 +67,27 @@ public sealed partial class Tbl75SpeciesEditControl : UserControl
         // Deshalb bleibt diese Methode LEER.
     }
 
+    private void GenusCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (Item?.SuggestedGenusId is int suggestedId &&
+            e.AddedItems.Count > 0 &&
+            e.AddedItems[0] is Models.Tbl66Genus genus &&
+            genus.GenusId != suggestedId)
+        {
+            Item.SuggestedGenusId = null;
+        }
+    }
+
+    private void ClearGenusSuggestion_Click(object sender, RoutedEventArgs e)
+    {
+        if (Item?.IsGenusSuggestion != true)
+            return;
+
+        Item.SuggestedGenusId = null;
+        GenusCombo.SelectedIndex = -1;
+        Item.GenusId = 0;
+    }
+
     // ---------------------------------------------------------                   
     // VALDATINHELPER
     // ---------------------------------------------------------                   
