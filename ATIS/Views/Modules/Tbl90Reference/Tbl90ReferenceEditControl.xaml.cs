@@ -246,6 +246,17 @@ public sealed partial class Tbl90ReferenceEditControl : UserControl
         UpdateComboVisibility();
     }
 
+    private void ClearAuthorSuggestion_Click(object sender, RoutedEventArgs e)
+    {
+        if (Item == null || !Item.IsRefAuthorSuggestion)
+            return;
+
+        Item.SuggestedRefAuthorId = null;
+        RefAuthorCombo.SelectedIndex = -1;
+        Item.RefAuthorId = null;
+        UpdateComboVisibility();
+    }
+
     private void OnRefAuthorChanged(object sender, SelectionChangedEventArgs e)
     {
         if (Item == null) return;

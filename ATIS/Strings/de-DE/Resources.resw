@@ -4212,4 +4212,7 @@
   <data name="TextBlock_AuthorSuggestion.Text" xml:space="preserve">
     <value>Vorschlag: zuletzt gespeicherter Autor</value>
   </data>
+  <data name="Button_ClearSuggestion.Content" xml:space="preserve">
+    <value>Vorschlag entfernen</value>
+  </data>
 </root>

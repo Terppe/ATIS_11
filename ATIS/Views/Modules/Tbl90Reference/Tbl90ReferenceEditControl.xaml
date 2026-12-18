@@ -198,12 +198,22 @@
                     SelectedValuePath="RefAuthorId"
                     SelectionChanged="OnRefAuthorChanged"
                     Style="{StaticResource AtisScrollableComboBox}" />
-                <TextBlock
+                <StackPanel
                     Grid.Row="1"
                     Grid.Column="1"
-                    loc:Uids.Uid="TextBlock_AuthorSuggestion"
-                    FontWeight="SemiBold"
-                    Visibility="{Binding Item.IsRefAuthorSuggestion, Mode=OneWay, ElementName=Root, Converter={StaticResource BoolToVisibilityConverter}}" />
+                    Orientation="Horizontal"
+                    Spacing="8"
+                    Visibility="{Binding Item.IsRefAuthorSuggestion, Mode=OneWay, ElementName=Root, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <TextBlock
+                        VerticalAlignment="Center"
+                        loc:Uids.Uid="TextBlock_AuthorSuggestion"
+                        FontWeight="SemiBold"
+                        Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                    <Button
+                        loc:Uids.Uid="Button_ClearSuggestion"
+                        Click="ClearAuthorSuggestion_Click"
+                        Style="{StaticResource AtisSecondaryButton}" />
+                </StackPanel>
             </Grid>
 
             <!--  Info mit Validierung  -->
