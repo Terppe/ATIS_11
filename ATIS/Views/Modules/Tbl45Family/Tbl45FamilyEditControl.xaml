@@ -111,23 +111,31 @@
                     <TextBlock Visibility="Collapsed" />
                     <ComboBox
                         x:Name="SuperfamilyCombo"
-                        MinWidth="200"
+                        MinWidth="270"
                         VerticalAlignment="Center"
                         loc:Uids.Uid="ComboBox_SuperfamilyName"
                         DisplayMemberPath="SuperfamilyName"
                         ItemsSource="{Binding ViewModel.SuperfamilyList, ElementName=Root}"
                         SelectedValue="{Binding Item.SuperfamilyId, ElementName=Root, Mode=TwoWay}"
                         SelectedValuePath="SuperfamilyId"
+                        SelectionChanged="SuperfamilyCombo_SelectionChanged"
                         Style="{StaticResource AtisComboBox}" />
+                    <TextBlock
+                        loc:Uids.Uid="TextBlock_ParentSuggestion"
+                        FontWeight="SemiBold"
+                        Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                        Visibility="{Binding Item.IsSuperfamilySuggestion, ElementName=Root, Converter={StaticResource BoolToVisibilityConverter}}" />
                 </StackPanel>
 
                 <!--  Valid  -->
-                <CheckBox
-                    MinWidth="60"
-                    VerticalAlignment="Bottom"
-                    loc:Uids.Uid="CheckBox_Valid"
-                    IsChecked="{Binding Item.Valid, ElementName=Root, Mode=TwoWay}"
-                    Style="{StaticResource AtisCheckBox}" />
+                <Grid Height="{Binding ActualHeight, ElementName=SuperfamilyCombo}" VerticalAlignment="Top">
+                    <CheckBox
+                        MinWidth="60"
+                        VerticalAlignment="Bottom"
+                        loc:Uids.Uid="CheckBox_Valid"
+                        IsChecked="{Binding Item.Valid, ElementName=Root, Mode=TwoWay}"
+                        Style="{StaticResource AtisCheckBox}" />
+                </Grid>
 
                 <!--  ValidYear  -->
                 <StackPanel

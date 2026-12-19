@@ -70,6 +70,17 @@ public sealed partial class Tbl30LegioEditControl : UserControl
     // VALDATINHELPER
     // ---------------------------------------------------------                   
 
+    private void InfraclassCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (Item?.SuggestedInfraclassId is int suggestedId &&
+            e.AddedItems.Count > 0 &&
+            e.AddedItems[0] is Models.Tbl27Infraclass selected &&
+            selected.InfraclassId != suggestedId)
+        {
+            Item.SuggestedInfraclassId = null;
+        }
+    }
+
     private void UpdateValidationState(TextBox box, bool hasError)
     {
         if (box == null)

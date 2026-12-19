@@ -22,6 +22,7 @@ public class Tbl36SubordoViewModel : BaseBossListViewModel<Models.Tbl36Subordo>
     public ICommand SortCommand { get; }
 
     private int _currentParentId;
+    private int? _lastSavedOrdoId;
     private bool _wasEmptyBeforeSave;
     private Func<int, Task<IEnumerable<Models.Tbl36Subordo>>>? _activeLoader;
     private readonly Action<string> _langHandler;
@@ -274,10 +275,12 @@ public class Tbl36SubordoViewModel : BaseBossListViewModel<Models.Tbl36Subordo>
     protected override Models.Tbl36Subordo CreateNewItem()
     {
         _wasEmptyBeforeSave = Items == null || Items.Count == 0;
+        var suggestedOrdoId = _currentParentId == 0 ? _lastSavedOrdoId : null;
 
         return new Models.Tbl36Subordo
         {
-            OrdoId = _currentParentId
+            OrdoId = suggestedOrdoId ?? _currentParentId,
+            SuggestedOrdoId = suggestedOrdoId
         };
     }
 
@@ -292,10 +295,15 @@ public class Tbl36SubordoViewModel : BaseBossListViewModel<Models.Tbl36Subordo>
             return null;
         }
 
+        bool isNew = item.SubordoId == 0;
         var saved = await Data.UpsertSubordoAsync(item);
 
         if (saved != null)
         {
+            if (isNew)
+                _lastSavedOrdoId = saved.OrdoId > 0 ? saved.OrdoId : null;
+
+            item.SuggestedOrdoId = null;
             SimpleLog.Info($"Subordo gespeichert. SubordoId={saved.SubordoId}.");
             _lookupService.InvalidateAllCaches();
         }

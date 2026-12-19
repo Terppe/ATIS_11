@@ -70,6 +70,17 @@ public sealed partial class Tbl12SubphylumEditControl : UserControl
     // VALDATINHELPER
     // ---------------------------------------------------------                   
 
+    private void PhylumCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (Item?.SuggestedPhylumId is int suggestedId &&
+            e.AddedItems.Count > 0 &&
+            e.AddedItems[0] is Models.Tbl06Phylum selected &&
+            selected.PhylumId != suggestedId)
+        {
+            Item.SuggestedPhylumId = null;
+        }
+    }
+
     private void UpdateValidationState(TextBox box, bool hasError)
     {
         if (box == null)

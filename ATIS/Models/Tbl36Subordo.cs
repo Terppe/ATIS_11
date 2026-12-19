@@ -70,6 +70,22 @@ public class Tbl36Subordo : ObservableObject, IDataService.IAuditable, IHierarch
         set => SetProperty(ref _ordoId, value);
     }
 
+    private int? _suggestedOrdoId;
+
+    [NotMapped]
+    public int? SuggestedOrdoId
+    {
+        get => _suggestedOrdoId;
+        set
+        {
+            if (SetProperty(ref _suggestedOrdoId, value))
+                OnPropertyChanged(nameof(IsOrdoSuggestion));
+        }
+    }
+
+    [NotMapped]
+    public bool IsOrdoSuggestion => SuggestedOrdoId.HasValue;
+
     public Tbl33Ordo? Ordo { get; set; }
 
     [NotMapped]

@@ -70,6 +70,17 @@ public sealed partial class Tbl42SuperfamilyEditControl : UserControl
     // VALDATINHELPER
     // ---------------------------------------------------------                   
 
+    private void InfraordoCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (Item?.SuggestedInfraordoId is int suggestedId &&
+            e.AddedItems.Count > 0 &&
+            e.AddedItems[0] is Models.Tbl39Infraordo selected &&
+            selected.InfraordoId != suggestedId)
+        {
+            Item.SuggestedInfraordoId = null;
+        }
+    }
+
     private void UpdateValidationState(TextBox box, bool hasError)
     {
         if (box == null)

@@ -111,23 +111,31 @@
                     <TextBlock Visibility="Collapsed" />
                     <ComboBox
                         x:Name="InfraordoCombo"
-                        MinWidth="200"
+                        MinWidth="270"
                         VerticalAlignment="Center"
                         loc:Uids.Uid="ComboBox_InfraordoName"
                         DisplayMemberPath="InfraordoName"
                         ItemsSource="{Binding ViewModel.InfraordoList, ElementName=Root}"
                         SelectedValue="{Binding Item.InfraordoId, ElementName=Root, Mode=TwoWay}"
                         SelectedValuePath="InfraordoId"
+                        SelectionChanged="InfraordoCombo_SelectionChanged"
                         Style="{StaticResource AtisComboBox}" />
+                    <TextBlock
+                        loc:Uids.Uid="TextBlock_ParentSuggestion"
+                        FontWeight="SemiBold"
+                        Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                        Visibility="{Binding Item.IsInfraordoSuggestion, ElementName=Root, Converter={StaticResource BoolToVisibilityConverter}}" />
                 </StackPanel>
 
                 <!--  Valid  -->
-                <CheckBox
-                    MinWidth="60"
-                    VerticalAlignment="Bottom"
-                    loc:Uids.Uid="CheckBox_Valid"
-                    IsChecked="{Binding Item.Valid, ElementName=Root, Mode=TwoWay}"
-                    Style="{StaticResource AtisCheckBox}" />
+                <Grid Height="{Binding ActualHeight, ElementName=InfraordoCombo}" VerticalAlignment="Top">
+                    <CheckBox
+                        MinWidth="60"
+                        VerticalAlignment="Bottom"
+                        loc:Uids.Uid="CheckBox_Valid"
+                        IsChecked="{Binding Item.Valid, ElementName=Root, Mode=TwoWay}"
+                        Style="{StaticResource AtisCheckBox}" />
+                </Grid>
 
                 <!--  ValidYear  -->
                 <StackPanel

@@ -70,6 +70,17 @@ public sealed partial class Tbl57TribusEditControl : UserControl
     // VALDATINHELPER
     // ---------------------------------------------------------                   
 
+    private void SupertribusCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (Item?.SuggestedSupertribusId is int suggestedId &&
+            e.AddedItems.Count > 0 &&
+            e.AddedItems[0] is Models.Tbl54Supertribus selected &&
+            selected.SupertribusId != suggestedId)
+        {
+            Item.SuggestedSupertribusId = null;
+        }
+    }
+
     private void UpdateValidationState(TextBox box, bool hasError)
     {
         if (box == null)

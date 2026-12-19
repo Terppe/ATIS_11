@@ -70,6 +70,17 @@ public sealed partial class Tbl18SuperclassEditControl : UserControl
     // VALDATINHELPER
     // ---------------------------------------------------------                   
 
+    private void SubphylumCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (Item?.SuggestedSubphylumId is int suggestedId &&
+            e.AddedItems.Count > 0 &&
+            e.AddedItems[0] is Models.Tbl12Subphylum selected &&
+            selected.SubphylumId != suggestedId)
+        {
+            Item.SuggestedSubphylumId = null;
+        }
+    }
+
     private void UpdateValidationState(TextBox box, bool hasError)
     {
         if (box == null)

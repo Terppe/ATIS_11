@@ -70,6 +70,22 @@ public class Tbl06Phylum : ObservableObject, IDataService.IAuditable, IHierarchi
         set => SetProperty(ref _regnumId, value);
     }
 
+    private int? _suggestedRegnumId;
+
+    [NotMapped]
+    public int? SuggestedRegnumId
+    {
+        get => _suggestedRegnumId;
+        set
+        {
+            if (SetProperty(ref _suggestedRegnumId, value))
+                OnPropertyChanged(nameof(IsRegnumSuggestion));
+        }
+    }
+
+    [NotMapped]
+    public bool IsRegnumSuggestion => SuggestedRegnumId.HasValue;
+
     public Tbl03Regnum? Regnum { get; set; }
 
     [NotMapped]

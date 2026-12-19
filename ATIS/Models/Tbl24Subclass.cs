@@ -70,6 +70,22 @@ public class Tbl24Subclass : ObservableObject, IDataService.IAuditable, IHierarc
         set => SetProperty(ref _classeId, value);
     }
 
+    private int? _suggestedClassId;
+
+    [NotMapped]
+    public int? SuggestedClassId
+    {
+        get => _suggestedClassId;
+        set
+        {
+            if (SetProperty(ref _suggestedClassId, value))
+                OnPropertyChanged(nameof(IsClassSuggestion));
+        }
+    }
+
+    [NotMapped]
+    public bool IsClassSuggestion => SuggestedClassId.HasValue;
+
     public Tbl21Class? Class { get; set; }
 
     [NotMapped]

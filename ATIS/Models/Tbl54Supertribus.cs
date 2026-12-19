@@ -64,6 +64,22 @@ public class Tbl54Supertribus : ObservableObject, IDataService.IAuditable, IHier
         set => SetProperty(ref _infrafamilyId, value);
     }
 
+    private int? _suggestedInfrafamilyId;
+
+    [NotMapped]
+    public int? SuggestedInfrafamilyId
+    {
+        get => _suggestedInfrafamilyId;
+        set
+        {
+            if (SetProperty(ref _suggestedInfrafamilyId, value))
+                OnPropertyChanged(nameof(IsInfrafamilySuggestion));
+        }
+    }
+
+    [NotMapped]
+    public bool IsInfrafamilySuggestion => SuggestedInfrafamilyId.HasValue;
+
     public Tbl51Infrafamily? Infrafamily { get; set; }
 
     [NotMapped]

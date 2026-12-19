@@ -70,6 +70,22 @@ public class Tbl18Superclass : ObservableObject, IDataService.IAuditable, IHiera
         set => SetProperty(ref _subphylumId, value);
     }
 
+    private int? _suggestedSubphylumId;
+
+    [NotMapped]
+    public int? SuggestedSubphylumId
+    {
+        get => _suggestedSubphylumId;
+        set
+        {
+            if (SetProperty(ref _suggestedSubphylumId, value))
+                OnPropertyChanged(nameof(IsSubphylumSuggestion));
+        }
+    }
+
+    [NotMapped]
+    public bool IsSubphylumSuggestion => SuggestedSubphylumId.HasValue;
+
     public Tbl12Subphylum? Subphylum { get; set; }
 
     [NotMapped]

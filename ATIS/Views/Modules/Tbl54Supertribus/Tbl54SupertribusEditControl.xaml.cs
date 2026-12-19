@@ -70,6 +70,17 @@ public sealed partial class Tbl54SupertribusEditControl : UserControl
     // VALDATINHELPER
     // ---------------------------------------------------------                   
 
+    private void InfrafamilyCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (Item?.SuggestedInfrafamilyId is int suggestedId &&
+            e.AddedItems.Count > 0 &&
+            e.AddedItems[0] is Models.Tbl51Infrafamily selected &&
+            selected.InfrafamilyId != suggestedId)
+        {
+            Item.SuggestedInfrafamilyId = null;
+        }
+    }
+
     private void UpdateValidationState(TextBox box, bool hasError)
     {
         if (box == null)

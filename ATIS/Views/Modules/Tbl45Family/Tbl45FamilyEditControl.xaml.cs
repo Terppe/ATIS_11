@@ -70,6 +70,17 @@ public sealed partial class Tbl45FamilyEditControl : UserControl
     // VALDATINHELPER
     // ---------------------------------------------------------                   
 
+    private void SuperfamilyCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (Item?.SuggestedSuperfamilyId is int suggestedId &&
+            e.AddedItems.Count > 0 &&
+            e.AddedItems[0] is Models.Tbl42Superfamily selected &&
+            selected.SuperfamilyId != suggestedId)
+        {
+            Item.SuggestedSuperfamilyId = null;
+        }
+    }
+
     private void UpdateValidationState(TextBox box, bool hasError)
     {
         if (box == null)

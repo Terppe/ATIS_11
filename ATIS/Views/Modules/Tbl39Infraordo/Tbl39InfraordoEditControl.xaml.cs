@@ -70,6 +70,17 @@ public sealed partial class Tbl39InfraordoEditControl : UserControl
     // VALDATINHELPER
     // ---------------------------------------------------------                   
 
+    private void SubordoCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (Item?.SuggestedSubordoId is int suggestedId &&
+            e.AddedItems.Count > 0 &&
+            e.AddedItems[0] is Models.Tbl36Subordo selected &&
+            selected.SubordoId != suggestedId)
+        {
+            Item.SuggestedSubordoId = null;
+        }
+    }
+
     private void UpdateValidationState(TextBox box, bool hasError)
     {
         if (box == null)

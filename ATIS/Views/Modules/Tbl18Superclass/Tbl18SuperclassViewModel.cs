@@ -22,6 +22,7 @@ public class Tbl18SuperclassViewModel : BaseBossListViewModel<Models.Tbl18Superc
     public ICommand SortCommand { get; }
 
     private int _currentParentId;
+    private int? _lastSavedSubphylumId;
     private bool _wasEmptyBeforeSave;
     private Func<int, Task<IEnumerable<Models.Tbl18Superclass>>>? _activeLoader;
     private readonly Action<string> _langHandler;
@@ -274,10 +275,12 @@ public class Tbl18SuperclassViewModel : BaseBossListViewModel<Models.Tbl18Superc
     protected override Models.Tbl18Superclass CreateNewItem()
     {
         _wasEmptyBeforeSave = Items == null || Items.Count == 0;
+        var suggestedSubphylumId = _currentParentId == 0 ? _lastSavedSubphylumId : null;
 
         return new Models.Tbl18Superclass
         {
-            SubphylumId = _currentParentId
+            SubphylumId = suggestedSubphylumId ?? _currentParentId,
+            SuggestedSubphylumId = suggestedSubphylumId
         };
     }
 
@@ -292,10 +295,15 @@ public class Tbl18SuperclassViewModel : BaseBossListViewModel<Models.Tbl18Superc
             return null;
         }
 
+        bool isNew = item.SuperclassId == 0;
         var saved = await Data.UpsertSuperclassAsync(item);
 
         if (saved != null)
         {
+            if (isNew)
+                _lastSavedSubphylumId = saved.SubphylumId > 0 ? saved.SubphylumId : null;
+
+            item.SuggestedSubphylumId = null;
             SimpleLog.Info($"Superclass gespeichert. SuperclassId={saved.SuperclassId}.");
             _lookupService.InvalidateAllCaches();
         }

@@ -22,6 +22,7 @@ public class Tbl33OrdoViewModel : BaseBossListViewModel<Models.Tbl33Ordo>
     public ICommand SortCommand { get; }
 
     private int _currentParentId;
+    private int? _lastSavedLegioId;
     private bool _wasEmptyBeforeSave;
     private Func<int, Task<IEnumerable<Models.Tbl33Ordo>>>? _activeLoader;
     private readonly Action<string> _langHandler;
@@ -274,10 +275,12 @@ public class Tbl33OrdoViewModel : BaseBossListViewModel<Models.Tbl33Ordo>
     protected override Models.Tbl33Ordo CreateNewItem()
     {
         _wasEmptyBeforeSave = Items == null || Items.Count == 0;
+        var suggestedLegioId = _currentParentId == 0 ? _lastSavedLegioId : null;
 
         return new Models.Tbl33Ordo
         {
-            LegioId = _currentParentId
+            LegioId = suggestedLegioId ?? _currentParentId,
+            SuggestedLegioId = suggestedLegioId
         };
     }
 
@@ -292,10 +295,15 @@ public class Tbl33OrdoViewModel : BaseBossListViewModel<Models.Tbl33Ordo>
             return null;
         }
 
+        bool isNew = item.OrdoId == 0;
         var saved = await Data.UpsertOrdoAsync(item);
 
         if (saved != null)
         {
+            if (isNew)
+                _lastSavedLegioId = saved.LegioId > 0 ? saved.LegioId : null;
+
+            item.SuggestedLegioId = null;
             SimpleLog.Info($"Ordo gespeichert. OrdoId={saved.OrdoId}.");
             _lookupService.InvalidateAllCaches();
         }

@@ -22,6 +22,7 @@ public class Tbl12SubphylumViewModel : BaseBossListViewModel<Models.Tbl12Subphyl
     public ICommand SortCommand { get; }
 
     private int _currentParentId;
+    private int? _lastSavedPhylumId;
     private bool _wasEmptyBeforeSave;
     private Func<int, Task<IEnumerable<Models.Tbl12Subphylum>>>? _activeLoader;
     private readonly Action<string> _langHandler;
@@ -274,10 +275,12 @@ public class Tbl12SubphylumViewModel : BaseBossListViewModel<Models.Tbl12Subphyl
     protected override Models.Tbl12Subphylum CreateNewItem()
     {
         _wasEmptyBeforeSave = Items == null || Items.Count == 0;
+        var suggestedPhylumId = _currentParentId == 0 ? _lastSavedPhylumId : null;
 
         return new Models.Tbl12Subphylum
         {
-            PhylumId = _currentParentId
+            PhylumId = suggestedPhylumId ?? _currentParentId,
+            SuggestedPhylumId = suggestedPhylumId
         };
     }
 
@@ -292,10 +295,15 @@ public class Tbl12SubphylumViewModel : BaseBossListViewModel<Models.Tbl12Subphyl
             return null;
         }
 
+        bool isNew = item.SubphylumId == 0;
         var saved = await Data.UpsertSubphylumAsync(item);
 
         if (saved != null)
         {
+            if (isNew)
+                _lastSavedPhylumId = saved.PhylumId > 0 ? saved.PhylumId : null;
+
+            item.SuggestedPhylumId = null;
             SimpleLog.Info($"Subphylum gespeichert. SubphylumId={saved.SubphylumId}.");
             _lookupService.InvalidateAllCaches();
         }

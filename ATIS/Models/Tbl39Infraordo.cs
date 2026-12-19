@@ -70,6 +70,22 @@ public class Tbl39Infraordo : ObservableObject, IDataService.IAuditable, IHierar
         set => SetProperty(ref _subordoId, value);
     }
 
+    private int? _suggestedSubordoId;
+
+    [NotMapped]
+    public int? SuggestedSubordoId
+    {
+        get => _suggestedSubordoId;
+        set
+        {
+            if (SetProperty(ref _suggestedSubordoId, value))
+                OnPropertyChanged(nameof(IsSubordoSuggestion));
+        }
+    }
+
+    [NotMapped]
+    public bool IsSubordoSuggestion => SuggestedSubordoId.HasValue;
+
     public Tbl36Subordo? Subordo { get; set; }
 
     [NotMapped]

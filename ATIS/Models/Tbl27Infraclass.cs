@@ -70,6 +70,22 @@ public class Tbl27Infraclass : ObservableObject, IDataService.IAuditable, IHiera
         set => SetProperty(ref _subclassId, value);
     }
 
+    private int? _suggestedSubclassId;
+
+    [NotMapped]
+    public int? SuggestedSubclassId
+    {
+        get => _suggestedSubclassId;
+        set
+        {
+            if (SetProperty(ref _suggestedSubclassId, value))
+                OnPropertyChanged(nameof(IsSubclassSuggestion));
+        }
+    }
+
+    [NotMapped]
+    public bool IsSubclassSuggestion => SuggestedSubclassId.HasValue;
+
     public Tbl24Subclass? Subclass { get; set; }
 
     [NotMapped]

@@ -70,6 +70,22 @@ public class Tbl42Superfamily : ObservableObject, IDataService.IAuditable, IHier
         set => SetProperty(ref _infraordoId, value);
     }
 
+    private int? _suggestedInfraordoId;
+
+    [NotMapped]
+    public int? SuggestedInfraordoId
+    {
+        get => _suggestedInfraordoId;
+        set
+        {
+            if (SetProperty(ref _suggestedInfraordoId, value))
+                OnPropertyChanged(nameof(IsInfraordoSuggestion));
+        }
+    }
+
+    [NotMapped]
+    public bool IsInfraordoSuggestion => SuggestedInfraordoId.HasValue;
+
     public Tbl39Infraordo? Infraordo { get; set; }
 
     [NotMapped]

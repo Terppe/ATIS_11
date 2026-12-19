@@ -70,6 +70,17 @@ public sealed partial class Tbl51InfrafamilyEditControl : UserControl
     // VALDATINHELPER
     // ---------------------------------------------------------                   
 
+    private void SubfamilyCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (Item?.SuggestedSubfamilyId is int suggestedId &&
+            e.AddedItems.Count > 0 &&
+            e.AddedItems[0] is Models.Tbl48Subfamily selected &&
+            selected.SubfamilyId != suggestedId)
+        {
+            Item.SuggestedSubfamilyId = null;
+        }
+    }
+
     private void UpdateValidationState(TextBox box, bool hasError)
     {
         if (box == null)

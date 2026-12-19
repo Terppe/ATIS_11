@@ -22,6 +22,7 @@ public class Tbl45FamilyViewModel : BaseBossListViewModel<Models.Tbl45Family>
     public ICommand SortCommand { get; }
 
     private int _currentParentId;
+    private int? _lastSavedSuperfamilyId;
     private bool _wasEmptyBeforeSave;
     private Func<int, Task<IEnumerable<Models.Tbl45Family>>>? _activeLoader;
     private readonly Action<string> _langHandler;
@@ -274,10 +275,12 @@ public class Tbl45FamilyViewModel : BaseBossListViewModel<Models.Tbl45Family>
     protected override Models.Tbl45Family CreateNewItem()
     {
         _wasEmptyBeforeSave = Items == null || Items.Count == 0;
+        var suggestedSuperfamilyId = _currentParentId == 0 ? _lastSavedSuperfamilyId : null;
 
         return new Models.Tbl45Family
         {
-            SuperfamilyId = _currentParentId
+            SuperfamilyId = suggestedSuperfamilyId ?? _currentParentId,
+            SuggestedSuperfamilyId = suggestedSuperfamilyId
         };
     }
 
@@ -294,10 +297,15 @@ public class Tbl45FamilyViewModel : BaseBossListViewModel<Models.Tbl45Family>
             return null;
         }
 
+        bool isNew = item.FamilyId == 0;
         var saved = await Data.UpsertFamilyAsync(item);
 
         if (saved != null)
         {
+            if (isNew)
+                _lastSavedSuperfamilyId = saved.SuperfamilyId > 0 ? saved.SuperfamilyId : null;
+
+            item.SuggestedSuperfamilyId = null;
             SimpleLog.Info($"Familie gespeichert. FamilyId={saved.FamilyId}.");
             _lookupService.InvalidateAllCaches();
         }

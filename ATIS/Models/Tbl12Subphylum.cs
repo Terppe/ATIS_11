@@ -70,6 +70,22 @@ public class Tbl12Subphylum : ObservableObject, IDataService.IAuditable, IHierar
         set => SetProperty(ref _phylumId, value);
     }
 
+    private int? _suggestedPhylumId;
+
+    [NotMapped]
+    public int? SuggestedPhylumId
+    {
+        get => _suggestedPhylumId;
+        set
+        {
+            if (SetProperty(ref _suggestedPhylumId, value))
+                OnPropertyChanged(nameof(IsPhylumSuggestion));
+        }
+    }
+
+    [NotMapped]
+    public bool IsPhylumSuggestion => SuggestedPhylumId.HasValue;
+
     public Tbl06Phylum? Phylum { get; set; }
 
     [NotMapped]

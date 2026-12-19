@@ -22,6 +22,7 @@ public class Tbl30LegioViewModel : BaseBossListViewModel<Models.Tbl30Legio>
     public ICommand SortCommand { get; }
 
     private int _currentParentId;
+    private int? _lastSavedInfraclassId;
     private bool _wasEmptyBeforeSave;
     private Func<int, Task<IEnumerable<Models.Tbl30Legio>>>? _activeLoader;
     private readonly Action<string> _langHandler;
@@ -274,10 +275,12 @@ public class Tbl30LegioViewModel : BaseBossListViewModel<Models.Tbl30Legio>
     protected override Models.Tbl30Legio CreateNewItem()
     {
         _wasEmptyBeforeSave = Items == null || Items.Count == 0;
+        var suggestedInfraclassId = _currentParentId == 0 ? _lastSavedInfraclassId : null;
 
         return new Models.Tbl30Legio
         {
-            InfraclassId = _currentParentId
+            InfraclassId = suggestedInfraclassId ?? _currentParentId,
+            SuggestedInfraclassId = suggestedInfraclassId
         };
     }
 
@@ -292,10 +295,15 @@ public class Tbl30LegioViewModel : BaseBossListViewModel<Models.Tbl30Legio>
             return null;
         }
 
+        bool isNew = item.LegioId == 0;
         var saved = await Data.UpsertLegioAsync(item);
 
         if (saved != null)
         {
+            if (isNew)
+                _lastSavedInfraclassId = saved.InfraclassId > 0 ? saved.InfraclassId : null;
+
+            item.SuggestedInfraclassId = null;
             SimpleLog.Info($"Legio gespeichert. LegioId={saved.LegioId}.");
             _lookupService.InvalidateAllCaches();
         }

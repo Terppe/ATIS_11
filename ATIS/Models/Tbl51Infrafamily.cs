@@ -70,6 +70,22 @@ public class Tbl51Infrafamily : ObservableObject, IDataService.IAuditable, IHier
         set => SetProperty(ref _subfamilyId, value);
     }
 
+    private int? _suggestedSubfamilyId;
+
+    [NotMapped]
+    public int? SuggestedSubfamilyId
+    {
+        get => _suggestedSubfamilyId;
+        set
+        {
+            if (SetProperty(ref _suggestedSubfamilyId, value))
+                OnPropertyChanged(nameof(IsSubfamilySuggestion));
+        }
+    }
+
+    [NotMapped]
+    public bool IsSubfamilySuggestion => SuggestedSubfamilyId.HasValue;
+
     public Tbl48Subfamily? Subfamily { get; set; }
 
     [NotMapped]

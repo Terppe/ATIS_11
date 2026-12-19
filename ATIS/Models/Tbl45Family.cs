@@ -70,6 +70,22 @@ public class Tbl45Family : ObservableObject, IDataService.IAuditable, IHierarchi
         set => SetProperty(ref _superfamilyId, value);
     }
 
+    private int? _suggestedSuperfamilyId;
+
+    [NotMapped]
+    public int? SuggestedSuperfamilyId
+    {
+        get => _suggestedSuperfamilyId;
+        set
+        {
+            if (SetProperty(ref _suggestedSuperfamilyId, value))
+                OnPropertyChanged(nameof(IsSuperfamilySuggestion));
+        }
+    }
+
+    [NotMapped]
+    public bool IsSuperfamilySuggestion => SuggestedSuperfamilyId.HasValue;
+
     public Tbl42Superfamily? Superfamily { get; set; }
 
     [NotMapped]

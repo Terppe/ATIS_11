@@ -22,6 +22,7 @@ public class Tbl54SupertribusViewModel : BaseBossListViewModel<Models.Tbl54Super
     public ICommand SortCommand { get; }
 
     private int _currentParentId;
+    private int? _lastSavedInfrafamilyId;
     private bool _wasEmptyBeforeSave;
     private Func<int, Task<IEnumerable<Models.Tbl54Supertribus>>>? _activeLoader;
     private readonly Action<string> _langHandler;
@@ -274,10 +275,12 @@ public class Tbl54SupertribusViewModel : BaseBossListViewModel<Models.Tbl54Super
     protected override Models.Tbl54Supertribus CreateNewItem()
     {
         _wasEmptyBeforeSave = Items == null || Items.Count == 0;
+        var suggestedInfrafamilyId = _currentParentId == 0 ? _lastSavedInfrafamilyId : null;
 
         return new Models.Tbl54Supertribus
         {
-            InfrafamilyId = _currentParentId
+            InfrafamilyId = suggestedInfrafamilyId ?? _currentParentId,
+            SuggestedInfrafamilyId = suggestedInfrafamilyId
         };
     }
 
@@ -292,10 +295,15 @@ public class Tbl54SupertribusViewModel : BaseBossListViewModel<Models.Tbl54Super
             return null;
         }
 
+        bool isNew = item.SupertribusId == 0;
         var saved = await Data.UpsertSupertribusAsync(item);
 
         if (saved != null)
         {
+            if (isNew)
+                _lastSavedInfrafamilyId = saved.InfrafamilyId > 0 ? saved.InfrafamilyId : null;
+
+            item.SuggestedInfrafamilyId = null;
             SimpleLog.Info($"Supertribus gespeichert. SupertribusId={saved.SupertribusId}.");
             _lookupService.InvalidateAllCaches();
         }

@@ -111,23 +111,31 @@
                     <TextBlock Visibility="Collapsed" />
                     <ComboBox
                         x:Name="PhylumCombo"
-                        MinWidth="200"
+                        MinWidth="270"
                         VerticalAlignment="Center"
                         loc:Uids.Uid="ComboBox_PhylumName"
                         DisplayMemberPath="PhylumName"
                         ItemsSource="{Binding ViewModel.PhylumList, ElementName=Root}"
                         SelectedValue="{Binding Item.PhylumId, ElementName=Root, Mode=TwoWay}"
                         SelectedValuePath="PhylumId"
+                        SelectionChanged="PhylumCombo_SelectionChanged"
                         Style="{StaticResource AtisComboBox}" />
+                    <TextBlock
+                        loc:Uids.Uid="TextBlock_ParentSuggestion"
+                        FontWeight="SemiBold"
+                        Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                        Visibility="{Binding Item.IsPhylumSuggestion, ElementName=Root, Converter={StaticResource BoolToVisibilityConverter}}" />
                 </StackPanel>
 
                 <!--  Valid  -->
-                <CheckBox
-                    MinWidth="60"
-                    VerticalAlignment="Bottom"
-                    loc:Uids.Uid="CheckBox_Valid"
-                    IsChecked="{Binding Item.Valid, ElementName=Root, Mode=TwoWay}"
-                    Style="{StaticResource AtisCheckBox}" />
+                <Grid Height="{Binding ActualHeight, ElementName=PhylumCombo}" VerticalAlignment="Top">
+                    <CheckBox
+                        MinWidth="60"
+                        VerticalAlignment="Bottom"
+                        loc:Uids.Uid="CheckBox_Valid"
+                        IsChecked="{Binding Item.Valid, ElementName=Root, Mode=TwoWay}"
+                        Style="{StaticResource AtisCheckBox}" />
+                </Grid>
 
                 <!--  ValidYear  -->
                 <StackPanel

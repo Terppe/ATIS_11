@@ -70,6 +70,17 @@ public sealed partial class Tbl24SubclassEditControl : UserControl
     // VALDATINHELPER
     // ---------------------------------------------------------                   
 
+    private void ClassCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (Item?.SuggestedClassId is int suggestedId &&
+            e.AddedItems.Count > 0 &&
+            e.AddedItems[0] is Models.Tbl21Class selected &&
+            selected.ClassId != suggestedId)
+        {
+            Item.SuggestedClassId = null;
+        }
+    }
+
     private void UpdateValidationState(TextBox box, bool hasError)
     {
         if (box == null)

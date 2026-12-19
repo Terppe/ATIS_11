@@ -70,6 +70,22 @@ public class Tbl21Class : ObservableObject, IDataService.IAuditable, IHierarchic
         set => SetProperty(ref _superclassId, value);
     }
 
+    private int? _suggestedSuperclassId;
+
+    [NotMapped]
+    public int? SuggestedSuperclassId
+    {
+        get => _suggestedSuperclassId;
+        set
+        {
+            if (SetProperty(ref _suggestedSuperclassId, value))
+                OnPropertyChanged(nameof(IsSuperclassSuggestion));
+        }
+    }
+
+    [NotMapped]
+    public bool IsSuperclassSuggestion => SuggestedSuperclassId.HasValue;
+
     public Tbl18Superclass? Superclass { get; set; }
 
     [NotMapped]

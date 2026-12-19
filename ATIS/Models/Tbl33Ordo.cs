@@ -70,6 +70,22 @@ public class Tbl33Ordo : ObservableObject, IDataService.IAuditable, IHierarchica
         set => SetProperty(ref _legioId, value);
     }
 
+    private int? _suggestedLegioId;
+
+    [NotMapped]
+    public int? SuggestedLegioId
+    {
+        get => _suggestedLegioId;
+        set
+        {
+            if (SetProperty(ref _suggestedLegioId, value))
+                OnPropertyChanged(nameof(IsLegioSuggestion));
+        }
+    }
+
+    [NotMapped]
+    public bool IsLegioSuggestion => SuggestedLegioId.HasValue;
+
     public Tbl30Legio? Legio { get; set; }
 
     [NotMapped]

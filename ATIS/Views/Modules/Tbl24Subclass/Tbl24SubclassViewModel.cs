@@ -22,6 +22,7 @@ public class Tbl24SubclassViewModel : BaseBossListViewModel<Models.Tbl24Subclass
     public ICommand SortCommand { get; }
 
     private int _currentParentId;
+    private int? _lastSavedClassId;
     private bool _wasEmptyBeforeSave;
     private Func<int, Task<IEnumerable<Models.Tbl24Subclass>>>? _activeLoader;
     private readonly Action<string> _langHandler;
@@ -274,10 +275,12 @@ public class Tbl24SubclassViewModel : BaseBossListViewModel<Models.Tbl24Subclass
     protected override Models.Tbl24Subclass CreateNewItem()
     {
         _wasEmptyBeforeSave = Items == null || Items.Count == 0;
+        var suggestedClassId = _currentParentId == 0 ? _lastSavedClassId : null;
 
         return new Models.Tbl24Subclass
         {
-            ClassId = _currentParentId
+            ClassId = suggestedClassId ?? _currentParentId,
+            SuggestedClassId = suggestedClassId
         };
     }
 
@@ -292,10 +295,15 @@ public class Tbl24SubclassViewModel : BaseBossListViewModel<Models.Tbl24Subclass
             return null;
         }
 
+        bool isNew = item.SubclassId == 0;
         var saved = await Data.UpsertSubclassAsync(item);
 
         if (saved != null)
         {
+            if (isNew)
+                _lastSavedClassId = saved.ClassId > 0 ? saved.ClassId : null;
+
+            item.SuggestedClassId = null;
             SimpleLog.Info($"Subclass gespeichert. SubclassId={saved.SubclassId}.");
             _lookupService.InvalidateAllCaches();
         }

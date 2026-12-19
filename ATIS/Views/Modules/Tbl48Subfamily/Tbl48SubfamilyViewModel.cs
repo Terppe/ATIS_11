@@ -22,6 +22,7 @@ public class Tbl48SubfamilyViewModel : BaseBossListViewModel<Models.Tbl48Subfami
     public ICommand SortCommand { get; }
 
     private int _currentParentId;
+    private int? _lastSavedFamilyId;
     private bool _wasEmptyBeforeSave;
     private Func<int, Task<IEnumerable<Models.Tbl48Subfamily>>>? _activeLoader;
     private readonly Action<string> _langHandler;
@@ -274,10 +275,12 @@ public class Tbl48SubfamilyViewModel : BaseBossListViewModel<Models.Tbl48Subfami
     protected override Models.Tbl48Subfamily CreateNewItem()
     {
         _wasEmptyBeforeSave = Items == null || Items.Count == 0;
+        var suggestedFamilyId = _currentParentId == 0 ? _lastSavedFamilyId : null;
 
         return new Models.Tbl48Subfamily
         {
-            FamilyId = _currentParentId
+            FamilyId = suggestedFamilyId ?? _currentParentId,
+            SuggestedFamilyId = suggestedFamilyId
         };
     }
 
@@ -292,10 +295,15 @@ public class Tbl48SubfamilyViewModel : BaseBossListViewModel<Models.Tbl48Subfami
             return null;
         }
 
+        bool isNew = item.SubfamilyId == 0;
         var saved = await Data.UpsertSubfamilyAsync(item);
 
         if (saved != null)
         {
+            if (isNew)
+                _lastSavedFamilyId = saved.FamilyId > 0 ? saved.FamilyId : null;
+
+            item.SuggestedFamilyId = null;
             SimpleLog.Info($"Subfamily gespeichert. SubfamilyId={saved.SubfamilyId}.");
             _lookupService.InvalidateAllCaches();
         }

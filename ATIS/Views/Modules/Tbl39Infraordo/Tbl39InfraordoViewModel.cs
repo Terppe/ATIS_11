@@ -22,6 +22,7 @@ public class Tbl39InfraordoViewModel : BaseBossListViewModel<Models.Tbl39Infraor
     public ICommand SortCommand { get; }
 
     private int _currentParentId;
+    private int? _lastSavedSubordoId;
     private bool _wasEmptyBeforeSave;
     private Func<int, Task<IEnumerable<Models.Tbl39Infraordo>>>? _activeLoader;
     private readonly Action<string> _langHandler;
@@ -274,10 +275,12 @@ public class Tbl39InfraordoViewModel : BaseBossListViewModel<Models.Tbl39Infraor
     protected override Models.Tbl39Infraordo CreateNewItem()
     {
         _wasEmptyBeforeSave = Items == null || Items.Count == 0;
+        var suggestedSubordoId = _currentParentId == 0 ? _lastSavedSubordoId : null;
 
         return new Models.Tbl39Infraordo
         {
-            SubordoId = _currentParentId
+            SubordoId = suggestedSubordoId ?? _currentParentId,
+            SuggestedSubordoId = suggestedSubordoId
         };
     }
 
@@ -292,10 +295,15 @@ public class Tbl39InfraordoViewModel : BaseBossListViewModel<Models.Tbl39Infraor
             return null;
         }
 
+        bool isNew = item.InfraordoId == 0;
         var saved = await Data.UpsertInfraordoAsync(item);
 
         if (saved != null)
         {
+            if (isNew)
+                _lastSavedSubordoId = saved.SubordoId > 0 ? saved.SubordoId : null;
+
+            item.SuggestedSubordoId = null;
             SimpleLog.Info($"Infraordo gespeichert. InfraordoId={saved.InfraordoId}.");
             _lookupService.InvalidateAllCaches();
         }

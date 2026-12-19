@@ -22,6 +22,7 @@ public class Tbl42SuperfamilyViewModel : BaseBossListViewModel<Models.Tbl42Super
     public ICommand SortCommand { get; }
 
     private int _currentParentId;
+    private int? _lastSavedInfraordoId;
     private bool _wasEmptyBeforeSave;
     private Func<int, Task<IEnumerable<Models.Tbl42Superfamily>>>? _activeLoader;
     private readonly Action<string> _langHandler;
@@ -274,10 +275,12 @@ public class Tbl42SuperfamilyViewModel : BaseBossListViewModel<Models.Tbl42Super
     protected override Models.Tbl42Superfamily CreateNewItem()
     {
         _wasEmptyBeforeSave = Items == null || Items.Count == 0;
+        var suggestedInfraordoId = _currentParentId == 0 ? _lastSavedInfraordoId : null;
 
         return new Models.Tbl42Superfamily
         {
-            InfraordoId = _currentParentId
+            InfraordoId = suggestedInfraordoId ?? _currentParentId,
+            SuggestedInfraordoId = suggestedInfraordoId
         };
     }
 
@@ -292,10 +295,15 @@ public class Tbl42SuperfamilyViewModel : BaseBossListViewModel<Models.Tbl42Super
             return null;
         }
 
+        bool isNew = item.SuperfamilyId == 0;
         var saved = await Data.UpsertSuperfamilyAsync(item);
 
         if (saved != null)
         {
+            if (isNew)
+                _lastSavedInfraordoId = saved.InfraordoId > 0 ? saved.InfraordoId : null;
+
+            item.SuggestedInfraordoId = null;
             SimpleLog.Info($"Superfamily gespeichert. SuperfamilyId={saved.SuperfamilyId}.");
             _lookupService.InvalidateAllCaches();
         }

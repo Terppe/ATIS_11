@@ -70,6 +70,22 @@ public class Tbl30Legio : ObservableObject, IDataService.IAuditable, IHierarchic
         set => SetProperty(ref _infraclassId, value);
     }
 
+    private int? _suggestedInfraclassId;
+
+    [NotMapped]
+    public int? SuggestedInfraclassId
+    {
+        get => _suggestedInfraclassId;
+        set
+        {
+            if (SetProperty(ref _suggestedInfraclassId, value))
+                OnPropertyChanged(nameof(IsInfraclassSuggestion));
+        }
+    }
+
+    [NotMapped]
+    public bool IsInfraclassSuggestion => SuggestedInfraclassId.HasValue;
+
     public Tbl27Infraclass? Infraclass { get; set; }
 
     [NotMapped]

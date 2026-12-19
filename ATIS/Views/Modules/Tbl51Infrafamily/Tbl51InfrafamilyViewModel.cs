@@ -22,6 +22,7 @@ public class Tbl51InfrafamilyViewModel : BaseBossListViewModel<Models.Tbl51Infra
     public ICommand SortCommand { get; }
 
     private int _currentParentId;
+    private int? _lastSavedSubfamilyId;
     private bool _wasEmptyBeforeSave;
     private Func<int, Task<IEnumerable<Models.Tbl51Infrafamily>>>? _activeLoader;
     private readonly Action<string> _langHandler;
@@ -274,10 +275,12 @@ public class Tbl51InfrafamilyViewModel : BaseBossListViewModel<Models.Tbl51Infra
     protected override Models.Tbl51Infrafamily CreateNewItem()
     {
         _wasEmptyBeforeSave = Items == null || Items.Count == 0;
+        var suggestedSubfamilyId = _currentParentId == 0 ? _lastSavedSubfamilyId : null;
 
         return new Models.Tbl51Infrafamily
         {
-            SubfamilyId = _currentParentId
+            SubfamilyId = suggestedSubfamilyId ?? _currentParentId,
+            SuggestedSubfamilyId = suggestedSubfamilyId
         };
     }
 
@@ -292,10 +295,15 @@ public class Tbl51InfrafamilyViewModel : BaseBossListViewModel<Models.Tbl51Infra
             return null;
         }
 
+        bool isNew = item.InfrafamilyId == 0;
         var saved = await Data.UpsertInfrafamilyAsync(item);
 
         if (saved != null)
         {
+            if (isNew)
+                _lastSavedSubfamilyId = saved.SubfamilyId > 0 ? saved.SubfamilyId : null;
+
+            item.SuggestedSubfamilyId = null;
             SimpleLog.Info($"Infrafamily gespeichert. InfrafamilyId={saved.InfrafamilyId}.");
             _lookupService.InvalidateAllCaches();
         }

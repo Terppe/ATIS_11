@@ -4236,4 +4236,7 @@
   <data name="Button_ClearSuggestion.Content" xml:space="preserve">
     <value>Supprimer la suggestion</value>
   </data>
+  <data name="TextBlock_ParentSuggestion.Text" xml:space="preserve">
+    <value>Suggestion : dernière sélection enregistrée</value>
+  </data>
 </root>

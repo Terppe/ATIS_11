@@ -22,6 +22,7 @@ public class Tbl27InfraclassViewModel : BaseBossListViewModel<Models.Tbl27Infrac
     public ICommand SortCommand { get; }
 
     private int _currentParentId;
+    private int? _lastSavedSubclassId;
     private bool _wasEmptyBeforeSave;
     private Func<int, Task<IEnumerable<Models.Tbl27Infraclass>>>? _activeLoader;
     private readonly Action<string> _langHandler;
@@ -274,10 +275,12 @@ public class Tbl27InfraclassViewModel : BaseBossListViewModel<Models.Tbl27Infrac
     protected override Models.Tbl27Infraclass CreateNewItem()
     {
         _wasEmptyBeforeSave = Items == null || Items.Count == 0;
+        var suggestedSubclassId = _currentParentId == 0 ? _lastSavedSubclassId : null;
 
         return new Models.Tbl27Infraclass
         {
-            SubclassId = _currentParentId
+            SubclassId = suggestedSubclassId ?? _currentParentId,
+            SuggestedSubclassId = suggestedSubclassId
         };
     }
 
@@ -292,10 +295,15 @@ public class Tbl27InfraclassViewModel : BaseBossListViewModel<Models.Tbl27Infrac
             return null;
         }
 
+        bool isNew = item.InfraclassId == 0;
         var saved = await Data.UpsertInfraclassAsync(item);
 
         if (saved != null)
         {
+            if (isNew)
+                _lastSavedSubclassId = saved.SubclassId > 0 ? saved.SubclassId : null;
+
+            item.SuggestedSubclassId = null;
             SimpleLog.Info($"Infraclass gespeichert. InfraclassId={saved.InfraclassId}.");
             _lookupService.InvalidateAllCaches();
         }

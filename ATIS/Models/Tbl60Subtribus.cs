@@ -70,6 +70,22 @@ public class Tbl60Subtribus : ObservableObject, IDataService.IAuditable, IHierar
         set => SetProperty(ref _tribusId, value);
     }
 
+    private int? _suggestedTribusId;
+
+    [NotMapped]
+    public int? SuggestedTribusId
+    {
+        get => _suggestedTribusId;
+        set
+        {
+            if (SetProperty(ref _suggestedTribusId, value))
+                OnPropertyChanged(nameof(IsTribusSuggestion));
+        }
+    }
+
+    [NotMapped]
+    public bool IsTribusSuggestion => SuggestedTribusId.HasValue;
+
     public Tbl57Tribus? Tribus { get; set; }
 
     [NotMapped]

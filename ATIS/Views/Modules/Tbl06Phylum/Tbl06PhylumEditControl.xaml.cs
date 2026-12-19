@@ -70,6 +70,17 @@ public sealed partial class Tbl06PhylumEditControl : UserControl
     // VALDATINHELPER
     // ---------------------------------------------------------                   
 
+    private void RegnumCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (Item?.SuggestedRegnumId is int suggestedId &&
+            e.AddedItems.Count > 0 &&
+            e.AddedItems[0] is Models.Tbl03Regnum selected &&
+            selected.RegnumId != suggestedId)
+        {
+            Item.SuggestedRegnumId = null;
+        }
+    }
+
     private void UpdateValidationState(TextBox box, bool hasError)
     {
         if (box == null)

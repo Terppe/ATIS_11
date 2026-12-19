@@ -70,6 +70,22 @@ public class Tbl57Tribus : ObservableObject, IDataService.IAuditable, IHierarchi
         set => SetProperty(ref _supertribusId, value);
     }
 
+    private int? _suggestedSupertribusId;
+
+    [NotMapped]
+    public int? SuggestedSupertribusId
+    {
+        get => _suggestedSupertribusId;
+        set
+        {
+            if (SetProperty(ref _suggestedSupertribusId, value))
+                OnPropertyChanged(nameof(IsSupertribusSuggestion));
+        }
+    }
+
+    [NotMapped]
+    public bool IsSupertribusSuggestion => SuggestedSupertribusId.HasValue;
+
     public Tbl54Supertribus? Supertribus { get; set; }
 
     [NotMapped]

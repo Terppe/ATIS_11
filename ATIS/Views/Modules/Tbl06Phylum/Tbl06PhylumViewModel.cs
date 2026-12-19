@@ -22,6 +22,7 @@ public class Tbl06PhylumViewModel : BaseBossListViewModel<Models.Tbl06Phylum>
     public ICommand SortCommand { get; }
 
     private int _currentParentId;
+    private int? _lastSavedRegnumId;
     private bool _wasEmptyBeforeSave;
     private Func<int, Task<IEnumerable<Models.Tbl06Phylum>>>? _activeLoader;
     private readonly Action<string> _langHandler;
@@ -274,10 +275,12 @@ public class Tbl06PhylumViewModel : BaseBossListViewModel<Models.Tbl06Phylum>
     protected override Models.Tbl06Phylum CreateNewItem()
     {
         _wasEmptyBeforeSave = Items == null || Items.Count == 0;
+        var suggestedRegnumId = _currentParentId == 0 ? _lastSavedRegnumId : null;
 
         return new Models.Tbl06Phylum
         {
-            RegnumId = _currentParentId
+            RegnumId = suggestedRegnumId ?? _currentParentId,
+            SuggestedRegnumId = suggestedRegnumId
         };
     }
 
@@ -292,10 +295,15 @@ public class Tbl06PhylumViewModel : BaseBossListViewModel<Models.Tbl06Phylum>
             return null;
         }
 
+        bool isNew = item.PhylumId == 0;
         var saved = await Data.UpsertPhylumAsync(item);
 
         if (saved != null)
         {
+            if (isNew)
+                _lastSavedRegnumId = saved.RegnumId > 0 ? saved.RegnumId : null;
+
+            item.SuggestedRegnumId = null;
             SimpleLog.Info($"Phylum gespeichert. PhylumId={saved.PhylumId}.");
             _lookupService.InvalidateAllCaches();
         }

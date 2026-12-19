@@ -22,6 +22,7 @@ public class Tbl21ClassViewModel : BaseBossListViewModel<Models.Tbl21Class>
     public ICommand SortCommand { get; }
 
     private int _currentParentId;
+    private int? _lastSavedSuperclassId;
     private bool _wasEmptyBeforeSave;
     private Func<int, Task<IEnumerable<Models.Tbl21Class>>>? _activeLoader;
     private readonly Action<string> _langHandler;
@@ -274,10 +275,12 @@ public class Tbl21ClassViewModel : BaseBossListViewModel<Models.Tbl21Class>
     protected override Models.Tbl21Class CreateNewItem()
     {
         _wasEmptyBeforeSave = Items == null || Items.Count == 0;
+        var suggestedSuperclassId = _currentParentId == 0 ? _lastSavedSuperclassId : null;
 
         return new Models.Tbl21Class
         {
-            SuperclassId = _currentParentId
+            SuperclassId = suggestedSuperclassId ?? _currentParentId,
+            SuggestedSuperclassId = suggestedSuperclassId
         };
     }
 
@@ -292,10 +295,15 @@ public class Tbl21ClassViewModel : BaseBossListViewModel<Models.Tbl21Class>
             return null;
         }
 
+        bool isNew = item.ClassId == 0;
         var saved = await Data.UpsertClassAsync(item);
 
         if (saved != null)
         {
+            if (isNew)
+                _lastSavedSuperclassId = saved.SuperclassId > 0 ? saved.SuperclassId : null;
+
+            item.SuggestedSuperclassId = null;
             SimpleLog.Info($"Class gespeichert. ClassId={saved.ClassId}.");
             _lookupService.InvalidateAllCaches();
         }
