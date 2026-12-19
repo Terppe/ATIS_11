@@ -4221,6 +4221,9 @@
   <data name="TextBlock_InfratribusSuggestion.Text" xml:space="preserve">
     <value>Vorschlag: zuletzt gespeicherter Infratribus</value>
   </data>
+  <data name="TextBlock_SubtribusSuggestion.Text" xml:space="preserve">
+    <value>Vorschlag: zuletzt gespeicherter Subtribus</value>
+  </data>
   <data name="TextBlock_SpeciesgroupSuggestion.Text" xml:space="preserve">
     <value>Vorschlag: zuletzt gespeicherte Artengruppe</value>
   </data>

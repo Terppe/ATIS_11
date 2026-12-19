@@ -22,6 +22,7 @@ public class Tbl63InfratribusViewModel : BaseBossListViewModel<Models.Tbl63Infra
     public ICommand SortCommand { get; }
 
     private int _currentParentId;
+    private int? _lastSavedSubtribusId;
     private bool _wasEmptyBeforeSave;
     private Func<int, Task<IEnumerable<Models.Tbl63Infratribus>>>? _activeLoader;
     private readonly Action<string> _langHandler;
@@ -274,10 +275,12 @@ public class Tbl63InfratribusViewModel : BaseBossListViewModel<Models.Tbl63Infra
     protected override Models.Tbl63Infratribus CreateNewItem()
     {
         _wasEmptyBeforeSave = Items == null || Items.Count == 0;
+        var suggestedSubtribusId = _currentParentId == 0 ? _lastSavedSubtribusId : null;
 
         return new Models.Tbl63Infratribus
         {
-            SubtribusId = _currentParentId
+            SubtribusId = suggestedSubtribusId ?? _currentParentId,
+            SuggestedSubtribusId = suggestedSubtribusId
         };
     }
 
@@ -292,10 +295,15 @@ public class Tbl63InfratribusViewModel : BaseBossListViewModel<Models.Tbl63Infra
             return null;
         }
 
+        bool isNew = item.InfratribusId == 0;
         var saved = await Data.UpsertInfratribusAsync(item);
 
         if (saved != null)
         {
+            if (isNew)
+                _lastSavedSubtribusId = saved.SubtribusId > 0 ? saved.SubtribusId : null;
+
+            item.SuggestedSubtribusId = null;
             SimpleLog.Info($"Infratribus gespeichert. InfratribusId={saved.InfratribusId}.");
             _lookupService.InvalidateAllCaches();
         }

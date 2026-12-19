@@ -64,6 +64,17 @@ public sealed partial class Tbl63InfratribusEditControl : UserControl
         // Deshalb bleibt diese Methode LEER.
     }
 
+    private void SubtribusCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (Item?.SuggestedSubtribusId is int suggestedId &&
+            e.AddedItems.Count > 0 &&
+            e.AddedItems[0] is Models.Tbl60Subtribus subtribus &&
+            subtribus.SubtribusId != suggestedId)
+        {
+            Item.SuggestedSubtribusId = null;
+        }
+    }
+
     // ---------------------------------------------------------                   
     // VALIDATION HELPER
     // ---------------------------------------------------------                   

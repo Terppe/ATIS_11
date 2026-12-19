@@ -4221,6 +4221,9 @@
   <data name="TextBlock_InfratribusSuggestion.Text" xml:space="preserve">
     <value>Suggestion : dernière infratribu enregistrée</value>
   </data>
+  <data name="TextBlock_SubtribusSuggestion.Text" xml:space="preserve">
+    <value>Suggestion : dernière sous-tribu enregistrée</value>
+  </data>
   <data name="TextBlock_SpeciesgroupSuggestion.Text" xml:space="preserve">
     <value>Suggestion : dernier groupe d’espèces enregistré</value>
   </data>
