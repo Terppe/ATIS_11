@@ -17,6 +17,22 @@ public sealed partial class TblUserProfileEditControl : UserControl
     public TblUserProfileEditControl()
     {
         InitializeComponent();
+        Loaded += OnControlLoaded;
+    }
+
+    private void OnControlLoaded(object sender, RoutedEventArgs e) => FocusEmailForNewItem();
+
+    private void FocusEmailForNewItem()
+    {
+        var item = Item;
+        if (item == null || item.UserProfileId != 0)
+            return;
+
+        DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () =>
+        {
+            if (IsLoaded && ReferenceEquals(Item, item) && item.UserProfileId == 0)
+                EmailBox.Focus(FocusState.Programmatic);
+        });
     }
     #region small Helpers
 
@@ -57,6 +73,8 @@ public sealed partial class TblUserProfileEditControl : UserControl
         var item = e.NewValue as Models.TblUserProfile;
 
         control.ApplyItem(item);
+        if (control.IsLoaded)
+            control.FocusEmailForNewItem();
     }
 
     // ---------------------------------------------------------                    
