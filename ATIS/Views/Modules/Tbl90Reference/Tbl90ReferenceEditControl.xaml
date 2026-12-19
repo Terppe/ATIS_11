@@ -241,7 +241,7 @@
                         loc:Uids.Uid="Button_ClearSuggestion"
                         Click="ClearAuthorSuggestion_Click"
                         Style="{StaticResource AtisSecondaryButton}" />
-                </StackPanel>            
+                </StackPanel>
             </Grid>
 
             <!--  Info mit Validierung  -->

@@ -66,6 +66,17 @@ public sealed partial class Tbl66GenusEditControl : UserControl
         // Deshalb bleibt diese Methode LEER.
     }
 
+    private void InfratribusCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (Item?.SuggestedInfratribusId is int suggestedId &&
+            e.AddedItems.Count > 0 &&
+            e.AddedItems[0] is Models.Tbl63Infratribus infratribus &&
+            infratribus.InfratribusId != suggestedId)
+        {
+            Item.SuggestedInfratribusId = null;
+        }
+    }
+
     // ---------------------------------------------------------                   
     // VALIDATION HELPER
     // ---------------------------------------------------------                   

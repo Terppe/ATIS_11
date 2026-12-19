@@ -22,6 +22,7 @@ public class Tbl66GenusViewModel : BaseBossListViewModel<Models.Tbl66Genus>
     public ICommand SortCommand { get; }
 
     private int _currentParentId;
+    private int? _lastSavedInfratribusId;
     private bool _wasEmptyBeforeSave;
     private Func<int, Task<IEnumerable<Models.Tbl66Genus>>>? _activeLoader;
     private readonly Action<string> _langHandler;
@@ -277,10 +278,12 @@ public class Tbl66GenusViewModel : BaseBossListViewModel<Models.Tbl66Genus>
     protected override Models.Tbl66Genus CreateNewItem()
     {
         _wasEmptyBeforeSave = Items == null || Items.Count == 0;
+        var suggestedInfratribusId = _currentParentId == 0 ? _lastSavedInfratribusId : null;
 
         return new Models.Tbl66Genus
         {
-            InfratribusId = _currentParentId
+            InfratribusId = suggestedInfratribusId ?? _currentParentId,
+            SuggestedInfratribusId = suggestedInfratribusId
         };
     }
 
@@ -295,10 +298,15 @@ public class Tbl66GenusViewModel : BaseBossListViewModel<Models.Tbl66Genus>
             return null;
         }
 
+        bool isNew = item.GenusId == 0;
         var saved = await Data.UpsertGenusAsync(item);
 
         if (saved != null)
         {
+            if (isNew)
+                _lastSavedInfratribusId = saved.InfratribusId > 0 ? saved.InfratribusId : null;
+
+            item.SuggestedInfratribusId = null;
             SimpleLog.Info($"Genus gespeichert. GenusId={saved.GenusId}.");
             _lookupService.InvalidateAllCaches();
         }

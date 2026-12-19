@@ -70,6 +70,22 @@ public class Tbl66Genus : ObservableObject, IDataService.IAuditable, IHierarchic
         set => SetProperty(ref _infratribusId, value);
     }
 
+    private int? _suggestedInfratribusId;
+
+    [NotMapped]
+    public int? SuggestedInfratribusId
+    {
+        get => _suggestedInfratribusId;
+        set
+        {
+            if (SetProperty(ref _suggestedInfratribusId, value))
+                OnPropertyChanged(nameof(IsInfratribusSuggestion));
+        }
+    }
+
+    [NotMapped]
+    public bool IsInfratribusSuggestion => SuggestedInfratribusId.HasValue;
+
     public Tbl63Infratribus? Infratribus { get; set; }
 
     [NotMapped]

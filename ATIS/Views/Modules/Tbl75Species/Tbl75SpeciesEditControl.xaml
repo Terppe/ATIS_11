@@ -85,7 +85,7 @@
 
                 <!--  Genus Combo  -->
                 <StackPanel
-                    MinWidth="150"
+                    MinWidth="200"
                     VerticalAlignment="Top"
                     Spacing="2">
                     <TextBlock Visibility="Collapsed" />
