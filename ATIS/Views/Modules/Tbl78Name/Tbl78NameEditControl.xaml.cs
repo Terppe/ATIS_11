@@ -16,9 +16,9 @@ public sealed partial class Tbl78NameEditControl : UserControl
         Loaded += OnControlLoaded;
     }
 
-    private void OnControlLoaded(object sender, RoutedEventArgs e) => FocusNameForNewItem();
+    private void OnControlLoaded(object sender, RoutedEventArgs e) => FocusInfoForNewItem();
 
-    private void FocusNameForNewItem()
+    private void FocusInfoForNewItem()
     {
         var item = Item;
         if (item == null || item.NameId != 0)
@@ -27,7 +27,7 @@ public sealed partial class Tbl78NameEditControl : UserControl
         DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () =>
         {
             if (IsLoaded && ReferenceEquals(Item, item) && item.NameId == 0)
-                NameNameBox.Focus(FocusState.Programmatic);
+                InfoBox.Focus(FocusState.Programmatic);
         });
     }
 
@@ -55,7 +55,7 @@ public sealed partial class Tbl78NameEditControl : UserControl
 
         control.ApplyItem(item);
         if (control.IsLoaded)
-            control.FocusNameForNewItem();
+            control.FocusInfoForNewItem();
     }
 
     // ---------------------------------------------------------                   
