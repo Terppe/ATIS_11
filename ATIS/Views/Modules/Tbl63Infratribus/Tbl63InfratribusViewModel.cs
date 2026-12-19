@@ -304,6 +304,7 @@ public class Tbl63InfratribusViewModel : BaseBossListViewModel<Models.Tbl63Infra
                 _lastSavedSubtribusId = saved.SubtribusId > 0 ? saved.SubtribusId : null;
 
             item.SuggestedSubtribusId = null;
+
             SimpleLog.Info($"Infratribus gespeichert. InfratribusId={saved.InfratribusId}.");
             _lookupService.InvalidateAllCaches();
         }
