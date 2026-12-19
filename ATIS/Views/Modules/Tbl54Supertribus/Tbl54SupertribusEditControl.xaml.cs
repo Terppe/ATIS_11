@@ -22,6 +22,7 @@ public sealed partial class Tbl54SupertribusEditControl : UserControl
     }
     private void Tbl54SupertribusEditControl_Loaded(object sender, RoutedEventArgs e)
     {
+        FocusNameForNewItem();
         UpdateTabButtonStates();
         UpdateDetailContentVisibility();
     }
@@ -49,6 +50,8 @@ public sealed partial class Tbl54SupertribusEditControl : UserControl
         var item = e.NewValue as Models.Tbl54Supertribus;
 
         control.ApplyItem(item);
+        if (control.IsLoaded)
+            control.FocusNameForNewItem();
     }
 
     // ---------------------------------------------------------                   
@@ -64,6 +67,19 @@ public sealed partial class Tbl54SupertribusEditControl : UserControl
         //
         // Bindings im XAML zeigen direkt auf Item.XXX
         // Deshalb bleibt diese Methode LEER.
+    }
+
+    private void FocusNameForNewItem()
+    {
+        var item = Item;
+        if (item == null || item.SupertribusId != 0)
+            return;
+
+        DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () =>
+        {
+            if (IsLoaded && ReferenceEquals(Item, item) && item.SupertribusId == 0)
+                SupertribusNameBox.Focus(FocusState.Programmatic);
+        });
     }
 
     // ---------------------------------------------------------                   

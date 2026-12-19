@@ -22,6 +22,7 @@ public sealed partial class Tbl45FamilyEditControl : UserControl
     }
     private void Tbl45FamilyEditControl_Loaded(object sender, RoutedEventArgs e)
     {
+        FocusNameForNewItem();
         UpdateTabButtonStates();
         UpdateDetailContentVisibility();
     }
@@ -49,6 +50,8 @@ public sealed partial class Tbl45FamilyEditControl : UserControl
         var item = e.NewValue as Models.Tbl45Family;
 
         control.ApplyItem(item);
+        if (control.IsLoaded)
+            control.FocusNameForNewItem();
     }
 
     // ---------------------------------------------------------                   
@@ -64,6 +67,19 @@ public sealed partial class Tbl45FamilyEditControl : UserControl
         //
         // Bindings im XAML zeigen direkt auf Item.XXX
         // Deshalb bleibt diese Methode LEER.
+    }
+
+    private void FocusNameForNewItem()
+    {
+        var item = Item;
+        if (item == null || item.FamilyId != 0)
+            return;
+
+        DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () =>
+        {
+            if (IsLoaded && ReferenceEquals(Item, item) && item.FamilyId == 0)
+                FamilyNameBox.Focus(FocusState.Programmatic);
+        });
     }
 
     // ---------------------------------------------------------                   

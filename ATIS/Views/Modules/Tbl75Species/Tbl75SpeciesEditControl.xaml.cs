@@ -22,6 +22,7 @@ public sealed partial class Tbl75SpeciesEditControl : UserControl
     }
     private void Tbl75SpeciesEditControl_Loaded(object sender, RoutedEventArgs e)
     {
+        FocusNameForNewItem();
         UpdateTabButtonStates();
         UpdateDetailContentVisibility();
         UpdateCreatureTabs(ComboCreature.SelectedItem as string);
@@ -50,6 +51,8 @@ public sealed partial class Tbl75SpeciesEditControl : UserControl
         var item = e.NewValue as Models.Tbl75Species;
 
         control.ApplyItem(item);
+        if (control.IsLoaded)
+            control.FocusNameForNewItem();
     }
 
     // ---------------------------------------------------------                   
@@ -65,6 +68,19 @@ public sealed partial class Tbl75SpeciesEditControl : UserControl
         //
         // Bindings im XAML zeigen direkt auf Item.XXX
         // Deshalb bleibt diese Methode LEER.
+    }
+
+    private void FocusNameForNewItem()
+    {
+        var item = Item;
+        if (item == null || item.SpeciesId != 0)
+            return;
+
+        DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () =>
+        {
+            if (IsLoaded && ReferenceEquals(Item, item) && item.SpeciesId == 0)
+                SpeciesNameBox.Focus(FocusState.Programmatic);
+        });
     }
 
     private void GenusCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
