@@ -121,7 +121,7 @@
                         SelectionChanged="SubtribusCombo_SelectionChanged"
                         Style="{StaticResource AtisComboBox}" />
                     <TextBlock
-                        loc:Uids.Uid="TextBlock_SubtribusSuggestion"
+                        loc:Uids.Uid="TextBlock_ParentSuggestion"
                         FontWeight="SemiBold"
                         Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
                         Visibility="{Binding Item.IsSubtribusSuggestion, ElementName=Root, Converter={StaticResource BoolToVisibilityConverter}}" />

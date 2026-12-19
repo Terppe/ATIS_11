@@ -122,7 +122,7 @@
                         SelectionChanged="InfratribusCombo_SelectionChanged"
                         Style="{StaticResource AtisComboBox}" />
                     <TextBlock
-                        loc:Uids.Uid="TextBlock_InfratribusSuggestion"
+                        loc:Uids.Uid="TextBlock_ParentSuggestion"
                         FontWeight="SemiBold"
                         Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
                         Visibility="{Binding Item.IsInfratribusSuggestion, ElementName=Root, Converter={StaticResource BoolToVisibilityConverter}}" />

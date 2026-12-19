@@ -91,7 +91,7 @@
                     <TextBlock Visibility="Collapsed" />
                     <ComboBox
                         x:Name="GenusCombo"
-                        MinWidth="200"
+                        MinWidth="270"
                         VerticalAlignment="Center"
                         loc:Uids.Uid="ComboBox_GenusName"
                         DisplayMemberPath="GenusName"
@@ -101,7 +101,7 @@
                         SelectionChanged="GenusCombo_SelectionChanged"
                         Style="{StaticResource AtisComboBox}" />
                     <TextBlock
-                        loc:Uids.Uid="TextBlock_GenusSuggestion"
+                        loc:Uids.Uid="TextBlock_ParentSuggestion"
                         FontWeight="SemiBold"
                         Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
                         Visibility="{Binding Item.IsGenusSuggestion, ElementName=Root, Converter={StaticResource BoolToVisibilityConverter}}" />
