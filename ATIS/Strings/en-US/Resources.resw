@@ -849,6 +849,9 @@
   <data name="Nav_Phylum.Content" xml:space="preserve">
     <value>Phylum</value>
   </data>
+  <data name="Nav_Subphylum.Content" xml:space="preserve">
+    <value>Subphylum</value>
+  </data>
   <data name="Nav_Phylums.Content" xml:space="preserve">
     <value>Phylums</value>
   </data>
@@ -4221,9 +4224,6 @@
   <data name="TextBlock_InfratribusSuggestion.Text" xml:space="preserve">
     <value>Suggestion: last saved infratribe</value>
   </data>
-  <data name="TextBlock_SubtribusSuggestion.Text" xml:space="preserve">
-    <value>Suggestion: last saved subtribe</value>
-  </data>
   <data name="TextBlock_SpeciesgroupSuggestion.Text" xml:space="preserve">
     <value>Suggestion: last saved species group</value>
   </data>
@@ -4235,6 +4235,9 @@
   </data>
   <data name="Button_ClearSuggestion.Content" xml:space="preserve">
     <value>Remove suggestion</value>
+  </data>
+  <data name="TextBlock_SubtribusSuggestion.Text" xml:space="preserve">
+    <value>Suggestion: last saved subtribe</value>
   </data>
   <data name="TextBlock_ParentSuggestion.Text" xml:space="preserve">
     <value>Suggestion: last saved selection</value>

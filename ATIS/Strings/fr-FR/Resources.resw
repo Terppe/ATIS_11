@@ -849,6 +849,9 @@
   <data name="Nav_Phylum.Content" xml:space="preserve">
     <value>Embranchement</value>
   </data>
+  <data name="Nav_Subphylum.Content" xml:space="preserve">
+    <value>Sous-Embranchement</value>
+  </data>
   <data name="Nav_Phylums.Content" xml:space="preserve">
     <value>Embranchements</value>
   </data>
@@ -4221,9 +4224,6 @@
   <data name="TextBlock_InfratribusSuggestion.Text" xml:space="preserve">
     <value>Suggestion : dernière infratribu enregistrée</value>
   </data>
-  <data name="TextBlock_SubtribusSuggestion.Text" xml:space="preserve">
-    <value>Suggestion : dernière sous-tribu enregistrée</value>
-  </data>
   <data name="TextBlock_SpeciesgroupSuggestion.Text" xml:space="preserve">
     <value>Suggestion : dernier groupe d’espèces enregistré</value>
   </data>
@@ -4235,6 +4235,9 @@
   </data>
   <data name="Button_ClearSuggestion.Content" xml:space="preserve">
     <value>Supprimer la suggestion</value>
+  </data>
+  <data name="TextBlock_SubtribusSuggestion.Text" xml:space="preserve">
+    <value>Suggestion : dernière sous-tribu enregistrée</value>
   </data>
   <data name="TextBlock_ParentSuggestion.Text" xml:space="preserve">
     <value>Suggestion : dernière sélection enregistrée</value>

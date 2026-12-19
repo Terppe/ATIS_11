@@ -849,6 +849,9 @@
   <data name="Nav_Phylum.Content" xml:space="preserve">
     <value>Filo</value>
   </data>
+  <data name="Nav_Subphylum.Content" xml:space="preserve">
+    <value>Subfilo</value>
+  </data>
   <data name="Nav_Phylums.Content" xml:space="preserve">
     <value>Filos</value>
   </data>
@@ -4221,9 +4224,6 @@
   <data name="TextBlock_InfratribusSuggestion.Text" xml:space="preserve">
     <value>Sugerencia: última infratribu guardada</value>
   </data>
-  <data name="TextBlock_SubtribusSuggestion.Text" xml:space="preserve">
-    <value>Sugerencia: última subtribu guardada</value>
-  </data>
   <data name="TextBlock_SpeciesgroupSuggestion.Text" xml:space="preserve">
     <value>Sugerencia: último grupo de especies guardado</value>
   </data>
@@ -4235,6 +4235,9 @@
   </data>
   <data name="Button_ClearSuggestion.Content" xml:space="preserve">
     <value>Quitar sugerencia</value>
+  </data>
+  <data name="TextBlock_SubtribusSuggestion.Text" xml:space="preserve">
+    <value>Sugerencia: última subtribu guardada</value>
   </data>
   <data name="TextBlock_ParentSuggestion.Text" xml:space="preserve">
     <value>Sugerencia: última selección guardada</value>

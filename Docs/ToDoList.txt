@@ -1574,3 +1574,15 @@ Nuget 2 Updates. MimeKit .
 18.12.2026 11:30 Uhr Specieseditcontrol und Reference mit Author,Source und Expert combos umgestellt
 ----------------------------------------
 19.12.2026 10:30 Uhr 
+So hättest du es in Visual Studio machen können:
+
+Aktuell den Branch fix/genus-weiter synchronisieren.
+Git → Branches öffnen.
+master auswählen und Auschecken.
+master über Git-Änderungen synchronisieren.
+fix/genus-weiter über die Branch-Liste nicht Merge direkt auswählen:
+rechten Mausklick auf fix/genus-weiter
+Merge 'fix/genus-weiter' in 'master'
+Bei Konflikten beheben, sonst committen oder direkt pushen.
+Danach: Git-Änderungen → Sync/Push auf master.
+
