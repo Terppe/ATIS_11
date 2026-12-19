@@ -4218,6 +4218,9 @@
   <data name="TextBlock_GenusSuggestion.Text" xml:space="preserve">
     <value>Suggestion: last saved genus</value>
   </data>
+  <data name="TextBlock_InfratribusSuggestion.Text" xml:space="preserve">
+    <value>Suggestion: last saved infratribe</value>
+  </data>
   <data name="TextBlock_SpeciesgroupSuggestion.Text" xml:space="preserve">
     <value>Suggestion: last saved species group</value>
   </data>

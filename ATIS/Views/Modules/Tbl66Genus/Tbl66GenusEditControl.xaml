@@ -119,7 +119,13 @@
                         ItemsSource="{Binding ViewModel.InfratribusList, ElementName=Root}"
                         SelectedValue="{Binding Item.InfratribusId, ElementName=Root, Mode=TwoWay}"
                         SelectedValuePath="InfratribusId"
+                        SelectionChanged="InfratribusCombo_SelectionChanged"
                         Style="{StaticResource AtisComboBox}" />
+                    <TextBlock
+                        loc:Uids.Uid="TextBlock_InfratribusSuggestion"
+                        FontWeight="SemiBold"
+                        Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                        Visibility="{Binding Item.IsInfratribusSuggestion, ElementName=Root, Converter={StaticResource BoolToVisibilityConverter}}" />
                 </StackPanel>
 
                 <!--  Valid  -->
