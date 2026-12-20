@@ -134,20 +134,20 @@
                     <Grid Style="{StaticResource AtisListRowGridStyle}">
 
                         <Grid.ContextFlyout>
-                            <MenuFlyout>
-                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Species" Command="{Binding DataContext.NewCommand, ElementName=SpeciesListView}">
+                            <MenuFlyout Opening="SpeciesMenuFlyout_Opening">
+                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Species">
                                     <MenuFlyoutItem.Icon>
                                         <SymbolIcon Symbol="Add" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
 
-                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Species" Command="{Binding DataContext.SaveCommand, ElementName=SpeciesListView}">
+                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Species">
                                     <MenuFlyoutItem.Icon>
                                         <SymbolIcon Symbol="Save" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
 
-                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Species" Command="{Binding DataContext.DeleteCommand, ElementName=SpeciesListView}">
+                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Species">
                                     <MenuFlyoutItem.Icon>
                                         <SymbolIcon Symbol="Delete" />
                                     </MenuFlyoutItem.Icon>

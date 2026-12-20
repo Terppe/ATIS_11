@@ -1,4 +1,5 @@
-﻿using Microsoft.UI.Xaml.Input;
+﻿using ATIS.Views.Base;
+using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 
 
@@ -9,6 +10,8 @@ namespace ATIS.Views.Modules.Tbl84Synonym;
 public sealed partial class Tbl84SynonymParentControl : UserControl
 {
     public Tbl84SynonymViewModel? ViewModel => DataContext as Tbl84SynonymViewModel;
+    private void SynonymMenuFlyout_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, ViewModel ?? throw new InvalidOperationException("The Synonym view model is not available."));
     // ---------------------------------------------------------
     // CONSTRUCTOR
     // ---------------------------------------------------------

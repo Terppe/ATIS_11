@@ -129,20 +129,20 @@
                     <Grid Style="{StaticResource AtisListRowGridStyle}">
 
                         <Grid.ContextFlyout>
-                            <MenuFlyout>
-                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Image" Command="{Binding DataContext.NewCommand, ElementName=ImageListView}">
+                            <MenuFlyout Opening="ImageMenuFlyout_Opening">
+                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Image">
                                     <MenuFlyoutItem.Icon>
                                         <SymbolIcon Symbol="Add" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
 
-                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Image" Command="{Binding DataContext.SaveCommand, ElementName=ImageListView}">
+                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Image">
                                     <MenuFlyoutItem.Icon>
                                         <SymbolIcon Symbol="Save" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
 
-                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Image" Command="{Binding DataContext.DeleteCommand, ElementName=ImageListView}">
+                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Image">
                                     <MenuFlyoutItem.Icon>
                                         <SymbolIcon Symbol="Delete" />
                                     </MenuFlyoutItem.Icon>

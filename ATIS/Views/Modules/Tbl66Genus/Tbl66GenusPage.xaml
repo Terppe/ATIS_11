@@ -280,10 +280,10 @@
                             <ScrollViewer x:Name="EditGenusContent" Padding="1">
                                 <tbl66Genus:Tbl66GenusEditControl x:Name="GenusEditor" Item="{Binding SelectedItem, Mode=TwoWay}">
                                     <tbl66Genus:Tbl66GenusEditControl.ContextFlyout>
-                                        <MenuFlyout>
-                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Genus" Command="{Binding DataContext.NewCommand, ElementName=GenusEditor}" Icon="Add" />
-                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Genus" Command="{Binding DataContext.SaveCommand, ElementName=GenusEditor}" Icon="Save" />
-                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Genus" Command="{Binding DataContext.DeleteCommand, ElementName=GenusEditor}" Icon="Delete" />
+                                        <MenuFlyout Opening="GenusMenuFlyout_Opening">
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Genus" Icon="Add" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Genus" Icon="Save" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Genus" Icon="Delete" />
                                         </MenuFlyout>
                                     </tbl66Genus:Tbl66GenusEditControl.ContextFlyout>
                                 </tbl66Genus:Tbl66GenusEditControl>
@@ -300,10 +300,10 @@
                                     Item="{Binding Item}"
                                     Visibility="{Binding HasActiveItem, Converter={StaticResource BoolToVisibilityConverter}}">
                                     <tbl93Comment:Tbl93CommentEditControl.ContextFlyout>
-                                        <MenuFlyout>
-                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Comment" Command="{Binding DataContext.NewCommand, ElementName=GenusCommentEditor}" Icon="Add" />
-                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Comment" Command="{Binding DataContext.SaveCommand, ElementName=GenusCommentEditor}" Icon="Save" />
-                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Comment" Command="{Binding DataContext.DeleteCommand, ElementName=GenusCommentEditor}" Icon="Delete" />
+                                        <MenuFlyout Opening="GenusCommentMenuFlyout_Opening">
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Comment" Icon="Add" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Comment" Icon="Save" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Comment" Icon="Delete" />
                                         </MenuFlyout>
                                     </tbl93Comment:Tbl93CommentEditControl.ContextFlyout>
                                 </tbl93Comment:Tbl93CommentEditControl>
@@ -321,10 +321,10 @@
                                     Item="{Binding Item}"
                                     Visibility="{Binding HasActiveItem, Converter={StaticResource BoolToVisibilityConverter}}">
                                     <tbl90Reference:Tbl90ReferenceEditControl.ContextFlyout>
-                                        <MenuFlyout>
-                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Reference" Command="{Binding DataContext.NewCommand, ElementName=GenusReferenceEditor}" Icon="Add" />
-                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Reference" Command="{Binding DataContext.SaveCommand, ElementName=GenusReferenceEditor}" Icon="Save" />
-                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Reference" Command="{Binding DataContext.DeleteCommand, ElementName=GenusReferenceEditor}" Icon="Delete" />
+                                        <MenuFlyout Opening="GenusReferenceMenuFlyout_Opening">
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Reference" Icon="Add" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Reference" Icon="Save" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Reference" Icon="Delete" />
                                         </MenuFlyout>
                                     </tbl90Reference:Tbl90ReferenceEditControl.ContextFlyout>
                                 </tbl90Reference:Tbl90ReferenceEditControl>
@@ -341,10 +341,10 @@
                                     Item="{Binding SelectedItem}"
                                     Visibility="{Binding IsDetailVisible, Converter={StaticResource BoolToVisibilityConverter}}">
                                     <tbl75Species:Tbl75SpeciesEditControl.ContextFlyout>
-                                        <MenuFlyout>
-                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Species" Command="{Binding DataContext.NewCommand, ElementName=SpeciesEditor}" Icon="Add" />
-                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Species" Command="{Binding DataContext.SaveCommand, ElementName=SpeciesEditor}" Icon="Save" />
-                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Species" Command="{Binding DataContext.DeleteCommand, ElementName=SpeciesEditor}" Icon="Delete" />
+                                        <MenuFlyout Opening="SpeciesMenuFlyout_Opening">
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Species" Icon="Add" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Species" Icon="Save" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Species" Icon="Delete" />
                                         </MenuFlyout>
                                     </tbl75Species:Tbl75SpeciesEditControl.ContextFlyout>
                                 </tbl75Species:Tbl75SpeciesEditControl>
@@ -361,10 +361,10 @@
                                     Item="{Binding Item}"
                                     Visibility="{Binding HasActiveItem, Converter={StaticResource BoolToVisibilityConverter}}">
                                     <tbl93Comment:Tbl93CommentEditControl.ContextFlyout>
-                                        <MenuFlyout>
-                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Comment" Command="{Binding DataContext.NewCommand, ElementName=SpeciesCommentEditor}" Icon="Add" />
-                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Comment" Command="{Binding DataContext.SaveCommand, ElementName=SpeciesCommentEditor}" Icon="Save" />
-                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Comment" Command="{Binding DataContext.DeleteCommand, ElementName=SpeciesCommentEditor}" Icon="Delete" />
+                                        <MenuFlyout Opening="SpeciesCommentMenuFlyout_Opening">
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Comment" Icon="Add" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Comment" Icon="Save" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Comment" Icon="Delete" />
                                         </MenuFlyout>
                                     </tbl93Comment:Tbl93CommentEditControl.ContextFlyout>
                                 </tbl93Comment:Tbl93CommentEditControl>
@@ -382,10 +382,10 @@
                                     Item="{Binding Item}"
                                     Visibility="{Binding HasActiveItem, Converter={StaticResource BoolToVisibilityConverter}}">
                                     <tbl90Reference:Tbl90ReferenceEditControl.ContextFlyout>
-                                        <MenuFlyout>
-                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Reference" Command="{Binding DataContext.NewCommand, ElementName=SpeciesReferenceEditor}" Icon="Add" />
-                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Reference" Command="{Binding DataContext.SaveCommand, ElementName=SpeciesReferenceEditor}" Icon="Save" />
-                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Reference" Command="{Binding DataContext.DeleteCommand, ElementName=SpeciesReferenceEditor}" Icon="Delete" />
+                                        <MenuFlyout Opening="SpeciesReferenceMenuFlyout_Opening">
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Reference" Icon="Add" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Reference" Icon="Save" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Reference" Icon="Delete" />
                                         </MenuFlyout>
                                     </tbl90Reference:Tbl90ReferenceEditControl.ContextFlyout>
                                 </tbl90Reference:Tbl90ReferenceEditControl>
@@ -428,10 +428,10 @@
                                     Item="{Binding Item}"
                                     Visibility="{Binding HasActiveItem, Converter={StaticResource BoolToVisibilityConverter}}">
                                     <tbl81Image:Tbl81ImageEditControl.ContextFlyout>
-                                        <MenuFlyout>
-                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Image" Command="{Binding DataContext.NewCommand, ElementName=SpeciesImageEditor}" Icon="Add" />
-                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Image" Command="{Binding DataContext.SaveCommand, ElementName=SpeciesImageEditor}" Icon="Save" />
-                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Image" Command="{Binding DataContext.DeleteCommand, ElementName=SpeciesImageEditor}" Icon="Delete" IsEnabled="{Binding DataContext.CanSave, ElementName=SpeciesImageEditor}" />
+                                        <MenuFlyout Opening="ImageMenuFlyout_Opening">
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Image" Icon="Add" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Image" Icon="Save" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Image" Icon="Delete" />
                                         </MenuFlyout>
                                     </tbl81Image:Tbl81ImageEditControl.ContextFlyout>
                                 </tbl81Image:Tbl81ImageEditControl>
@@ -451,10 +451,10 @@
                                     Item="{Binding Item}"
                                     Visibility="{Binding HasActiveItem, Converter={StaticResource BoolToVisibilityConverter}}">
                                     <tbl84Synonym:Tbl84SynonymEditControl.ContextFlyout>
-                                        <MenuFlyout>
-                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Synonym" Command="{Binding DataContext.NewCommand, ElementName=SpeciesSynonymEditor}" Icon="Add" />
-                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Synonym" Command="{Binding DataContext.SaveCommand, ElementName=SpeciesSynonymEditor}" Icon="Save" />
-                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Synonym" Command="{Binding DataContext.DeleteCommand, ElementName=SpeciesSynonymEditor}" Icon="Delete" />
+                                        <MenuFlyout Opening="SynonymMenuFlyout_Opening">
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Synonym" Icon="Add" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Synonym" Icon="Save" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Synonym" Icon="Delete" />
                                         </MenuFlyout>
                                     </tbl84Synonym:Tbl84SynonymEditControl.ContextFlyout>
                                 </tbl84Synonym:Tbl84SynonymEditControl>
@@ -474,10 +474,10 @@
                                     Item="{Binding Item}"
                                     Visibility="{Binding HasActiveItem, Converter={StaticResource BoolToVisibilityConverter}}">
                                     <tbl87Geographic:Tbl87GeographicEditControl.ContextFlyout>
-                                        <MenuFlyout>
-                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Geographic" Command="{Binding DataContext.NewCommand, ElementName=SpeciesGeographicEditor}" Icon="Add" />
-                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Geographic" Command="{Binding DataContext.SaveCommand, ElementName=SpeciesGeographicEditor}" Icon="Save" />
-                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Geographic" Command="{Binding DataContext.DeleteCommand, ElementName=SpeciesGeographicEditor}" Icon="Delete" IsEnabled="{Binding DataContext.CanDelete, ElementName=SpeciesGeographicEditor}" />
+                                        <MenuFlyout Opening="GeographicMenuFlyout_Opening">
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Geographic" Icon="Add" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Geographic" Icon="Save" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Geographic" Icon="Delete" />
                                         </MenuFlyout>
                                     </tbl87Geographic:Tbl87GeographicEditControl.ContextFlyout>
                                 </tbl87Geographic:Tbl87GeographicEditControl>

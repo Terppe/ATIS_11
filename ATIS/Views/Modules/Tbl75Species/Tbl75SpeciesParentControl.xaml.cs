@@ -1,4 +1,5 @@
 ﻿
+using ATIS.Views.Base;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 
@@ -10,6 +11,8 @@ namespace ATIS.Views.Modules.Tbl75Species;
 public sealed partial class Tbl75SpeciesParentControl : UserControl
 {
     public Tbl75SpeciesViewModel? ViewModel => DataContext as Tbl75SpeciesViewModel;
+    private void SpeciesMenuFlyout_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, ViewModel ?? throw new InvalidOperationException("The Species view model is not available."));
     // ---------------------------------------------------------
     // CONSTRUCTOR
     // ---------------------------------------------------------

@@ -1,4 +1,5 @@
-﻿using Microsoft.UI.Xaml.Input;
+﻿using ATIS.Views.Base;
+using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 
 
@@ -9,6 +10,11 @@ namespace ATIS.Views.Modules.Tbl81Image;
 public sealed partial class Tbl81ImageParentControl : UserControl
 {
     public Tbl81ImageViewModel? ViewModel => DataContext as Tbl81ImageViewModel;
+    private void ImageMenuFlyout_Opening(object sender, object e)
+    {
+        var viewModel = ViewModel ?? throw new InvalidOperationException("The Image view model is not available.");
+        FlyoutCommands.Set((MenuFlyout)sender, viewModel, viewModel.CanSave);
+    }
     // ---------------------------------------------------------
     // CONSTRUCTOR
     // ---------------------------------------------------------

@@ -1,4 +1,5 @@
-﻿using Microsoft.UI.Xaml.Input;
+﻿using ATIS.Views.Base;
+using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 
 
@@ -9,6 +10,13 @@ namespace ATIS.Views.Modules.Tbl66Genus;
 public sealed partial class Tbl66GenusBossControl : UserControl
 {
     public Tbl66GenusViewModel? ViewModel => DataContext as Tbl66GenusViewModel;
+    private void GenusMenuFlyout_Opening(object sender, object e)
+    {
+        var viewModel = ViewModel ?? throw new InvalidOperationException("The Genus view model is not available.");
+        var menu = (MenuFlyout)sender;
+        FlyoutCommands.Set(menu, viewModel);
+        ((MenuFlyoutItem)menu.Items[4]).Command = viewModel.RefreshCommand;
+    }
     // ---------------------------------------------------------
     // CONSTRUCTOR
     // ---------------------------------------------------------

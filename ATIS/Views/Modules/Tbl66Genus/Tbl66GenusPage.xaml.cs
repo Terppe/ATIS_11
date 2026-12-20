@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel;
 using ATIS.Models;
+using ATIS.Views.Base;
 using ATIS.Views.Modules.Tbl75Species;
 using ATIS.Views.Modules.Tbl78Name;
 using Microsoft.UI;
@@ -37,6 +38,33 @@ public sealed partial class Tbl66GenusPage : Page
     {
         Tbl78NameParentControl.SetNameMenuCommands((MenuFlyout)sender, Vm.SpeciesViewModel.NameViewModel);
     }
+
+    private void GenusMenuFlyout_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm);
+
+    private void GenusCommentMenuFlyout_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm.GenusCommentViewModel);
+
+    private void GenusReferenceMenuFlyout_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm.GenusReferenceViewModel);
+
+    private void SpeciesMenuFlyout_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm.SpeciesViewModel);
+
+    private void SpeciesCommentMenuFlyout_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm.SpeciesViewModel.SpeciesCommentViewModel);
+
+    private void SpeciesReferenceMenuFlyout_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm.SpeciesViewModel.SpeciesReferenceViewModel);
+
+    private void ImageMenuFlyout_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm.SpeciesViewModel.ImageViewModel, Vm.SpeciesViewModel.ImageViewModel.CanSave);
+
+    private void SynonymMenuFlyout_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm.SpeciesViewModel.SynonymViewModel);
+
+    private void GeographicMenuFlyout_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm.SpeciesViewModel.GeographicViewModel, Vm.SpeciesViewModel.GeographicViewModel.CanDelete);
 
     // ---------------------------------------------------------
     // PAGE LOADED

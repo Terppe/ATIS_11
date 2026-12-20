@@ -1,4 +1,5 @@
 ﻿using System.Diagnostics;
+using ATIS.Views.Base;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 
@@ -7,6 +8,8 @@ namespace ATIS.Views.Modules.Tbl90Reference;
 public sealed partial class Tbl90ReferenceParentControl : UserControl
 {
     public Tbl90ReferenceViewModel? ViewModel => DataContext as Tbl90ReferenceViewModel;
+    private void ReferenceMenuFlyout_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, ViewModel ?? throw new InvalidOperationException("The Reference view model is not available."));
 
     public Tbl90ReferenceParentControl()
     {

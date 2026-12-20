@@ -106,18 +106,18 @@
                     <Grid Style="{StaticResource AtisListRowGridStyle}">
 
                         <Grid.ContextFlyout>
-                            <MenuFlyout>
-                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Comment" Command="{Binding DataContext.NewCommand, ElementName=CommentListView}">
+                            <MenuFlyout Opening="CommentMenuFlyout_Opening">
+                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Comment">
                                     <MenuFlyoutItem.Icon>
                                         <SymbolIcon Symbol="Add" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
-                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Comment" Command="{Binding DataContext.SaveCommand, ElementName=CommentListView}">
+                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Comment">
                                     <MenuFlyoutItem.Icon>
                                         <SymbolIcon Symbol="Save" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
-                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Comment" Command="{Binding DataContext.DeleteCommand, ElementName=CommentListView}">
+                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Comment">
                                     <MenuFlyoutItem.Icon>
                                         <SymbolIcon Symbol="Delete" />
                                     </MenuFlyoutItem.Icon>

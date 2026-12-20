@@ -1,4 +1,5 @@
 ﻿using System.Diagnostics;
+using ATIS.Views.Base;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 
@@ -7,6 +8,8 @@ namespace ATIS.Views.Modules.Tbl93Comment;
 public sealed partial class Tbl93CommentParentControl : UserControl
 {
     public Tbl93CommentViewModel? ViewModel => DataContext as Tbl93CommentViewModel;
+    private void CommentMenuFlyout_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, ViewModel ?? throw new InvalidOperationException("The Comment view model is not available."));
 
     public Tbl93CommentParentControl()
     {

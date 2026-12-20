@@ -110,20 +110,20 @@
                     <Grid Style="{StaticResource AtisListRowGridStyle}">
 
                         <Grid.ContextFlyout>
-                            <MenuFlyout>
-                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Reference" Command="{Binding DataContext.NewCommand, ElementName=ReferenceListView}">
+                            <MenuFlyout Opening="ReferenceMenuFlyout_Opening">
+                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Reference">
                                     <MenuFlyoutItem.Icon>
                                         <SymbolIcon Symbol="Add" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
 
-                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Reference" Command="{Binding DataContext.SaveCommand, ElementName=ReferenceListView}">
+                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Reference">
                                     <MenuFlyoutItem.Icon>
                                         <SymbolIcon Symbol="Save" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
 
-                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Reference" Command="{Binding DataContext.DeleteCommand, ElementName=ReferenceListView}">
+                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Reference">
                                     <MenuFlyoutItem.Icon>
                                         <SymbolIcon Symbol="Delete" />
                                     </MenuFlyoutItem.Icon>
