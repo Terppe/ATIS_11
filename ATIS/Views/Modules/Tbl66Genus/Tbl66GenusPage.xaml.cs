@@ -1,6 +1,7 @@
 ﻿using System.ComponentModel;
 using ATIS.Models;
 using ATIS.Views.Modules.Tbl75Species;
+using ATIS.Views.Modules.Tbl78Name;
 using Microsoft.UI;
 using Microsoft.UI.Text;
 using Microsoft.UI.Xaml.Media;
@@ -31,6 +32,11 @@ public sealed partial class Tbl66GenusPage : Page
     }
 
     private Tbl66GenusViewModel Vm => (Tbl66GenusViewModel)DataContext;
+
+    private void NameMenuFlyout_Opening(object sender, object e)
+    {
+        Tbl78NameParentControl.SetNameMenuCommands((MenuFlyout)sender, Vm.SpeciesViewModel.NameViewModel);
+    }
 
     // ---------------------------------------------------------
     // PAGE LOADED

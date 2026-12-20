@@ -23,6 +23,19 @@ public sealed partial class Tbl78NameParentControl : UserControl
         };
     }
 
+    private void NameMenuFlyout_Opening(object sender, object e)
+    {
+        SetNameMenuCommands((MenuFlyout)sender, ViewModel
+            ?? throw new InvalidOperationException("The Name view model is not available."));
+    }
+
+    internal static void SetNameMenuCommands(MenuFlyout menu, Tbl78NameViewModel viewModel)
+    {
+        ((MenuFlyoutItem)menu.Items[0]).Command = viewModel.NewCommand;
+        ((MenuFlyoutItem)menu.Items[1]).Command = viewModel.SaveCommand;
+        ((MenuFlyoutItem)menu.Items[2]).Command = viewModel.DeleteCommand;
+    }
+
     // ---------------------------------------------------------
     // SCROLL TO SELECTED
     // ---------------------------------------------------------
