@@ -16,6 +16,7 @@ public sealed partial class Tbl90ReferenceEditControl : UserControl
 
     private void OnControlLoaded(object sender, RoutedEventArgs e)
     {
+        SelectTabForItem();
         UpdateTabButtonStates();
         UpdateDetailContentVisibility();
         UpdateComboVisibility();
@@ -115,8 +116,30 @@ public sealed partial class Tbl90ReferenceEditControl : UserControl
         if (!control.IsLoaded)
             return;
 
+        control.SelectTabForItem();
+        control.UpdateTabButtonStates();
+        control.UpdateDetailContentVisibility();
         control.UpdateComboVisibility();
         control.FocusInfoForNewItem();
+    }
+
+    private void SelectTabForItem()
+    {
+        if (Item is not { } item)
+            return;
+
+        if (item.SpeciesId > 0 || item.GenusId > 0)
+            SelectedTabIndex = 0;
+        else if (item.InfratribusId > 0 || item.SubtribusId > 0 || item.TribusId > 0 || item.SupertribusId > 0)
+            SelectedTabIndex = 1;
+        else if (item.InfrafamilyId > 0 || item.SubfamilyId > 0 || item.FamilyId > 0 || item.SuperfamilyId > 0)
+            SelectedTabIndex = 2;
+        else if (item.InfraordoId > 0 || item.SubordoId > 0 || item.OrdoId > 0 || item.LegioId > 0)
+            SelectedTabIndex = 3;
+        else if (item.InfraclassId > 0 || item.SubclassId > 0 || item.ClassId > 0 || item.SuperclassId > 0)
+            SelectedTabIndex = 4;
+        else if (item.SubphylumId > 0 || item.PhylumId > 0 || item.RegnumId > 0)
+            SelectedTabIndex = 5;
     }
 
     // ---------------------------------------------------------
