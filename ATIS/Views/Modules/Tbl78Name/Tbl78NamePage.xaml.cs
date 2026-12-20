@@ -25,6 +25,9 @@ public sealed partial class Tbl78NamePage : Page
     }
     private Tbl78NameViewModel Vm => (Tbl78NameViewModel)DataContext;
 
+    private void NameMenuFlyout_Opening(object sender, object e)
+        => Tbl78NameParentControl.SetNameMenuCommands((MenuFlyout)sender, Vm);
+
     // ---------------------------------------------------------
     // PAGE LOADED
     // ---------------------------------------------------------

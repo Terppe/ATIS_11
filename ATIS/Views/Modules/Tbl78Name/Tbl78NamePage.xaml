@@ -109,7 +109,15 @@
                         <Grid Grid.Row="0">
 
                             <ScrollViewer x:Name="EditNameContent" Padding="1">
-                                <tbl78Name:Tbl78NameEditControl Item="{Binding SelectedItem, Mode=TwoWay}" />
+                                <tbl78Name:Tbl78NameEditControl Item="{Binding SelectedItem, Mode=TwoWay}">
+                                    <tbl78Name:Tbl78NameEditControl.ContextFlyout>
+                                        <MenuFlyout Opening="NameMenuFlyout_Opening">
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Name" Icon="Add" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Name" Icon="Save" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Name" Icon="Delete" />
+                                        </MenuFlyout>
+                                    </tbl78Name:Tbl78NameEditControl.ContextFlyout>
+                                </tbl78Name:Tbl78NameEditControl>
                             </ScrollViewer>
                         </Grid>
                     </Grid>

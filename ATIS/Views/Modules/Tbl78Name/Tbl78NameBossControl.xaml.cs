@@ -9,6 +9,15 @@ namespace ATIS.Views.Modules.Tbl78Name;
 public sealed partial class Tbl78NameBossControl : UserControl
 {
     public Tbl78NameViewModel? ViewModel => DataContext as Tbl78NameViewModel;
+
+    private void NameMenuFlyout_Opening(object sender, object e)
+    {
+        var viewModel = ViewModel ?? throw new InvalidOperationException("The Name view model is not available.");
+        var menu = (MenuFlyout)sender;
+        Tbl78NameParentControl.SetNameMenuCommands(menu, viewModel);
+        ((MenuFlyoutItem)menu.Items[4]).Command = viewModel.RefreshCommand;
+    }
+
     // ---------------------------------------------------------
     // CONSTRUCTOR
     // ---------------------------------------------------------
