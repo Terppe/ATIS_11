@@ -1,4 +1,5 @@
 ﻿
+﻿using ATIS.Views.Base;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 
@@ -10,6 +11,13 @@ namespace ATIS.Views.Modules.Tbl63Infratribus;
 public sealed partial class Tbl63InfratribusBossControl : UserControl
 {
     public Tbl63InfratribusViewModel? ViewModel => DataContext as Tbl63InfratribusViewModel;
+    private void InfratribusMenuFlyout_Opening(object sender, object e)
+    {
+        var viewModel = ViewModel ?? throw new InvalidOperationException("The Infratribus view model is not available.");
+        var menu = (MenuFlyout)sender;
+        FlyoutCommands.Set(menu, viewModel);
+        ((MenuFlyoutItem)menu.Items[4]).Command = viewModel.RefreshCommand;
+    }
     // ---------------------------------------------------------
     // CONSTRUCTOR
     // ---------------------------------------------------------

@@ -1,4 +1,5 @@
 ﻿
+using ATIS.Views.Base;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 
@@ -10,6 +11,8 @@ namespace ATIS.Views.Modules.Tbl66Genus;
 public sealed partial class Tbl66GenusParentControl : UserControl
 {
     public Tbl66GenusViewModel? ViewModel => DataContext as Tbl66GenusViewModel;
+    private void GenusMenuFlyout_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, ViewModel ?? throw new InvalidOperationException("The Genus view model is not available."));
     // ---------------------------------------------------------
     // CONSTRUCTOR
     // ---------------------------------------------------------

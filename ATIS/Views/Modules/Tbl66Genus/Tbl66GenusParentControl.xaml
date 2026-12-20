@@ -128,20 +128,20 @@
                     <Grid Style="{StaticResource AtisListRowGridStyle}">
 
                         <Grid.ContextFlyout>
-                            <MenuFlyout>
-                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Genus" Command="{Binding DataContext.NewCommand, ElementName=GenusListView}">
+                            <MenuFlyout Opening="GenusMenuFlyout_Opening">
+                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Genus">
                                     <MenuFlyoutItem.Icon>
                                         <SymbolIcon Symbol="Add" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
 
-                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Genus" Command="{Binding DataContext.SaveCommand, ElementName=GenusListView}">
+                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Genus">
                                     <MenuFlyoutItem.Icon>
                                         <SymbolIcon Symbol="Save" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
 
-                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Genus" Command="{Binding DataContext.DeleteCommand, ElementName=GenusListView}">
+                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Genus">
                                     <MenuFlyoutItem.Icon>
                                         <SymbolIcon Symbol="Delete" />
                                     </MenuFlyoutItem.Icon>

@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel;
 using ATIS.Models;
+using ATIS.Views.Base;
 using ATIS.Views.Modules.Tbl66Genus;
 using Microsoft.UI;
 using Microsoft.UI.Text;
@@ -31,6 +32,24 @@ public sealed partial class Tbl63InfratribusPage : Page
     }
 
     private Tbl63InfratribusViewModel Vm => (Tbl63InfratribusViewModel)DataContext;
+
+    private void InfratribusMenuFlyout_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm);
+
+    private void InfratribusCommentMenuFlyout_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm.InfratribusCommentViewModel);
+
+    private void InfratribusReferenceMenuFlyout_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm.InfratribusReferenceViewModel);
+
+    private void GenusMenuFlyout_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm.GenusViewModel);
+
+    private void GenusCommentMenuFlyout_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm.GenusViewModel.GenusCommentViewModel);
+
+    private void GenusReferenceMenuFlyout_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm.GenusViewModel.GenusReferenceViewModel);
 
     // ---------------------------------------------------------
     // PAGE LOADED
