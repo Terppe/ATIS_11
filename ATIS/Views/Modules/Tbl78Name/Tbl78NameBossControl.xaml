@@ -59,7 +59,7 @@
             <TextBlock
                 Grid.Column="2"
                 Margin="0,6,0,0"
-                loc:Uids.Uid="TextBlock_SpeciesName"
+                loc:Uids.Uid="TextBlock_GenusSpeciesName"
                 FontWeight="Bold" />
 
             <TextBlock
@@ -147,7 +147,7 @@
                         <TextBlock
                             Grid.Column="2"
                             VerticalAlignment="Center"
-                            Text="{x:Bind SpeciesName}" />
+                            Text="{x:Bind GenusSpeciesFullName}" />
 
                         <CheckBox
                             Grid.Column="3"

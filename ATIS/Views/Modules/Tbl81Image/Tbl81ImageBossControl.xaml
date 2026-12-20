@@ -72,6 +72,11 @@
                 Margin="0,6,0,0"
                 loc:Uids.Uid="TextBlock_Year"
                 FontWeight="Bold" />
+            <TextBlock
+                Grid.Column="5"
+                Margin="0,6,0,0"
+                loc:Uids.Uid="TextBlock_GenusSpeciesName"
+                FontWeight="Bold" />
             <!--<TextBlock Grid.Column="5"
             Margin="0,6,0,0"
             loc:Uids.Uid="TextBlock_Author"
@@ -168,6 +173,10 @@
                             Grid.Column="4"
                             VerticalAlignment="Center"
                             Text="{x:Bind ValidYear}" />
+                        <TextBlock
+                            Grid.Column="5"
+                            VerticalAlignment="Center"
+                            Text="{x:Bind GenusSpeciesFullName}" />
                         <!--<TextBlock Grid.Column="5"
                         VerticalAlignment="Center"
                         Text="{x:Bind Author}" />
