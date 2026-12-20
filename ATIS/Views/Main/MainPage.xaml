@@ -183,7 +183,7 @@
 
                     <AutoSuggestBox
                         Name="SearchSearchBox"
-                        Width="200"
+                        Width="210"
                         Height="32"
                         Margin="10,0,10,-4"
                         loc:Uids.Uid="AutoSuggestBox_Main_Search"
