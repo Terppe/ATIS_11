@@ -128,20 +128,20 @@
                     <Grid Style="{StaticResource AtisListRowGridStyle}">
 
                         <Grid.ContextFlyout>
-                            <MenuFlyout>
-                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Subordo" Command="{Binding DataContext.NewCommand, ElementName=SubordoListView}">
+                            <MenuFlyout Opening="TaxonMenuFlyout_Opening">
+                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Subordo">
                                     <MenuFlyoutItem.Icon>
                                         <SymbolIcon Symbol="Add" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
 
-                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Subordo" Command="{Binding DataContext.SaveCommand, ElementName=SubordoListView}">
+                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Subordo">
                                     <MenuFlyoutItem.Icon>
                                         <SymbolIcon Symbol="Save" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
 
-                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Subordo" Command="{Binding DataContext.DeleteCommand, ElementName=SubordoListView}">
+                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Subordo">
                                     <MenuFlyoutItem.Icon>
                                         <SymbolIcon Symbol="Delete" />
                                     </MenuFlyoutItem.Icon>

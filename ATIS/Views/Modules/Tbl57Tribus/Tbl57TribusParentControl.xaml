@@ -128,20 +128,20 @@
                     <Grid Style="{StaticResource AtisListRowGridStyle}">
 
                         <Grid.ContextFlyout>
-                            <MenuFlyout>
-                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Tribus" Command="{Binding DataContext.NewCommand, ElementName=TribusListView}">
+                            <MenuFlyout Opening="TaxonMenuFlyout_Opening">
+                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Tribus">
                                     <MenuFlyoutItem.Icon>
                                         <SymbolIcon Symbol="Add" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
 
-                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Tribus" Command="{Binding DataContext.SaveCommand, ElementName=TribusListView}">
+                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Tribus">
                                     <MenuFlyoutItem.Icon>
                                         <SymbolIcon Symbol="Save" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
 
-                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Tribus" Command="{Binding DataContext.DeleteCommand, ElementName=TribusListView}">
+                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Tribus">
                                     <MenuFlyoutItem.Icon>
                                         <SymbolIcon Symbol="Delete" />
                                     </MenuFlyoutItem.Icon>

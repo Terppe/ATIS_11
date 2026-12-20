@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel;
 using ATIS.Models;
+using ATIS.Views.Base;
 using ATIS.Views.Modules.Tbl51Infrafamily;
 using Microsoft.UI;
 using Microsoft.UI.Text;
@@ -31,6 +32,30 @@ public sealed partial class Tbl48SubfamilyPage : Page
     }
 
     private Tbl48SubfamilyViewModel Vm => (Tbl48SubfamilyViewModel)DataContext;
+
+    private void EditorMenu0_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm);
+
+
+    private void EditorMenu1_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm.SubfamilyCommentViewModel);
+
+
+    private void EditorMenu2_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm.SubfamilyReferenceViewModel);
+
+
+    private void EditorMenu3_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm.InfrafamilyViewModel);
+
+
+    private void EditorMenu4_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm.InfrafamilyViewModel.InfrafamilyCommentViewModel);
+
+
+    private void EditorMenu5_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm.InfrafamilyViewModel.InfrafamilyReferenceViewModel);
+
 
     // ---------------------------------------------------------
     // PAGE LOADED

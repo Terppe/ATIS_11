@@ -128,20 +128,20 @@
                     <Grid Style="{StaticResource AtisListRowGridStyle}">
 
                         <Grid.ContextFlyout>
-                            <MenuFlyout>
-                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Subfamily" Command="{Binding DataContext.NewCommand, ElementName=SubfamilyListView}">
+                            <MenuFlyout Opening="TaxonMenuFlyout_Opening">
+                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Subfamily">
                                     <MenuFlyoutItem.Icon>
                                         <SymbolIcon Symbol="Add" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
 
-                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Subfamily" Command="{Binding DataContext.SaveCommand, ElementName=SubfamilyListView}">
+                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Subfamily">
                                     <MenuFlyoutItem.Icon>
                                         <SymbolIcon Symbol="Save" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
 
-                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Subfamily" Command="{Binding DataContext.DeleteCommand, ElementName=SubfamilyListView}">
+                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Subfamily">
                                     <MenuFlyoutItem.Icon>
                                         <SymbolIcon Symbol="Delete" />
                                     </MenuFlyoutItem.Icon>

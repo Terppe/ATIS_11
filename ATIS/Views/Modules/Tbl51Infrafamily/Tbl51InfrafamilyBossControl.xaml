@@ -102,30 +102,28 @@
 
                         <!--  Kontextmenü direkt am Row-Root  -->
                         <Grid.ContextFlyout>
-                            <MenuFlyout>
-                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Infrafamily" Command="{Binding DataContext.NewCommand, ElementName=InfrafamilyListView}">
+                            <MenuFlyout Opening="TaxonMenuFlyout_Opening">
+                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Infrafamily">
                                     <MenuFlyoutItem.Icon>
                                         <SymbolIcon Symbol="Add" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
                                 <MenuFlyoutItem
                                     loc:Uids.Uid="MenuFlyout_Save_Infrafamily"
-                                    Command="{Binding DataContext.SaveCommand, ElementName=InfrafamilyListView}"
-                                    CommandParameter="{Binding}">
+                                   >
                                     <MenuFlyoutItem.Icon>
                                         <SymbolIcon Symbol="Save" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
                                 <MenuFlyoutItem
                                     loc:Uids.Uid="MenuFlyout_Delete_Infrafamily"
-                                    Command="{Binding DataContext.DeleteCommand, ElementName=InfrafamilyListView}"
-                                    CommandParameter="{Binding}">
+                                   >
                                     <MenuFlyoutItem.Icon>
                                         <SymbolIcon Symbol="Delete" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
                                 <MenuFlyoutSeparator />
-                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Refresh" Command="{Binding DataContext.RefreshCommand, ElementName=InfrafamilyListView}">
+                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Refresh">
                                     <MenuFlyoutItem.Icon>
                                         <SymbolIcon Symbol="Refresh" />
                                     </MenuFlyoutItem.Icon>

@@ -1,4 +1,5 @@
-﻿using Microsoft.UI.Xaml.Input;
+﻿using ATIS.Views.Base;
+using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 
 
@@ -9,6 +10,14 @@ namespace ATIS.Views.Modules.Tbl39Infraordo;
 public sealed partial class Tbl39InfraordoParentControl : UserControl
 {
     public Tbl39InfraordoViewModel? ViewModel => DataContext as Tbl39InfraordoViewModel;
+
+    private void TaxonMenuFlyout_Opening(object sender, object e)
+    {
+        var viewModel = ViewModel ?? throw new InvalidOperationException("The Infraordo view model is not available.");
+        var menu = (MenuFlyout)sender;
+        FlyoutCommands.Set(menu, viewModel);
+    }
+
     // ---------------------------------------------------------
     // CONSTRUCTOR
     // ---------------------------------------------------------

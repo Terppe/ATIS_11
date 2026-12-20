@@ -102,30 +102,28 @@
 
                         <!--  Kontextmenü direkt am Row-Root  -->
                         <Grid.ContextFlyout>
-                            <MenuFlyout>
-                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Infraordo" Command="{Binding DataContext.NewCommand, ElementName=InfraordoListView}">
+                            <MenuFlyout Opening="TaxonMenuFlyout_Opening">
+                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Infraordo">
                                     <MenuFlyoutItem.Icon>
                                         <SymbolIcon Symbol="Add" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
                                 <MenuFlyoutItem
                                     loc:Uids.Uid="MenuFlyout_Save_Infraordo"
-                                    Command="{Binding DataContext.SaveCommand, ElementName=InfraordoListView}"
-                                    CommandParameter="{Binding}">
+                                   >
                                     <MenuFlyoutItem.Icon>
                                         <SymbolIcon Symbol="Save" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
                                 <MenuFlyoutItem
                                     loc:Uids.Uid="MenuFlyout_Delete_Infraordo"
-                                    Command="{Binding DataContext.DeleteCommand, ElementName=InfraordoListView}"
-                                    CommandParameter="{Binding}">
+                                   >
                                     <MenuFlyoutItem.Icon>
                                         <SymbolIcon Symbol="Delete" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
                                 <MenuFlyoutSeparator />
-                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Refresh" Command="{Binding DataContext.RefreshCommand, ElementName=InfraordoListView}">
+                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Refresh">
                                     <MenuFlyoutItem.Icon>
                                         <SymbolIcon Symbol="Refresh" />
                                     </MenuFlyoutItem.Icon>

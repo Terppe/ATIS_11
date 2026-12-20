@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel;
 using ATIS.Models;
+using ATIS.Views.Base;
 using ATIS.Views.Modules.Tbl36Subordo;
 using Microsoft.UI;
 using Microsoft.UI.Text;
@@ -30,6 +31,30 @@ public sealed partial class Tbl33OrdoPage : Page
     }
 
     private Tbl33OrdoViewModel Vm => (Tbl33OrdoViewModel)DataContext;
+
+    private void EditorMenu0_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm);
+
+
+    private void EditorMenu1_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm.OrdoCommentViewModel);
+
+
+    private void EditorMenu2_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm.OrdoReferenceViewModel);
+
+
+    private void EditorMenu3_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm.SubordoViewModel);
+
+
+    private void EditorMenu4_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm.SubordoViewModel.SubordoCommentViewModel);
+
+
+    private void EditorMenu5_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm.SubordoViewModel.SubordoReferenceViewModel);
+
 
     // ---------------------------------------------------------
     // PAGE LOADED

@@ -1,4 +1,5 @@
-﻿using Microsoft.UI.Xaml.Input;
+﻿using ATIS.Views.Base;
+using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 
 
@@ -9,6 +10,15 @@ namespace ATIS.Views.Modules.Tbl51Infrafamily;
 public sealed partial class Tbl51InfrafamilyBossControl : UserControl
 {
     public Tbl51InfrafamilyViewModel? ViewModel => DataContext as Tbl51InfrafamilyViewModel;
+
+    private void TaxonMenuFlyout_Opening(object sender, object e)
+    {
+        var viewModel = ViewModel ?? throw new InvalidOperationException("The Infrafamily view model is not available.");
+        var menu = (MenuFlyout)sender;
+        FlyoutCommands.Set(menu, viewModel);
+        ((MenuFlyoutItem)menu.Items[4]).Command = viewModel.RefreshCommand;
+    }
+
     // ---------------------------------------------------------
     // CONSTRUCTOR
     // ---------------------------------------------------------

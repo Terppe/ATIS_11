@@ -135,20 +135,20 @@
                     <Grid Style="{StaticResource AtisListRowGridStyle}">
 
                         <Grid.ContextFlyout>
-                            <MenuFlyout>
-                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Regnum" Command="{Binding DataContext.NewCommand, ElementName=RegnumListView}">
+                            <MenuFlyout Opening="TaxonMenuFlyout_Opening">
+                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Regnum">
                                     <MenuFlyoutItem.Icon>
                                         <SymbolIcon Symbol="Add" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
 
-                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Regnum" Command="{Binding DataContext.SaveCommand, ElementName=RegnumListView}">
+                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Regnum">
                                     <MenuFlyoutItem.Icon>
                                         <SymbolIcon Symbol="Save" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
 
-                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Regnum" Command="{Binding DataContext.DeleteCommand, ElementName=RegnumListView}">
+                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Regnum">
                                     <MenuFlyoutItem.Icon>
                                         <SymbolIcon Symbol="Delete" />
                                     </MenuFlyoutItem.Icon>

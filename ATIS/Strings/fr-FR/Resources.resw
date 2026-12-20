@@ -3003,6 +3003,15 @@
   <data name="MenuFlyout_Delete_Superclass.Text" xml:space="preserve">
     <value>Supprimer la superclasse</value>
   </data>
+  <data name="MenuFlyout_Add_Subphylum.Text" xml:space="preserve">
+    <value>Ajouter le sous-embranchement</value>
+  </data>
+  <data name="MenuFlyout_Save_Subphylum.Text" xml:space="preserve">
+    <value>Enregistrer le sous-embranchement</value>
+  </data>
+  <data name="MenuFlyout_Add_Phylum.Text" xml:space="preserve">
+    <value>Ajouter l'embranchement</value>
+  </data>
   <data name="MenuFlyout_Delete_Subphylum.Text" xml:space="preserve">
     <value>Supprimer le sous-embranchement</value>
   </data>

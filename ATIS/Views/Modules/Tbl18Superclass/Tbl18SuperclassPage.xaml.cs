@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel;
 using ATIS.Models;
+using ATIS.Views.Base;
 using ATIS.Views.Modules.Tbl21Class;
 using Microsoft.UI;
 using Microsoft.UI.Text;
@@ -30,6 +31,30 @@ public sealed partial class Tbl18SuperclassPage : Page
     }
 
     private Tbl18SuperclassViewModel Vm => (Tbl18SuperclassViewModel)DataContext;
+
+    private void EditorMenu0_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm);
+
+
+    private void EditorMenu1_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm.SuperclassCommentViewModel);
+
+
+    private void EditorMenu2_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm.SuperclassReferenceViewModel);
+
+
+    private void EditorMenu3_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm.ClassViewModel);
+
+
+    private void EditorMenu4_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm.ClassViewModel.ClassCommentViewModel);
+
+
+    private void EditorMenu5_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm.ClassViewModel.ClassReferenceViewModel);
+
 
     // ---------------------------------------------------------
     // PAGE LOADED

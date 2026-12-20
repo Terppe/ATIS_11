@@ -1,4 +1,5 @@
-﻿using Microsoft.UI.Xaml.Input;
+﻿using ATIS.Views.Base;
+using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 
 
@@ -9,6 +10,15 @@ namespace ATIS.Views.Modules.Tbl12Subphylum;
 public sealed partial class Tbl12SubphylumBossControl : UserControl
 {
     public Tbl12SubphylumViewModel? ViewModel => DataContext as Tbl12SubphylumViewModel;
+
+    private void TaxonMenuFlyout_Opening(object sender, object e)
+    {
+        var viewModel = ViewModel ?? throw new InvalidOperationException("The Subphylum view model is not available.");
+        var menu = (MenuFlyout)sender;
+        FlyoutCommands.Set(menu, viewModel);
+        ((MenuFlyoutItem)menu.Items[4]).Command = viewModel.RefreshCommand;
+    }
+
     // ---------------------------------------------------------
     // CONSTRUCTOR
     // ---------------------------------------------------------

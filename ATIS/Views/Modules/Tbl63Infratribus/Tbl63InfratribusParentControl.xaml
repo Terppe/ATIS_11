@@ -128,20 +128,20 @@
                     <Grid Style="{StaticResource AtisListRowGridStyle}">
 
                         <Grid.ContextFlyout>
-                            <MenuFlyout>
-                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Infratribus" Command="{Binding DataContext.NewCommand, ElementName=InfratribusListView}">
+                            <MenuFlyout Opening="TaxonMenuFlyout_Opening">
+                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Infratribus">
                                     <MenuFlyoutItem.Icon>
                                         <SymbolIcon Symbol="Add" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
 
-                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Infratribus" Command="{Binding DataContext.SaveCommand, ElementName=InfratribusListView}">
+                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Infratribus">
                                     <MenuFlyoutItem.Icon>
                                         <SymbolIcon Symbol="Save" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
 
-                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Infratribus" Command="{Binding DataContext.DeleteCommand, ElementName=InfratribusListView}">
+                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Infratribus">
                                     <MenuFlyoutItem.Icon>
                                         <SymbolIcon Symbol="Delete" />
                                     </MenuFlyoutItem.Icon>

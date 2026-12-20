@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel;
 using ATIS.Models;
+using ATIS.Views.Base;
 using ATIS.Views.Modules.Tbl63Infratribus;
 using Microsoft.UI;
 using Microsoft.UI.Text;
@@ -31,6 +32,30 @@ public sealed partial class Tbl60SubtribusPage : Page
     }
 
     private Tbl60SubtribusViewModel Vm => (Tbl60SubtribusViewModel)DataContext;
+
+    private void EditorMenu0_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm);
+
+
+    private void EditorMenu1_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm.SubtribusCommentViewModel);
+
+
+    private void EditorMenu2_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm.SubtribusReferenceViewModel);
+
+
+    private void EditorMenu3_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm.InfratribusViewModel);
+
+
+    private void EditorMenu4_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm.InfratribusViewModel.InfratribusCommentViewModel);
+
+
+    private void EditorMenu5_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm.InfratribusViewModel.InfratribusReferenceViewModel);
+
 
     // ---------------------------------------------------------
     // PAGE LOADED

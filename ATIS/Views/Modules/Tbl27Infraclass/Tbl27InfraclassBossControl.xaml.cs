@@ -1,4 +1,5 @@
-﻿using Microsoft.UI.Xaml.Input;
+﻿using ATIS.Views.Base;
+using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 
 
@@ -9,6 +10,15 @@ namespace ATIS.Views.Modules.Tbl27Infraclass;
 public sealed partial class Tbl27InfraclassBossControl : UserControl
 {
     public Tbl27InfraclassViewModel? ViewModel => DataContext as Tbl27InfraclassViewModel;
+
+    private void TaxonMenuFlyout_Opening(object sender, object e)
+    {
+        var viewModel = ViewModel ?? throw new InvalidOperationException("The Infraclass view model is not available.");
+        var menu = (MenuFlyout)sender;
+        FlyoutCommands.Set(menu, viewModel);
+        ((MenuFlyoutItem)menu.Items[4]).Command = viewModel.RefreshCommand;
+    }
+
     // ---------------------------------------------------------
     // CONSTRUCTOR
     // ---------------------------------------------------------

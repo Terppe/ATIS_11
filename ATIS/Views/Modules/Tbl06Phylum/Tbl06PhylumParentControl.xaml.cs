@@ -1,4 +1,5 @@
-﻿using Microsoft.UI.Xaml.Input;
+﻿using ATIS.Views.Base;
+using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 
 
@@ -9,6 +10,14 @@ namespace ATIS.Views.Modules.Tbl06Phylum;
 public sealed partial class Tbl06PhylumParentControl : UserControl
 {
     public Tbl06PhylumViewModel? ViewModel => DataContext as Tbl06PhylumViewModel;
+
+    private void TaxonMenuFlyout_Opening(object sender, object e)
+    {
+        var viewModel = ViewModel ?? throw new InvalidOperationException("The Phylum view model is not available.");
+        var menu = (MenuFlyout)sender;
+        FlyoutCommands.Set(menu, viewModel);
+    }
+
     // ---------------------------------------------------------
     // CONSTRUCTOR
     // ---------------------------------------------------------

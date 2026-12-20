@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel;
 using ATIS.Models;
+using ATIS.Views.Base;
 using ATIS.Views.Modules.Tbl45Family;
 using Microsoft.UI;
 using Microsoft.UI.Text;
@@ -30,6 +31,30 @@ public sealed partial class Tbl42SuperfamilyPage : Page
     }
 
     private Tbl42SuperfamilyViewModel Vm => (Tbl42SuperfamilyViewModel)DataContext;
+
+    private void EditorMenu0_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm);
+
+
+    private void EditorMenu1_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm.SuperfamilyCommentViewModel);
+
+
+    private void EditorMenu2_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm.SuperfamilyReferenceViewModel);
+
+
+    private void EditorMenu3_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm.FamilyViewModel);
+
+
+    private void EditorMenu4_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm.FamilyViewModel.FamilyCommentViewModel);
+
+
+    private void EditorMenu5_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm.FamilyViewModel.FamilyReferenceViewModel);
+
 
     // ---------------------------------------------------------
     // PAGE LOADED

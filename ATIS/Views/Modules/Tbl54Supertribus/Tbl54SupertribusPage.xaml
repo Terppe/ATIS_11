@@ -212,7 +212,15 @@
                         <Grid Grid.Row="1">
 
                             <ScrollViewer x:Name="EditSupertribusContent" Padding="1">
-                                <tbl54Supertribus:Tbl54SupertribusEditControl Item="{Binding SelectedItem, Mode=TwoWay}" />
+                                <tbl54Supertribus:Tbl54SupertribusEditControl Item="{Binding SelectedItem, Mode=TwoWay}">
+                                    <tbl54Supertribus:Tbl54SupertribusEditControl.ContextFlyout>
+                                        <MenuFlyout Opening="EditorMenu0_Opening">
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Supertribus" Icon="Add" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Supertribus" Icon="Save" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Supertribus" Icon="Delete" />
+                                        </MenuFlyout>
+                                    </tbl54Supertribus:Tbl54SupertribusEditControl.ContextFlyout>
+                                </tbl54Supertribus:Tbl54SupertribusEditControl>
                             </ScrollViewer>
 
                             <Grid
@@ -223,7 +231,15 @@
                                 <tbl93Comment:Tbl93CommentEditControl
                                     Grid.Row="1"
                                     Item="{Binding Item}"
-                                    Visibility="{Binding HasActiveItem, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                    Visibility="{Binding HasActiveItem, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <tbl93Comment:Tbl93CommentEditControl.ContextFlyout>
+                                        <MenuFlyout Opening="EditorMenu1_Opening">
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Comment" Icon="Add" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Comment" Icon="Save" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Comment" Icon="Delete" />
+                                        </MenuFlyout>
+                                    </tbl93Comment:Tbl93CommentEditControl.ContextFlyout>
+                                </tbl93Comment:Tbl93CommentEditControl>
                             </Grid>
 
                             <Grid
@@ -235,7 +251,16 @@
                                 <tbl90Reference:Tbl90ReferenceEditControl
                                     Grid.Row="1"
                                     Item="{Binding Item}"
-                                    Visibility="{Binding HasActiveItem, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                    Visibility="{Binding HasActiveItem, Converter={StaticResource BoolToVisibilityConverter}}"
+                                    ViewModel="{Binding}">
+                                    <tbl90Reference:Tbl90ReferenceEditControl.ContextFlyout>
+                                        <MenuFlyout Opening="EditorMenu2_Opening">
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Reference" Icon="Add" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Reference" Icon="Save" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Reference" Icon="Delete" />
+                                        </MenuFlyout>
+                                    </tbl90Reference:Tbl90ReferenceEditControl.ContextFlyout>
+                                </tbl90Reference:Tbl90ReferenceEditControl>
                             </Grid>
 
                             <Grid
@@ -246,7 +271,15 @@
                                 <tbl57Tribus:Tbl57TribusEditControl
                                     Grid.Row="1"
                                     Item="{Binding SelectedItem}"
-                                    Visibility="{Binding IsDetailVisible, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                    Visibility="{Binding IsDetailVisible, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <tbl57Tribus:Tbl57TribusEditControl.ContextFlyout>
+                                        <MenuFlyout Opening="EditorMenu3_Opening">
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Tribus" Icon="Add" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Tribus" Icon="Save" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Tribus" Icon="Delete" />
+                                        </MenuFlyout>
+                                    </tbl57Tribus:Tbl57TribusEditControl.ContextFlyout>
+                                </tbl57Tribus:Tbl57TribusEditControl>
                             </Grid>
 
                             <Grid
@@ -257,7 +290,15 @@
                                 <tbl93Comment:Tbl93CommentEditControl
                                     Grid.Row="1"
                                     Item="{Binding Item}"
-                                    Visibility="{Binding HasActiveItem, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                    Visibility="{Binding HasActiveItem, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <tbl93Comment:Tbl93CommentEditControl.ContextFlyout>
+                                        <MenuFlyout Opening="EditorMenu4_Opening">
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Comment" Icon="Add" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Comment" Icon="Save" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Comment" Icon="Delete" />
+                                        </MenuFlyout>
+                                    </tbl93Comment:Tbl93CommentEditControl.ContextFlyout>
+                                </tbl93Comment:Tbl93CommentEditControl>
                             </Grid>
 
                             <Grid
@@ -269,7 +310,16 @@
                                 <tbl90Reference:Tbl90ReferenceEditControl
                                     Grid.Row="1"
                                     Item="{Binding Item}"
-                                    Visibility="{Binding HasActiveItem, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                    Visibility="{Binding HasActiveItem, Converter={StaticResource BoolToVisibilityConverter}}"
+                                    ViewModel="{Binding}">
+                                    <tbl90Reference:Tbl90ReferenceEditControl.ContextFlyout>
+                                        <MenuFlyout Opening="EditorMenu5_Opening">
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Reference" Icon="Add" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Reference" Icon="Save" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Reference" Icon="Delete" />
+                                        </MenuFlyout>
+                                    </tbl90Reference:Tbl90ReferenceEditControl.ContextFlyout>
+                                </tbl90Reference:Tbl90ReferenceEditControl>
                             </Grid>
                         </Grid>
                     </Grid>

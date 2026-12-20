@@ -102,30 +102,28 @@
 
                         <!--  Kontextmenü direkt am Row-Root  -->
                         <Grid.ContextFlyout>
-                            <MenuFlyout>
-                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Class" Command="{Binding DataContext.NewCommand, ElementName=ClassListView}">
+                            <MenuFlyout Opening="TaxonMenuFlyout_Opening">
+                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Class">
                                     <MenuFlyoutItem.Icon>
                                         <SymbolIcon Symbol="Add" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
                                 <MenuFlyoutItem
                                     loc:Uids.Uid="MenuFlyout_Save_Class"
-                                    Command="{Binding DataContext.SaveCommand, ElementName=ClassListView}"
-                                    CommandParameter="{Binding}">
+                                   >
                                     <MenuFlyoutItem.Icon>
                                         <SymbolIcon Symbol="Save" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
                                 <MenuFlyoutItem
                                     loc:Uids.Uid="MenuFlyout_Delete_Class"
-                                    Command="{Binding DataContext.DeleteCommand, ElementName=ClassListView}"
-                                    CommandParameter="{Binding}">
+                                   >
                                     <MenuFlyoutItem.Icon>
                                         <SymbolIcon Symbol="Delete" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
                                 <MenuFlyoutSeparator />
-                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Refresh" Command="{Binding DataContext.RefreshCommand, ElementName=ClassListView}">
+                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Refresh">
                                     <MenuFlyoutItem.Icon>
                                         <SymbolIcon Symbol="Refresh" />
                                     </MenuFlyoutItem.Icon>

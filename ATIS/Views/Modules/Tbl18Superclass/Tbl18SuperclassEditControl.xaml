@@ -109,33 +109,32 @@
                     VerticalAlignment="Top"
                     Spacing="2">
                     <TextBlock Visibility="Collapsed" />
-                    <ComboBox
-                        x:Name="SubphylumCombo"
-                        MinWidth="270"
-                        VerticalAlignment="Center"
-                        loc:Uids.Uid="ComboBox_SubphylumName"
-                        DisplayMemberPath="SubphylumName"
-                        ItemsSource="{Binding ViewModel.SubphylumList, ElementName=Root}"
-                        SelectedValue="{Binding Item.SubphylumId, ElementName=Root, Mode=TwoWay}"
-                        SelectedValuePath="SubphylumId"
-                        SelectionChanged="SubphylumCombo_SelectionChanged"
-                        Style="{StaticResource AtisComboBox}" />
+                    <Grid ColumnDefinitions="Auto,Auto" ColumnSpacing="4">
+                        <ComboBox
+                            x:Name="SubphylumCombo"
+                            MinWidth="270"
+                            VerticalAlignment="Center"
+                            loc:Uids.Uid="ComboBox_SubphylumName"
+                            DisplayMemberPath="SubphylumName"
+                            ItemsSource="{Binding ViewModel.SubphylumList, ElementName=Root}"
+                            SelectedValue="{Binding Item.SubphylumId, ElementName=Root, Mode=TwoWay}"
+                            SelectedValuePath="SubphylumId"
+                            SelectionChanged="SubphylumCombo_SelectionChanged"
+                            Style="{StaticResource AtisComboBox}" />
+                        <CheckBox
+                            Grid.Column="1"
+                            MinWidth="60"
+                            VerticalAlignment="Bottom"
+                            loc:Uids.Uid="CheckBox_Valid"
+                            IsChecked="{Binding Item.Valid, ElementName=Root, Mode=TwoWay}"
+                            Style="{StaticResource AtisCheckBox}" />
+                    </Grid>
                     <TextBlock
                         loc:Uids.Uid="TextBlock_ParentSuggestion"
                         FontWeight="SemiBold"
                         Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
                         Visibility="{Binding Item.IsSubphylumSuggestion, ElementName=Root, Converter={StaticResource BoolToVisibilityConverter}}" />
                 </StackPanel>
-
-                <!--  Valid  -->
-                <Grid Height="{Binding ActualHeight, ElementName=SubphylumCombo}" VerticalAlignment="Top">
-                    <CheckBox
-                        MinWidth="60"
-                        VerticalAlignment="Bottom"
-                        loc:Uids.Uid="CheckBox_Valid"
-                        IsChecked="{Binding Item.Valid, ElementName=Root, Mode=TwoWay}"
-                        Style="{StaticResource AtisCheckBox}" />
-                </Grid>
 
                 <!--  ValidYear  -->
                 <StackPanel

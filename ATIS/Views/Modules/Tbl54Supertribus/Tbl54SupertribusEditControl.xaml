@@ -109,33 +109,32 @@
                     VerticalAlignment="Top"
                     Spacing="2">
                     <TextBlock Visibility="Collapsed" />
-                    <ComboBox
-                        x:Name="InfrafamilyCombo"
-                        MinWidth="270"
-                        VerticalAlignment="Center"
-                        loc:Uids.Uid="ComboBox_InfrafamilyName"
-                        DisplayMemberPath="InfrafamilyName"
-                        ItemsSource="{Binding ViewModel.InfrafamilyList, ElementName=Root}"
-                        SelectedValue="{Binding Item.InfrafamilyId, ElementName=Root, Mode=TwoWay}"
-                        SelectedValuePath="InfrafamilyId"
-                        SelectionChanged="InfrafamilyCombo_SelectionChanged"
-                        Style="{StaticResource AtisComboBox}" />
+                    <Grid ColumnDefinitions="Auto,Auto" ColumnSpacing="4">
+                        <ComboBox
+                            x:Name="InfrafamilyCombo"
+                            MinWidth="270"
+                            VerticalAlignment="Center"
+                            loc:Uids.Uid="ComboBox_InfrafamilyName"
+                            DisplayMemberPath="InfrafamilyName"
+                            ItemsSource="{Binding ViewModel.InfrafamilyList, ElementName=Root}"
+                            SelectedValue="{Binding Item.InfrafamilyId, ElementName=Root, Mode=TwoWay}"
+                            SelectedValuePath="InfrafamilyId"
+                            SelectionChanged="InfrafamilyCombo_SelectionChanged"
+                            Style="{StaticResource AtisComboBox}" />
+                        <CheckBox
+                            Grid.Column="1"
+                            MinWidth="60"
+                            VerticalAlignment="Bottom"
+                            loc:Uids.Uid="CheckBox_Valid"
+                            IsChecked="{Binding Item.Valid, ElementName=Root, Mode=TwoWay}"
+                            Style="{StaticResource AtisCheckBox}" />
+                    </Grid>
                     <TextBlock
                         loc:Uids.Uid="TextBlock_ParentSuggestion"
                         FontWeight="SemiBold"
                         Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
                         Visibility="{Binding Item.IsInfrafamilySuggestion, ElementName=Root, Converter={StaticResource BoolToVisibilityConverter}}" />
                 </StackPanel>
-
-                <!--  Valid  -->
-                <Grid Height="{Binding ActualHeight, ElementName=InfrafamilyCombo}" VerticalAlignment="Top">
-                    <CheckBox
-                        MinWidth="60"
-                        VerticalAlignment="Bottom"
-                        loc:Uids.Uid="CheckBox_Valid"
-                        IsChecked="{Binding Item.Valid, ElementName=Root, Mode=TwoWay}"
-                        Style="{StaticResource AtisCheckBox}" />
-                </Grid>
 
                 <!--  ValidYear  -->
                 <StackPanel

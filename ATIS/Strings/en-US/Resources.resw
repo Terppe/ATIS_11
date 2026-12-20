@@ -3003,6 +3003,15 @@
   <data name="MenuFlyout_Delete_Superclass.Text" xml:space="preserve">
     <value>Delete Superclass</value>
   </data>
+  <data name="MenuFlyout_Add_Subphylum.Text" xml:space="preserve">
+    <value>Add Subphylum</value>
+  </data>
+  <data name="MenuFlyout_Save_Subphylum.Text" xml:space="preserve">
+    <value>Save Subphylum</value>
+  </data>
+  <data name="MenuFlyout_Add_Phylum.Text" xml:space="preserve">
+    <value>Add Phylum</value>
+  </data>
   <data name="MenuFlyout_Delete_Subphylum.Text" xml:space="preserve">
     <value>Delete Subphylum</value>
   </data>

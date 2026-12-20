@@ -109,33 +109,32 @@
                     VerticalAlignment="Top"
                     Spacing="2">
                     <TextBlock Visibility="Collapsed" />
-                    <ComboBox
-                        x:Name="OrdoCombo"
-                        MinWidth="270"
-                        VerticalAlignment="Center"
-                        loc:Uids.Uid="ComboBox_OrdoName"
-                        DisplayMemberPath="OrdoName"
-                        ItemsSource="{Binding ViewModel.OrdoList, ElementName=Root}"
-                        SelectedValue="{Binding Item.OrdoId, ElementName=Root, Mode=TwoWay}"
-                        SelectedValuePath="OrdoId"
-                        SelectionChanged="OrdoCombo_SelectionChanged"
-                        Style="{StaticResource AtisComboBox}" />
+                    <Grid ColumnDefinitions="Auto,Auto" ColumnSpacing="4">
+                        <ComboBox
+                            x:Name="OrdoCombo"
+                            MinWidth="270"
+                            VerticalAlignment="Center"
+                            loc:Uids.Uid="ComboBox_OrdoName"
+                            DisplayMemberPath="OrdoName"
+                            ItemsSource="{Binding ViewModel.OrdoList, ElementName=Root}"
+                            SelectedValue="{Binding Item.OrdoId, ElementName=Root, Mode=TwoWay}"
+                            SelectedValuePath="OrdoId"
+                            SelectionChanged="OrdoCombo_SelectionChanged"
+                            Style="{StaticResource AtisComboBox}" />
+                        <CheckBox
+                            Grid.Column="1"
+                            MinWidth="60"
+                            VerticalAlignment="Bottom"
+                            loc:Uids.Uid="CheckBox_Valid"
+                            IsChecked="{Binding Item.Valid, ElementName=Root, Mode=TwoWay}"
+                            Style="{StaticResource AtisCheckBox}" />
+                    </Grid>
                     <TextBlock
                         loc:Uids.Uid="TextBlock_ParentSuggestion"
                         FontWeight="SemiBold"
                         Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
                         Visibility="{Binding Item.IsOrdoSuggestion, ElementName=Root, Converter={StaticResource BoolToVisibilityConverter}}" />
                 </StackPanel>
-
-                <!--  Valid  -->
-                <Grid Height="{Binding ActualHeight, ElementName=OrdoCombo}" VerticalAlignment="Top">
-                    <CheckBox
-                        MinWidth="60"
-                        VerticalAlignment="Bottom"
-                        loc:Uids.Uid="CheckBox_Valid"
-                        IsChecked="{Binding Item.Valid, ElementName=Root, Mode=TwoWay}"
-                        Style="{StaticResource AtisCheckBox}" />
-                </Grid>
 
                 <!--  ValidYear  -->
                 <StackPanel

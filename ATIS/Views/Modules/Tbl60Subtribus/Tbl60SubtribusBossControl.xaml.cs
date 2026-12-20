@@ -1,4 +1,5 @@
-﻿using Microsoft.UI.Xaml.Input;
+﻿using ATIS.Views.Base;
+using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 
 //    Tbl60SubtribusBossControl Skriptdatum:  25.06.2026  10:32    
@@ -8,6 +9,15 @@ namespace ATIS.Views.Modules.Tbl60Subtribus;
 public sealed partial class Tbl60SubtribusBossControl : UserControl
 {
     public Tbl60SubtribusViewModel? ViewModel => DataContext as Tbl60SubtribusViewModel;
+
+    private void TaxonMenuFlyout_Opening(object sender, object e)
+    {
+        var viewModel = ViewModel ?? throw new InvalidOperationException("The Subtribus view model is not available.");
+        var menu = (MenuFlyout)sender;
+        FlyoutCommands.Set(menu, viewModel);
+        ((MenuFlyoutItem)menu.Items[4]).Command = viewModel.RefreshCommand;
+    }
+
 
     // ---------------------------------------------------------
     // CONSTRUCTOR

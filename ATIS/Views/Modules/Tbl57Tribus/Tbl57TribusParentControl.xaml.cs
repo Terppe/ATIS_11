@@ -1,4 +1,5 @@
 ﻿
+using ATIS.Views.Base;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 
@@ -10,6 +11,14 @@ namespace ATIS.Views.Modules.Tbl57Tribus;
 public sealed partial class Tbl57TribusParentControl : UserControl
 {
     public Tbl57TribusViewModel? ViewModel => DataContext as Tbl57TribusViewModel;
+
+    private void TaxonMenuFlyout_Opening(object sender, object e)
+    {
+        var viewModel = ViewModel ?? throw new InvalidOperationException("The Tribus view model is not available.");
+        var menu = (MenuFlyout)sender;
+        FlyoutCommands.Set(menu, viewModel);
+    }
+
     // ---------------------------------------------------------
     // CONSTRUCTOR
     // ---------------------------------------------------------
