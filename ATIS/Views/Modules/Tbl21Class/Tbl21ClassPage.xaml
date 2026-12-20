@@ -231,6 +231,7 @@
                                 <tbl93Comment:Tbl93CommentEditControl
                                     Grid.Row="1"
                                     Item="{Binding Item}"
+                                    ViewModel="{Binding}"
                                     Visibility="{Binding HasActiveItem, Converter={StaticResource BoolToVisibilityConverter}}">
                                     <tbl93Comment:Tbl93CommentEditControl.ContextFlyout>
                                         <MenuFlyout Opening="EditorMenu1_Opening">
@@ -290,6 +291,7 @@
                                 <tbl93Comment:Tbl93CommentEditControl
                                     Grid.Row="1"
                                     Item="{Binding Item}"
+                                    ViewModel="{Binding}"
                                     Visibility="{Binding HasActiveItem, Converter={StaticResource BoolToVisibilityConverter}}">
                                     <tbl93Comment:Tbl93CommentEditControl.ContextFlyout>
                                         <MenuFlyout Opening="EditorMenu4_Opening">
