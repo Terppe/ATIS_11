@@ -14,6 +14,8 @@ namespace ATIS.Views.Modules.Tbl78Name;
 
 public class Tbl78NameViewModel : BaseBossListViewModel<Models.Tbl78Name>
 {
+    public sealed record SpeciesChoice(int SpeciesId, string DisplayName);
+
     private readonly LookupService _lookupService;
     public ICommand SortCommand { get; }
     private int _currentParentId;
@@ -50,6 +52,7 @@ public class Tbl78NameViewModel : BaseBossListViewModel<Models.Tbl78Name>
     // LOOKUPS
     // ---------------------------------------------------------
     public ObservableCollection<Models.Tbl75Species> SpeciesList { get; private set; } = new();
+    public ObservableCollection<SpeciesChoice> SpeciesChoices { get; } = new();
     public Dictionary<int, string?> SpeciesLookup { get; private set; } = new();
 
     public async Task LoadSpeciesLookupAsync()
@@ -58,21 +61,36 @@ public class Tbl78NameViewModel : BaseBossListViewModel<Models.Tbl78Name>
         {
             var list = await _lookupService.GetSpeciesListAsync();
             var lookup = await _lookupService.GetSpeciesLookupAsync();
+            var genusLookup = await _lookupService.GetGenusLookupAsync();
 
             SpeciesList.Clear();
             foreach (var item in list)
                 SpeciesList.Add(item);
+
+            var choices = list.Select(item =>
+            {
+                genusLookup.TryGetValue(item.GenusId, out var genusName);
+                var name = string.Join(" ", new[] { genusName, item.SpeciesName, item.Subspecies, item.Divers }
+                    .Where(part => !string.IsNullOrWhiteSpace(part)));
+                return new SpeciesChoice(item.SpeciesId, name);
+            }).OrderBy(choice => choice.DisplayName, StringComparer.CurrentCultureIgnoreCase).ToList();
+
+            SpeciesChoices.Clear();
+            foreach (var choice in choices)
+                SpeciesChoices.Add(choice);
 
             SpeciesLookup = lookup;
             OnPropertyChanged(nameof(SpeciesLookup));
         }
         catch (Exception ex)
         {
-            System.Diagnostics.Debug.WriteLine($"[LoadSpeciesLookupAsync] {ex}");
+            System.Diagnostics.Trace.TraceError("Loading Name species lookup failed: {0}", ex);
 
             SpeciesList.Clear();
+            SpeciesChoices.Clear();
             SpeciesLookup = new Dictionary<int, string?>();
             OnPropertyChanged(nameof(SpeciesLookup));
+            await Dialog.ShowErrorAsync("Error_LoadingData_Title", "Error_LoadingData_Message");
         }
     }
 
@@ -326,7 +344,7 @@ public class Tbl78NameViewModel : BaseBossListViewModel<Models.Tbl78Name>
 
         return new Models.Tbl78Name
         {
-            SpeciesId = _currentParentId
+            SpeciesId = _currentParentId > 0 ? _currentParentId : null
         };
     }
 
@@ -335,6 +353,12 @@ public class Tbl78NameViewModel : BaseBossListViewModel<Models.Tbl78Name>
     // ---------------------------------------------------------
     protected override async Task<Models.Tbl78Name?> SaveItemAsync(Models.Tbl78Name item)
     {
+        if (item.SpeciesId is not > 0)
+        {
+            await Dialog.ShowErrorAsync("Error_NameSpeciesRequired_Title", "Error_NameSpeciesRequired_Message");
+            return null;
+        }
+
         if (string.IsNullOrWhiteSpace(item.Info))
         {
             await Dialog.ShowErrorAsync("Error_MissInfo_Title", "Error_MissInfo_Message");

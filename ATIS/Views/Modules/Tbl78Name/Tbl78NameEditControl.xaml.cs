@@ -16,6 +16,26 @@ public sealed partial class Tbl78NameEditControl : UserControl
         Loaded += OnControlLoaded;
     }
 
+    public bool IsSpeciesSelectionEnabled
+    {
+        get => (bool)GetValue(IsSpeciesSelectionEnabledProperty);
+        set => SetValue(IsSpeciesSelectionEnabledProperty, value);
+    }
+
+    public static readonly DependencyProperty IsSpeciesSelectionEnabledProperty =
+        DependencyProperty.Register(
+            nameof(IsSpeciesSelectionEnabled),
+            typeof(bool),
+            typeof(Tbl78NameEditControl),
+            new PropertyMetadata(false));
+
+    private void SpeciesCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (IsSpeciesSelectionEnabled && Item is { } item &&
+            e.AddedItems.Count > 0 && e.AddedItems[0] is Tbl78NameViewModel.SpeciesChoice choice)
+            item.SpeciesId = choice.SpeciesId;
+    }
+
     private void OnControlLoaded(object sender, RoutedEventArgs e) => FocusInfoForNewItem();
 
     private void FocusInfoForNewItem()

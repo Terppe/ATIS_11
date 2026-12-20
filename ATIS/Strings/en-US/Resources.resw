@@ -4263,4 +4263,10 @@
   <data name="TextBlock_ParentSuggestion.Text" xml:space="preserve">
     <value>Suggestion: last saved selection</value>
   </data>
+  <data name="Error_NameSpeciesRequired_Title" xml:space="preserve">
+    <value>Species required</value>
+  </data>
+  <data name="Error_NameSpeciesRequired_Message" xml:space="preserve">
+    <value>Please select a species.</value>
+  </data>
 </root>
