@@ -248,7 +248,15 @@
                                 x:Name="EditSpeciesContent"
                                 Padding="1"
                                 x:FieldModifier="public">
-                                <tbl75Species:Tbl75SpeciesEditControl Item="{Binding SelectedItem, Mode=TwoWay}" />
+                                <tbl75Species:Tbl75SpeciesEditControl Item="{Binding SelectedItem, Mode=TwoWay}">
+                                    <tbl75Species:Tbl75SpeciesEditControl.ContextFlyout>
+                                        <MenuFlyout Opening="SpeciesMenuFlyout_Opening">
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Species" Icon="Add" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Species" Icon="Save" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Species" Icon="Delete" />
+                                        </MenuFlyout>
+                                    </tbl75Species:Tbl75SpeciesEditControl.ContextFlyout>
+                                </tbl75Species:Tbl75SpeciesEditControl>
                             </ScrollViewer>
 
                             <Grid
@@ -260,7 +268,16 @@
                                 <tbl93Comment:Tbl93CommentEditControl
                                     Grid.Row="1"
                                     Item="{Binding Item}"
-                                    Visibility="{Binding HasActiveItem, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                    Visibility="{Binding HasActiveItem, Converter={StaticResource BoolToVisibilityConverter}}"
+                                    ViewModel="{Binding}">
+                                    <tbl93Comment:Tbl93CommentEditControl.ContextFlyout>
+                                        <MenuFlyout Opening="CommentMenuFlyout_Opening">
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Comment" Icon="Add" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Comment" Icon="Save" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Comment" Icon="Delete" />
+                                        </MenuFlyout>
+                                    </tbl93Comment:Tbl93CommentEditControl.ContextFlyout>
+                                </tbl93Comment:Tbl93CommentEditControl>
                             </Grid>
 
                             <Grid
@@ -273,7 +290,16 @@
                                 <tbl90Reference:Tbl90ReferenceEditControl
                                     Grid.Row="1"
                                     Item="{Binding Item}"
-                                    Visibility="{Binding HasActiveItem, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                    Visibility="{Binding HasActiveItem, Converter={StaticResource BoolToVisibilityConverter}}"
+                                    ViewModel="{Binding}">
+                                    <tbl90Reference:Tbl90ReferenceEditControl.ContextFlyout>
+                                        <MenuFlyout Opening="ReferenceMenuFlyout_Opening">
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Reference" Icon="Add" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Reference" Icon="Save" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Reference" Icon="Delete" />
+                                        </MenuFlyout>
+                                    </tbl90Reference:Tbl90ReferenceEditControl.ContextFlyout>
+                                </tbl90Reference:Tbl90ReferenceEditControl>
                             </Grid>
 
                             <Grid
@@ -285,7 +311,15 @@
                                 <tbl78Name:Tbl78NameEditControl
                                     Grid.Row="1"
                                     Item="{Binding Item}"
-                                    Visibility="{Binding HasActiveItem, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                    Visibility="{Binding HasActiveItem, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <tbl78Name:Tbl78NameEditControl.ContextFlyout>
+                                        <MenuFlyout Opening="NameMenuFlyout_Opening">
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Name" Icon="Add" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Name" Icon="Save" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Name" Icon="Delete" />
+                                        </MenuFlyout>
+                                    </tbl78Name:Tbl78NameEditControl.ContextFlyout>
+                                </tbl78Name:Tbl78NameEditControl>
                             </Grid>
 
                             <Grid>
@@ -298,7 +332,15 @@
                                     <tbl81Image:Tbl81ImageEditControl
                                         Grid.Row="1"
                                         Item="{Binding Item}"
-                                        Visibility="{Binding HasActiveItem, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                        Visibility="{Binding HasActiveItem, Converter={StaticResource BoolToVisibilityConverter}}">
+                                        <tbl81Image:Tbl81ImageEditControl.ContextFlyout>
+                                            <MenuFlyout Opening="ImageMenuFlyout_Opening">
+                                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Image" Icon="Add" />
+                                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Image" Icon="Save" />
+                                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Image" Icon="Delete" />
+                                            </MenuFlyout>
+                                        </tbl81Image:Tbl81ImageEditControl.ContextFlyout>
+                                    </tbl81Image:Tbl81ImageEditControl>
                                 </Grid>
 
                                 <Grid
@@ -332,7 +374,15 @@
                                 <tbl84Synonym:Tbl84SynonymEditControl
                                     Grid.Row="1"
                                     Item="{Binding Item}"
-                                    Visibility="{Binding HasActiveItem, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                    Visibility="{Binding HasActiveItem, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <tbl84Synonym:Tbl84SynonymEditControl.ContextFlyout>
+                                        <MenuFlyout Opening="SynonymMenuFlyout_Opening">
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Synonym" Icon="Add" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Synonym" Icon="Save" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Synonym" Icon="Delete" />
+                                        </MenuFlyout>
+                                    </tbl84Synonym:Tbl84SynonymEditControl.ContextFlyout>
+                                </tbl84Synonym:Tbl84SynonymEditControl>
                             </Grid>
 
                             <Grid
@@ -344,7 +394,15 @@
                                 <tbl87Geographic:Tbl87GeographicEditControl
                                     Grid.Row="1"
                                     Item="{Binding Item}"
-                                    Visibility="{Binding HasActiveItem, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                    Visibility="{Binding HasActiveItem, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <tbl87Geographic:Tbl87GeographicEditControl.ContextFlyout>
+                                        <MenuFlyout Opening="GeographicMenuFlyout_Opening">
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Geographic" Icon="Add" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Geographic" Icon="Save" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Geographic" Icon="Delete" />
+                                        </MenuFlyout>
+                                    </tbl87Geographic:Tbl87GeographicEditControl.ContextFlyout>
+                                </tbl87Geographic:Tbl87GeographicEditControl>
                                 <components:LoadingOverlayControl Grid.RowSpan="2" IsLoading="{Binding IsLoading}" />
                             </Grid>
 

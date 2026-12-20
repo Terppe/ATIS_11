@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel;
 using ATIS.Models;
+using ATIS.Views.Base;
 using ATIS.Views.Modules.Tbl78Name;
 using ATIS.Views.Modules.Tbl81Image;
 using ATIS.Views.Modules.Tbl84Synonym;
@@ -29,6 +30,27 @@ public sealed partial class Tbl75SpeciesPage : Page
     }
 
     private Tbl75SpeciesViewModel Vm => (Tbl75SpeciesViewModel)DataContext;
+
+    private void SpeciesMenuFlyout_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm);
+
+    private void CommentMenuFlyout_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm.SpeciesCommentViewModel);
+
+    private void ReferenceMenuFlyout_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm.SpeciesReferenceViewModel);
+
+    private void NameMenuFlyout_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm.NameViewModel);
+
+    private void ImageMenuFlyout_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm.ImageViewModel, Vm.ImageViewModel.CanSave);
+
+    private void SynonymMenuFlyout_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm.SynonymViewModel);
+
+    private void GeographicMenuFlyout_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm.GeographicViewModel, Vm.GeographicViewModel.CanDelete);
 
     private async void SpeciesPage_Loaded(object sender, RoutedEventArgs e)
     {

@@ -298,6 +298,7 @@
                                     x:Name="GenusCommentEditor"
                                     Grid.Row="1"
                                     Item="{Binding Item}"
+                                    ViewModel="{Binding}"
                                     Visibility="{Binding HasActiveItem, Converter={StaticResource BoolToVisibilityConverter}}">
                                     <tbl93Comment:Tbl93CommentEditControl.ContextFlyout>
                                         <MenuFlyout Opening="GenusCommentMenuFlyout_Opening">
@@ -319,6 +320,7 @@
                                     x:Name="GenusReferenceEditor"
                                     Grid.Row="1"
                                     Item="{Binding Item}"
+                                    ViewModel="{Binding}"
                                     Visibility="{Binding HasActiveItem, Converter={StaticResource BoolToVisibilityConverter}}">
                                     <tbl90Reference:Tbl90ReferenceEditControl.ContextFlyout>
                                         <MenuFlyout Opening="GenusReferenceMenuFlyout_Opening">
@@ -359,6 +361,7 @@
                                     x:Name="SpeciesCommentEditor"
                                     Grid.Row="1"
                                     Item="{Binding Item}"
+                                    ViewModel="{Binding}"
                                     Visibility="{Binding HasActiveItem, Converter={StaticResource BoolToVisibilityConverter}}">
                                     <tbl93Comment:Tbl93CommentEditControl.ContextFlyout>
                                         <MenuFlyout Opening="SpeciesCommentMenuFlyout_Opening">
@@ -380,6 +383,7 @@
                                     x:Name="SpeciesReferenceEditor"
                                     Grid.Row="1"
                                     Item="{Binding Item}"
+                                    ViewModel="{Binding}"
                                     Visibility="{Binding HasActiveItem, Converter={StaticResource BoolToVisibilityConverter}}">
                                     <tbl90Reference:Tbl90ReferenceEditControl.ContextFlyout>
                                         <MenuFlyout Opening="SpeciesReferenceMenuFlyout_Opening">

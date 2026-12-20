@@ -211,13 +211,22 @@
                         MinWidth="60"
                         VerticalAlignment="Top"
                         Spacing="4">
-                        <TextBox
-                            x:Name="AuthorYearBox"
-                            loc:Uids.Uid="TextBox_AuthorYear"
-                            Loaded="AuthorYearBox_OnLoaded"
-                            Style="{StaticResource AtisTextBox}"
-                            Text="{Binding Item.AuthorYear, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                            TextChanged="AuthorYearBox_OnTextChanged" />
+                        <Grid ColumnDefinitions="Auto,Auto" ColumnSpacing="4">
+                            <TextBox
+                                x:Name="AuthorYearBox"
+                                loc:Uids.Uid="TextBox_AuthorYear"
+                                Loaded="AuthorYearBox_OnLoaded"
+                                Style="{StaticResource AtisTextBox}"
+                                Text="{Binding Item.AuthorYear, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                TextChanged="AuthorYearBox_OnTextChanged" />
+                            <CheckBox
+                                Grid.Column="1"
+                                MinWidth="60"
+                                VerticalAlignment="Bottom"
+                                loc:Uids.Uid="CheckBox_Valid"
+                                IsChecked="{Binding Item.Valid, ElementName=Root, Mode=TwoWay}"
+                                Style="{StaticResource AtisCheckBox}" />
+                        </Grid>
                         <TextBlock
                             Height="16"
                             FontSize="10"
@@ -227,15 +236,6 @@
                     </StackPanel>
                 </StackPanel>
 
-                <!--  Valid  -->
-                <Grid Height="{Binding ActualHeight, ElementName=AuthorYearBox}" VerticalAlignment="Top">
-                    <CheckBox
-                        MinWidth="60"
-                        VerticalAlignment="Bottom"
-                        loc:Uids.Uid="CheckBox_Valid"
-                        IsChecked="{Binding Item.Valid, ElementName=Root, Mode=TwoWay}"
-                        Style="{StaticResource AtisCheckBox}" />
-                </Grid>
                 <!--  ValidYear  -->
                 <!--<StackPanel
                 MinWidth="60"

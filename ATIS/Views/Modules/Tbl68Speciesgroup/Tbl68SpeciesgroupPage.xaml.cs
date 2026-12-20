@@ -1,6 +1,8 @@
 ﻿
 //    Tbl68SpeciesgroupPage Skriptdatum:  10.09.2026  10:32    
 
+using ATIS.Views.Base;
+
 namespace ATIS.Views.Modules.Tbl68Speciesgroup;
 
 public sealed partial class Tbl68SpeciesgroupPage : Page
@@ -23,6 +25,9 @@ public sealed partial class Tbl68SpeciesgroupPage : Page
     }
 
     private Tbl68SpeciesgroupViewModel Vm => (Tbl68SpeciesgroupViewModel)DataContext;
+
+    private void SpeciesgroupMenuFlyout_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm);
 
     // ---------------------------------------------------------
     // PAGE LOADED

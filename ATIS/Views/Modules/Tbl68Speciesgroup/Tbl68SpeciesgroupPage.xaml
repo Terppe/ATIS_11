@@ -109,7 +109,15 @@
                         <Grid Grid.Row="0">
 
                             <ScrollViewer x:Name="EditSpeciesgroupContent" Padding="1">
-                                <tbl68Speciesgroup:Tbl68SpeciesgroupEditControl Item="{Binding SelectedItem, Mode=TwoWay}" />
+                                <tbl68Speciesgroup:Tbl68SpeciesgroupEditControl Item="{Binding SelectedItem, Mode=TwoWay}">
+                                    <tbl68Speciesgroup:Tbl68SpeciesgroupEditControl.ContextFlyout>
+                                        <MenuFlyout Opening="SpeciesgroupMenuFlyout_Opening">
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Speciesgroup" Icon="Add" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save" Icon="Save" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Speciesgroup" Icon="Delete" />
+                                        </MenuFlyout>
+                                    </tbl68Speciesgroup:Tbl68SpeciesgroupEditControl.ContextFlyout>
+                                </tbl68Speciesgroup:Tbl68SpeciesgroupEditControl>
                             </ScrollViewer>
 
                         </Grid>

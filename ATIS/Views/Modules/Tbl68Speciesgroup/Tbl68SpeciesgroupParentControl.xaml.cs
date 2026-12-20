@@ -1,4 +1,5 @@
-﻿using Microsoft.UI.Xaml.Input;
+﻿using ATIS.Views.Base;
+using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 
 //    Tbl68SpeciesgroupParentControl Skriptdatum:  10.09.2026  10:32    
@@ -8,6 +9,14 @@ namespace ATIS.Views.Modules.Tbl68Speciesgroup;
 public sealed partial class Tbl68SpeciesgroupParentControl : UserControl
 {
     public Tbl68SpeciesgroupViewModel? ViewModel => DataContext as Tbl68SpeciesgroupViewModel;
+
+    private void RecordMenuFlyout_Opening(object sender, object e)
+    {
+        var viewModel = ViewModel ?? throw new InvalidOperationException("The Speciesgroup view model is not available.");
+        var menu = (MenuFlyout)sender;
+        FlyoutCommands.Set(menu, viewModel);
+    }
+
     // ---------------------------------------------------------
     // CONSTRUCTOR
     // ---------------------------------------------------------
