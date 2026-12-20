@@ -693,6 +693,9 @@
   <data name="MenuFlyout_Save_Ordo.Text" xml:space="preserve">
     <value>Sauve Ordo</value>
   </data>
+  <data name="MenuFlyout_Save_Name.Text" xml:space="preserve">
+    <value>Sauve nom</value>
+  </data>
   <data name="MenuFlyout_Save_Miscellaneous.Text" xml:space="preserve">
     <value>Enregistrer Divers</value>
   </data>
@@ -3045,11 +3048,20 @@
   <data name="MenuFlyout_Delete_Geographic.Text" xml:space="preserve">
     <value>Supprimer Geographic</value>
   </data>
+  <data name="MenuFlyout_Save_Geographic.Text" xml:space="preserve">
+    <value>Sauver Geographic</value>
+  </data>
   <data name="MenuFlyout_Delete_Image.Text" xml:space="preserve">
     <value>Supprimer l'image/la vidéo/audio</value>
   </data>
+  <data name="MenuFlyout_Save_Image.Text" xml:space="preserve">
+    <value>Sauver l'image/la vidéo/audio</value>
+  </data>
   <data name="MenuFlyout_Delete_Synonym.Text" xml:space="preserve">
     <value>Supprimer le synonyme</value>
+  </data>
+  <data name="MenuFlyout_Save_Synonym.Text" xml:space="preserve">
+    <value>Enregistrer le synonyme</value>
   </data>
   <data name="TextBlock_Speciesgroup.Text" xml:space="preserve">
     <value>Groupe d’espèces</value>

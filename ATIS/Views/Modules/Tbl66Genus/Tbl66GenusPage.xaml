@@ -407,7 +407,7 @@
                                     <tbl78Name:Tbl78NameEditControl.ContextFlyout>
                                         <MenuFlyout>
                                             <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Name" Command="{Binding DataContext.NewCommand, ElementName=SpeciesNameEditor}" Icon="Add" />
-                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save" Command="{Binding DataContext.SaveCommand, ElementName=SpeciesNameEditor}" Icon="Save" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Name" Command="{Binding DataContext.SaveCommand, ElementName=SpeciesNameEditor}" Icon="Save" />
                                             <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Name" Command="{Binding DataContext.DeleteCommand, ElementName=SpeciesNameEditor}" Icon="Delete" />
                                         </MenuFlyout>
                                     </tbl78Name:Tbl78NameEditControl.ContextFlyout>
@@ -430,7 +430,7 @@
                                     <tbl81Image:Tbl81ImageEditControl.ContextFlyout>
                                         <MenuFlyout>
                                             <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Image" Command="{Binding DataContext.NewCommand, ElementName=SpeciesImageEditor}" Icon="Add" />
-                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save" Command="{Binding DataContext.SaveCommand, ElementName=SpeciesImageEditor}" Icon="Save" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Image" Command="{Binding DataContext.SaveCommand, ElementName=SpeciesImageEditor}" Icon="Save" />
                                             <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Image" Command="{Binding DataContext.DeleteCommand, ElementName=SpeciesImageEditor}" Icon="Delete" IsEnabled="{Binding DataContext.CanSave, ElementName=SpeciesImageEditor}" />
                                         </MenuFlyout>
                                     </tbl81Image:Tbl81ImageEditControl.ContextFlyout>
@@ -453,7 +453,7 @@
                                     <tbl84Synonym:Tbl84SynonymEditControl.ContextFlyout>
                                         <MenuFlyout>
                                             <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Synonym" Command="{Binding DataContext.NewCommand, ElementName=SpeciesSynonymEditor}" Icon="Add" />
-                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save" Command="{Binding DataContext.SaveCommand, ElementName=SpeciesSynonymEditor}" Icon="Save" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Synonym" Command="{Binding DataContext.SaveCommand, ElementName=SpeciesSynonymEditor}" Icon="Save" />
                                             <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Synonym" Command="{Binding DataContext.DeleteCommand, ElementName=SpeciesSynonymEditor}" Icon="Delete" />
                                         </MenuFlyout>
                                     </tbl84Synonym:Tbl84SynonymEditControl.ContextFlyout>
@@ -476,7 +476,7 @@
                                     <tbl87Geographic:Tbl87GeographicEditControl.ContextFlyout>
                                         <MenuFlyout>
                                             <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Geographic" Command="{Binding DataContext.NewCommand, ElementName=SpeciesGeographicEditor}" Icon="Add" />
-                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save" Command="{Binding DataContext.SaveCommand, ElementName=SpeciesGeographicEditor}" Icon="Save" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Geographic" Command="{Binding DataContext.SaveCommand, ElementName=SpeciesGeographicEditor}" Icon="Save" />
                                             <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Geographic" Command="{Binding DataContext.DeleteCommand, ElementName=SpeciesGeographicEditor}" Icon="Delete" IsEnabled="{Binding DataContext.CanDelete, ElementName=SpeciesGeographicEditor}" />
                                         </MenuFlyout>
                                     </tbl87Geographic:Tbl87GeographicEditControl.ContextFlyout>
