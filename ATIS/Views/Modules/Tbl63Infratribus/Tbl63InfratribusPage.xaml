@@ -251,6 +251,7 @@
                                 <tbl90Reference:Tbl90ReferenceEditControl
                                     Grid.Row="1"
                                     Item="{Binding Item}"
+                                    ViewModel="{Binding}"
                                     Visibility="{Binding HasActiveItem, Converter={StaticResource BoolToVisibilityConverter}}">
                                     <tbl90Reference:Tbl90ReferenceEditControl.ContextFlyout>
                                         <MenuFlyout Opening="InfratribusReferenceMenuFlyout_Opening">
@@ -309,6 +310,7 @@
                                 <tbl90Reference:Tbl90ReferenceEditControl
                                     Grid.Row="1"
                                     Item="{Binding Item}"
+                                    ViewModel="{Binding}"
                                     Visibility="{Binding HasActiveItem, Converter={StaticResource BoolToVisibilityConverter}}">
                                     <tbl90Reference:Tbl90ReferenceEditControl.ContextFlyout>
                                         <MenuFlyout Opening="GenusReferenceMenuFlyout_Opening">
