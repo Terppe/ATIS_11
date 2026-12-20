@@ -1,4 +1,4 @@
-﻿
+﻿using ATIS.Views.Base;
 //    Tbl84SynonymEditControl Skriptdatum:  13.09.2026  10:32    
 
 namespace ATIS.Views.Modules.Tbl84Synonym;
@@ -14,6 +14,23 @@ public sealed partial class Tbl84SynonymEditControl : UserControl
     {
         InitializeComponent();
         Loaded += OnControlLoaded;
+    }
+
+    public bool IsSpeciesSelectionEnabled
+    {
+        get => (bool)GetValue(IsSpeciesSelectionEnabledProperty);
+        set => SetValue(IsSpeciesSelectionEnabledProperty, value);
+    }
+
+    public static readonly DependencyProperty IsSpeciesSelectionEnabledProperty =
+        DependencyProperty.Register(nameof(IsSpeciesSelectionEnabled), typeof(bool),
+            typeof(Tbl84SynonymEditControl), new PropertyMetadata(false));
+
+    private void SpeciesCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (IsSpeciesSelectionEnabled && Item is { } item &&
+            e.AddedItems.Count > 0 && e.AddedItems[0] is SpeciesChoice choice)
+            item.SpeciesId = choice.SpeciesId;
     }
 
     private void OnControlLoaded(object sender, RoutedEventArgs e) => FocusInfoForNewItem();

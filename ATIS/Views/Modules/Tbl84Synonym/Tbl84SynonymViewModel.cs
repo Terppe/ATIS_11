@@ -51,6 +51,7 @@ public class Tbl84SynonymViewModel : BaseBossListViewModel<Models.Tbl84Synonym>
     // LOOKUPS
     // ---------------------------------------------------------
     public ObservableCollection<Models.Tbl75Species> SpeciesList { get; private set; } = new();
+    public ObservableCollection<SpeciesChoice> SpeciesChoices { get; } = new();
     public Dictionary<int, string?> SpeciesLookup { get; private set; } = new();
 
     public async Task LoadSpeciesLookupAsync()
@@ -59,21 +60,28 @@ public class Tbl84SynonymViewModel : BaseBossListViewModel<Models.Tbl84Synonym>
         {
             var list = await _lookupService.GetSpeciesListAsync();
             var lookup = await _lookupService.GetSpeciesLookupAsync();
+            var genusLookup = await _lookupService.GetGenusLookupAsync();
 
             SpeciesList.Clear();
             foreach (var item in list)
                 SpeciesList.Add(item);
+
+            SpeciesChoices.Clear();
+            foreach (var choice in SpeciesChoice.Create(list, genusLookup))
+                SpeciesChoices.Add(choice);
 
             SpeciesLookup = lookup;
             OnPropertyChanged(nameof(SpeciesLookup));
         }
         catch (Exception ex)
         {
-            System.Diagnostics.Debug.WriteLine($"[LoadSpeciesLookupAsync] {ex}");
+            System.Diagnostics.Trace.TraceError("Loading Synonym species lookup failed: {0}", ex);
 
             SpeciesList.Clear();
+            SpeciesChoices.Clear();
             SpeciesLookup = new Dictionary<int, string?>();
             OnPropertyChanged(nameof(SpeciesLookup));
+            await Dialog.ShowErrorAsync("Error_LoadingData_Title", "Error_LoadingData_Message");
         }
     }
 
@@ -293,7 +301,7 @@ public class Tbl84SynonymViewModel : BaseBossListViewModel<Models.Tbl84Synonym>
 
         return new Models.Tbl84Synonym
         {
-            SpeciesId = _currentParentId
+            SpeciesId = _currentParentId > 0 ? _currentParentId : null
         };
     }
 
@@ -302,6 +310,12 @@ public class Tbl84SynonymViewModel : BaseBossListViewModel<Models.Tbl84Synonym>
     // ---------------------------------------------------------
     protected override async Task<Models.Tbl84Synonym?> SaveItemAsync(Models.Tbl84Synonym item)
     {
+        if (item.SpeciesId is not > 0)
+        {
+            await Dialog.ShowErrorAsync("Error_NameSpeciesRequired_Title", "Error_NameSpeciesRequired_Message");
+            return null;
+        }
+
         if (string.IsNullOrWhiteSpace(item.Info))
         {
             await Dialog.ShowErrorAsync("Error_MissInfo_Title", "Error_MissInfo_Message");

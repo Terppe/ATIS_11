@@ -60,6 +60,7 @@ public class Tbl87GeographicViewModel : BaseBossListViewModel<Models.Tbl87Geogra
     public ObservableCollection<string> CountryNameList { get; private set; } = new();
     public ObservableCollection<Models.TblCountry> CountryList { get; private set; } = new();
     public ObservableCollection<Models.Tbl75Species> SpeciesList { get; private set; } = new();
+    public ObservableCollection<SpeciesChoice> SpeciesChoices { get; } = new();
     public Dictionary<int, string?> CountryLookup { get; private set; } = new();
     public Dictionary<int, string?> SpeciesLookup { get; private set; } = new();
 
@@ -69,21 +70,28 @@ public class Tbl87GeographicViewModel : BaseBossListViewModel<Models.Tbl87Geogra
         {
             var list = await _lookupService.GetSpeciesListAsync();
             var lookup = await _lookupService.GetSpeciesLookupAsync();
+            var genusLookup = await _lookupService.GetGenusLookupAsync();
 
             SpeciesList.Clear();
             foreach (var item in list)
                 SpeciesList.Add(item);
+
+            SpeciesChoices.Clear();
+            foreach (var choice in SpeciesChoice.Create(list, genusLookup))
+                SpeciesChoices.Add(choice);
 
             SpeciesLookup = lookup;
             OnPropertyChanged(nameof(SpeciesLookup));
         }
         catch (Exception ex)
         {
-            System.Diagnostics.Debug.WriteLine($"[LoadSpeciesLookupAsync] {ex}");
+            System.Diagnostics.Trace.TraceError("Loading Geographic species lookup failed: {0}", ex);
 
             SpeciesList.Clear();
+            SpeciesChoices.Clear();
             SpeciesLookup = new Dictionary<int, string?>();
             OnPropertyChanged(nameof(SpeciesLookup));
+            await Dialog.ShowErrorAsync("Error_LoadingData_Title", "Error_LoadingData_Message");
         }
     }
     public async Task LoadCountryLookupAsync()
@@ -387,7 +395,7 @@ public class Tbl87GeographicViewModel : BaseBossListViewModel<Models.Tbl87Geogra
 
         return new Models.Tbl87Geographic
         {
-            SpeciesId = _currentParentId,
+            SpeciesId = _currentParentId > 0 ? _currentParentId : null,
             Latitude = 20,
             Longitude = 0,
             ZoomLevel = 4
@@ -491,6 +499,12 @@ public class Tbl87GeographicViewModel : BaseBossListViewModel<Models.Tbl87Geogra
     {
         if (item is null)
             return null;
+
+        if (item.SpeciesId is not > 0)
+        {
+            await Dialog.ShowErrorAsync("Error_NameSpeciesRequired_Title", "Error_NameSpeciesRequired_Message");
+            return null;
+        }
 
         System.Diagnostics.Debug.WriteLine(
             $"[Tbl87GeographicVM] SaveItemAsync: id={item.GeographicId}, zoom={item.ZoomLevel}");

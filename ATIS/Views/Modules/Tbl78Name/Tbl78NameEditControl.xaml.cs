@@ -1,4 +1,4 @@
-﻿
+﻿using ATIS.Views.Base;
 //    Tbl78NameEditControl Skriptdatum:  11.09.2026  10:32    
 
 namespace ATIS.Views.Modules.Tbl78Name;
@@ -32,7 +32,7 @@ public sealed partial class Tbl78NameEditControl : UserControl
     private void SpeciesCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
         if (IsSpeciesSelectionEnabled && Item is { } item &&
-            e.AddedItems.Count > 0 && e.AddedItems[0] is Tbl78NameViewModel.SpeciesChoice choice)
+            e.AddedItems.Count > 0 && e.AddedItems[0] is SpeciesChoice choice)
             item.SpeciesId = choice.SpeciesId;
     }
 

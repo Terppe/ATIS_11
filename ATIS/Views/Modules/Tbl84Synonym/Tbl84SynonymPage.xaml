@@ -109,7 +109,7 @@
                         <Grid Grid.Row="0">
 
                             <ScrollViewer x:Name="EditSynonymContent" Padding="1">
-                                <tbl84Synonym:Tbl84SynonymEditControl Item="{Binding SelectedItem, Mode=TwoWay}" />
+                                <tbl84Synonym:Tbl84SynonymEditControl IsSpeciesSelectionEnabled="True" Item="{Binding SelectedItem, Mode=TwoWay}" />
                             </ScrollViewer>
 
                         </Grid>

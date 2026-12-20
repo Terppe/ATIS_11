@@ -1,4 +1,5 @@
-﻿using Microsoft.UI;
+﻿using ATIS.Views.Base;
+using Microsoft.UI;
 using Microsoft.UI.Text;
 using Microsoft.UI.Xaml.Media;
 using static ATIS.Views.Modules.Tbl87Geographic.Tbl87GeographicViewModel;
@@ -75,6 +76,23 @@ public sealed partial class Tbl87GeographicEditControl : UserControl
     public Tbl87GeographicEditControl()
     {
         InitializeComponent();
+    }
+
+    public bool IsSpeciesSelectionEnabled
+    {
+        get => (bool)GetValue(IsSpeciesSelectionEnabledProperty);
+        set => SetValue(IsSpeciesSelectionEnabledProperty, value);
+    }
+
+    public static readonly DependencyProperty IsSpeciesSelectionEnabledProperty =
+        DependencyProperty.Register(nameof(IsSpeciesSelectionEnabled), typeof(bool),
+            typeof(Tbl87GeographicEditControl), new PropertyMetadata(false));
+
+    private void SpeciesCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (IsSpeciesSelectionEnabled && Item is { } item &&
+            e.AddedItems.Count > 0 && e.AddedItems[0] is SpeciesChoice choice)
+            item.SpeciesId = choice.SpeciesId;
     }
 
     #endregion

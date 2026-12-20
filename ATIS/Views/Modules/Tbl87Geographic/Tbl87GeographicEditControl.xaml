@@ -95,12 +95,23 @@
                         Style="{StaticResource AtisTextBox}"
                         Text="{Binding Item.GeographicId, ElementName=Root}" />
 
-                    <!--  GenusSpeciesSubspeciesDiversName  -->
+                    <ComboBox
+                        MinWidth="200"
+                        loc:Uids.Uid="TextBox_GenusSpeciesName"
+                        DisplayMemberPath="DisplayName"
+                        ItemsSource="{Binding SpeciesChoices}"
+                        SelectedValue="{Binding Item.SpeciesId, ElementName=Root, Mode=OneWay}"
+                        SelectedValuePath="SpeciesId"
+                        SelectionChanged="SpeciesCombo_SelectionChanged"
+                        Style="{StaticResource AtisComboBox}"
+                        Visibility="{Binding IsSpeciesSelectionEnabled, ElementName=Root, Converter={StaticResource BoolToVisibilityConverter}}" />
+
                     <TextBox
                         loc:Uids.Uid="TextBox_GenusSpeciesName"
                         IsReadOnly="True"
                         Style="{StaticResource AtisTextBox}"
-                        Text="{Binding Item.GenusSpeciesFullName, ElementName=Root, Mode=OneWay}" />
+                        Text="{Binding Item.GenusSpeciesFullName, ElementName=Root, Mode=OneWay}"
+                        Visibility="{Binding IsSpeciesSelectionEnabled, ElementName=Root, Converter={StaticResource BoolToCollapsedConverter}}" />
 
                     <!--  Country Combo  -->
                     <StackPanel

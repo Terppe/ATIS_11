@@ -14,8 +14,6 @@ namespace ATIS.Views.Modules.Tbl78Name;
 
 public class Tbl78NameViewModel : BaseBossListViewModel<Models.Tbl78Name>
 {
-    public sealed record SpeciesChoice(int SpeciesId, string DisplayName);
-
     private readonly LookupService _lookupService;
     public ICommand SortCommand { get; }
     private int _currentParentId;
@@ -67,16 +65,8 @@ public class Tbl78NameViewModel : BaseBossListViewModel<Models.Tbl78Name>
             foreach (var item in list)
                 SpeciesList.Add(item);
 
-            var choices = list.Select(item =>
-            {
-                genusLookup.TryGetValue(item.GenusId, out var genusName);
-                var name = string.Join(" ", new[] { genusName, item.SpeciesName, item.Subspecies, item.Divers }
-                    .Where(part => !string.IsNullOrWhiteSpace(part)));
-                return new SpeciesChoice(item.SpeciesId, name);
-            }).OrderBy(choice => choice.DisplayName, StringComparer.CurrentCultureIgnoreCase).ToList();
-
             SpeciesChoices.Clear();
-            foreach (var choice in choices)
+            foreach (var choice in SpeciesChoice.Create(list, genusLookup))
                 SpeciesChoices.Add(choice);
 
             SpeciesLookup = lookup;
