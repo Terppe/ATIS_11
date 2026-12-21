@@ -109,7 +109,15 @@
                         <Grid Grid.Row="0">
 
                             <ScrollViewer x:Name="EditRefAuthorContent" Padding="1">
-                                <tbl90RefAuthor:Tbl90RefAuthorEditControl Item="{Binding SelectedItem, Mode=TwoWay}" />
+                                <tbl90RefAuthor:Tbl90RefAuthorEditControl Item="{Binding SelectedItem, Mode=TwoWay}">
+                                    <tbl90RefAuthor:Tbl90RefAuthorEditControl.ContextFlyout>
+                                        <MenuFlyout Opening="RefAuthorMenuFlyout_Opening">
+                                            <MenuFlyoutItem loc:Uids.Uid="TextBlock_Add" Icon="Add" />
+                                            <MenuFlyoutItem loc:Uids.Uid="TextBlock_Save" Icon="Save" />
+                                            <MenuFlyoutItem loc:Uids.Uid="TextBlock_Delete" Icon="Delete" />
+                                        </MenuFlyout>
+                                    </tbl90RefAuthor:Tbl90RefAuthorEditControl.ContextFlyout>
+                                </tbl90RefAuthor:Tbl90RefAuthorEditControl>
                             </ScrollViewer>
 
                         </Grid>
