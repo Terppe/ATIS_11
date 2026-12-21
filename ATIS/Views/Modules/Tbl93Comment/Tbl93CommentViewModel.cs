@@ -543,6 +543,8 @@ public class Tbl93CommentViewModel : BaseBossListViewModel<Models.Tbl93Comment>
         Func<int, Task<IEnumerable<Models.Tbl93Comment>>> loader,
         Action<Models.Tbl93Comment> assignParent)
     {
+        await EnsureAllLookupsAsync();
+
         _currentParentId = parentId;
         _activeLoader = loader;
         _assignParentFk = assignParent;

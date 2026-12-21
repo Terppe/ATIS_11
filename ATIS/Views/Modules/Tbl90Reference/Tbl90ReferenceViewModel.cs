@@ -20,6 +20,7 @@ public class Tbl90ReferenceViewModel : BaseBossListViewModel<Models.Tbl90Referen
     private int? _lastSavedRefAuthorId;
     private int? _lastSavedRefSourceId;
     private int? _lastSavedRefExpertId;
+    private bool _referenceLookupsLoaded;
 
     #endregion
 
@@ -87,7 +88,15 @@ public class Tbl90ReferenceViewModel : BaseBossListViewModel<Models.Tbl90Referen
         OnPropertyChanged(nameof(RefAuthorLookup));
         OnPropertyChanged(nameof(RefExpertLookup));
         OnPropertyChanged(nameof(RefSourceLookup));
+        _referenceLookupsLoaded = true;
     }
+
+    private async Task EnsureReferenceLookupsAsync()
+    {
+        if (!_referenceLookupsLoaded)
+            await LoadReferenceLookupsAsync();
+    }
+
     //---------------------------------------------------------
 
     private bool _speciesLoaded;
@@ -591,6 +600,9 @@ public class Tbl90ReferenceViewModel : BaseBossListViewModel<Models.Tbl90Referen
         Func<int, Task<IEnumerable<Models.Tbl90Reference>>> loader,
         Action<Models.Tbl90Reference> assignParent)
     {
+        await EnsureReferenceLookupsAsync();
+        await EnsureAllLookupsAsync();
+
         _currentParentId = parentId;
         _activeLoader = loader;
         _assignParentFk = assignParent;
