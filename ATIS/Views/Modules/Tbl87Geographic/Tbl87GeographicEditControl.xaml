@@ -97,11 +97,11 @@
                         Text="{Binding Item.GeographicId, ElementName=Root}" />
 
                     <base:DownwardComboBox
+                        x:Name="SpeciesCombo"
                         MinWidth="200"
                         loc:Uids.Uid="TextBox_GenusSpeciesName"
                         DisplayMemberPath="DisplayName"
                         ItemsSource="{Binding SpeciesChoices}"
-                        SelectedValue="{Binding Item.SpeciesId, ElementName=Root, Mode=OneWay}"
                         SelectedValuePath="SpeciesId"
                         SelectionChanged="SpeciesCombo_SelectionChanged"
                         Style="{StaticResource AtisComboBox}"
@@ -128,7 +128,6 @@
                             loc:Uids.Uid="ComboBox_Country"
                             DisplayMemberPath="Name"
                             ItemsSource="{Binding CountryList}"
-                            SelectedValue="{Binding Item.Country, ElementName=Root, Mode=OneWay}"
                             SelectedValuePath="Name"
                             SelectionChanged="CountryCombo_OnSelectionChanged"
                             Style="{StaticResource AtisComboBox}"
@@ -143,7 +142,6 @@
                         VerticalAlignment="Center"
                         loc:Uids.Uid="ComboBox_Continent"
                         PlaceholderText="Select"
-                        SelectedValue="{Binding Item.Continent, ElementName=Root, Mode=OneWay}"
                         SelectionChanged="ContinentCombo_OnSelectionChanged"
                         Style="{StaticResource AtisComboBox}"
                         TabIndex="2">

@@ -76,6 +76,7 @@ public sealed partial class Tbl87GeographicEditControl : UserControl
     public Tbl87GeographicEditControl()
     {
         InitializeComponent();
+        Loaded += (_, _) => SynchronizeSelections();
     }
 
     public bool IsSpeciesSelectionEnabled
@@ -90,7 +91,7 @@ public sealed partial class Tbl87GeographicEditControl : UserControl
 
     private void SpeciesCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        if (IsSpeciesSelectionEnabled && Item is { } item &&
+        if (!_isInitializingCombos && IsSpeciesSelectionEnabled && Item is { } item &&
             e.AddedItems.Count > 0 && e.AddedItems[0] is SpeciesChoice choice)
             item.SpeciesId = choice.SpeciesId;
     }
@@ -200,6 +201,8 @@ public sealed partial class Tbl87GeographicEditControl : UserControl
 
         if (string.Equals(Item.Country, country.Name, StringComparison.OrdinalIgnoreCase))
         {
+            if (string.IsNullOrWhiteSpace(Item.Continent))
+                ApplyContinentFromCountry(country);
             LogGuard(nameof(CountryCombo_OnSelectionChanged), "country already matches item");
             return;
         }
@@ -240,6 +243,7 @@ public sealed partial class Tbl87GeographicEditControl : UserControl
         {
             Item.Continent = continents[0];
         }
+        ContinentCombo.SelectedItem = Item!.Continent;
     }
     private void ContinentCombo_OnSelectionChanged(object sender, SelectionChangedEventArgs e)
     {
@@ -333,10 +337,34 @@ public sealed partial class Tbl87GeographicEditControl : UserControl
         _mapFallbackActive = false;
         _mapEditedByUser = false;
     }
-    private async void ApplyItem(Models.Tbl87Geographic? newItem)
+    private void SynchronizeSelections()
+    {
+        _isInitializingCombos = true;
+        try
+        {
+            SpeciesCombo.SelectedItem = ViewModel?.SpeciesChoices.FirstOrDefault(x => x.SpeciesId == Item?.SpeciesId);
+            CountryCombo.SelectedItem = ViewModel?.CountryList.FirstOrDefault(x =>
+                !string.IsNullOrWhiteSpace(Item?.Country) &&
+                string.Equals(x.Name, Item.Country, StringComparison.OrdinalIgnoreCase));
+            ContinentCombo.SelectedItem = Item?.Continent;
+        }
+        finally
+        {
+            _isInitializingCombos = false;
+        }
+    }
+
+    private void ApplyItem(Models.Tbl87Geographic? newItem)
     {
         LogDebug($"ApplyItem: itemId={newItem?.GeographicId}");
         LogDebug($"ApplyItem values: id={newItem?.GeographicId}, lat={newItem?.Latitude}, lon={newItem?.Longitude}, zoom={newItem?.ZoomLevel}, country={newItem?.Country}, continent={newItem?.Continent}");
+
+        SynchronizeSelections();
+        DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () =>
+        {
+            if (IsLoaded && ReferenceEquals(Item, newItem))
+                SynchronizeSelections();
+        });
 
         if (newItem == null)
         {
