@@ -1589,3 +1589,7 @@ Fokus auf name-feld und Comboboxen mit gespeichertem letzten datensatznamen
 ----------------------------------------
 20.12.2026 10:30 Uhr MenuFlyout erstmal für Genus im EditControl und in Commenteditcontro, in Referenceeditcontrol und Specieseditcontrol.
 Neuer Branch fix/menu-flyout-genus erstellen. Danach in Specieseditcontrol und Referenceeditcontrol einbauen. bei Tbl78-Tbl87 combobox mit öffnen nur nach unten
+----------------------------------------
+21.12.2026 10:30 Uhr Synonym, Geographic fehlt MenuFlyout. Image bis Comment fertig. fehler bei Geographic Karte wird nur mit 2xF5 angezeigt
+----------------------------------------
+22.12.2026 10:30 Uhr 
