@@ -4277,4 +4277,6 @@
   <data name="Error_ImageAssociationRequired_Title" xml:space="preserve"><value>Zuordnung fehlt</value></data>
   <data name="Error_ImageAssociationRequired_Message" xml:space="preserve"><value>Bitte wählen Sie genau eine Zuordnung für das Bild aus.</value></data>
   <data name="TextBlock_ImageAssociation.Text" xml:space="preserve"><value>Zuordnung</value></data>
+  <data name="Error_RefAuthorInUse_Title" xml:space="preserve"><value>Löschen nicht möglich</value></data>
+  <data name="Error_RefAuthorInUse_Message" xml:space="preserve"><value>Dieser Autor wird noch verwendet, zum Beispiel in References, und kann nicht gelöscht werden. Bitte entfernen Sie zuerst die zugehörigen Verknüpfungen.</value></data>
 </root>

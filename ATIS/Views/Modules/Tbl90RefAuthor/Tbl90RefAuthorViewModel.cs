@@ -7,6 +7,7 @@ using ATIS.Views.Base;
 using ATIS.Views.Modules.Hierarchy;
 
 
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using WinUI3Localizer;
 
@@ -208,7 +209,17 @@ public class Tbl90RefAuthorViewModel : BaseBossListViewModel<Models.Tbl90RefAuth
         if (item.RefAuthorId == 0)
             return false;
 
-        await Data.DeleteRefAuthorAsync(item.RefAuthorId);
+        try
+        {
+            await Data.DeleteRefAuthorAsync(item.RefAuthorId);
+        }
+        catch (DbUpdateException ex) when (ex.InnerException is SqlException { Number: 547 })
+        {
+            SimpleLog.Log(ex);
+            await Dialog.ShowErrorAsync("Error_RefAuthorInUse_Title", "Error_RefAuthorInUse_Message");
+            return false;
+        }
+
         _lookupService.InvalidateRefAuthorCache();
         SimpleLog.Info($"RefAuthor gelöscht. RefAuthorId={item.RefAuthorId}.");
         return true;

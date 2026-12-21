@@ -4277,4 +4277,6 @@
   <data name="Error_ImageAssociationRequired_Title" xml:space="preserve"><value>Falta la asociación</value></data>
   <data name="Error_ImageAssociationRequired_Message" xml:space="preserve"><value>Seleccione exactamente una asociación para la imagen.</value></data>
   <data name="TextBlock_ImageAssociation.Text" xml:space="preserve"><value>Asociación</value></data>
+  <data name="Error_RefAuthorInUse_Title" xml:space="preserve"><value>No se puede eliminar</value></data>
+  <data name="Error_RefAuthorInUse_Message" xml:space="preserve"><value>Este autor aún está en uso, por ejemplo en referencias, y no se puede eliminar. Elimine primero los vínculos relacionados.</value></data>
 </root>
