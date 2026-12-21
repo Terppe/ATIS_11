@@ -44,6 +44,9 @@ public class Tbl81Image : ObservableObject, IDataService.IAuditable, IHierarchic
         new[] { GenusName, SpeciesName, Subspecies, Divers }
             .Where(x => !string.IsNullOrWhiteSpace(x)));
 
+    [NotMapped]
+    public string AssociationDisplayName { get; set; } = "";
+
     // ---------------------------------------------------------
     // FIELDS
     // ---------------------------------------------------------

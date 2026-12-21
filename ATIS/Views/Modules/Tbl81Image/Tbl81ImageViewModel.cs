@@ -357,7 +357,16 @@ public class Tbl81ImageViewModel : BaseBossListViewModel<Models.Tbl81Image>
             return await _activeLoader(_currentParentId);
 
         if (!string.IsNullOrWhiteSpace(SearchText))
-            return await Data.SearchImageWithSpeciesAndGenusAsync(SearchText);
+        {
+            var items = (await Data.SearchImageWithSpeciesAndGenusAsync(SearchText)).ToList();
+            foreach (var item in items)
+            {
+                var ids = new ImageAssociationIds(item.SpeciesId, item.FoodId, item.DiseaseId, item.MiscellaneousId);
+                item.AssociationDisplayName = ids.DisplayName((index, id) =>
+                    _associationChoices[index].FirstOrDefault(choice => choice.Id == id)?.DisplayName);
+            }
+            return items;
+        }
 
         return Items ?? Enumerable.Empty<Models.Tbl81Image>();
     }

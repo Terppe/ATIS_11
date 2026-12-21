@@ -5,7 +5,14 @@ for (var index = 0; index < 4; index++)
     var ids = ImageAssociationIds.FromSelection(index, 42);
     if (ids.SingleSelection() != (index, 42))
         throw new InvalidOperationException($"Association type {index} did not round-trip.");
+    var labels = new[] { "Acer alba", "Food", "Disease", "Miscellaneous" };
+    if (ids.DisplayName((type, id) => id == 42 ? labels[type] : null) != labels[index])
+        throw new InvalidOperationException($"Association type {index} displayed the wrong name.");
 }
+
+if (new ImageAssociationIds(1, 2, null, 0).DisplayName((type, id) => $"{type}:{id}") != "0:1; 1:2" ||
+    new ImageAssociationIds(null, 42, 0, null).DisplayName((type, id) => null) != "ID 42")
+    throw new InvalidOperationException("Existing associations must remain visible, including unresolved IDs.");
 
 if (new ImageAssociationIds(null, 0, null, 0).SingleSelection() != null ||
     new ImageAssociationIds(1, 2, 0, 0).SingleSelection() != null)

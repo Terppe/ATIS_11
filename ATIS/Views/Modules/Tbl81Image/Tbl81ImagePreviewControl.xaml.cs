@@ -11,6 +11,8 @@ public sealed partial class Tbl81ImagePreviewControl : UserControl
     private double _imagePixelWidth = 0;
     private double _imagePixelHeight = 0;
     private InMemoryRandomAccessStream? _mediaStream;
+    private bool _closed;
+    private int _previewVersion;
     public event EventHandler? CloseRequested;
     public Tbl81ImagePreviewControl()
     {
@@ -44,6 +46,9 @@ public sealed partial class Tbl81ImagePreviewControl : UserControl
 
     private async Task LoadPreviewAsync(Models.Tbl81Image? item)
     {
+        if (_closed)
+            return;
+        var version = ++_previewVersion;
         ClearPreview();
 
         if (item?.Filestream is not { Length: > 0 })
@@ -55,12 +60,21 @@ public sealed partial class Tbl81ImagePreviewControl : UserControl
 
         if (IsImageMimeType(mimeType))
         {
-            await LoadImageAsync(item);
+            await LoadImageAsync(item, version);
         }
         else if (IsMediaMimeType(mimeType))
         {
-            await LoadMediaAsync(item, mimeType);
+            await LoadMediaAsync(item, mimeType, version);
         }
+    }
+
+    internal void ReleasePreview()
+    {
+        if (_closed)
+            return;
+        _closed = true;
+        _previewVersion++;
+        ClearPreview();
     }
 
     private void ClearPreview()
@@ -71,14 +85,13 @@ public sealed partial class Tbl81ImagePreviewControl : UserControl
         _zoomFactor = 1.0;
         ApplyZoom();
 
+        VideoPlayer.SetMediaPlayer(null);
         if (_mediaPlayer != null)
         {
             _mediaPlayer.Source = null;
             _mediaPlayer.Dispose();
             _mediaPlayer = null;
         }
-
-        VideoPlayer.SetMediaPlayer(null);
 
         _mediaStream?.Dispose();
         _mediaStream = null;
@@ -99,7 +112,7 @@ public sealed partial class Tbl81ImagePreviewControl : UserControl
         ImageScrollViewer.Visibility = Visibility.Collapsed;
         MediaGrid.Visibility = Visibility.Visible;
     }
-    private async Task LoadImageAsync(Models.Tbl81Image item)
+    private async Task LoadImageAsync(Models.Tbl81Image item, int version)
     {
         try
         {
@@ -108,6 +121,8 @@ public sealed partial class Tbl81ImagePreviewControl : UserControl
 
             var bitmap = new BitmapImage();
             await bitmap.SetSourceAsync(randomAccessStream);
+            if (_closed || version != _previewVersion)
+                return;
 
             _imagePixelWidth = bitmap.PixelWidth;
             _imagePixelHeight = bitmap.PixelHeight;
@@ -116,26 +131,39 @@ public sealed partial class Tbl81ImagePreviewControl : UserControl
             ShowImage();
 
             await Task.Delay(50);
-            FitToWindow();
+            if (!_closed && version == _previewVersion)
+                FitToWindow();
         }
-        catch
+        catch (Exception ex)
         {
-            PreviewImage.Source = null;
+            System.Diagnostics.Trace.TraceError("Image preview failed: {0}", ex);
+            if (!_closed && version == _previewVersion)
+                PreviewImage.Source = null;
         }
     }
     private Windows.Media.Playback.MediaPlayer? _mediaPlayer;
 
-    private async Task LoadMediaAsync(Models.Tbl81Image item, string mimeType)
+    private async Task LoadMediaAsync(Models.Tbl81Image item, string mimeType, int version)
     {
         try
         {
             if (string.IsNullOrWhiteSpace(mimeType))
                 return;
 
-            _mediaStream?.Dispose();
-            _mediaStream = new InMemoryRandomAccessStream();
-            await _mediaStream.WriteAsync(item.Filestream!.AsBuffer());
-            _mediaStream.Seek(0);
+            var stream = new InMemoryRandomAccessStream();
+            try
+            {
+                await stream.WriteAsync(item.Filestream!.AsBuffer());
+                if (_closed || version != _previewVersion)
+                    return;
+                stream.Seek(0);
+                _mediaStream = stream;
+            }
+            finally
+            {
+                if (!ReferenceEquals(_mediaStream, stream))
+                    stream.Dispose();
+            }
 
             _mediaPlayer?.Dispose();
             _mediaPlayer = new Windows.Media.Playback.MediaPlayer();
@@ -149,9 +177,11 @@ public sealed partial class Tbl81ImagePreviewControl : UserControl
             // Nur zum Testen:
             //  _mediaPlayer.Play();
         }
-        catch
+        catch (Exception ex)
         {
-            ShowMedia();
+            System.Diagnostics.Trace.TraceError("Media preview failed: {0}", ex);
+            if (!_closed && version == _previewVersion)
+                ShowMedia();
         }
     }
 

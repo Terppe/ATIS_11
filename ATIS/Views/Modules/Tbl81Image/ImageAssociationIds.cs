@@ -2,6 +2,14 @@ namespace ATIS.Views.Modules.Tbl81Image;
 
 internal readonly record struct ImageAssociationIds(int? Species, int? Food, int? Disease, int? Miscellaneous)
 {
+    internal string DisplayName(Func<int, int, string?> lookup)
+    {
+        var ids = new[] { Species, Food, Disease, Miscellaneous };
+        return string.Join("; ", ids.Select((id, index) => (id, index))
+            .Where(x => x.id > 0)
+            .Select(x => lookup(x.index, x.id!.Value) ?? $"ID {x.id}"));
+    }
+
     internal (int Index, int Id)? SingleSelection()
     {
         var ids = new[] { Species, Food, Disease, Miscellaneous };

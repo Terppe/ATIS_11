@@ -80,6 +80,7 @@ public partial class App : Application
     public static event Action<string>? LanguageChanged;
     private static bool _closeConfirmed;
     private static bool _dialogOpen;
+    private static readonly HashSet<Window> AuxiliaryWindows = new();
     public static MainPage? MainPageInstance { get; private set; }
     public static string AppConfigFolderPath { get; private set; } = string.Empty;
     public static string StringsFolderPath { get; private set; } = string.Empty;
@@ -530,7 +531,22 @@ public partial class App : Application
 
         SimpleLog.Info("AppClosed");
         _closeConfirmed = true;
-        MainWindow?.DispatcherQueue.TryEnqueue(() => MainWindow.Close());
+        if (MainWindow is { } mainWindow && !mainWindow.DispatcherQueue.TryEnqueue(() =>
+        {
+            foreach (var window in AuxiliaryWindows.ToArray())
+                window.Close();
+            mainWindow.Close();
+        }))
+        {
+            _closeConfirmed = false;
+            SimpleLog.Error("Beenden konnte nicht an den UI-Thread weitergeleitet werden.");
+        }
+    }
+
+    internal static void RegisterAuxiliaryWindow(Window window)
+    {
+        AuxiliaryWindows.Add(window);
+        window.Closed += (_, _) => AuxiliaryWindows.Remove(window);
     }
 
     // ---------------------------------------------------------

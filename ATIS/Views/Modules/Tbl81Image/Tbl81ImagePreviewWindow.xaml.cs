@@ -11,6 +11,9 @@ public sealed partial class Tbl81ImagePreviewWindow : Window
     public Tbl81ImagePreviewWindow(Models.Tbl81Image item)
     {
         InitializeComponent();
+        App.RegisterAuxiliaryWindow(this);
+        AppWindow.Closing += (_, _) => PreviewControl.ReleasePreview();
+        Closed += (_, _) => PreviewControl.ReleasePreview();
 
         PreviewControl.Item = item;
         PreviewControl.CloseRequested += PreviewControl_CloseRequested;

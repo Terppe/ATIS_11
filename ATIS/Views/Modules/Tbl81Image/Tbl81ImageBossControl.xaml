@@ -75,7 +75,7 @@
             <TextBlock
                 Grid.Column="5"
                 Margin="0,6,0,0"
-                loc:Uids.Uid="TextBlock_GenusSpeciesName"
+                loc:Uids.Uid="TextBlock_ImageAssociation"
                 FontWeight="Bold" />
             <!--<TextBlock Grid.Column="5"
             Margin="0,6,0,0"
@@ -176,7 +176,7 @@
                         <TextBlock
                             Grid.Column="5"
                             VerticalAlignment="Center"
-                            Text="{x:Bind GenusSpeciesFullName}" />
+                            Text="{x:Bind AssociationDisplayName}" />
                         <!--<TextBlock Grid.Column="5"
                         VerticalAlignment="Center"
                         Text="{x:Bind Author}" />

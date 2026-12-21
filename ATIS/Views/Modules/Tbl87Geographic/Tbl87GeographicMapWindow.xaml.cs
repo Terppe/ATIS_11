@@ -14,6 +14,7 @@ namespace ATIS.Views.Modules.Tbl87Geographic
         public Tbl87GeographicMapWindow(Models.Tbl87Geographic item)
         {
             InitializeComponent();
+            App.RegisterAuxiliaryWindow(this);
 
             _initialMapState = GetMapState(item);
             MapControl.Item = item;
