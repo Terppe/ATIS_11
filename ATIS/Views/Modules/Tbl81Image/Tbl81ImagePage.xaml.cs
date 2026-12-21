@@ -2,6 +2,7 @@
 //    Tbl81ImagePage Skriptdatum:  13.09.2026  10:32    
 
 using ATIS.Models;
+using ATIS.Views.Base;
 
 namespace ATIS.Views.Modules.Tbl81Image;
 
@@ -25,6 +26,9 @@ public sealed partial class Tbl81ImagePage : Page
     }
 
     private Tbl81ImageViewModel Vm => (Tbl81ImageViewModel)DataContext;
+
+    private void ImageMenuFlyout_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm, Vm.CanSave);
 
     // ---------------------------------------------------------
     // PAGE LOADED

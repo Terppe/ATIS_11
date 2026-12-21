@@ -109,7 +109,15 @@
                         <Grid Grid.Row="0">
 
                             <ScrollViewer x:Name="EditImageContent" Padding="1">
-                                <tbl81Image:Tbl81ImageEditControl Item="{Binding SelectedItem, Mode=TwoWay}" />
+                                <tbl81Image:Tbl81ImageEditControl Item="{Binding SelectedItem, Mode=TwoWay}">
+                                    <tbl81Image:Tbl81ImageEditControl.ContextFlyout>
+                                        <MenuFlyout Opening="ImageMenuFlyout_Opening">
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Image" Icon="Add" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Image" Icon="Save" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Image" Icon="Delete" />
+                                        </MenuFlyout>
+                                    </tbl81Image:Tbl81ImageEditControl.ContextFlyout>
+                                </tbl81Image:Tbl81ImageEditControl>
                             </ScrollViewer>
 
                         </Grid>
