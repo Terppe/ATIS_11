@@ -89,30 +89,24 @@
 
                         <!--  Kontextmenü direkt am Row-Root  -->
                         <Grid.ContextFlyout>
-                            <MenuFlyout>
-                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_RefAuthor" Command="{Binding DataContext.NewCommand, ElementName=RefAuthorListView}">
+                            <MenuFlyout Opening="RefAuthorMenuFlyout_Opening">
+                                <MenuFlyoutItem loc:Uids.Uid="TextBlock_Add">
                                     <MenuFlyoutItem.Icon>
                                         <SymbolIcon Symbol="Add" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
-                                <MenuFlyoutItem
-                                    loc:Uids.Uid="MenuFlyout_Save_RefAuthor"
-                                    Command="{Binding DataContext.SaveCommand, ElementName=RefAuthorListView}"
-                                    CommandParameter="{Binding}">
+                                <MenuFlyoutItem loc:Uids.Uid="TextBlock_Save">
                                     <MenuFlyoutItem.Icon>
                                         <SymbolIcon Symbol="Save" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
-                                <MenuFlyoutItem
-                                    loc:Uids.Uid="MenuFlyout_Delete_RefAuthor"
-                                    Command="{Binding DataContext.DeleteCommand, ElementName=RefAuthorListView}"
-                                    CommandParameter="{Binding}">
+                                <MenuFlyoutItem loc:Uids.Uid="TextBlock_Delete">
                                     <MenuFlyoutItem.Icon>
                                         <SymbolIcon Symbol="Delete" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
                                 <MenuFlyoutSeparator />
-                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Refresh" Command="{Binding DataContext.RefreshCommand, ElementName=RefAuthorListView}">
+                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Refresh">
                                     <MenuFlyoutItem.Icon>
                                         <SymbolIcon Symbol="Refresh" />
                                     </MenuFlyoutItem.Icon>
