@@ -1,4 +1,6 @@
-﻿//    Tbl90RefSourcePage Skriptdatum:   11.09.2026  10:32    
+﻿using ATIS.Views.Base;
+
+//    Tbl90RefSourcePage Skriptdatum:   11.09.2026  10:32
 
 namespace ATIS.Views.Modules.Tbl90RefSource;
 
@@ -22,6 +24,9 @@ public sealed partial class Tbl90RefSourcePage : Page
     }
 
     private Tbl90RefSourceViewModel Vm => (Tbl90RefSourceViewModel)DataContext;
+
+    private void RefSourceMenuFlyout_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm);
 
     // ---------------------------------------------------------
     // PAGE LOADED

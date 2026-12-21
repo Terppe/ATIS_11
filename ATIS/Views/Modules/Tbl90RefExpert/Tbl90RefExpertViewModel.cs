@@ -5,6 +5,7 @@ using ATIS.Models;
 using ATIS.Services;
 using ATIS.Views.Base;
 using ATIS.Views.Modules.Hierarchy;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using WinUI3Localizer;
 
@@ -204,7 +205,17 @@ public class Tbl90RefExpertViewModel : BaseBossListViewModel<Models.Tbl90RefExpe
         if (item.RefExpertId == 0)
             return false;
 
-        await Data.DeleteRefExpertAsync(item.RefExpertId);
+        try
+        {
+            await Data.DeleteRefExpertAsync(item.RefExpertId);
+        }
+        catch (DbUpdateException ex) when (ex.InnerException is SqlException { Number: 547 })
+        {
+            SimpleLog.Log(ex);
+            await Dialog.ShowErrorAsync("Error_DeleteNotAllowed_Title", "Error_DeleteNotAllowed_Message");
+            return false;
+        }
+
         _lookupService.InvalidateRefExpertCache();
         SimpleLog.Info($"RefExpert gelöscht. RefExpertId={item.RefExpertId}.");
         return true;

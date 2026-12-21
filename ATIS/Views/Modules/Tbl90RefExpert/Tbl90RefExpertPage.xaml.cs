@@ -1,4 +1,5 @@
-﻿
+﻿using ATIS.Views.Base;
+
 //    Tbl90RefExpertPage Skriptdatum:  11.09.2026  10:32    
 
 namespace ATIS.Views.Modules.Tbl90RefExpert;
@@ -23,6 +24,9 @@ public sealed partial class Tbl90RefExpertPage : Page
     }
 
     private Tbl90RefExpertViewModel Vm => (Tbl90RefExpertViewModel)DataContext;
+
+    private void RefExpertMenuFlyout_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm);
 
     // ---------------------------------------------------------
     // PAGE LOADED

@@ -7,6 +7,7 @@ using ATIS.Views.Base;
 using ATIS.Views.Modules.Hierarchy;
 
 
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using WinUI3Localizer;
 
@@ -206,7 +207,17 @@ public class Tbl90RefSourceViewModel : BaseBossListViewModel<Models.Tbl90RefSour
         if (item.RefSourceId == 0)
             return false;
 
-        await Data.DeleteRefSourceAsync(item.RefSourceId);
+        try
+        {
+            await Data.DeleteRefSourceAsync(item.RefSourceId);
+        }
+        catch (DbUpdateException ex) when (ex.InnerException is SqlException { Number: 547 })
+        {
+            SimpleLog.Log(ex);
+            await Dialog.ShowErrorAsync("Error_DeleteNotAllowed_Title", "Error_DeleteNotAllowed_Message");
+            return false;
+        }
+
         _lookupService.InvalidateRefSourceCache();
         SimpleLog.Info($"RefSource gelöscht. RefSourceId={item.RefSourceId}.");
         return true;

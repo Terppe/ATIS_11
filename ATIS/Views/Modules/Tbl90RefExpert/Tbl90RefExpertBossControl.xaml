@@ -81,30 +81,24 @@
 
                         <!--  Kontextmenü direkt am Row-Root  -->
                         <Grid.ContextFlyout>
-                            <MenuFlyout>
-                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_RefExpert" Command="{Binding DataContext.NewCommand, ElementName=RefExpertListView}">
+                            <MenuFlyout Opening="RefExpertMenuFlyout_Opening">
+                                <MenuFlyoutItem loc:Uids.Uid="TextBlock_Add">
                                     <MenuFlyoutItem.Icon>
                                         <SymbolIcon Symbol="Add" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
-                                <MenuFlyoutItem
-                                    loc:Uids.Uid="MenuFlyout_Save_RefExpert"
-                                    Command="{Binding DataContext.SaveCommand, ElementName=RefExpertListView}"
-                                    CommandParameter="{Binding}">
+                                <MenuFlyoutItem loc:Uids.Uid="TextBlock_Save">
                                     <MenuFlyoutItem.Icon>
                                         <SymbolIcon Symbol="Save" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
-                                <MenuFlyoutItem
-                                    loc:Uids.Uid="MenuFlyout_Delete_RefExpert"
-                                    Command="{Binding DataContext.DeleteCommand, ElementName=RefExpertListView}"
-                                    CommandParameter="{Binding}">
+                                <MenuFlyoutItem loc:Uids.Uid="TextBlock_Delete">
                                     <MenuFlyoutItem.Icon>
                                         <SymbolIcon Symbol="Delete" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
                                 <MenuFlyoutSeparator />
-                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Refresh" Command="{Binding DataContext.RefreshCommand, ElementName=RefExpertListView}">
+                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Refresh">
                                     <MenuFlyoutItem.Icon>
                                         <SymbolIcon Symbol="Refresh" />
                                     </MenuFlyoutItem.Icon>
