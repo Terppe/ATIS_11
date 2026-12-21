@@ -10,6 +10,29 @@ public sealed partial class Tbl81ImageEditControl : UserControl
 {
     public Tbl81ImageViewModel? ViewModel => DataContext as Tbl81ImageViewModel;
 
+    public bool IsAssociationSelectionEnabled
+    {
+        get => (bool)GetValue(IsAssociationSelectionEnabledProperty);
+        set => SetValue(IsAssociationSelectionEnabledProperty, value);
+    }
+
+    public static readonly DependencyProperty IsAssociationSelectionEnabledProperty =
+        DependencyProperty.Register(nameof(IsAssociationSelectionEnabled), typeof(bool),
+            typeof(Tbl81ImageEditControl), new PropertyMetadata(false));
+
+    private void AssociationType_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (IsAssociationSelectionEnabled && ViewModel is { } vm && e.AddedItems.Count > 0)
+            vm.AssociationTypeIndex = ((ComboBox)sender).SelectedIndex;
+    }
+
+    private void Association_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (IsAssociationSelectionEnabled && ViewModel is { } vm && e.AddedItems.Count > 0 &&
+            e.AddedItems[0] is ImageAssociationChoice choice && vm.AvailableAssociations.Contains(choice))
+            vm.SelectedAssociation = choice;
+    }
+
     // ---------------------------------------------------------
     // CONSTRUCTOR
     // ---------------------------------------------------------

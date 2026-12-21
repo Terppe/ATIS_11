@@ -4272,4 +4272,8 @@
   <data name="Error_NameSpeciesRequired_Message" xml:space="preserve">
     <value>Please select a species.</value>
   </data>
+  <data name="ComboBox_ImageAssociationType.Header" xml:space="preserve"><value>Association type</value></data>
+  <data name="ComboBox_ImageAssociation.Header" xml:space="preserve"><value>Association</value></data>
+  <data name="Error_ImageAssociationRequired_Title" xml:space="preserve"><value>Association required</value></data>
+  <data name="Error_ImageAssociationRequired_Message" xml:space="preserve"><value>Please select exactly one association for the image.</value></data>
 </root>

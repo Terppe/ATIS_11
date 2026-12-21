@@ -121,6 +121,28 @@
                     Style="{StaticResource AtisTextBox}"
                     Text="{Binding Item.ImageId, ElementName=Root}" />
 
+                <base:DownwardComboBox
+                    MinWidth="180"
+                    loc:Uids.Uid="ComboBox_ImageAssociationType"
+                    SelectedIndex="{Binding AssociationTypeIndex, Mode=OneWay}"
+                    SelectionChanged="AssociationType_SelectionChanged"
+                    Style="{StaticResource AtisComboBox}"
+                    Visibility="{Binding IsAssociationSelectionEnabled, ElementName=Root, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <ComboBoxItem><TextBlock loc:Uids.Uid="TextBlock_Species" /></ComboBoxItem>
+                    <ComboBoxItem><TextBlock loc:Uids.Uid="TextBlock_Food" /></ComboBoxItem>
+                    <ComboBoxItem><TextBlock loc:Uids.Uid="TextBlock_Disease" /></ComboBoxItem>
+                    <ComboBoxItem><TextBlock loc:Uids.Uid="TextBlock_Miscellaneous" /></ComboBoxItem>
+                </base:DownwardComboBox>
+                <base:DownwardComboBox
+                    MinWidth="240"
+                    loc:Uids.Uid="ComboBox_ImageAssociation"
+                    DisplayMemberPath="DisplayName"
+                    ItemsSource="{Binding AvailableAssociations}"
+                    SelectedItem="{Binding SelectedAssociation, Mode=OneWay}"
+                    SelectionChanged="Association_SelectionChanged"
+                    Style="{StaticResource AtisComboBox}"
+                    Visibility="{Binding IsAssociationSelectionEnabled, ElementName=Root, Converter={StaticResource BoolToVisibilityConverter}}" />
+
                 <!--  GenusSpeciesSubspeciesDiversName  -->
                 <TextBox
                     loc:Uids.Uid="TextBox_GenusSpeciesName"

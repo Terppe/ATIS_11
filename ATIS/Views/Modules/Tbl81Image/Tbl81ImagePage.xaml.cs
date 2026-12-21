@@ -59,7 +59,10 @@ public sealed partial class Tbl81ImagePage : Page
         base.OnNavigatedTo(e);
 
         if (_hasCompletedInitialLoad)
+        {
             await ViewModel.LoadSpeciesLookupAsync();
+            await ViewModel.LoadAssociationChoicesAsync();
+        }
     }
 
 }

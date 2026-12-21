@@ -16,6 +16,8 @@ using WinUI3Localizer;
 
 namespace ATIS.Views.Modules.Tbl81Image;
 
+public sealed record ImageAssociationChoice(int TypeIndex, int Id, string DisplayName);
+
 public class Tbl81ImageViewModel : BaseBossListViewModel<Models.Tbl81Image>
 {
     private readonly FileOpenPicker _filePicker = new();
@@ -59,6 +61,79 @@ public class Tbl81ImageViewModel : BaseBossListViewModel<Models.Tbl81Image>
     // ---------------------------------------------------------
     public ObservableCollection<Models.Tbl75Species> SpeciesList { get; private set; } = new();
     public Dictionary<int, string?> SpeciesLookup { get; private set; } = new();
+
+    private IReadOnlyList<ImageAssociationChoice>[] _associationChoices =
+        Enumerable.Range(0, 4).Select(_ => (IReadOnlyList<ImageAssociationChoice>)Array.Empty<ImageAssociationChoice>()).ToArray();
+    private int _associationTypeIndex = -1;
+    private ImageAssociationChoice? _selectedAssociation;
+
+    public int AssociationTypeIndex
+    {
+        get => _associationTypeIndex;
+        set
+        {
+            if (SetProperty(ref _associationTypeIndex, value))
+            {
+                SelectedAssociation = null;
+                OnPropertyChanged(nameof(AvailableAssociations));
+            }
+        }
+    }
+
+    public IReadOnlyList<ImageAssociationChoice> AvailableAssociations =>
+        AssociationTypeIndex >= 0 && AssociationTypeIndex < _associationChoices.Length
+            ? _associationChoices[AssociationTypeIndex]
+            : Array.Empty<ImageAssociationChoice>();
+
+    public ImageAssociationChoice? SelectedAssociation
+    {
+        get => _selectedAssociation;
+        set => SetProperty(ref _selectedAssociation, value);
+    }
+
+    public async Task LoadAssociationChoicesAsync()
+    {
+        try
+        {
+            var speciesTask = _lookupService.GetSpeciesListAsync();
+            var genusTask = _lookupService.GetGenusLookupAsync();
+            var foodTask = Data.GetAllFoodAsync();
+            var diseaseTask = Data.GetAllDiseaseAsync();
+            var miscellaneousTask = Data.GetAllMiscellaneousAsync();
+            await Task.WhenAll(speciesTask, genusTask, foodTask, diseaseTask, miscellaneousTask);
+
+            _associationChoices = new IReadOnlyList<ImageAssociationChoice>[]
+            {
+                SpeciesChoice.Create(await speciesTask, await genusTask)
+                    .Where(x => x.SpeciesId > 0)
+                    .Select(x => new ImageAssociationChoice(0, x.SpeciesId, x.DisplayName)).ToList(),
+                (await foodTask).Where(x => x.FoodId > 0)
+                    .Select(x => new ImageAssociationChoice(1, x.FoodId, x.FoodName ?? "")).ToList(),
+                (await diseaseTask).Where(x => x.DiseaseId > 0)
+                    .Select(x => new ImageAssociationChoice(2, x.DiseaseId, x.DiseaseName ?? "")).ToList(),
+                (await miscellaneousTask).Where(x => x.MiscellaneousId > 0)
+                    .Select(x => new ImageAssociationChoice(3, x.MiscellaneousId, x.MiscellaneousName ?? "")).ToList()
+            };
+            OnPropertyChanged(nameof(AvailableAssociations));
+            SyncAssociationFromItem();
+        }
+        catch (Exception ex)
+        {
+            Trace.TraceError("Loading image associations failed: {0}", ex);
+            await Dialog.ShowErrorAsync("Error_LoadingData_Title", "Error_LoadingData_Message");
+        }
+    }
+
+    private void SyncAssociationFromItem()
+    {
+        var selected = Item is { } item
+            ? new ImageAssociationIds(item.SpeciesId, item.FoodId, item.DiseaseId, item.MiscellaneousId).SingleSelection()
+            : null;
+        AssociationTypeIndex = selected?.Index ?? -1;
+        SelectedAssociation = selected is { } selection
+            ? AvailableAssociations.FirstOrDefault(x => x.Id == selection.Id)
+            : null;
+    }
 
     public async Task LoadSpeciesLookupAsync()
     {
@@ -110,8 +185,7 @@ public class Tbl81ImageViewModel : BaseBossListViewModel<Models.Tbl81Image>
         Disease,
         Miscellaneous
     }
-    public bool IsSpeciesParent => _parentKind == ImageParentKind.Species
-                                   || _parentKind == ImageParentKind.None; // Boss-Modus: wie bisher anzeigen
+    public bool IsSpeciesParent => _parentKind == ImageParentKind.Species;
 
     private void SetParentContext(ImageParentKind kind, int parentId)
     {
@@ -191,6 +265,7 @@ public class Tbl81ImageViewModel : BaseBossListViewModel<Models.Tbl81Image>
             try
             {
                 await LoadSpeciesLookupAsync();
+                await LoadAssociationChoicesAsync();
             }
             catch (Exception ex)
             {
@@ -295,6 +370,7 @@ public class Tbl81ImageViewModel : BaseBossListViewModel<Models.Tbl81Image>
         // Das EditControl arbeitet mit Item,
         // die Liste mit SelectedItem.
         Item = SelectedItem;
+        SyncAssociationFromItem();
         // Tbl81Image hat keine eigenen Children.
 
         return Task.CompletedTask;
@@ -648,22 +724,52 @@ public class Tbl81ImageViewModel : BaseBossListViewModel<Models.Tbl81Image>
             return null;
         }
 
-
-        if (await Data.ImageExistsAsync(item))
+        var originalIds = new ImageAssociationIds(item.SpeciesId, item.FoodId, item.DiseaseId, item.MiscellaneousId);
+        if (_parentKind == ImageParentKind.None)
         {
-            await Dialog.ShowErrorAsync("Error_RecordExists_Title", "Error_RecordExists_Message");
-            return null;
+            if (SelectedAssociation is not { } association || !AvailableAssociations.Contains(association))
+            {
+                await Dialog.ShowErrorAsync("Error_ImageAssociationRequired_Title", "Error_ImageAssociationRequired_Message");
+                return null;
+            }
+
+            var ids = ImageAssociationIds.FromSelection(AssociationTypeIndex, association.Id);
+            item.SpeciesId = ids.Species;
+            item.FoodId = ids.Food;
+            item.DiseaseId = ids.Disease;
+            item.MiscellaneousId = ids.Miscellaneous;
         }
 
-        var saved = await Data.UpsertImageAsync(item);
-
-        if (saved != null)
+        var savedSuccessfully = false;
+        try
         {
-            SimpleLog.Info($"Image gespeichert. ImageId={saved.ImageId}.");
-            _lookupService.InvalidateAllCaches();
-        }
+            if (await Data.ImageExistsAsync(item))
+            {
+                await Dialog.ShowErrorAsync("Error_RecordExists_Title", "Error_RecordExists_Message");
+                return null;
+            }
 
-        return saved;
+            var saved = await Data.UpsertImageAsync(item);
+            savedSuccessfully = saved != null;
+
+            if (saved != null)
+            {
+                SimpleLog.Info($"Image gespeichert. ImageId={saved.ImageId}.");
+                _lookupService.InvalidateAllCaches();
+            }
+
+            return saved;
+        }
+        finally
+        {
+            if (!savedSuccessfully)
+            {
+                item.SpeciesId = originalIds.Species;
+                item.FoodId = originalIds.Food;
+                item.DiseaseId = originalIds.Disease;
+                item.MiscellaneousId = originalIds.Miscellaneous;
+            }
+        }
     }
     protected override Task OnBeforeReloadAfterSaveAsync(Models.Tbl81Image item)
     {
