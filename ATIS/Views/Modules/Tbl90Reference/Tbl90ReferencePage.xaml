@@ -109,7 +109,15 @@
                         <Grid Grid.Row="0">
 
                             <ScrollViewer x:Name="EditReferenceContent" Padding="1">
-                                <tbl90Reference:Tbl90ReferenceEditControl Item="{Binding SelectedItem, Mode=TwoWay}" ViewModel="{x:Bind ViewModel}" />
+                                <tbl90Reference:Tbl90ReferenceEditControl Item="{Binding SelectedItem, Mode=TwoWay}" ViewModel="{x:Bind ViewModel}">
+                                    <tbl90Reference:Tbl90ReferenceEditControl.ContextFlyout>
+                                        <MenuFlyout Opening="ReferenceMenuFlyout_Opening">
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Reference" Icon="Add" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Reference" Icon="Save" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Reference" Icon="Delete" />
+                                        </MenuFlyout>
+                                    </tbl90Reference:Tbl90ReferenceEditControl.ContextFlyout>
+                                </tbl90Reference:Tbl90ReferenceEditControl>
                             </ScrollViewer>
 
                         </Grid>

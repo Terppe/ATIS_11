@@ -109,7 +109,15 @@
                         <Grid Grid.Row="0">
 
                             <ScrollViewer x:Name="EditCommentContent" Padding="1">
-                                <tbl93Comment:Tbl93CommentEditControl Item="{Binding SelectedItem, Mode=TwoWay}" ViewModel="{x:Bind ViewModel}" />
+                                <tbl93Comment:Tbl93CommentEditControl Item="{Binding SelectedItem, Mode=TwoWay}" ViewModel="{x:Bind ViewModel}">
+                                    <tbl93Comment:Tbl93CommentEditControl.ContextFlyout>
+                                        <MenuFlyout Opening="CommentMenuFlyout_Opening">
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Comment" Icon="Add" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Comment" Icon="Save" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Comment" Icon="Delete" />
+                                        </MenuFlyout>
+                                    </tbl93Comment:Tbl93CommentEditControl.ContextFlyout>
+                                </tbl93Comment:Tbl93CommentEditControl>
                             </ScrollViewer>
                         </Grid>
                     </Grid>

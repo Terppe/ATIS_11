@@ -1,4 +1,4 @@
-﻿
+﻿using ATIS.Views.Base;
 
 namespace ATIS.Views.Modules.Tbl93Comment;
 
@@ -21,6 +21,9 @@ public sealed partial class Tbl93CommentPage : Page
         Loaded += Tbl93CommentPage_Loaded;
     }
     private Tbl93CommentViewModel Vm => (Tbl93CommentViewModel)DataContext;
+
+    private void CommentMenuFlyout_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm);
 
     // ---------------------------------------------------------
     // PAGE LOADED

@@ -1,5 +1,6 @@
 ﻿
 using ATIS.Models;
+using ATIS.Views.Base;
 
 namespace ATIS.Views.Modules.Tbl90Reference;
 public sealed partial class Tbl90ReferencePage : Page
@@ -21,6 +22,9 @@ public sealed partial class Tbl90ReferencePage : Page
         Loaded += Tbl90ReferencePage_Loaded;
     }
     private Tbl90ReferenceViewModel Vm => (Tbl90ReferenceViewModel)DataContext;
+
+    private void ReferenceMenuFlyout_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm);
 
     // ---------------------------------------------------------
     // PAGE LOADED
