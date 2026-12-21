@@ -198,6 +198,12 @@ public sealed partial class Tbl87GeographicEditControl : UserControl
             return;
         }
 
+        if (string.Equals(Item.Country, country.Name, StringComparison.OrdinalIgnoreCase))
+        {
+            LogGuard(nameof(CountryCombo_OnSelectionChanged), "country already matches item");
+            return;
+        }
+
         // Country und Erdteil immer setzen, unabhängig von Karte und Punkten
         Item.Country = country.Name;
         ApplyContinentFromCountry(country);
@@ -237,11 +243,6 @@ public sealed partial class Tbl87GeographicEditControl : UserControl
     }
     private void ContinentCombo_OnSelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        if (HasStoredPoints(Item))
-        {
-            LogGuard(nameof(ContinentCombo_OnSelectionChanged), "stored points already exist");
-            return;
-        }
         if (_isInitializingCombos)
         {
             LogGuard(nameof(ContinentCombo_OnSelectionChanged), "initializing");
@@ -260,17 +261,24 @@ public sealed partial class Tbl87GeographicEditControl : UserControl
             return;
         }
 
+        var continent = (sender as ComboBox)?.SelectedItem as string;
+        if (string.IsNullOrWhiteSpace(continent) ||
+            string.Equals(Item.Continent, continent, StringComparison.OrdinalIgnoreCase))
+            return;
+
+        Item.Continent = continent;
+
+        if (HasStoredPoints(Item))
+        {
+            LogGuard(nameof(ContinentCombo_OnSelectionChanged), "stored points already exist");
+            return;
+        }
+
         if (_mapEditedByUser)
         {
             LogGuard(nameof(ContinentCombo_OnSelectionChanged), "map already edited by user");
             return;
         }
-
-        var continent = (sender as ComboBox)?.SelectedItem as string;
-        if (string.IsNullOrWhiteSpace(continent))
-            return;
-
-        Item.Continent = continent;
 
         // Nur grober Fallback
         GetContinentDefaults(continent, out var latitude, out var longitude, out var zoomLevel);

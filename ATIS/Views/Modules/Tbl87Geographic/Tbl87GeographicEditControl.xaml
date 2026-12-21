@@ -128,7 +128,7 @@
                             loc:Uids.Uid="ComboBox_Country"
                             DisplayMemberPath="Name"
                             ItemsSource="{Binding CountryList}"
-                            SelectedValue="{Binding Item.Country, ElementName=Root, Mode=TwoWay}"
+                            SelectedValue="{Binding Item.Country, ElementName=Root, Mode=OneWay}"
                             SelectedValuePath="Name"
                             SelectionChanged="CountryCombo_OnSelectionChanged"
                             Style="{StaticResource AtisComboBox}"
@@ -143,7 +143,7 @@
                         VerticalAlignment="Center"
                         loc:Uids.Uid="ComboBox_Continent"
                         PlaceholderText="Select"
-                        SelectedValue="{Binding Item.Continent, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                        SelectedValue="{Binding Item.Continent, ElementName=Root, Mode=OneWay}"
                         SelectionChanged="ContinentCombo_OnSelectionChanged"
                         Style="{StaticResource AtisComboBox}"
                         TabIndex="2">
