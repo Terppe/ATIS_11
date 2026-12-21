@@ -2,6 +2,7 @@
 //    Tbl87GeographicPage Skriptdatum:  13.09.2026  10:32    
 
 using ATIS.Models;
+using ATIS.Views.Base;
 
 namespace ATIS.Views.Modules.Tbl87Geographic;
 
@@ -24,6 +25,9 @@ public sealed partial class Tbl87GeographicPage : Page
     }
 
     private Tbl87GeographicViewModel Vm => (Tbl87GeographicViewModel)DataContext;
+
+    private void GeographicMenuFlyout_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm, Vm.CanDelete);
 
     // ---------------------------------------------------------
     // PAGE LOADED

@@ -109,7 +109,15 @@
                         <Grid Grid.Row="0">
 
                             <ScrollViewer x:Name="EditGeographicContent" Padding="1">
-                                <tbl87Geographic:Tbl87GeographicEditControl IsSpeciesSelectionEnabled="True" Item="{Binding SelectedItem, Mode=TwoWay}" />
+                                <tbl87Geographic:Tbl87GeographicEditControl IsSpeciesSelectionEnabled="True" Item="{Binding SelectedItem, Mode=TwoWay}">
+                                    <tbl87Geographic:Tbl87GeographicEditControl.ContextFlyout>
+                                        <MenuFlyout Opening="GeographicMenuFlyout_Opening">
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Geographic" Icon="Add" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Geographic" Icon="Save" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Geographic" Icon="Delete" />
+                                        </MenuFlyout>
+                                    </tbl87Geographic:Tbl87GeographicEditControl.ContextFlyout>
+                                </tbl87Geographic:Tbl87GeographicEditControl>
                             </ScrollViewer>
 
                         </Grid>

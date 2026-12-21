@@ -109,7 +109,15 @@
                         <Grid Grid.Row="0">
 
                             <ScrollViewer x:Name="EditSynonymContent" Padding="1">
-                                <tbl84Synonym:Tbl84SynonymEditControl IsSpeciesSelectionEnabled="True" Item="{Binding SelectedItem, Mode=TwoWay}" />
+                                <tbl84Synonym:Tbl84SynonymEditControl IsSpeciesSelectionEnabled="True" Item="{Binding SelectedItem, Mode=TwoWay}">
+                                    <tbl84Synonym:Tbl84SynonymEditControl.ContextFlyout>
+                                        <MenuFlyout Opening="SynonymMenuFlyout_Opening">
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Synonym" Icon="Add" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Synonym" Icon="Save" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Synonym" Icon="Delete" />
+                                        </MenuFlyout>
+                                    </tbl84Synonym:Tbl84SynonymEditControl.ContextFlyout>
+                                </tbl84Synonym:Tbl84SynonymEditControl>
                             </ScrollViewer>
 
                         </Grid>

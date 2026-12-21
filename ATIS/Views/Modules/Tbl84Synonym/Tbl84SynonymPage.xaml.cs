@@ -1,6 +1,7 @@
 ﻿//    Tbl84SynonymPage Skriptdatum:  13.09.2026  10:32    
 
 using ATIS.Models;
+using ATIS.Views.Base;
 
 namespace ATIS.Views.Modules.Tbl84Synonym;
 
@@ -24,6 +25,9 @@ public sealed partial class Tbl84SynonymPage : Page
     }
 
     private Tbl84SynonymViewModel Vm => (Tbl84SynonymViewModel)DataContext;
+
+    private void SynonymMenuFlyout_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm);
 
     // ---------------------------------------------------------
     // PAGE LOADED
