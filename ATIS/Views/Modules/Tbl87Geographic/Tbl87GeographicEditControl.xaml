@@ -3,6 +3,7 @@
     x:Class="ATIS.Views.Modules.Tbl87Geographic.Tbl87GeographicEditControl"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:base="using:ATIS.Views.Base"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:loc="using:WinUI3Localizer"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -95,7 +96,7 @@
                         Style="{StaticResource AtisTextBox}"
                         Text="{Binding Item.GeographicId, ElementName=Root}" />
 
-                    <ComboBox
+                    <base:DownwardComboBox
                         MinWidth="200"
                         loc:Uids.Uid="TextBox_GenusSpeciesName"
                         DisplayMemberPath="DisplayName"
@@ -120,7 +121,7 @@
                         Spacing="2">
                         <TextBlock Visibility="Collapsed" />
 
-                        <ComboBox
+                        <base:DownwardComboBox
                             x:Name="CountryCombo"
                             MinWidth="200"
                             VerticalAlignment="Center"
@@ -136,7 +137,7 @@
                     </StackPanel>
 
                     <!--  Continent  -->
-                    <ComboBox
+                    <base:DownwardComboBox
                         x:Name="ContinentCombo"
                         MinWidth="200"
                         VerticalAlignment="Center"
@@ -153,7 +154,7 @@
                         <x:String>Central/South America</x:String>
                         <x:String>Europe</x:String>
                         <x:String>North America/Caribbean</x:String>
-                    </ComboBox>
+                    </base:DownwardComboBox>
 
                     <!--  Valid  -->
                     <!--<CheckBox

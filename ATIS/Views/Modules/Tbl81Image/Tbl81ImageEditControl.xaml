@@ -3,6 +3,7 @@
     x:Class="ATIS.Views.Modules.Tbl81Image.Tbl81ImageEditControl"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:base="using:ATIS.Views.Base"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:loc="using:WinUI3Localizer"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -157,7 +158,7 @@
                 </StackPanel>-->
 
                 <!--  ImageMimeType  -->
-                <ComboBox
+                <base:DownwardComboBox
                     x:Name="ImageMimeTypeCombo"
                     MinWidth="90"
                     VerticalAlignment="Center"
@@ -186,7 +187,7 @@
                     <x:String>mov</x:String>
                     <x:String>swf</x:String>
                     <x:String>flv</x:String>
-                </ComboBox>
+                </base:DownwardComboBox>
 
                 <!--  ShotDate  -->
                 <StackPanel Spacing="4">
