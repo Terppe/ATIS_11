@@ -2,6 +2,7 @@
 using ATIS.Views.Modules.Tbl87Geographic;
 using Microsoft.UI;
 using Microsoft.UI.Text;
+using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 
 //    TblCountryEditControl Skriptdatum:   01.10.2026 12:32      
@@ -121,6 +122,12 @@ public sealed partial class TblCountryEditControl : UserControl
     // ---------------------------------------------------------                   
     // Continent VALIDATION
     // ---------------------------------------------------------                   
+
+    private void ContinentButton_PointerEntered(object sender, PointerRoutedEventArgs e)
+        => ((DropDownButton)sender).BorderThickness = new Thickness(2);
+
+    private void ContinentButton_PointerExited(object sender, PointerRoutedEventArgs e)
+        => ((DropDownButton)sender).BorderThickness = new Thickness(1);
 
     private void ContinentFlyout_Opening(object sender, object e)
     {

@@ -121,7 +121,9 @@
                         BorderBrush="{ThemeResource AtisTextBoxBorderBrush}"
                         BorderThickness="1"
                         FontSize="14"
-                        Foreground="{ThemeResource AtisTextBoxForegroundBrush}">
+                        Foreground="{ThemeResource AtisTextBoxForegroundBrush}"
+                        PointerEntered="ContinentButton_PointerEntered"
+                        PointerExited="ContinentButton_PointerExited">
                         <DropDownButton.Resources>
                             <ResourceDictionary>
                                 <ResourceDictionary.ThemeDictionaries>
