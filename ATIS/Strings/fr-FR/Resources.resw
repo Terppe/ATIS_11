@@ -4281,4 +4281,5 @@
   <data name="Error_RefAuthorInUse_Message" xml:space="preserve"><value>Cet auteur est encore utilisé, par exemple dans des références, et ne peut pas être supprimé. Supprimez d'abord les liens associés.</value></data>
   <data name="Error_DeleteNotAllowed_Title" xml:space="preserve"><value>Suppression impossible</value></data>
   <data name="Error_DeleteNotAllowed_Message" xml:space="preserve"><value>Cet élément est encore utilisé et ne peut pas être supprimé. Supprimez d'abord les liens associés.</value></data>
+  <data name="Error_GeographicContinentRequired_Message" xml:space="preserve"><value>Ce pays s'étend sur plusieurs continents. Veuillez sélectionner le continent de cette occurrence.</value></data>
 </root>

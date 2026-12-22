@@ -209,7 +209,7 @@ public sealed partial class Tbl87GeographicEditControl : UserControl
 
         // Country und Erdteil immer setzen, unabhängig von Karte und Punkten
         Item.Country = country.Name;
-        ApplyContinentFromCountry(country);
+        ApplyContinentFromCountry(country, countryChanged: true);
 
         // Ab hier nur die Karten-Defaults
         if (HasStoredPoints(Item))
@@ -235,11 +235,16 @@ public sealed partial class Tbl87GeographicEditControl : UserControl
         _mapFallbackActive = true;
     }
 
-    private void ApplyContinentFromCountry(Models.TblCountry country)
+    private void ApplyContinentFromCountry(Models.TblCountry country, bool countryChanged = false)
     {
         var continents = ContinentLookup.Split(country.Continent);
-        if (continents.Length > 0
-            && !continents.Contains(Item!.Continent, StringComparer.OrdinalIgnoreCase))
+        if (continents.Distinct(StringComparer.OrdinalIgnoreCase).Count() > 1)
+        {
+            if (countryChanged)
+                Item!.Continent = null;
+        }
+        else if (continents.Length > 0
+                 && !continents.Contains(Item!.Continent, StringComparer.OrdinalIgnoreCase))
         {
             Item.Continent = continents[0];
         }

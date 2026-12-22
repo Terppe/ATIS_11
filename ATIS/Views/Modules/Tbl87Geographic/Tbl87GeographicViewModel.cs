@@ -515,12 +515,21 @@ public class Tbl87GeographicViewModel : BaseBossListViewModel<Models.Tbl87Geogra
             return null;
         }
 
-        if (!string.IsNullOrWhiteSpace(item.Country) && !string.IsNullOrWhiteSpace(item.Continent))
+        if (!string.IsNullOrWhiteSpace(item.Country))
         {
             var country = CountryList.FirstOrDefault(c =>
                 string.Equals(c.Name, item.Country, StringComparison.OrdinalIgnoreCase));
 
-            if (country != null && !ContinentLookup.Matches(country.Continent, item.Continent))
+            if (country != null &&
+                ContinentLookup.Split(country.Continent).Distinct(StringComparer.OrdinalIgnoreCase).Count() > 1 &&
+                string.IsNullOrWhiteSpace(item.Continent))
+            {
+                await Dialog.ShowErrorAsync("ErrorTitle", "Error_GeographicContinentRequired_Message");
+                return null;
+            }
+
+            if (country != null && !string.IsNullOrWhiteSpace(item.Continent) &&
+                !ContinentLookup.Matches(country.Continent, item.Continent))
             {
                 var proceed = await Dialog.ShowYesNoAsync(
                     "Warning_CountryContinent_Title",

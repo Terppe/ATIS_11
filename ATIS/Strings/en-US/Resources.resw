@@ -4281,4 +4281,5 @@
   <data name="Error_RefAuthorInUse_Message" xml:space="preserve"><value>This author is still in use, for example in references, and cannot be deleted. Remove the related links first.</value></data>
   <data name="Error_DeleteNotAllowed_Title" xml:space="preserve"><value>Cannot delete</value></data>
   <data name="Error_DeleteNotAllowed_Message" xml:space="preserve"><value>This record is still in use and cannot be deleted. Remove the related links first.</value></data>
+  <data name="Error_GeographicContinentRequired_Message" xml:space="preserve"><value>This country spans multiple continents. Please select the continent for this occurrence.</value></data>
 </root>

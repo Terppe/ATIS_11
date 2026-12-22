@@ -4281,4 +4281,5 @@
   <data name="Error_RefAuthorInUse_Message" xml:space="preserve"><value>Dieser Autor wird noch verwendet, zum Beispiel in References, und kann nicht gelöscht werden. Bitte entfernen Sie zuerst die zugehörigen Verknüpfungen.</value></data>
   <data name="Error_DeleteNotAllowed_Title" xml:space="preserve"><value>Löschen nicht möglich</value></data>
   <data name="Error_DeleteNotAllowed_Message" xml:space="preserve"><value>Dieser Datensatz wird noch verwendet und kann nicht gelöscht werden. Bitte entfernen Sie zuerst die zugehörigen Verknüpfungen.</value></data>
+  <data name="Error_GeographicContinentRequired_Message" xml:space="preserve"><value>Das Land liegt in mehreren Erdteilen. Bitte wählen Sie den Erdteil dieses Vorkommens aus.</value></data>
 </root>
