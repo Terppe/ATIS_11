@@ -83,30 +83,26 @@
 
                         <!--  Kontextmenü direkt am Row-Root  -->
                         <Grid.ContextFlyout>
-                            <MenuFlyout>
-                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Food" Command="{Binding DataContext.NewCommand, ElementName=FoodListView}">
+                            <MenuFlyout Opening="FoodMenuFlyout_Opening">
+                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Food">
                                     <MenuFlyoutItem.Icon>
                                         <SymbolIcon Symbol="Add" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
                                 <MenuFlyoutItem
-                                    loc:Uids.Uid="MenuFlyout_Save_Food"
-                                    Command="{Binding DataContext.SaveCommand, ElementName=FoodListView}"
-                                    CommandParameter="{Binding}">
+                                    loc:Uids.Uid="MenuFlyout_Save_Food">
                                     <MenuFlyoutItem.Icon>
                                         <SymbolIcon Symbol="Save" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
                                 <MenuFlyoutItem
-                                    loc:Uids.Uid="MenuFlyout_Delete_Food"
-                                    Command="{Binding DataContext.DeleteCommand, ElementName=FoodListView}"
-                                    CommandParameter="{Binding}">
+                                    loc:Uids.Uid="MenuFlyout_Delete_Food">
                                     <MenuFlyoutItem.Icon>
                                         <SymbolIcon Symbol="Delete" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
                                 <MenuFlyoutSeparator />
-                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Refresh" Command="{Binding DataContext.RefreshCommand, ElementName=FoodListView}">
+                                <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Refresh">
                                     <MenuFlyoutItem.Icon>
                                         <SymbolIcon Symbol="Refresh" />
                                     </MenuFlyoutItem.Icon>
