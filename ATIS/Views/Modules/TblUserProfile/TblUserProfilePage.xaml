@@ -139,7 +139,15 @@
                         <Grid Grid.Row="1">
 
                             <ScrollViewer x:Name="EditUserProfileContent" Padding="1">
-                                <tbluserprofile:TblUserProfileEditControl Item="{Binding SelectedItem, Mode=TwoWay}" />
+                                <tbluserprofile:TblUserProfileEditControl Item="{Binding SelectedItem, Mode=TwoWay}">
+                                    <tbluserprofile:TblUserProfileEditControl.ContextFlyout>
+                                        <MenuFlyout Opening="UserProfileMenuFlyout_Opening">
+                                            <MenuFlyoutItem loc:Uids.Uid="TextBlock_Add" Icon="Add" />
+                                            <MenuFlyoutItem loc:Uids.Uid="TextBlock_Save" Icon="Save" />
+                                            <MenuFlyoutItem loc:Uids.Uid="TextBlock_Delete" Icon="Delete" />
+                                        </MenuFlyout>
+                                    </tbluserprofile:TblUserProfileEditControl.ContextFlyout>
+                                </tbluserprofile:TblUserProfileEditControl>
                             </ScrollViewer>
 
                         </Grid>
