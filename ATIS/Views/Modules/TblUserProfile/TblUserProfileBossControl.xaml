@@ -168,7 +168,7 @@
                         <TextBlock
                             Grid.Column="5"
                             VerticalAlignment="Center"
-                            Text="{x:Bind BirthDate}" />
+                            Text="{Binding BirthDate, Converter={StaticResource DateConverter}}" />
 
                         <!--<CheckBox Grid.Column="4"
                         IsChecked="{x:Bind Valid}"
