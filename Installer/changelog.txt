@@ -8,6 +8,7 @@ Erweiterungen:
 • Margin bei AtisTextBoxWrab-Feldern eingefügt.
 • Cache der Page auf alle erweitert.
 • Unsave Message für Delete und Logout.
+• MenuFlyout für alle Editcontrols und cache ComboBox-Position.
 
 Fehlerbehebung:
 • Combobox mit langem Inhalt AtisScrollableComboBox erstellt.
