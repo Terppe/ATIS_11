@@ -104,7 +104,7 @@
                         FontSize="10"
                         Foreground="Red"
                         Text="{Binding Item.EmailError, ElementName=Root}"
-                        Visibility="{Binding Item.EmailError, ElementName=Root, Converter={StaticResource BoolToVisibilityConverter}}" />
+                        Visibility="{Binding Item.HasEmailError, ElementName=Root, Converter={StaticResource BoolToVisibilityConverter}}" />
                 </StackPanel>
 
             </StackPanel>
@@ -146,7 +146,7 @@
                         FontSize="10"
                         Foreground="Red"
                         Text="{Binding Item.FirstNameError, ElementName=Root}"
-                        Visibility="{Binding Item.FirstNameError, ElementName=Root, Converter={StaticResource BoolToVisibilityConverter}}" />
+                        Visibility="{Binding Item.HasFirstNameError, ElementName=Root, Converter={StaticResource BoolToVisibilityConverter}}" />
                 </StackPanel>
 
                 <!--  Lastname  -->
@@ -166,7 +166,7 @@
                         FontSize="10"
                         Foreground="Red"
                         Text="{Binding Item.LastNameError, ElementName=Root}"
-                        Visibility="{Binding Item.LastNameError, ElementName=Root, Converter={StaticResource BoolToVisibilityConverter}}" />
+                        Visibility="{Binding Item.HasLastNameError, ElementName=Root, Converter={StaticResource BoolToVisibilityConverter}}" />
                 </StackPanel>
 
                 <!--  Role  -->

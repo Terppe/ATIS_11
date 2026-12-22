@@ -269,14 +269,17 @@ public class TblUserProfileViewModel : BaseBossListViewModel<Models.TblUserProfi
     // ---------------------------------------------------------
     // SAVE
     // ---------------------------------------------------------
+    protected override async Task<bool> ValidateBeforeSaveAsync(Models.TblUserProfile item)
+    {
+        if (item.IsValid())
+            return true;
+
+        await Dialog.ShowErrorAsync("Error_UserProfileValidation_Title", "Error_UserProfileValidation_Message");
+        return false;
+    }
+
     protected override async Task<Models.TblUserProfile?> SaveItemAsync(Models.TblUserProfile item)
     {
-        if (string.IsNullOrWhiteSpace(item.Email))
-        {
-            await Dialog.ShowErrorAsync("Error_RecordExists_Title", "Error_RecordExists_Message");
-            return null;
-        }
-
         var saved = await Data.UpsertUserProfileAsync(item);
 
         if (saved != null)

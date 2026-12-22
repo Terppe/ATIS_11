@@ -4283,4 +4283,12 @@
   <data name="Error_DeleteNotAllowed_Message" xml:space="preserve"><value>Este registro aún está en uso y no se puede eliminar. Elimine primero los vínculos relacionados.</value></data>
   <data name="Error_GeographicContinentRequired_Message" xml:space="preserve"><value>Este país se extiende por varios continentes. Seleccione el continente de esta ubicación.</value></data>
   <data name="Geographic_ChooseContinent" xml:space="preserve"><value>Seleccione</value></data>
+  <data name="Error_UserProfileValidation_Title" xml:space="preserve"><value>Revisar datos</value></data>
+  <data name="Error_UserProfileValidation_Message" xml:space="preserve"><value>Revise el correo electrónico, el nombre y los apellidos.</value></data>
+  <data name="Error_Email_Empty" xml:space="preserve"><value>Introduzca un correo electrónico.</value></data>
+  <data name="Error_Email_TooLong" xml:space="preserve"><value>El correo electrónico no debe superar los 200 caracteres.</value></data>
+  <data name="Error_FirstName_Empty" xml:space="preserve"><value>Introduzca un nombre.</value></data>
+  <data name="Error_FirstName_TooLong" xml:space="preserve"><value>El nombre no debe superar los 100 caracteres.</value></data>
+  <data name="Error_LastName_Empty" xml:space="preserve"><value>Introduzca los apellidos.</value></data>
+  <data name="Error_LastName_TooLong" xml:space="preserve"><value>Los apellidos no deben superar los 100 caracteres.</value></data>
 </root>
