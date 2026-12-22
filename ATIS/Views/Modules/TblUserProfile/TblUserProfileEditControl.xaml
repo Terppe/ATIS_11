@@ -386,17 +386,17 @@
                 <TextBlock
                     loc:Uids.Uid="TextBlock_ProfileImage"
                     Style="{StaticResource AtisSectionTitleTextStyle}" />
-                <StackPanel
-                    IsEnabled="{Binding SelectProfileImageCommand.IsRunning, Converter={StaticResource InverseBoolConverter}}"
-                    Orientation="Horizontal"
-                    Spacing="6">
+                <StackPanel Orientation="Horizontal" Spacing="6">
                     <Button Command="{Binding SelectProfileImageCommand}" Style="{StaticResource AtisSecondaryButton}">
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <FontIcon Glyph="&#xE8B7;" />
                             <TextBlock loc:Uids.Uid="TextBlock_SelectFile" />
                         </StackPanel>
                     </Button>
-                    <Button Command="{Binding RemoveProfileImageCommand}" Style="{StaticResource AtisSecondaryButton}">
+                    <Button
+                        Command="{Binding RemoveProfileImageCommand}"
+                        IsEnabled="{Binding SelectProfileImageCommand.IsRunning, Converter={StaticResource InverseBoolConverter}}"
+                        Style="{StaticResource AtisSecondaryButton}">
                         <TextBlock loc:Uids.Uid="TextBlock_RemoveProfileImage" />
                     </Button>
                 </StackPanel>
