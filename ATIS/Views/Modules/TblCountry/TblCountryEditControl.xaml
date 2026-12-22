@@ -152,7 +152,7 @@
                 <TextBox
                     loc:Uids.Uid="TextBox_ZoomLevel"
                     Style="{StaticResource AtisTextBox}"
-                    Text="{Binding Item.ZoomLevel, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                    Text="{Binding Item.ZoomLevel, ElementName=Root, Converter={StaticResource NullableIntToStringConverter}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
 
                 <!--  Latitude  -->
                 <TextBox
