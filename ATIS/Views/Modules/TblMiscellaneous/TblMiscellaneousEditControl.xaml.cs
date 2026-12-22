@@ -13,6 +13,12 @@ public sealed partial class TblMiscellaneousEditControl : UserControl
     public TblMiscellaneousEditControl()
     {
         InitializeComponent();
+        Loaded += TblMiscellaneousEditControl_Loaded;
+    }
+
+    private void TblMiscellaneousEditControl_Loaded(object sender, RoutedEventArgs e)
+    {
+        FocusNameForNewItem();
     }
 
     // ---------------------------------------------------------
@@ -38,6 +44,8 @@ public sealed partial class TblMiscellaneousEditControl : UserControl
         var item = e.NewValue as Models.TblMiscellaneous;
 
         control.ApplyItem(item);
+        if (control.IsLoaded)
+            control.FocusNameForNewItem();
     }
 
     // ---------------------------------------------------------                   
@@ -53,6 +61,19 @@ public sealed partial class TblMiscellaneousEditControl : UserControl
         //
         // Bindings im XAML zeigen direkt auf Item.XXX
         // Deshalb bleibt diese Methode LEER.
+    }
+
+    private void FocusNameForNewItem()
+    {
+        var item = Item;
+        if (item == null || item.MiscellaneousId != 0)
+            return;
+
+        DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () =>
+        {
+            if (IsLoaded && ReferenceEquals(Item, item) && item.MiscellaneousId == 0)
+                MiscellaneousNameBox.Focus(FocusState.Programmatic);
+        });
     }
 
     // ---------------------------------------------------------                   
