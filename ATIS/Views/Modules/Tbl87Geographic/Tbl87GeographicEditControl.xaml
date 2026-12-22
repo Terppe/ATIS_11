@@ -136,9 +136,11 @@
                     </StackPanel>
 
                     <!--  Continent  -->
-                    <Grid MinWidth="260">
+                    <Grid MinWidth="260" VerticalAlignment="Top" RowDefinitions="Auto,Auto">
                         <base:DownwardComboBox
                             x:Name="ContinentCombo"
+                            MinWidth="260"
+                            HorizontalAlignment="Stretch"
                             VerticalAlignment="Center"
                             loc:Uids.Uid="ComboBox_Continent"
                             PlaceholderText="Select"
@@ -155,10 +157,9 @@
                         </base:DownwardComboBox>
                         <TextBlock
                             x:Name="ContinentHint"
-                            Margin="8,0,30,7"
-                            VerticalAlignment="Bottom"
-                            IsHitTestVisible="False"
-                            TextTrimming="CharacterEllipsis"
+                            Grid.Row="1"
+                            Margin="0,4,0,0"
+                            TextWrapping="Wrap"
                             Visibility="Collapsed" />
                     </Grid>
 

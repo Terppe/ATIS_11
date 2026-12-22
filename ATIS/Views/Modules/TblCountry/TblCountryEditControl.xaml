@@ -122,6 +122,18 @@
                         BorderThickness="1"
                         FontSize="14"
                         Foreground="{ThemeResource AtisTextBoxForegroundBrush}">
+                        <DropDownButton.Resources>
+                            <ResourceDictionary>
+                                <ResourceDictionary.ThemeDictionaries>
+                                    <ResourceDictionary x:Key="Light">
+                                        <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#E6E6E6" />
+                                    </ResourceDictionary>
+                                    <ResourceDictionary x:Key="Dark">
+                                        <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#4A4A4A" />
+                                    </ResourceDictionary>
+                                </ResourceDictionary.ThemeDictionaries>
+                            </ResourceDictionary>
+                        </DropDownButton.Resources>
                         <TextBlock Text="{Binding Item.Continent, ElementName=Root, TargetNullValue='...'}" />
                         <DropDownButton.Flyout>
                             <MenuFlyout Opening="ContinentFlyout_Opening" />
