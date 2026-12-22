@@ -12,10 +12,6 @@ public sealed partial class TblFoodEditControl : UserControl
     {
         InitializeComponent();
         Loaded += TblFoodEditControl_Loaded;
-#if DEBUG
-        FoodNameBox.GotFocus += (_, _) => System.Diagnostics.Debug.WriteLine("[Food-Fokus] FoodName hat Fokus erhalten.");
-        FoodNameBox.LostFocus += (_, _) => System.Diagnostics.Debug.WriteLine("[Food-Fokus] FoodName hat Fokus verloren.");
-#endif
     }
 
     private void TblFoodEditControl_Loaded(object sender, RoutedEventArgs e)
@@ -46,9 +42,6 @@ public sealed partial class TblFoodEditControl : UserControl
         var item = e.NewValue as Models.TblFood;
 
         control.ApplyItem(item);
-#if DEBUG
-        System.Diagnostics.Debug.WriteLine($"[Food-Fokus] Item geändert: Id={item?.FoodId}, IsLoaded={control.IsLoaded}");
-#endif
         if (control.IsLoaded)
             control.FocusNameForNewItem();
     }
@@ -76,16 +69,8 @@ public sealed partial class TblFoodEditControl : UserControl
 
         DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () =>
         {
-#if DEBUG
-            System.Diagnostics.Debug.WriteLine($"[Food-Fokus] Versuch: IsLoaded={IsLoaded}, gleiches Item={ReferenceEquals(Item, item)}, Id={item.FoodId}, Feldgröße={FoodNameBox.ActualWidth}x{FoodNameBox.ActualHeight}");
-#endif
             if (IsLoaded && ReferenceEquals(Item, item) && item.FoodId == 0)
-            {
-                var focused = FoodNameBox.Focus(FocusState.Programmatic);
-#if DEBUG
-                System.Diagnostics.Debug.WriteLine($"[Food-Fokus] Focus-Ergebnis={focused}, Zustand={FoodNameBox.FocusState}");
-#endif
-            }
+                FoodNameBox.Focus(FocusState.Programmatic);
         });
     }
 
