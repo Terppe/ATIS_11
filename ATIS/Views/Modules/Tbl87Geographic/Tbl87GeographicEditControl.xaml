@@ -159,6 +159,8 @@
                             x:Name="ContinentHint"
                             Grid.Row="1"
                             Margin="0,4,0,0"
+                            FontWeight="SemiBold"
+                            Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
                             TextWrapping="Wrap"
                             Visibility="Collapsed" />
                     </Grid>

@@ -126,10 +126,12 @@
                             <ResourceDictionary>
                                 <ResourceDictionary.ThemeDictionaries>
                                     <ResourceDictionary x:Key="Light">
-                                        <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#E6E6E6" />
+                                        <StaticResource x:Key="ButtonBackgroundPointerOver" ResourceKey="SolidBackgroundFillColorSecondaryBrush" />
+                                        <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="#0067C0" />
                                     </ResourceDictionary>
                                     <ResourceDictionary x:Key="Dark">
-                                        <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#4A4A4A" />
+                                        <StaticResource x:Key="ButtonBackgroundPointerOver" ResourceKey="SolidBackgroundFillColorSecondaryBrush" />
+                                        <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="#0067C0" />
                                     </ResourceDictionary>
                                 </ResourceDictionary.ThemeDictionaries>
                             </ResourceDictionary>
