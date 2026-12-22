@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel;
 using ATIS.Models;
+using ATIS.Views.Base;
 using ATIS.Views.Modules.Tbl81Image;
 using Microsoft.UI;
 using Microsoft.UI.Text;
@@ -35,6 +36,12 @@ public sealed partial class TblMiscellaneousPage : Page
     }
 
     private TblMiscellaneousViewModel Vm => (TblMiscellaneousViewModel)DataContext;
+
+    private void MiscellaneousMenuFlyout_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm);
+
+    private void ImageMenuFlyout_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm.ImageViewModel, Vm.ImageViewModel.CanSave);
 
     // ---------------------------------------------------------
     // PAGE LOADED

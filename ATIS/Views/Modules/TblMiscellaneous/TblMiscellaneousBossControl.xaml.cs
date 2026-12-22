@@ -1,4 +1,5 @@
-﻿using Microsoft.UI.Xaml.Input;
+﻿using ATIS.Views.Base;
+using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 
 // To learn more about WinUI, the WinUI project structure,
@@ -9,6 +10,14 @@ namespace ATIS.Views.Modules.TblMiscellaneous;
 public sealed partial class TblMiscellaneousBossControl : UserControl
 {
     public TblMiscellaneousViewModel? ViewModel => DataContext as TblMiscellaneousViewModel;
+    private void MiscellaneousMenuFlyout_Opening(object sender, object e)
+    {
+        var viewModel = ViewModel ?? throw new InvalidOperationException("The Miscellaneous view model is not available.");
+        var menu = (MenuFlyout)sender;
+        FlyoutCommands.Set(menu, viewModel);
+        ((MenuFlyoutItem)menu.Items[4]).Command = viewModel.RefreshCommand;
+    }
+
     // ---------------------------------------------------------
     // CONSTRUCTOR
     // ---------------------------------------------------------
