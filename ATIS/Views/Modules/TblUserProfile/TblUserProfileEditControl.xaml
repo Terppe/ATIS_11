@@ -170,22 +170,30 @@
                 </StackPanel>
 
                 <!--  Role  -->
-                <base:DownwardComboBox
-                    x:Name="RoleCombo"
-                    MinWidth="120"
-                    VerticalAlignment="Center"
-                    loc:Uids.Uid="ComboBox_Role"
-                    PlaceholderText="Select"
-                    SelectedValue="{Binding Item.Role, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                    SelectionChanged="RoleCombo_OnSelectionChanged"
-                    Style="{StaticResource AtisComboBox}"
-                    TabIndex="2">
-                    <x:String>Administrator</x:String>
-                    <x:String>Developer</x:String>
-                    <x:String>Biologist</x:String>
-                    <x:String>Zoologist</x:String>
-                    <x:String>User</x:String>
-                </base:DownwardComboBox>
+                <StackPanel MinWidth="120" VerticalAlignment="Top" Spacing="2">
+                    <base:DownwardComboBox
+                        x:Name="RoleCombo"
+                        MinWidth="120"
+                        VerticalAlignment="Center"
+                        loc:Uids.Uid="ComboBox_Role"
+                        PlaceholderText="Select"
+                        SelectedValue="{Binding Item.Role, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                        SelectionChanged="RoleCombo_OnSelectionChanged"
+                        Style="{StaticResource AtisComboBox}"
+                        TabIndex="2">
+                        <x:String>Administrator</x:String>
+                        <x:String>Developer</x:String>
+                        <x:String>Biologist</x:String>
+                        <x:String>Zoologist</x:String>
+                        <x:String>User</x:String>
+                    </base:DownwardComboBox>
+                    <TextBlock
+                        Height="18"
+                        FontSize="10"
+                        Foreground="Red"
+                        Text="{Binding Item.RoleError, ElementName=Root}"
+                        Visibility="{Binding Item.HasRoleError, ElementName=Root, Converter={StaticResource BoolToVisibilityConverter}}" />
+                </StackPanel>
 
             </StackPanel>
 
@@ -241,10 +249,21 @@
             <StackPanel Orientation="Horizontal" Spacing="4">
 
                 <!--  Password  -->
-                <TextBox
-                    loc:Uids.Uid="TextBox_Password"
-                    Style="{StaticResource AtisTextBox}"
-                    Text="{Binding Item.Password, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <StackPanel MinWidth="150" VerticalAlignment="Top" Spacing="2">
+                    <TextBox
+                        x:Name="PasswordBox"
+                        loc:Uids.Uid="TextBox_Password"
+                        Loaded="PasswordBox_OnLoaded"
+                        Style="{StaticResource AtisTextBox}"
+                        Text="{Binding Item.Password, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                        TextChanged="PasswordBox_OnTextChanged" />
+                    <TextBlock
+                        Height="18"
+                        FontSize="10"
+                        Foreground="Red"
+                        Text="{Binding Item.PasswordError, ElementName=Root}"
+                        Visibility="{Binding Item.HasPasswordError, ElementName=Root, Converter={StaticResource BoolToVisibilityConverter}}" />
+                </StackPanel>
 
             </StackPanel>
             <StackPanel Orientation="Horizontal" Spacing="4">

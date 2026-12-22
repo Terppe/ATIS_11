@@ -4284,11 +4284,13 @@
   <data name="Error_GeographicContinentRequired_Message" xml:space="preserve"><value>This country spans multiple continents. Please select the continent for this occurrence.</value></data>
   <data name="Geographic_ChooseContinent" xml:space="preserve"><value>Please select</value></data>
   <data name="Error_UserProfileValidation_Title" xml:space="preserve"><value>Check details</value></data>
-  <data name="Error_UserProfileValidation_Message" xml:space="preserve"><value>Please check the email, first name, and last name.</value></data>
+  <data name="Error_UserProfileValidation_Message" xml:space="preserve"><value>Please check the email, first name, last name, password, and role.</value></data>
   <data name="Error_Email_Empty" xml:space="preserve"><value>Please enter an email address.</value></data>
   <data name="Error_Email_TooLong" xml:space="preserve"><value>The email address must not exceed 200 characters.</value></data>
   <data name="Error_FirstName_Empty" xml:space="preserve"><value>Please enter a first name.</value></data>
   <data name="Error_FirstName_TooLong" xml:space="preserve"><value>The first name must not exceed 100 characters.</value></data>
   <data name="Error_LastName_Empty" xml:space="preserve"><value>Please enter a last name.</value></data>
   <data name="Error_LastName_TooLong" xml:space="preserve"><value>The last name must not exceed 100 characters.</value></data>
+  <data name="Error_Password_Empty" xml:space="preserve"><value>Please enter a password.</value></data>
+  <data name="Error_Role_Empty" xml:space="preserve"><value>Please select a role.</value></data>
 </root>

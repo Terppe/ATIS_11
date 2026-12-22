@@ -4284,11 +4284,13 @@
   <data name="Error_GeographicContinentRequired_Message" xml:space="preserve"><value>Das Land liegt in mehreren Erdteilen. Bitte wählen Sie den Erdteil dieses Vorkommens aus.</value></data>
   <data name="Geographic_ChooseContinent" xml:space="preserve"><value>Bitte wählen</value></data>
   <data name="Error_UserProfileValidation_Title" xml:space="preserve"><value>Angaben prüfen</value></data>
-  <data name="Error_UserProfileValidation_Message" xml:space="preserve"><value>Bitte prüfen Sie E-Mail, Vorname und Nachname.</value></data>
+  <data name="Error_UserProfileValidation_Message" xml:space="preserve"><value>Bitte prüfen Sie E-Mail, Vorname, Nachname, Passwort und Rolle.</value></data>
   <data name="Error_Email_Empty" xml:space="preserve"><value>Bitte E-Mail eingeben.</value></data>
   <data name="Error_Email_TooLong" xml:space="preserve"><value>Die E-Mail darf höchstens 200 Zeichen lang sein.</value></data>
   <data name="Error_FirstName_Empty" xml:space="preserve"><value>Bitte Vornamen eingeben.</value></data>
   <data name="Error_FirstName_TooLong" xml:space="preserve"><value>Der Vorname darf höchstens 100 Zeichen lang sein.</value></data>
   <data name="Error_LastName_Empty" xml:space="preserve"><value>Bitte Nachnamen eingeben.</value></data>
   <data name="Error_LastName_TooLong" xml:space="preserve"><value>Der Nachname darf höchstens 100 Zeichen lang sein.</value></data>
+  <data name="Error_Password_Empty" xml:space="preserve"><value>Bitte Passwort eingeben.</value></data>
+  <data name="Error_Role_Empty" xml:space="preserve"><value>Bitte eine Rolle auswählen.</value></data>
 </root>

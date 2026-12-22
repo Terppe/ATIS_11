@@ -150,7 +150,34 @@ public class TblUserProfile : ObservableObject, IDataService.IAuditable, IHierar
     public string? Password
     {
         get => _password;
-        set => SetProperty(ref _password, value);
+        set
+        {
+            if (SetProperty(ref _password, value))
+                ValidatePassword();
+        }
+    }
+
+    private string? _passwordError;
+    [NotMapped]
+    public string? PasswordError
+    {
+        get => _passwordError;
+        set => SetProperty(ref _passwordError, value);
+    }
+
+    private bool _hasPasswordError;
+    [NotMapped]
+    public bool HasPasswordError
+    {
+        get => _hasPasswordError;
+        set
+        {
+            if (_hasPasswordError != value)
+            {
+                _hasPasswordError = value;
+                OnPropertyChanged();
+            }
+        }
     }
 
     // ---------------------------------------------------------
@@ -161,7 +188,34 @@ public class TblUserProfile : ObservableObject, IDataService.IAuditable, IHierar
     public string? Role
     {
         get => _role;
-        set => SetProperty(ref _role, value);
+        set
+        {
+            if (SetProperty(ref _role, value))
+                ValidateRole();
+        }
+    }
+
+    private string? _roleError;
+    [NotMapped]
+    public string? RoleError
+    {
+        get => _roleError;
+        set => SetProperty(ref _roleError, value);
+    }
+
+    private bool _hasRoleError;
+    [NotMapped]
+    public bool HasRoleError
+    {
+        get => _hasRoleError;
+        set
+        {
+            if (_hasRoleError != value)
+            {
+                _hasRoleError = value;
+                OnPropertyChanged();
+            }
+        }
     }
 
     // ---------------------------------------------------------
@@ -556,6 +610,14 @@ public class TblUserProfile : ObservableObject, IDataService.IAuditable, IHierar
                 LastNameError = errorMessage;
                 HasLastNameError = hasErrors;
                 break;
+            case nameof(Password):
+                PasswordError = errorMessage;
+                HasPasswordError = hasErrors;
+                break;
+            case nameof(Role):
+                RoleError = errorMessage;
+                HasRoleError = hasErrors;
+                break;
         }
 
         OnPropertyChanged($"{propertyName}Error");
@@ -613,13 +675,32 @@ public class TblUserProfile : ObservableObject, IDataService.IAuditable, IHierar
         UpdateErrorProperty(nameof(LastName));
     }
 
+    private void ValidatePassword()
+    {
+        ClearErrors(nameof(Password));
+        if (string.IsNullOrWhiteSpace(Password))
+            AddError(nameof(Password), Localizer.Get().GetLocalizedString("Error_Password_Empty"));
+        UpdateErrorProperty(nameof(Password));
+    }
+
+    private void ValidateRole()
+    {
+        ClearErrors(nameof(Role));
+        if (string.IsNullOrWhiteSpace(Role))
+            AddError(nameof(Role), Localizer.Get().GetLocalizedString("Error_Role_Empty"));
+        UpdateErrorProperty(nameof(Role));
+    }
+
     public bool IsValid()
     {
         ValidateEmail();
         ValidateFirstName();
         ValidateLastName();
+        ValidatePassword();
+        ValidateRole();
 
-        return !HasEmailError && !HasFirstNameError && !HasLastNameError;
+        return !HasEmailError && !HasFirstNameError && !HasLastNameError
+            && !HasPasswordError && !HasRoleError;
     }
 
 

@@ -3,13 +3,17 @@ global using TestSupport;
 using ATIS.Models;
 
 var item = new TblUserProfile();
-Check(!item.IsValid() && item.HasEmailError && item.HasFirstNameError && item.HasLastNameError,
-    "An untouched profile must report all three required fields.");
+Check(!item.IsValid() && item.HasEmailError && item.HasFirstNameError && item.HasLastNameError
+    && item.HasPasswordError && item.HasRoleError,
+    "An untouched profile must report all five required fields.");
 
 item.Email = "test@example.com";
 item.FirstName = "Test";
 item.LastName = "User";
-Check(item.IsValid() && !item.HasEmailError && !item.HasFirstNameError && !item.HasLastNameError,
+item.Password = "secret";
+item.Role = "User";
+Check(item.IsValid() && !item.HasEmailError && !item.HasFirstNameError && !item.HasLastNameError
+    && !item.HasPasswordError && !item.HasRoleError,
     "Correcting the required fields must clear errors.");
 
 item.FirstName = " ";
@@ -19,6 +23,14 @@ Check(!item.IsValid() && item.HasFirstNameError && !item.HasEmailError && !item.
 item.FirstName = new string('a', 101);
 Check(!item.IsValid() && item.HasFirstNameError, "Overlong names must be rejected.");
 item.FirstName = "Test";
+item.Password = " ";
+Check(!item.IsValid() && item.HasPasswordError && !item.HasRoleError,
+    "Whitespace-only passwords must be rejected independently.");
+item.Password = "secret";
+item.Role = null;
+Check(!item.IsValid() && !item.HasPasswordError && item.HasRoleError,
+    "Missing roles must be rejected independently.");
+item.Role = "User";
 Check(item.IsValid(), "Correcting an overlong name must permit saving.");
 Console.WriteLine("User profile validation checks passed.");
 

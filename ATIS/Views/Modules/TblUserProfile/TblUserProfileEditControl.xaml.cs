@@ -153,6 +153,16 @@ public sealed partial class TblUserProfileEditControl : UserControl
         UpdateValidationState(LastNameBox, Item?.HasLastNameError ?? false);
     }
 
+    private void PasswordBox_OnTextChanged(object sender, TextChangedEventArgs e)
+    {
+        UpdateValidationState(PasswordBox, Item?.HasPasswordError ?? false);
+    }
+
+    private void PasswordBox_OnLoaded(object sender, RoutedEventArgs e)
+    {
+        UpdateValidationState(PasswordBox, Item?.HasPasswordError ?? false);
+    }
+
     // ---------------------------------------------------------                   
     // Combos
     // ---------------------------------------------------------                   
