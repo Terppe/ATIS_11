@@ -14,6 +14,7 @@ public sealed partial class Tbl90ReferenceParentControl : UserControl
     public Tbl90ReferenceParentControl()
     {
         InitializeComponent();
+        ListRowHeightDiagnostics.Attach(ReferenceListView, "Reference");
     }
 
     private void ReferenceListView_RightTapped(object sender, RightTappedRoutedEventArgs e)

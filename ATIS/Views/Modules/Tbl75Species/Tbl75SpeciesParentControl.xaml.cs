@@ -20,6 +20,7 @@ public sealed partial class Tbl75SpeciesParentControl : UserControl
     public Tbl75SpeciesParentControl()
     {
         InitializeComponent();
+        ListRowHeightDiagnostics.Attach(SpeciesListView, "Species");
         Loaded += (_, __) =>
         {
             if (DataContext is Tbl75SpeciesViewModel vm)

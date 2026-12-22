@@ -24,6 +24,7 @@ public sealed partial class Tbl66GenusBossControl : UserControl
     public Tbl66GenusBossControl()
     {
         InitializeComponent();
+        ListRowHeightDiagnostics.Attach(GenusListView, "Genus");
         Loaded += (_, __) =>
         {
             if (DataContext is Tbl66GenusViewModel vm)
