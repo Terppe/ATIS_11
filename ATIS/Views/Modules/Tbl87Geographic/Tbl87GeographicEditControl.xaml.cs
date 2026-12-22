@@ -2,6 +2,7 @@
 using Microsoft.UI;
 using Microsoft.UI.Text;
 using Microsoft.UI.Xaml.Media;
+using WinUI3Localizer;
 using static ATIS.Views.Modules.Tbl87Geographic.Tbl87GeographicViewModel;
 
 //    Tbl87GeographicEditControl Skriptdatum:  13.09.2026  10:32    
@@ -249,7 +250,27 @@ public sealed partial class Tbl87GeographicEditControl : UserControl
             Item.Continent = continents[0];
         }
         ContinentCombo.SelectedItem = Item!.Continent;
+        UpdateContinentHint(country);
     }
+
+    private void UpdateContinentHint(Models.TblCountry? country)
+    {
+        var continents = ContinentLookup.Split(country?.Continent)
+            .Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
+        if (Item != null && string.IsNullOrWhiteSpace(Item.Continent) && continents.Length > 1)
+        {
+            ContinentHint.Text = $"{Localizer.Get().GetLocalizedString("Geographic_ChooseContinent")}: {string.Join("; ", continents)}";
+            ToolTipService.SetToolTip(ContinentCombo, ContinentHint.Text);
+            ContinentHint.Visibility = Visibility.Visible;
+        }
+        else
+        {
+            ContinentHint.Text = string.Empty;
+            ToolTipService.SetToolTip(ContinentCombo, null);
+            ContinentHint.Visibility = Visibility.Collapsed;
+        }
+    }
+
     private void ContinentCombo_OnSelectionChanged(object sender, SelectionChangedEventArgs e)
     {
         if (_isInitializingCombos)
@@ -276,6 +297,7 @@ public sealed partial class Tbl87GeographicEditControl : UserControl
             return;
 
         Item.Continent = continent;
+        UpdateContinentHint(CountryCombo.SelectedItem as Models.TblCountry);
 
         if (HasStoredPoints(Item))
         {
@@ -352,6 +374,7 @@ public sealed partial class Tbl87GeographicEditControl : UserControl
                 !string.IsNullOrWhiteSpace(Item?.Country) &&
                 string.Equals(x.Name, Item.Country, StringComparison.OrdinalIgnoreCase));
             ContinentCombo.SelectedItem = Item?.Continent;
+            UpdateContinentHint(CountryCombo.SelectedItem as Models.TblCountry);
         }
         finally
         {

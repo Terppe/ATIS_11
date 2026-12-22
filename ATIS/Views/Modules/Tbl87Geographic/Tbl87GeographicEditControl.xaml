@@ -136,23 +136,31 @@
                     </StackPanel>
 
                     <!--  Continent  -->
-                    <base:DownwardComboBox
-                        x:Name="ContinentCombo"
-                        MinWidth="200"
-                        VerticalAlignment="Center"
-                        loc:Uids.Uid="ComboBox_Continent"
-                        PlaceholderText="Select"
-                        SelectionChanged="ContinentCombo_OnSelectionChanged"
-                        Style="{StaticResource AtisComboBox}"
-                        TabIndex="2">
-                        <x:String>Africa</x:String>
-                        <x:String>Antarctica</x:String>
-                        <x:String>Asia</x:String>
-                        <x:String>Australia</x:String>
-                        <x:String>Central/South America</x:String>
-                        <x:String>Europe</x:String>
-                        <x:String>North America/Caribbean</x:String>
-                    </base:DownwardComboBox>
+                    <Grid MinWidth="260">
+                        <base:DownwardComboBox
+                            x:Name="ContinentCombo"
+                            VerticalAlignment="Center"
+                            loc:Uids.Uid="ComboBox_Continent"
+                            PlaceholderText="Select"
+                            SelectionChanged="ContinentCombo_OnSelectionChanged"
+                            Style="{StaticResource AtisComboBox}"
+                            TabIndex="2">
+                            <x:String>Africa</x:String>
+                            <x:String>Antarctica</x:String>
+                            <x:String>Asia</x:String>
+                            <x:String>Australia</x:String>
+                            <x:String>Central/South America</x:String>
+                            <x:String>Europe</x:String>
+                            <x:String>North America/Caribbean</x:String>
+                        </base:DownwardComboBox>
+                        <TextBlock
+                            x:Name="ContinentHint"
+                            Margin="8,0,30,7"
+                            VerticalAlignment="Bottom"
+                            IsHitTestVisible="False"
+                            TextTrimming="CharacterEllipsis"
+                            Visibility="Collapsed" />
+                    </Grid>
 
                     <!--  Valid  -->
                     <!--<CheckBox

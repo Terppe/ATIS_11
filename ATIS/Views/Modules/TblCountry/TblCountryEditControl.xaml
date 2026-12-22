@@ -114,7 +114,14 @@
                     <TextBlock loc:Uids.Uid="TextBlock_Continent" />
                     <DropDownButton
                         MinWidth="200"
-                        HorizontalContentAlignment="Stretch">
+                        MinHeight="32"
+                        Padding="10,6"
+                        HorizontalContentAlignment="Stretch"
+                        Background="{ThemeResource SolidBackgroundFillColorSecondaryBrush}"
+                        BorderBrush="{ThemeResource AtisTextBoxBorderBrush}"
+                        BorderThickness="1"
+                        FontSize="14"
+                        Foreground="{ThemeResource AtisTextBoxForegroundBrush}">
                         <TextBlock Text="{Binding Item.Continent, ElementName=Root, TargetNullValue='...'}" />
                         <DropDownButton.Flyout>
                             <MenuFlyout Opening="ContinentFlyout_Opening" />
