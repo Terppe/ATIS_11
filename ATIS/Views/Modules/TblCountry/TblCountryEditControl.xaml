@@ -111,13 +111,15 @@
                     MinWidth="150"
                     VerticalAlignment="Top"
                     Spacing="2">
-                    <TextBox
-                        x:Name="ContinentBox"
-                        loc:Uids.Uid="TextBox_Continent"
-                        Loaded="ContinentBox_OnLoaded"
-                        Style="{StaticResource AtisTextBox}"
-                        Text="{Binding Item.Continent, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                        TextChanged="ContinentBox_OnTextChanged" />
+                    <TextBlock loc:Uids.Uid="TextBlock_Continent" />
+                    <DropDownButton
+                        MinWidth="200"
+                        HorizontalContentAlignment="Stretch">
+                        <TextBlock Text="{Binding Item.Continent, ElementName=Root, TargetNullValue='...'}" />
+                        <DropDownButton.Flyout>
+                            <MenuFlyout Opening="ContinentFlyout_Opening" />
+                        </DropDownButton.Flyout>
+                    </DropDownButton>
                     <TextBlock
                         Height="18"
                         FontSize="10"

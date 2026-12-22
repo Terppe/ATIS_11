@@ -1,4 +1,5 @@
 ﻿
+using ATIS.Views.Modules.Tbl87Geographic;
 using Microsoft.UI;
 using Microsoft.UI.Text;
 using Microsoft.UI.Xaml.Media;
@@ -121,14 +122,42 @@ public sealed partial class TblCountryEditControl : UserControl
     // Continent VALIDATION
     // ---------------------------------------------------------                   
 
-    private void ContinentBox_OnTextChanged(object sender, TextChangedEventArgs e)
+    private void ContinentFlyout_Opening(object sender, object e)
     {
-        UpdateValidationState(ContinentBox, Item?.HasContinentError ?? false);
-    }
+        var menu = (MenuFlyout)sender;
+        menu.Items.Clear();
 
-    private void ContinentBox_OnLoaded(object sender, RoutedEventArgs e)
-    {
-        UpdateValidationState(ContinentBox, Item?.HasContinentError ?? false);
+        var item = Item;
+        if (item == null)
+            return;
+
+        var selected = Tbl87GeographicViewModel.ContinentLookup.Split(item.Continent);
+        var continents = new[]
+        {
+            "Africa", "Antarctica", "Asia", "Australia", "Central/South America",
+            "Europe", "North America/Caribbean"
+        };
+
+        foreach (var continent in continents.Concat(selected).Distinct(StringComparer.OrdinalIgnoreCase))
+        {
+            var option = new ToggleMenuFlyoutItem
+            {
+                Text = continent,
+                IsChecked = selected.Contains(continent, StringComparer.OrdinalIgnoreCase)
+            };
+            option.Click += (_, _) =>
+            {
+                if (!ReferenceEquals(Item, item))
+                    return;
+
+                var values = Tbl87GeographicViewModel.ContinentLookup.Split(item.Continent).ToList();
+                values.RemoveAll(value => string.Equals(value, continent, StringComparison.OrdinalIgnoreCase));
+                if (option.IsChecked)
+                    values.Add(continent);
+                item.Continent = values.Count == 0 ? null : string.Join(";", values);
+            };
+            menu.Items.Add(option);
+        }
     }
 
     // ---------------------------------------------------------                   
