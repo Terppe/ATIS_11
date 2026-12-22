@@ -138,7 +138,15 @@
                         <Grid Grid.Row="1">
 
                             <ScrollViewer x:Name="EditCountryContent" Padding="1">
-                                <tblCountry:TblCountryEditControl Item="{Binding SelectedItem, Mode=TwoWay}" />
+                                <tblCountry:TblCountryEditControl Item="{Binding SelectedItem, Mode=TwoWay}">
+                                    <tblCountry:TblCountryEditControl.ContextFlyout>
+                                        <MenuFlyout Opening="CountryMenuFlyout_Opening">
+                                            <MenuFlyoutItem loc:Uids.Uid="TextBlock_Add" Icon="Add" />
+                                            <MenuFlyoutItem loc:Uids.Uid="TextBlock_Save" Icon="Save" />
+                                            <MenuFlyoutItem loc:Uids.Uid="TextBlock_Delete" Icon="Delete" />
+                                        </MenuFlyout>
+                                    </tblCountry:TblCountryEditControl.ContextFlyout>
+                                </tblCountry:TblCountryEditControl>
                             </ScrollViewer>
                         </Grid>
                     </Grid>

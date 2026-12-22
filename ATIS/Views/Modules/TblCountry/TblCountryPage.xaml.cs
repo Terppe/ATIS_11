@@ -1,6 +1,7 @@
 ﻿
 using System.ComponentModel;
 using ATIS.Models;
+using ATIS.Views.Base;
 using Microsoft.UI;
 using Microsoft.UI.Text;
 using Microsoft.UI.Xaml.Media;
@@ -28,6 +29,9 @@ public sealed partial class TblCountryPage : Page
     }
 
     private TblCountryViewModel Vm => (TblCountryViewModel)DataContext;
+
+    private void CountryMenuFlyout_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm);
 
     // ---------------------------------------------------------
     // PAGE LOADED
