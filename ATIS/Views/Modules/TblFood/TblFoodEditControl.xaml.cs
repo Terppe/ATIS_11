@@ -11,6 +11,12 @@ public sealed partial class TblFoodEditControl : UserControl
     public TblFoodEditControl()
     {
         InitializeComponent();
+        Loaded += TblFoodEditControl_Loaded;
+    }
+
+    private void TblFoodEditControl_Loaded(object sender, RoutedEventArgs e)
+    {
+        FocusNameForNewItem();
     }
 
     // ---------------------------------------------------------
@@ -36,6 +42,8 @@ public sealed partial class TblFoodEditControl : UserControl
         var item = e.NewValue as Models.TblFood;
 
         control.ApplyItem(item);
+        if (control.IsLoaded)
+            control.FocusNameForNewItem();
     }
 
     // ---------------------------------------------------------                   
@@ -51,6 +59,19 @@ public sealed partial class TblFoodEditControl : UserControl
         //
         // Bindings im XAML zeigen direkt auf Item.XXX
         // Deshalb bleibt diese Methode LEER.
+    }
+
+    private void FocusNameForNewItem()
+    {
+        var item = Item;
+        if (item == null || item.FoodId != 0)
+            return;
+
+        DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () =>
+        {
+            if (IsLoaded && ReferenceEquals(Item, item) && item.FoodId == 0)
+                FoodNameBox.Focus(FocusState.Programmatic);
+        });
     }
 
     // ---------------------------------------------------------                   
