@@ -7709,7 +7709,9 @@ public partial class DataService : ObservableObject, IDataService
         }
 
         CopyProperties(uiEntity, dbEntity,
-            nameof(TblCountry.CountryId)
+            nameof(TblCountry.CountryId),
+            nameof(TblCountry.LatitudeText),
+            nameof(TblCountry.LongitudeText)
             //nameof(TblCountry.Writer),
             //nameof(TblCountry.WriterDate),
             //nameof(TblCountry.Updater),

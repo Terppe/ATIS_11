@@ -227,6 +227,23 @@ public class TblCountryViewModel : BaseBossListViewModel<Models.TblCountry>
     // ---------------------------------------------------------
     // SAVE
     // ---------------------------------------------------------
+    protected override async Task<bool> ValidateBeforeSaveAsync(Models.TblCountry item)
+    {
+        if (!Models.TblCountry.TryParseCoordinate(item.LatitudeText, out _))
+        {
+            await Dialog.ShowErrorAsync("ErrorTitle", "Error_Latitude_Invalid");
+            return false;
+        }
+
+        if (!Models.TblCountry.TryParseCoordinate(item.LongitudeText, out _))
+        {
+            await Dialog.ShowErrorAsync("ErrorTitle", "Error_Longitude_Invalid");
+            return false;
+        }
+
+        return true;
+    }
+
     protected override async Task<Models.TblCountry?> SaveItemAsync(Models.TblCountry item)
     {
         if (string.IsNullOrWhiteSpace(item.Name))

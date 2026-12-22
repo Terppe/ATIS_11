@@ -160,12 +160,12 @@
                 <TextBox
                     loc:Uids.Uid="TextBox_Latitude"
                     Style="{StaticResource AtisTextBox}"
-                    Text="{Binding Item.Latitude, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                    Text="{Binding Item.LatitudeText, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                 <!--  Longitude  -->
                 <TextBox
                     loc:Uids.Uid="TextBox_Longitude"
                     Style="{StaticResource AtisTextBox}"
-                    Text="{Binding Item.Longitude, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                    Text="{Binding Item.LongitudeText, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
 
             </StackPanel>
         </StackPanel>

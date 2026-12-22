@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Globalization;
 using ATIS.Views.Base;
 using WinUI3Localizer;
 
@@ -149,6 +150,41 @@ public class TblCountry : ObservableObject, IHierarchicalEntity
 
     public double Latitude { get; set; }
     public double Longitude { get; set; }
+
+    private string? _latitudeText;
+    private string? _longitudeText;
+
+    [NotMapped]
+    public string LatitudeText
+    {
+        get => _latitudeText ?? Latitude.ToString("R", CultureInfo.InvariantCulture);
+        set
+        {
+            SetProperty(ref _latitudeText, value);
+            if (TryParseCoordinate(value, out var coordinate))
+                Latitude = coordinate;
+        }
+    }
+
+    [NotMapped]
+    public string LongitudeText
+    {
+        get => _longitudeText ?? Longitude.ToString("R", CultureInfo.InvariantCulture);
+        set
+        {
+            SetProperty(ref _longitudeText, value);
+            if (TryParseCoordinate(value, out var coordinate))
+                Longitude = coordinate;
+        }
+    }
+
+    public static bool TryParseCoordinate(string? text, out double coordinate)
+    {
+        coordinate = 0;
+        return text != null &&
+            double.TryParse(text.Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out coordinate) &&
+            double.IsFinite(coordinate);
+    }
 
     // ---------------------------------------------------------
     // IHierarchicalEntity IMPLEMENTATION
