@@ -1,8 +1,11 @@
 global using TestSupport;
 
+using ATIS.DesignSystem.Converters;
 using ATIS.Models;
 
 var item = new TblUserProfile();
+Check(item.StartDate is null && item.EndDate is null && item.BirthDate is null,
+    "New profiles must leave optional SQL datetime fields null instead of year 1.");
 Check(!item.IsValid() && item.HasEmailError && item.HasFirstNameError && item.HasLastNameError
     && item.HasPasswordError && item.HasRoleError,
     "An untouched profile must report all five required fields.");
@@ -15,6 +18,23 @@ item.Role = "User";
 Check(item.IsValid() && !item.HasEmailError && !item.HasFirstNameError && !item.HasLastNameError
     && !item.HasPasswordError && !item.HasRoleError,
     "Correcting the required fields must clear errors.");
+
+var dateConverter = new DateConverter();
+item.BirthDate = new DateTime(1990, 5, 12);
+Check((DateTime)dateConverter.ConvertBack(
+    dateConverter.Convert(item.BirthDate, typeof(string), null!, ""),
+    typeof(DateTime?), null!, "") == item.BirthDate,
+    "Existing birth dates must survive conversion through the editor.");
+foreach (var emptyDate in new[] { "", " " })
+{
+    item.BirthDate = (DateTime?)dateConverter.ConvertBack(emptyDate, typeof(DateTime?), null!, "");
+    Check(item.BirthDate is null && item.IsValid(),
+        "Clearing an optional birth date must produce null and still permit saving.");
+}
+Check(ReferenceEquals(dateConverter.ConvertBack("not a date", typeof(DateTime?), null!, ""),
+    DependencyProperty.UnsetValue), "Invalid date text must not overwrite an existing date.");
+Check(ReferenceEquals(dateConverter.ConvertBack("", typeof(DateTime), null!, ""),
+    DependencyProperty.UnsetValue), "Required date bindings must retain their existing behavior.");
 
 item.FirstName = " ";
 Check(!item.IsValid() && item.HasFirstNameError && !item.HasEmailError && !item.HasLastNameError,
@@ -42,6 +62,11 @@ static void Check(bool condition, string message)
 
 namespace TestSupport
 {
+    public static class DependencyProperty
+    {
+        public static object UnsetValue { get; } = new();
+    }
+
     public class ObservableObject
     {
         protected bool SetProperty<T>(ref T field, T value)
@@ -53,6 +78,15 @@ namespace TestSupport
         }
 
         protected void OnPropertyChanged(string? propertyName = null) { }
+    }
+}
+
+namespace Microsoft.UI.Xaml.Data
+{
+    public interface IValueConverter
+    {
+        object Convert(object value, Type targetType, object parameter, string language);
+        object ConvertBack(object value, Type targetType, object parameter, string language);
     }
 }
 

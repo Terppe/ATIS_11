@@ -231,8 +231,8 @@ public class TblUserProfile : ObservableObject, IDataService.IAuditable, IHierar
     // ---------------------------------------------------------
     // StartDate
     // ---------------------------------------------------------
-    private DateTime _startDate;
-    public DateTime StartDate
+    private DateTime? _startDate;
+    public DateTime? StartDate
     {
         get => _startDate;
         set => SetProperty(ref _startDate, value);
@@ -241,8 +241,8 @@ public class TblUserProfile : ObservableObject, IDataService.IAuditable, IHierar
     // ---------------------------------------------------------
     // EndDate
     // ---------------------------------------------------------
-    private DateTime _endDate;
-    public DateTime EndDate
+    private DateTime? _endDate;
+    public DateTime? EndDate
     {
         get => _endDate;
         set => SetProperty(ref _endDate, value);
@@ -283,8 +283,8 @@ public class TblUserProfile : ObservableObject, IDataService.IAuditable, IHierar
     // ---------------------------------------------------------
     // BirthDate
     // ---------------------------------------------------------
-    private DateTime _birthDate;
-    public DateTime BirthDate
+    private DateTime? _birthDate;
+    public DateTime? BirthDate
     {
         get => _birthDate;
         set => SetProperty(ref _birthDate, value);

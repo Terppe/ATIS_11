@@ -25,6 +25,10 @@ public class DateConverter : IValueConverter
     {
         // return null;
         var strValue = value as string;
+        if (targetType == typeof(DateTime?) && string.IsNullOrWhiteSpace(strValue))
+        {
+            return null!;
+        }
         DateTime resultDateTime;
         if (DateTime.TryParse(strValue, out resultDateTime))
         {
