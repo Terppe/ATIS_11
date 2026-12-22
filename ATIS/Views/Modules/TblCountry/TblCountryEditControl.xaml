@@ -140,7 +140,7 @@
                         </DropDownButton.Resources>
                         <TextBlock Text="{Binding Item.Continent, ElementName=Root, TargetNullValue='...'}" />
                         <DropDownButton.Flyout>
-                            <MenuFlyout Opening="ContinentFlyout_Opening" />
+                            <MenuFlyout Opening="ContinentFlyout_Opening" Placement="BottomEdgeAlignedLeft" />
                         </DropDownButton.Flyout>
                     </DropDownButton>
                     <TextBlock
