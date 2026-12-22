@@ -159,7 +159,15 @@
                         <Grid Grid.Row="1">
 
                             <ScrollViewer x:Name="EditDiseaseContent" Padding="1">
-                                <tblDisease:TblDiseaseEditControl Item="{Binding SelectedItem, Mode=TwoWay}" />
+                                <tblDisease:TblDiseaseEditControl Item="{Binding SelectedItem, Mode=TwoWay}">
+                                    <tblDisease:TblDiseaseEditControl.ContextFlyout>
+                                        <MenuFlyout Opening="DiseaseMenuFlyout_Opening">
+                                            <MenuFlyoutItem loc:Uids.Uid="TextBlock_Add" Icon="Add" />
+                                            <MenuFlyoutItem loc:Uids.Uid="TextBlock_Save" Icon="Save" />
+                                            <MenuFlyoutItem loc:Uids.Uid="TextBlock_Delete" Icon="Delete" />
+                                        </MenuFlyout>
+                                    </tblDisease:TblDiseaseEditControl.ContextFlyout>
+                                </tblDisease:TblDiseaseEditControl>
                             </ScrollViewer>
 
                             <Grid
@@ -171,7 +179,15 @@
                                 <tbl81Image:Tbl81ImageEditControl
                                     Grid.Row="1"
                                     Item="{Binding Item}"
-                                    Visibility="{Binding HasActiveItem, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                    Visibility="{Binding HasActiveItem, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <tbl81Image:Tbl81ImageEditControl.ContextFlyout>
+                                        <MenuFlyout Opening="ImageMenuFlyout_Opening">
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Add_Image" Icon="Add" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Save_Image" Icon="Save" />
+                                            <MenuFlyoutItem loc:Uids.Uid="MenuFlyout_Delete_Image" Icon="Delete" />
+                                        </MenuFlyout>
+                                    </tbl81Image:Tbl81ImageEditControl.ContextFlyout>
+                                </tbl81Image:Tbl81ImageEditControl>
                                 <!--<tbl81Image:Tbl81ImageEditControl Grid.Row="1"
                                 Item="{Binding Item}"
                                 Visibility="{Binding HasActiveItem, Converter={StaticResource BoolToVisibilityConverter}}" />-->
