@@ -4293,4 +4293,9 @@
   <data name="Error_LastName_TooLong" xml:space="preserve"><value>Der Nachname darf höchstens 100 Zeichen lang sein.</value></data>
   <data name="Error_Password_Empty" xml:space="preserve"><value>Bitte Passwort eingeben.</value></data>
   <data name="Error_Role_Empty" xml:space="preserve"><value>Bitte eine Rolle auswählen.</value></data>
+  <data name="TextBlock_ProfileImage.Text" xml:space="preserve"><value>Profilbild</value></data>
+  <data name="TextBlock_RemoveProfileImage.Text" xml:space="preserve"><value>Bild entfernen</value></data>
+  <data name="TextBlock_ProfileImageSaveHint.Text" xml:space="preserve"><value>Das Bild wird zusammen mit dem Profil gespeichert.</value></data>
+  <data name="Error_ProfileImage_Title" xml:space="preserve"><value>Profilbild konnte nicht geladen werden</value></data>
+  <data name="Error_ProfileImage_Message" xml:space="preserve"><value>Bitte wählen Sie eine lesbare Bilddatei. Das bisherige Bild bleibt unverändert.</value></data>
 </root>

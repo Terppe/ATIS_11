@@ -1,4 +1,5 @@
 ﻿using System.Collections.ObjectModel;
+using System.Runtime.InteropServices.WindowsRuntime;
 using System.Windows.Input;
 using ATIS.Interfaces;
 using ATIS.Models;
@@ -6,6 +7,9 @@ using ATIS.Services;
 using ATIS.Views.Base;
 using ATIS.Views.Modules.Hierarchy;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.UI.Xaml.Media.Imaging;
+using Windows.Storage.Pickers;
+using WinRT.Interop;
 using WinUI3Localizer;
 
 //    TblUserProfileViewModel Skriptdatum:   10.10.2026  10:32    
@@ -17,6 +21,16 @@ public class TblUserProfileViewModel : BaseBossListViewModel<Models.TblUserProfi
 
     private readonly LookupService _lookupService;
     public ICommand SortCommand { get; }
+    public IAsyncRelayCommand SelectProfileImageCommand { get; }
+    public IRelayCommand RemoveProfileImageCommand { get; }
+
+    private BitmapImage? _profileImage;
+    public BitmapImage? ProfileImage
+    {
+        get => _profileImage;
+        private set => SetProperty(ref _profileImage, value);
+    }
+
     private int _currentParentId;
     private bool _wasEmptyBeforeSave;
     private Func<int, Task<IEnumerable<Models.TblUserProfile>>>? _activeLoader;
@@ -37,6 +51,9 @@ public class TblUserProfileViewModel : BaseBossListViewModel<Models.TblUserProfi
         _lookupService = lookupService;
 
         SortCommand = new CommunityToolkit.Mvvm.Input.RelayCommand<string>(SortBy);
+        SelectProfileImageCommand = new AsyncRelayCommand(SelectProfileImageAsync, () => SelectedItem != null);
+        RemoveProfileImageCommand = new RelayCommand(RemoveProfileImage,
+            () => SelectedItem?.Filestream is { Length: > 0 });
 
         RegisterHeader("Id", "Id");
         RegisterHeader("Name", "Name");
@@ -183,6 +200,10 @@ public class TblUserProfileViewModel : BaseBossListViewModel<Models.TblUserProfi
     // ---------------------------------------------------------
     protected override async Task OnSelectedItemChangedAsync()
     {
+        ProfileImage = null;
+        SelectProfileImageCommand.NotifyCanExecuteChanged();
+        RemoveProfileImageCommand.NotifyCanExecuteChanged();
+
         // 1. BACK → SelectedItem == null
         if (SelectedItem == null)
         {
@@ -202,6 +223,83 @@ public class TblUserProfileViewModel : BaseBossListViewModel<Models.TblUserProfi
         // 3. Boss-Modus → volle Detail-Logik
         OnPropertyChanged(nameof(IsDetailVisible));
         await LoadChildrenAsync(GetId(SelectedItem));
+        await LoadProfileImageAsync(SelectedItem);
+    }
+
+    private async Task SelectProfileImageAsync()
+    {
+        var item = SelectedItem;
+        if (item == null)
+            return;
+
+        try
+        {
+            var picker = new FileOpenPicker { ViewMode = PickerViewMode.Thumbnail };
+            InitializeWithWindow.Initialize(picker, WindowNative.GetWindowHandle(App.MainWindow));
+            foreach (var extension in new[] { ".jpg", ".jpeg", ".png", ".bmp", ".gif", ".tif", ".tiff", ".ico", ".webp" })
+                picker.FileTypeFilter.Add(extension);
+
+            var file = await picker.PickSingleFileAsync();
+            if (file == null || !ReferenceEquals(SelectedItem, item))
+                return;
+
+            var bytes = await File.ReadAllBytesAsync(file.Path);
+            var bitmap = await DecodeProfileImageAsync(bytes);
+            if (!ReferenceEquals(SelectedItem, item))
+                return;
+
+            item.Filestream = bytes;
+            item.ImageMimeType = file.FileType.TrimStart('.').ToLowerInvariant();
+            if (item.FilestreamId == Guid.Empty)
+                item.FilestreamId = Guid.NewGuid();
+            ProfileImage = bitmap;
+            RemoveProfileImageCommand.NotifyCanExecuteChanged();
+        }
+        catch (Exception ex)
+        {
+            SimpleLog.Log(ex);
+            if (ReferenceEquals(SelectedItem, item))
+                await Dialog.ShowErrorAsync("Error_ProfileImage_Title", "Error_ProfileImage_Message");
+        }
+    }
+
+    private void RemoveProfileImage()
+    {
+        if (SelectedItem == null)
+            return;
+
+        SelectedItem.Filestream = null;
+        SelectedItem.ImageMimeType = null;
+        ProfileImage = null;
+        RemoveProfileImageCommand.NotifyCanExecuteChanged();
+    }
+
+    private async Task LoadProfileImageAsync(Models.TblUserProfile? item)
+    {
+        if (item?.Filestream is not { Length: > 0 } bytes)
+            return;
+
+        try
+        {
+            var bitmap = await DecodeProfileImageAsync(bytes);
+            if (ReferenceEquals(SelectedItem, item) && ReferenceEquals(item.Filestream, bytes))
+                ProfileImage = bitmap;
+        }
+        catch (Exception ex)
+        {
+            SimpleLog.Log(ex);
+            if (ReferenceEquals(SelectedItem, item) && ReferenceEquals(item.Filestream, bytes))
+                await Dialog.ShowErrorAsync("Error_ProfileImage_Title", "Error_ProfileImage_Message");
+        }
+    }
+
+    private static async Task<BitmapImage> DecodeProfileImageAsync(byte[] bytes)
+    {
+        using var stream = new MemoryStream(bytes);
+        using var randomAccessStream = stream.AsRandomAccessStream();
+        var bitmap = new BitmapImage();
+        await bitmap.SetSourceAsync(randomAccessStream);
+        return bitmap;
     }
 
     // ---------------------------------------------------------

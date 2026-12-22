@@ -372,47 +372,6 @@
                     Style="{StaticResource AtisTextBox}"
                     Text="{Binding Item.Colour, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
 
-                <!--  ImageMimeType  -->
-                <base:DownwardComboBox
-                    x:Name="ImageMimeTypeCombo"
-                    MinWidth="90"
-                    VerticalAlignment="Center"
-                    loc:Uids.Uid="ComboBox_ImageMimeType"
-                    PlaceholderText="Select"
-                    SelectedItem="{Binding Item.ImageMimeType, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                    SelectionChanged="ComboImageMimeType_OnSelectionChanged"
-                    Style="{StaticResource AtisComboBox}">
-                    <x:String>jpg</x:String>
-                    <x:String>png</x:String>
-                    <x:String>bmp</x:String>
-                    <x:String>tif</x:String>
-                    <x:String>tiff</x:String>
-                    <x:String>gif</x:String>
-                    <x:String>ico</x:String>
-                    <x:String>jpeg</x:String>
-                    <x:String>webp</x:String>
-                    <x:String>wmf</x:String>
-                    <x:String>wmv</x:String>
-                    <x:String>mpg</x:String>
-                    <x:String>mp3</x:String>
-                    <x:String>wav</x:String>
-                    <x:String>m4a</x:String>
-                    <x:String>mp4</x:String>
-                    <x:String>avi</x:String>
-                    <x:String>mov</x:String>
-                    <x:String>swf</x:String>
-                    <x:String>flv</x:String>
-                </base:DownwardComboBox>
-
-
-                <!--  FilestreamId  -->
-                <TextBox
-                    MinWidth="250"
-                    loc:Uids.Uid="TextBox_FilestreamId"
-                    Style="{StaticResource AtisTextBox}"
-                    Text="{Binding Item.FilestreamId, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-
-
                 <!--  MaulHtml  -->
                 <CheckBox
                     MinWidth="150"
@@ -421,6 +380,36 @@
                     IsChecked="{Binding Item.MaulHtml, ElementName=Root, Mode=TwoWay}"
                     Style="{StaticResource AtisCheckBox}" />
 
+            </StackPanel>
+
+            <StackPanel Spacing="6">
+                <TextBlock
+                    loc:Uids.Uid="TextBlock_ProfileImage"
+                    Style="{StaticResource AtisSectionTitleTextStyle}" />
+                <StackPanel
+                    IsEnabled="{Binding SelectProfileImageCommand.IsRunning, Converter={StaticResource InverseBoolConverter}}"
+                    Orientation="Horizontal"
+                    Spacing="6">
+                    <Button Command="{Binding SelectProfileImageCommand}" Style="{StaticResource AtisSecondaryButton}">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <FontIcon Glyph="&#xE8B7;" />
+                            <TextBlock loc:Uids.Uid="TextBlock_SelectFile" />
+                        </StackPanel>
+                    </Button>
+                    <Button Command="{Binding RemoveProfileImageCommand}" Style="{StaticResource AtisSecondaryButton}">
+                        <TextBlock loc:Uids.Uid="TextBlock_RemoveProfileImage" />
+                    </Button>
+                </StackPanel>
+                <Border
+                    Width="180"
+                    Height="180"
+                    HorizontalAlignment="Left"
+                    BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="6">
+                    <Image Source="{Binding ProfileImage}" Stretch="Uniform" />
+                </Border>
+                <TextBlock loc:Uids.Uid="TextBlock_ProfileImageSaveHint" />
             </StackPanel>
 
             <!--  Memo  -->
