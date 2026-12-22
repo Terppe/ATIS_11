@@ -170,6 +170,9 @@
                             Text="{x:Bind Divers}" />
                         <CheckBox
                             Grid.Column="5"
+                            Height="20"
+                            MinHeight="0"
+                            Padding="0"
                             IsChecked="{x:Bind Valid}"
                             IsEnabled="False"
                             IsTabStop="False" />
