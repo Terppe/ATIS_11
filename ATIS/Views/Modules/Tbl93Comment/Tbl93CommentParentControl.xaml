@@ -90,7 +90,7 @@
         <ListView
             x:Name="CommentListView"
             Grid.Row="2"
-            MaxHeight="112.5"
+            MaxHeight="106"
             Margin="0,0,10,0"
             BorderBrush="{ThemeResource SurfaceStrokeColorDefaultBrush}"
             BorderThickness="1"

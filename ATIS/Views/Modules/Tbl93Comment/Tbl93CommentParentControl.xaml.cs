@@ -14,7 +14,6 @@ public sealed partial class Tbl93CommentParentControl : UserControl
     public Tbl93CommentParentControl()
     {
         InitializeComponent();
-        ListRowHeightDiagnostics.Attach(CommentListView, "Comment");
     }
 
     private void CommentListView_RightTapped(object sender, RightTappedRoutedEventArgs e)
