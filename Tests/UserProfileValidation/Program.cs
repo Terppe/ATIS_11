@@ -19,6 +19,30 @@ Check(item.IsValid() && !item.HasEmailError && !item.HasFirstNameError && !item.
     && !item.HasPasswordError && !item.HasRoleError,
     "Correcting the required fields must clear errors.");
 
+Check(item.ProfilePicture == null, "A new profile must not create an empty image record.");
+var imageBytes = new byte[] { 1, 2, 3 };
+var streamId = Guid.NewGuid();
+item.Filestream = imageBytes;
+item.ImageMimeType = "png";
+item.FilestreamId = streamId;
+Check(item.ProfilePicture is { Filestream: var storedBytes, ImageMimeType: "png" } &&
+    ReferenceEquals(storedBytes, imageBytes) && item.ProfilePicture.FilestreamId == streamId,
+    "Profile image edits must target Tbl81Image rather than duplicate profile fields.");
+item.ProfilePicture = new Tbl81Image
+{
+    ImageId = 7, UserProfileId = 42, Filestream = imageBytes,
+    ImageMimeType = "jpg", FilestreamId = streamId
+};
+Check(ReferenceEquals(item.Filestream, imageBytes) && item.ImageMimeType == "jpg" && item.FilestreamId == streamId,
+    "Images loaded through the relationship must be visible to existing profile editors.");
+item.Filestream = null;
+item.ImageMimeType = null;
+Check(item.ProfilePicture.ImageId == 7 && item.ProfilePicture.Filestream == null,
+    "Removing a profile picture must mark the existing image for removal, not lose its identity.");
+item.ProfilePicture = null;
+Check(item.Filestream == null && item.ImageMimeType == null && item.FilestreamId == Guid.Empty,
+    "Profiles without an image must remain readable after deletion.");
+
 var dateConverter = new DateConverter();
 item.BirthDate = new DateTime(1990, 5, 12);
 Check((DateTime)dateConverter.ConvertBack(
@@ -96,6 +120,17 @@ namespace ATIS.Views.Base
     {
         int GetEntityId();
         string GetDisplayName();
+    }
+}
+
+namespace ATIS.Models
+{
+    public class Tbl75Species
+    {
+        public string? GenusName { get; set; }
+        public string? SpeciesName { get; set; }
+        public string? Subspecies { get; set; }
+        public string? Divers { get; set; }
     }
 }
 

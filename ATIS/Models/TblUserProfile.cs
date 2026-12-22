@@ -498,31 +498,59 @@ public class TblUserProfile : ObservableObject, IDataService.IAuditable, IHierar
     // ---------------------------------------------------------
     // Filestream
     // ---------------------------------------------------------
-    private byte[]? _filestream;
+    public Tbl81Image? ProfilePicture { get; set; }
+
+    [NotMapped]
     public byte[]? Filestream
     {
-        get => _filestream;
-        set => SetProperty(ref _filestream, value);
+        get => ProfilePicture?.Filestream;
+        set
+        {
+            if (ProfilePicture == null && value == null)
+                return;
+            ProfilePicture ??= new Tbl81Image();
+            if (ReferenceEquals(ProfilePicture.Filestream, value))
+                return;
+            ProfilePicture.Filestream = value;
+            OnPropertyChanged();
+        }
     }
     // ---------------------------------------------------------
     // ImageMimeType
     // ---------------------------------------------------------
-    [StringLength(50)]
-    private string? _imageMimeType;
+    [NotMapped]
     [StringLength(50)]
     public string? ImageMimeType
     {
-        get => _imageMimeType;
-        set => SetProperty(ref _imageMimeType, value);
+        get => ProfilePicture?.ImageMimeType;
+        set
+        {
+            if (ProfilePicture == null && value == null)
+                return;
+            ProfilePicture ??= new Tbl81Image();
+            if (ProfilePicture.ImageMimeType == value)
+                return;
+            ProfilePicture.ImageMimeType = value;
+            OnPropertyChanged();
+        }
     }
     // ---------------------------------------------------------
     // FilestreamId
     // ---------------------------------------------------------
-    private Guid _filestreamId;
+    [NotMapped]
     public Guid FilestreamId
     {
-        get => _filestreamId;
-        set => SetProperty(ref _filestreamId, value);
+        get => ProfilePicture?.FilestreamId ?? Guid.Empty;
+        set
+        {
+            if (ProfilePicture == null && value == Guid.Empty)
+                return;
+            ProfilePicture ??= new Tbl81Image();
+            if (ProfilePicture.FilestreamId == value)
+                return;
+            ProfilePicture.FilestreamId = value;
+            OnPropertyChanged();
+        }
     }
 
     // ---------------------------------------------------------

@@ -4298,4 +4298,7 @@
   <data name="TextBlock_ProfileImageSaveHint.Text" xml:space="preserve"><value>La photo est enregistrée avec le profil.</value></data>
   <data name="Error_ProfileImage_Title" xml:space="preserve"><value>Impossible de charger la photo de profil</value></data>
   <data name="Error_ProfileImage_Message" xml:space="preserve"><value>Veuillez sélectionner un fichier image lisible. La photo précédente reste inchangée.</value></data>
+  <data name="Error_ProfileImageExists_Title" xml:space="preserve"><value>Photo de profil déjà présente</value></data>
+  <data name="Error_ProfileImageExists_Message" xml:space="preserve"><value>Ce profil possède déjà une photo. Veuillez modifier ou supprimer la photo existante.</value></data>
+  <data name="TextBlock_UserProfile.Text" xml:space="preserve"><value>Profil utilisateur</value></data>
 </root>

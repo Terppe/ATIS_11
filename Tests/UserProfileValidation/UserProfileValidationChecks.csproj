@@ -7,6 +7,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../../ATIS/Models/TblUserProfile.cs" Link="TblUserProfile.cs" />
+    <Compile Include="../../ATIS/Models/Tbl81Image.cs" Link="Tbl81Image.cs" />
     <Compile Include="../../ATIS/DesignSystem/Converters/DateConverter.cs" Link="DateConverter.cs" />
   </ItemGroup>
 </Project>

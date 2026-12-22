@@ -6116,15 +6116,22 @@ public partial class DataService : ObservableObject, IDataService
     // ---------------------------------------------------------                  
     // UpsertImageAsync(Tbl81Image uiEntity)
     // ---------------------------------------------------------                 
-    public Task<Tbl81Image> UpsertImageAsync(Tbl81Image uiEntity)
+    public async Task<Tbl81Image> UpsertImageAsync(Tbl81Image uiEntity)
     {
-        return UpsertAsync<Tbl81Image, int>(
-            uiEntity,
-            ctx => ctx.Set<Tbl81Image>(),
-            x => x.ImageId,
-            (set, id) => set.FirstOrDefaultAsync(x => x.ImageId == id),
-            MapImageFields
-        );
+        try
+        {
+            return await UpsertAsync<Tbl81Image, int>(
+                uiEntity,
+                ctx => ctx.Set<Tbl81Image>(),
+                x => x.ImageId,
+                (set, id) => set.FirstOrDefaultAsync(x => x.ImageId == id),
+                MapImageFields
+            );
+        }
+        catch (DbUpdateException ex) when (UserProfileImageConflictException.IsConstraintViolation(ex))
+        {
+            throw new UserProfileImageConflictException(ex);
+        }
     }
 
     // ---------------------------------------------------------                  
@@ -6144,6 +6151,7 @@ public partial class DataService : ObservableObject, IDataService
         target.FoodId = source.FoodId;
         target.DiseaseId = source.DiseaseId;
         target.MiscellaneousId = source.MiscellaneousId;
+        target.UserProfileId = source.UserProfileId;
     }
 
     // ---------------------------------------------------------                  
@@ -6199,6 +6207,7 @@ public partial class DataService : ObservableObject, IDataService
             x.FoodId == entity.FoodId &&
             x.DiseaseId == entity.DiseaseId &&
             x.MiscellaneousId == entity.MiscellaneousId &&
+            x.UserProfileId == entity.UserProfileId &&
             ((x.Filestream == null && entity.Filestream == null) ||
              (x.Filestream != null && entity.Filestream != null &&
               x.Filestream.SequenceEqual(entity.Filestream)))
@@ -7831,15 +7840,53 @@ public partial class DataService : ObservableObject, IDataService
     // ---------------------------------------------------------                  
     // UpsertUserProfileAsync(TblUserProfile uiEntity)
     // ---------------------------------------------------------                 
-    public Task<TblUserProfile> UpsertUserProfileAsync(TblUserProfile uiEntity)
+    public async Task<TblUserProfile> UpsertUserProfileAsync(TblUserProfile uiEntity)
     {
-        return UpsertAsync<TblUserProfile, int>(
-            uiEntity,
-            ctx => ctx.Set<TblUserProfile>(),
-            x => x.UserProfileId,
-            (set, id) => set.FirstOrDefaultAsync(x => x.UserProfileId == id),
-            MapUserProfileFields
-        );
+        await using var context = _factory.CreateDbContext();
+        var dbEntity = await context.TblUserProfiles
+            .FirstOrDefaultAsync(x => x.UserProfileId == uiEntity.UserProfileId);
+        var isNew = dbEntity == null;
+        dbEntity ??= new TblUserProfile();
+        if (isNew)
+            context.TblUserProfiles.Add(dbEntity);
+
+        MapUserProfileFields(uiEntity, dbEntity);
+        ApplyAuditInfo(dbEntity, isNew);
+
+        if (uiEntity.Filestream is { Length: > 0 } bytes)
+        {
+            var image = dbEntity.ProfilePicture;
+            var isNewImage = image == null;
+            if (image == null)
+            {
+                image = new Tbl81Image { FilestreamId = Guid.NewGuid() };
+                dbEntity.ProfilePicture = image;
+            }
+
+            image.Filestream = bytes;
+            image.ImageMimeType = uiEntity.ImageMimeType;
+            if (string.IsNullOrWhiteSpace(image.Info))
+            {
+                var info = $"Profile image: {uiEntity.Email}";
+                image.Info = info.Length > 100 ? info[..100] : info;
+            }
+            ApplyAuditInfo(image, isNewImage);
+        }
+        else if (dbEntity.ProfilePicture != null)
+        {
+            context.Tbl81Images.Remove(dbEntity.ProfilePicture);
+            dbEntity.ProfilePicture = null;
+        }
+
+        try
+        {
+            await context.SaveChangesAsync();
+        }
+        catch (DbUpdateException ex) when (UserProfileImageConflictException.IsConstraintViolation(ex))
+        {
+            throw new UserProfileImageConflictException(ex);
+        }
+        return dbEntity;
     }
 
     // ---------------------------------------------------------                  
@@ -7872,9 +7919,6 @@ public partial class DataService : ObservableObject, IDataService
         target.Business = source.Business;
         target.Company = source.Company;
         target.Memo = source.Memo;
-        target.Filestream = source.Filestream;
-        target.ImageMimeType = source.ImageMimeType;
-        target.FilestreamId = source.FilestreamId;
         target.Signature = source.Signature;
         target.MailNewsletter = source.MailNewsletter;
         target.MaulHtml = source.MaulHtml;
@@ -7943,9 +7987,9 @@ public partial class DataService : ObservableObject, IDataService
             x.Business == entity.Business &&
             x.Company == entity.Company &&
             x.Memo == entity.Memo &&
-            x.Filestream == entity.Filestream &&
-            x.ImageMimeType == entity.ImageMimeType &&
-            x.FilestreamId == entity.FilestreamId &&
+            (x.ProfilePicture == null ? null : x.ProfilePicture.Filestream) == entity.Filestream &&
+            (x.ProfilePicture == null ? null : x.ProfilePicture.ImageMimeType) == entity.ImageMimeType &&
+            (x.ProfilePicture == null ? Guid.Empty : x.ProfilePicture.FilestreamId) == entity.FilestreamId &&
             x.Signature == entity.Signature &&
             x.MailNewsletter == entity.MailNewsletter &&
             x.MaulHtml == entity.MaulHtml &&

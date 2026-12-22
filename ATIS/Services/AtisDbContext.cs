@@ -28,6 +28,19 @@ public partial class AtisDbContext : DbContext
     {
         modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
 
+        modelBuilder.Entity<TblUserProfile>()
+            .HasOne(x => x.ProfilePicture)
+            .WithOne()
+            .HasForeignKey<Tbl81Image>(x => x.UserProfileId)
+            .OnDelete(DeleteBehavior.Cascade);
+        modelBuilder.Entity<TblUserProfile>()
+            .Navigation(x => x.ProfilePicture).AutoInclude();
+        modelBuilder.Entity<Tbl81Image>()
+            .HasIndex(x => x.UserProfileId)
+            .IsUnique()
+            .HasFilter("[UserProfileID] IS NOT NULL")
+            .HasDatabaseName("UX_Tbl81Images_UserProfileID");
+
         // Ignoriere alle [NotMapped] Properties
         foreach (var entity in modelBuilder.Model.GetEntityTypes())
         {

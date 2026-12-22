@@ -1,5 +1,29 @@
 # ATIS - V7.8
 
+## Profilbilder in Tbl81Images
+
+Profilbilder werden zentral in `Tbl81Images` gespeichert. `UserProfileID` ist
+optional und durch einen gefilterten eindeutigen Index abgesichert: höchstens
+ein Bild pro Profil. Im Bildeditor ist **UserProfile** als Zuordnung verfügbar;
+die Auswahl, Vorschau und Entfernung im Profil verwenden denselben Datensatz.
+Profil und Bild werden beim Speichern gemeinsam übernommen. Beim Löschen eines
+Profils wird dessen Bild ebenfalls gelöscht.
+
+Vor dem ersten Start dieser Version:
+
+1. ATIS schließen und ein vollständiges Datenbank-Backup einschließlich der
+   FILESTREAM-Daten erstellen.
+2. `Docs/Sql/20261222_UserProfileImage.sql` in SSMS in der verwendeten
+   ATIS-Datenbank (`ATIS34`) ausführen.
+3. Erst nach erfolgreichem Abschluss die aktualisierte Anwendung starten.
+
+Das Skript übernimmt vorhandene Profilbilder, prüft Bildlänge, Bildbytes und
+Dateityp und leert erst danach die bisherigen Bildfelder in `TblUserProfiles`.
+Bei einem Fehler wird die gesamte Umstellung zurückgerollt. Eine erneute
+Ausführung erzeugt keine zusätzlichen Bilder. Die alten Spalten bleiben leer
+erhalten; alte Anwendungsversionen dürfen danach nicht mehr verwendet werden.
+Eine automatische SQL-Umstellung beim App-Start findet nicht statt.
+
 ## Bereinigte App.config
 
 Die ungenutzten Schlüssel `HomeHeight`, `Language`, `ImapHost`, `ImapPort`,

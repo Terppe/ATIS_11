@@ -54,6 +54,7 @@ public class Tbl81Image : ObservableObject, IDataService.IAuditable, IHierarchic
     public int? FoodId { get; set; }
     public int? DiseaseId { get; set; }
     public int? MiscellaneousId { get; set; }
+    public int? UserProfileId { get; set; }
 
     // ---------------------------------------------------------                  
     // CountId

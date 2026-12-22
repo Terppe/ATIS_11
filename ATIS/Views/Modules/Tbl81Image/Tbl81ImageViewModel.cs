@@ -63,7 +63,7 @@ public class Tbl81ImageViewModel : BaseBossListViewModel<Models.Tbl81Image>
     public Dictionary<int, string?> SpeciesLookup { get; private set; } = new();
 
     private IReadOnlyList<ImageAssociationChoice>[] _associationChoices =
-        Enumerable.Range(0, 4).Select(_ => (IReadOnlyList<ImageAssociationChoice>)Array.Empty<ImageAssociationChoice>()).ToArray();
+        Enumerable.Range(0, 5).Select(_ => (IReadOnlyList<ImageAssociationChoice>)Array.Empty<ImageAssociationChoice>()).ToArray();
     private int _associationTypeIndex = -1;
     private ImageAssociationChoice? _selectedAssociation;
 
@@ -100,7 +100,8 @@ public class Tbl81ImageViewModel : BaseBossListViewModel<Models.Tbl81Image>
             var foodTask = Data.GetAllFoodAsync();
             var diseaseTask = Data.GetAllDiseaseAsync();
             var miscellaneousTask = Data.GetAllMiscellaneousAsync();
-            await Task.WhenAll(speciesTask, genusTask, foodTask, diseaseTask, miscellaneousTask);
+            var userProfileTask = Data.GetAllUserProfileAsync();
+            await Task.WhenAll(speciesTask, genusTask, foodTask, diseaseTask, miscellaneousTask, userProfileTask);
 
             _associationChoices = new IReadOnlyList<ImageAssociationChoice>[]
             {
@@ -112,7 +113,9 @@ public class Tbl81ImageViewModel : BaseBossListViewModel<Models.Tbl81Image>
                 (await diseaseTask).Where(x => x.DiseaseId > 0)
                     .Select(x => new ImageAssociationChoice(2, x.DiseaseId, x.DiseaseName ?? "")).ToList(),
                 (await miscellaneousTask).Where(x => x.MiscellaneousId > 0)
-                    .Select(x => new ImageAssociationChoice(3, x.MiscellaneousId, x.MiscellaneousName ?? "")).ToList()
+                    .Select(x => new ImageAssociationChoice(3, x.MiscellaneousId, x.MiscellaneousName ?? "")).ToList(),
+                (await userProfileTask).Where(x => x.UserProfileId > 0)
+                    .Select(x => new ImageAssociationChoice(4, x.UserProfileId, x.Email ?? "")).ToList()
             };
             OnPropertyChanged(nameof(AvailableAssociations));
             SyncAssociationFromItem();
@@ -127,7 +130,7 @@ public class Tbl81ImageViewModel : BaseBossListViewModel<Models.Tbl81Image>
     private void SyncAssociationFromItem()
     {
         var selected = Item is { } item
-            ? new ImageAssociationIds(item.SpeciesId, item.FoodId, item.DiseaseId, item.MiscellaneousId).SingleSelection()
+            ? new ImageAssociationIds(item.SpeciesId, item.FoodId, item.DiseaseId, item.MiscellaneousId, item.UserProfileId).SingleSelection()
             : null;
         AssociationTypeIndex = selected?.Index ?? -1;
         SelectedAssociation = selected is { } selection
@@ -361,7 +364,7 @@ public class Tbl81ImageViewModel : BaseBossListViewModel<Models.Tbl81Image>
             var items = (await Data.SearchImageWithSpeciesAndGenusAsync(SearchText)).ToList();
             foreach (var item in items)
             {
-                var ids = new ImageAssociationIds(item.SpeciesId, item.FoodId, item.DiseaseId, item.MiscellaneousId);
+                var ids = new ImageAssociationIds(item.SpeciesId, item.FoodId, item.DiseaseId, item.MiscellaneousId, item.UserProfileId);
                 item.AssociationDisplayName = ids.DisplayName((index, id) =>
                     _associationChoices[index].FirstOrDefault(choice => choice.Id == id)?.DisplayName);
             }
@@ -733,7 +736,7 @@ public class Tbl81ImageViewModel : BaseBossListViewModel<Models.Tbl81Image>
             return null;
         }
 
-        var originalIds = new ImageAssociationIds(item.SpeciesId, item.FoodId, item.DiseaseId, item.MiscellaneousId);
+        var originalIds = new ImageAssociationIds(item.SpeciesId, item.FoodId, item.DiseaseId, item.MiscellaneousId, item.UserProfileId);
         if (_parentKind == ImageParentKind.None)
         {
             if (SelectedAssociation is not { } association || !AvailableAssociations.Contains(association))
@@ -747,6 +750,7 @@ public class Tbl81ImageViewModel : BaseBossListViewModel<Models.Tbl81Image>
             item.FoodId = ids.Food;
             item.DiseaseId = ids.Disease;
             item.MiscellaneousId = ids.Miscellaneous;
+            item.UserProfileId = ids.UserProfile;
         }
 
         var savedSuccessfully = false;
@@ -769,6 +773,12 @@ public class Tbl81ImageViewModel : BaseBossListViewModel<Models.Tbl81Image>
 
             return saved;
         }
+        catch (UserProfileImageConflictException ex)
+        {
+            SimpleLog.Log(ex);
+            await Dialog.ShowErrorAsync("Error_ProfileImageExists_Title", "Error_ProfileImageExists_Message");
+            return null;
+        }
         finally
         {
             if (!savedSuccessfully)
@@ -777,6 +787,7 @@ public class Tbl81ImageViewModel : BaseBossListViewModel<Models.Tbl81Image>
                 item.FoodId = originalIds.Food;
                 item.DiseaseId = originalIds.Disease;
                 item.MiscellaneousId = originalIds.Miscellaneous;
+                item.UserProfileId = originalIds.UserProfile;
             }
         }
     }

@@ -378,7 +378,17 @@ public class TblUserProfileViewModel : BaseBossListViewModel<Models.TblUserProfi
 
     protected override async Task<Models.TblUserProfile?> SaveItemAsync(Models.TblUserProfile item)
     {
-        var saved = await Data.UpsertUserProfileAsync(item);
+        Models.TblUserProfile saved;
+        try
+        {
+            saved = await Data.UpsertUserProfileAsync(item);
+        }
+        catch (UserProfileImageConflictException ex)
+        {
+            SimpleLog.Log(ex);
+            await Dialog.ShowErrorAsync("Error_ProfileImageExists_Title", "Error_ProfileImageExists_Message");
+            return null;
+        }
 
         if (saved != null)
         {

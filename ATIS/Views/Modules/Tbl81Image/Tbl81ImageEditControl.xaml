@@ -132,6 +132,7 @@
                     <ComboBoxItem><TextBlock loc:Uids.Uid="TextBlock_Food" /></ComboBoxItem>
                     <ComboBoxItem><TextBlock loc:Uids.Uid="TextBlock_Disease" /></ComboBoxItem>
                     <ComboBoxItem><TextBlock loc:Uids.Uid="TextBlock_Miscellaneous" /></ComboBoxItem>
+                    <ComboBoxItem><TextBlock loc:Uids.Uid="TextBlock_UserProfile" /></ComboBoxItem>
                 </base:DownwardComboBox>
                 <base:DownwardComboBox
                     MinWidth="240"
