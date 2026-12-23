@@ -1,4 +1,5 @@
-﻿using ATIS.Views.Modules.TblUserProfile;
+﻿using ATIS.Views.Base;
+using ATIS.Views.Modules.TblUserProfile;
 using Microsoft.UI;
 using Microsoft.UI.Text;
 using Microsoft.UI.Xaml.Media;
@@ -23,6 +24,9 @@ public sealed partial class AdminAreaPage : Page
     }
 
     private TblUserProfileViewModel Vm => (TblUserProfileViewModel)DataContext;
+
+    private void UserProfileMenuFlyout_Opening(object sender, object e)
+        => FlyoutCommands.Set((MenuFlyout)sender, Vm);
 
     // ---------------------------------------------------------
     // PAGE LOADED
