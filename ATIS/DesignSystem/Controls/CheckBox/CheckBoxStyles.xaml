@@ -64,7 +64,10 @@
         </Setter>
     </Style>
 
-    <Style x:Key="AtisListRowCheckBoxStyle" BasedOn="{StaticResource AtisCheckBox}" TargetType="CheckBox">
+    <Style
+        x:Key="AtisListRowCheckBoxStyle"
+        BasedOn="{StaticResource AtisCheckBox}"
+        TargetType="CheckBox">
         <Setter Property="Height" Value="20" />
         <Setter Property="MinHeight" Value="0" />
         <Setter Property="Padding" Value="0" />

@@ -522,6 +522,9 @@
   <data name="MenuFlyout_Add_Tribus.Text" xml:space="preserve">
     <value>Agregar Tribus</value>
   </data>
+  <data name="MenuFlyout_Add_UserProfile.Text" xml:space="preserve">
+    <value>Agregar UserProfile</value>
+  </data>
   <data name="MenuFlyout_Delete_Class.Text" xml:space="preserve">
     <value>Eliminar clase</value>
   </data>
@@ -596,6 +599,9 @@
   </data>
   <data name="MenuFlyout_Delete_Tribus.Text" xml:space="preserve">
     <value>Eliminar Tribus</value>
+  </data>
+  <data name="MenuFlyout_Delete_UserProfile.Text" xml:space="preserve">
+    <value>Eliminar UserProfile</value>
   </data>
   <data name="MenuFlyout_Refresh_Class.Text" xml:space="preserve">
     <value>Actualizar clase</value>
@@ -731,6 +737,9 @@
   </data>
   <data name="MenuFlyout_Save_Tribus.Text" xml:space="preserve">
     <value>Guardar tribu</value>
+  </data>
+  <data name="MenuFlyout_Save_UserProfile.Text" xml:space="preserve">
+    <value>Guardar userProfile</value>
   </data>
   <data name="Nav_About.Content" xml:space="preserve">
     <value>Acerca de</value>
@@ -4272,33 +4281,91 @@
   <data name="Error_NameSpeciesRequired_Message" xml:space="preserve">
     <value>Seleccione una especie.</value>
   </data>
-  <data name="ComboBox_ImageAssociationType.Header" xml:space="preserve"><value>Tipo de asociación</value></data>
-  <data name="ComboBox_ImageAssociation.Header" xml:space="preserve"><value>Asociación</value></data>
-  <data name="Error_ImageAssociationRequired_Title" xml:space="preserve"><value>Falta la asociación</value></data>
-  <data name="Error_ImageAssociationRequired_Message" xml:space="preserve"><value>Seleccione exactamente una asociación para la imagen.</value></data>
-  <data name="TextBlock_ImageAssociation.Text" xml:space="preserve"><value>Asociación</value></data>
-  <data name="Error_RefAuthorInUse_Title" xml:space="preserve"><value>No se puede eliminar</value></data>
-  <data name="Error_RefAuthorInUse_Message" xml:space="preserve"><value>Este autor aún está en uso, por ejemplo en referencias, y no se puede eliminar. Elimine primero los vínculos relacionados.</value></data>
-  <data name="Error_DeleteNotAllowed_Title" xml:space="preserve"><value>No se puede eliminar</value></data>
-  <data name="Error_DeleteNotAllowed_Message" xml:space="preserve"><value>Este registro aún está en uso y no se puede eliminar. Elimine primero los vínculos relacionados.</value></data>
-  <data name="Error_GeographicContinentRequired_Message" xml:space="preserve"><value>Este país se extiende por varios continentes. Seleccione el continente de esta ubicación.</value></data>
-  <data name="Geographic_ChooseContinent" xml:space="preserve"><value>Seleccione</value></data>
-  <data name="Error_UserProfileValidation_Title" xml:space="preserve"><value>Revisar datos</value></data>
-  <data name="Error_UserProfileValidation_Message" xml:space="preserve"><value>Revise el correo electrónico, el nombre, los apellidos, la contraseña y el rol.</value></data>
-  <data name="Error_Email_Empty" xml:space="preserve"><value>Introduzca un correo electrónico.</value></data>
-  <data name="Error_Email_TooLong" xml:space="preserve"><value>El correo electrónico no debe superar los 200 caracteres.</value></data>
-  <data name="Error_FirstName_Empty" xml:space="preserve"><value>Introduzca un nombre.</value></data>
-  <data name="Error_FirstName_TooLong" xml:space="preserve"><value>El nombre no debe superar los 100 caracteres.</value></data>
-  <data name="Error_LastName_Empty" xml:space="preserve"><value>Introduzca los apellidos.</value></data>
-  <data name="Error_LastName_TooLong" xml:space="preserve"><value>Los apellidos no deben superar los 100 caracteres.</value></data>
-  <data name="Error_Password_Empty" xml:space="preserve"><value>Introduzca una contraseña.</value></data>
-  <data name="Error_Role_Empty" xml:space="preserve"><value>Seleccione un rol.</value></data>
-  <data name="TextBlock_ProfileImage.Text" xml:space="preserve"><value>Imagen de perfil</value></data>
-  <data name="TextBlock_RemoveProfileImage.Text" xml:space="preserve"><value>Quitar imagen</value></data>
-  <data name="TextBlock_ProfileImageSaveHint.Text" xml:space="preserve"><value>La imagen se guarda junto con el perfil.</value></data>
-  <data name="Error_ProfileImage_Title" xml:space="preserve"><value>No se pudo cargar la imagen de perfil</value></data>
-  <data name="Error_ProfileImage_Message" xml:space="preserve"><value>Seleccione un archivo de imagen legible. La imagen anterior no se modifica.</value></data>
-  <data name="Error_ProfileImageExists_Title" xml:space="preserve"><value>La imagen de perfil ya existe</value></data>
-  <data name="Error_ProfileImageExists_Message" xml:space="preserve"><value>Este perfil ya tiene una imagen. Edite o quite la imagen existente.</value></data>
-  <data name="TextBlock_UserProfile.Text" xml:space="preserve"><value>Perfil de usuario</value></data>
+  <data name="ComboBox_ImageAssociationType.Header" xml:space="preserve">
+    <value>Tipo de asociación</value>
+  </data>
+  <data name="ComboBox_ImageAssociation.Header" xml:space="preserve">
+    <value>Asociación</value>
+  </data>
+  <data name="Error_ImageAssociationRequired_Title" xml:space="preserve">
+    <value>Falta la asociación</value>
+  </data>
+  <data name="Error_ImageAssociationRequired_Message" xml:space="preserve">
+    <value>Seleccione exactamente una asociación para la imagen.</value>
+  </data>
+  <data name="TextBlock_ImageAssociation.Text" xml:space="preserve">
+    <value>Asociación</value>
+  </data>
+  <data name="Error_RefAuthorInUse_Title" xml:space="preserve">
+    <value>No se puede eliminar</value>
+  </data>
+  <data name="Error_RefAuthorInUse_Message" xml:space="preserve">
+    <value>Este autor aún está en uso, por ejemplo en referencias, y no se puede eliminar. Elimine primero los vínculos relacionados.</value>
+  </data>
+  <data name="Error_DeleteNotAllowed_Title" xml:space="preserve">
+    <value>No se puede eliminar</value>
+  </data>
+  <data name="Error_DeleteNotAllowed_Message" xml:space="preserve">
+    <value>Este registro aún está en uso y no se puede eliminar. Elimine primero los vínculos relacionados.</value>
+  </data>
+  <data name="Error_GeographicContinentRequired_Message" xml:space="preserve">
+    <value>Este país se extiende por varios continentes. Seleccione el continente de esta ubicación.</value>
+  </data>
+  <data name="Geographic_ChooseContinent" xml:space="preserve">
+    <value>Seleccione</value>
+  </data>
+  <data name="Error_UserProfileValidation_Title" xml:space="preserve">
+    <value>Revisar datos</value>
+  </data>
+  <data name="Error_UserProfileValidation_Message" xml:space="preserve">
+    <value>Revise el correo electrónico, el nombre, los apellidos, la contraseña y el rol.</value>
+  </data>
+  <data name="Error_Email_Empty" xml:space="preserve">
+    <value>Introduzca un correo electrónico.</value>
+  </data>
+  <data name="Error_Email_TooLong" xml:space="preserve">
+    <value>El correo electrónico no debe superar los 200 caracteres.</value>
+  </data>
+  <data name="Error_FirstName_Empty" xml:space="preserve">
+    <value>Introduzca un nombre.</value>
+  </data>
+  <data name="Error_FirstName_TooLong" xml:space="preserve">
+    <value>El nombre no debe superar los 100 caracteres.</value>
+  </data>
+  <data name="Error_LastName_Empty" xml:space="preserve">
+    <value>Introduzca los apellidos.</value>
+  </data>
+  <data name="Error_LastName_TooLong" xml:space="preserve">
+    <value>Los apellidos no deben superar los 100 caracteres.</value>
+  </data>
+  <data name="Error_Password_Empty" xml:space="preserve">
+    <value>Introduzca una contraseña.</value>
+  </data>
+  <data name="Error_Role_Empty" xml:space="preserve">
+    <value>Seleccione un rol.</value>
+  </data>
+  <data name="TextBlock_ProfileImage.Text" xml:space="preserve">
+    <value>Imagen de perfil</value>
+  </data>
+  <data name="TextBlock_RemoveProfileImage.Text" xml:space="preserve">
+    <value>Quitar imagen</value>
+  </data>
+  <data name="TextBlock_ProfileImageSaveHint.Text" xml:space="preserve">
+    <value>La imagen se guarda junto con el perfil.</value>
+  </data>
+  <data name="Error_ProfileImage_Title" xml:space="preserve">
+    <value>No se pudo cargar la imagen de perfil</value>
+  </data>
+  <data name="Error_ProfileImage_Message" xml:space="preserve">
+    <value>Seleccione un archivo de imagen legible. La imagen anterior no se modifica.</value>
+  </data>
+  <data name="Error_ProfileImageExists_Title" xml:space="preserve">
+    <value>La imagen de perfil ya existe</value>
+  </data>
+  <data name="Error_ProfileImageExists_Message" xml:space="preserve">
+    <value>Este perfil ya tiene una imagen. Edite o quite la imagen existente.</value>
+  </data>
+  <data name="TextBlock_UserProfile.Text" xml:space="preserve">
+    <value>Perfil de usuario</value>
+  </data>
 </root>
