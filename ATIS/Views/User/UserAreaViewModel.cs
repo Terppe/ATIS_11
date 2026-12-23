@@ -2,7 +2,9 @@
 using ATIS.Interfaces;
 using ATIS.Models;
 using ATIS.Services;
+using ATIS.Views.Modules.TblUserProfile;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.UI.Xaml.Media.Imaging;
 
 
 namespace ATIS.Views.User;
@@ -34,12 +36,24 @@ public partial class UserAreaViewModel : ObservableObject
 
         SaveCommand = new AsyncRelayCommand(SaveAsync, () => Item != null && !IsBusy);
         DeleteCommand = new AsyncRelayCommand(DeleteAsync, () => Item != null && !IsBusy);
+        SelectProfileImageCommand = new AsyncRelayCommand(SelectProfileImageAsync, () => Item != null && !IsBusy);
+        RemoveProfileImageCommand = new RelayCommand(RemoveProfileImage,
+            () => Item?.Filestream is { Length: > 0 } && !IsBusy);
     }
 
     public ObservableCollection<Models.TblCountry> CountryList { get; private set; } = new();
 
     public IAsyncRelayCommand SaveCommand { get; }
     public IAsyncRelayCommand DeleteCommand { get; }
+    public IAsyncRelayCommand SelectProfileImageCommand { get; }
+    public IRelayCommand RemoveProfileImageCommand { get; }
+
+    private BitmapImage? _profileImage;
+    public BitmapImage? ProfileImage
+    {
+        get => _profileImage;
+        private set => SetProperty(ref _profileImage, value);
+    }
 
     public void ResetProfile()
     {
@@ -106,8 +120,9 @@ public partial class UserAreaViewModel : ObservableObject
         {
             if (SetProperty(ref _item, value))
             {
-                SaveCommand.NotifyCanExecuteChanged();
-                DeleteCommand.NotifyCanExecuteChanged();
+                ProfileImage = null;
+                NotifyCommandStates();
+                _ = LoadProfileImageAsync(value, _loadVersion, _userService.CurrentUser);
             }
         }
     }
@@ -120,11 +135,84 @@ public partial class UserAreaViewModel : ObservableObject
         {
             if (SetProperty(ref _isBusy, value))
             {
-                SaveCommand.NotifyCanExecuteChanged();
-                DeleteCommand.NotifyCanExecuteChanged();
+                NotifyCommandStates();
             }
         }
     }
+
+    private void NotifyCommandStates()
+    {
+        SaveCommand.NotifyCanExecuteChanged();
+        DeleteCommand.NotifyCanExecuteChanged();
+        SelectProfileImageCommand.NotifyCanExecuteChanged();
+        RemoveProfileImageCommand.NotifyCanExecuteChanged();
+    }
+
+    private async Task LoadProfileImageAsync(TblUserProfile? item, int version, string email)
+    {
+        if (item?.Filestream is not { Length: > 0 } bytes)
+            return;
+
+        try
+        {
+            var bitmap = await ProfileImageFiles.DecodeAsync(bytes);
+            if (IsCurrentLoad(version, email) && ReferenceEquals(Item, item) && ReferenceEquals(item.Filestream, bytes))
+                ProfileImage = bitmap;
+        }
+        catch (Exception ex)
+        {
+            SimpleLog.Log(ex);
+            if (IsCurrentLoad(version, email) && ReferenceEquals(Item, item) && ReferenceEquals(item.Filestream, bytes))
+                await _dialog.ShowErrorAsync("Error_ProfileImage_Title", "Error_ProfileImage_Message");
+        }
+    }
+
+    private async Task SelectProfileImageAsync()
+    {
+        var item = Item;
+        var email = _userService.CurrentUser;
+        var version = _loadVersion;
+        if (item == null || !string.Equals(item.Email, email, StringComparison.OrdinalIgnoreCase))
+            return;
+
+        try
+        {
+            IsBusy = true;
+            var image = await ProfileImageFiles.PickAsync();
+            if (image is not { } selected || !IsCurrentLoad(version, email) || !ReferenceEquals(Item, item))
+                return;
+
+            item.Filestream = selected.Bytes;
+            item.ImageMimeType = selected.Type;
+            if (item.FilestreamId == Guid.Empty)
+                item.FilestreamId = Guid.NewGuid();
+            ProfileImage = selected.Preview;
+        }
+        catch (Exception ex)
+        {
+            SimpleLog.Log(ex);
+            if (IsCurrentLoad(version, email) && ReferenceEquals(Item, item))
+                await _dialog.ShowErrorAsync("Error_ProfileImage_Title", "Error_ProfileImage_Message");
+        }
+        finally
+        {
+            if (IsCurrentLoad(version, email))
+                IsBusy = false;
+        }
+    }
+
+    private void RemoveProfileImage()
+    {
+        var item = Item;
+        if (item == null || !string.Equals(item.Email, _userService.CurrentUser, StringComparison.OrdinalIgnoreCase))
+            return;
+
+        item.Filestream = null;
+        item.ImageMimeType = null;
+        ProfileImage = null;
+        NotifyCommandStates();
+    }
+
     private async Task SaveAsync()
     {
         var item = Item;
@@ -139,8 +227,14 @@ public partial class UserAreaViewModel : ObservableObject
         if (!await _dialog.ShowYesNoAsync("Confirm_Save_Title", "Confirm_Save_Message"))
             return;
 
-        if (!IsCurrentLoad(version, email))
+        if (!IsCurrentLoad(version, email) || !ReferenceEquals(Item, item))
             return;
+
+        if (!item.IsValid())
+        {
+            await _dialog.ShowErrorAsync("Error_UserProfileValidation_Title", "Error_UserProfileValidation_Message");
+            return;
+        }
 
         try
         {
@@ -152,6 +246,12 @@ public partial class UserAreaViewModel : ObservableObject
                     Item = saved;
                 _lookupService.InvalidateAllCaches();
             }
+        }
+        catch (UserProfileImageConflictException ex)
+        {
+            SimpleLog.Log(ex);
+            if (IsCurrentLoad(version, email))
+                await _dialog.ShowErrorAsync("Error_ProfileImageExists_Title", "Error_ProfileImageExists_Message");
         }
         catch (Exception ex)
         {
@@ -169,26 +269,29 @@ public partial class UserAreaViewModel : ObservableObject
 
     private async Task DeleteAsync()
     {
-        if (Item is null) return;
+        var item = Item;
+        if (item is null) return;
+        var version = _loadVersion;
+        var email = _userService.CurrentUser;
 
-        // Sicherheit: nur eigenes Profil
-        if (!string.Equals(Item.Email, _userService.CurrentUser, StringComparison.OrdinalIgnoreCase))
+        if (!string.Equals(item.Email, email, StringComparison.OrdinalIgnoreCase))
             return;
 
         var confirm = await _dialog.ShowYesNoAsync("Confirm_Delete_Title", "Confirm_Delete_Message");
-        if (!confirm) return;
+        if (!confirm || !IsCurrentLoad(version, email) || !ReferenceEquals(Item, item))
+            return;
 
-        // Passwortabfrage: an deinen Dialog-Service anpassen
-        // Beispielname; falls nicht vorhanden, ersetze durch deinen eigenen Input-Dialog:
         var password = await _dialog.ShowPasswordPromptAsync("Account_Delete_Password_Title", "Account_Delete_Password_Message");
-        if (string.IsNullOrWhiteSpace(password))
+        if (string.IsNullOrWhiteSpace(password) || !IsCurrentLoad(version, email) || !ReferenceEquals(Item, item))
             return;
         try
         {
             IsBusy = true;
 
-            await _authService.DeleteOwnAccountAsync(_userService.CurrentUser, password, CancellationToken.None);
+            await _authService.DeleteOwnAccountAsync(email, password, CancellationToken.None);
 
+            if (!IsCurrentLoad(version, email))
+                return;
             _userService.Clear();
             Item = null;
 
@@ -200,11 +303,13 @@ public partial class UserAreaViewModel : ObservableObject
         {
             SimpleLog.Error("Not able to delete user profile.");
             SimpleLog.Log(ex);
-            await _dialog.ShowErrorAsync("Error_Delete_Title", "Error_Delete_Message");
+            if (IsCurrentLoad(version, email))
+                await _dialog.ShowErrorAsync("Error_Delete_Title", "Error_Delete_Message");
         }
         finally
         {
-            IsBusy = false;
+            if (version == _loadVersion)
+                IsBusy = false;
         }
     }
 }

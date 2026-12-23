@@ -1,5 +1,4 @@
 ﻿using System.Collections.ObjectModel;
-using System.Runtime.InteropServices.WindowsRuntime;
 using System.Windows.Input;
 using ATIS.Interfaces;
 using ATIS.Models;
@@ -8,8 +7,6 @@ using ATIS.Views.Base;
 using ATIS.Views.Modules.Hierarchy;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.UI.Xaml.Media.Imaging;
-using Windows.Storage.Pickers;
-using WinRT.Interop;
 using WinUI3Localizer;
 
 //    TblUserProfileViewModel Skriptdatum:   10.10.2026  10:32    
@@ -234,25 +231,15 @@ public class TblUserProfileViewModel : BaseBossListViewModel<Models.TblUserProfi
 
         try
         {
-            var picker = new FileOpenPicker { ViewMode = PickerViewMode.Thumbnail };
-            InitializeWithWindow.Initialize(picker, WindowNative.GetWindowHandle(App.MainWindow));
-            foreach (var extension in new[] { ".jpg", ".jpeg", ".png", ".bmp", ".gif", ".tif", ".tiff", ".ico", ".webp" })
-                picker.FileTypeFilter.Add(extension);
-
-            var file = await picker.PickSingleFileAsync();
-            if (file == null || !ReferenceEquals(SelectedItem, item))
+            var image = await ProfileImageFiles.PickAsync();
+            if (image is not { } selected || !ReferenceEquals(SelectedItem, item))
                 return;
 
-            var bytes = await File.ReadAllBytesAsync(file.Path);
-            var bitmap = await DecodeProfileImageAsync(bytes);
-            if (!ReferenceEquals(SelectedItem, item))
-                return;
-
-            item.Filestream = bytes;
-            item.ImageMimeType = file.FileType.TrimStart('.').ToLowerInvariant();
+            item.Filestream = selected.Bytes;
+            item.ImageMimeType = selected.Type;
             if (item.FilestreamId == Guid.Empty)
                 item.FilestreamId = Guid.NewGuid();
-            ProfileImage = bitmap;
+            ProfileImage = selected.Preview;
             RemoveProfileImageCommand.NotifyCanExecuteChanged();
         }
         catch (Exception ex)
@@ -281,7 +268,7 @@ public class TblUserProfileViewModel : BaseBossListViewModel<Models.TblUserProfi
 
         try
         {
-            var bitmap = await DecodeProfileImageAsync(bytes);
+            var bitmap = await ProfileImageFiles.DecodeAsync(bytes);
             if (ReferenceEquals(SelectedItem, item) && ReferenceEquals(item.Filestream, bytes))
                 ProfileImage = bitmap;
         }
@@ -291,15 +278,6 @@ public class TblUserProfileViewModel : BaseBossListViewModel<Models.TblUserProfi
             if (ReferenceEquals(SelectedItem, item) && ReferenceEquals(item.Filestream, bytes))
                 await Dialog.ShowErrorAsync("Error_ProfileImage_Title", "Error_ProfileImage_Message");
         }
-    }
-
-    private static async Task<BitmapImage> DecodeProfileImageAsync(byte[] bytes)
-    {
-        using var stream = new MemoryStream(bytes);
-        using var randomAccessStream = stream.AsRandomAccessStream();
-        var bitmap = new BitmapImage();
-        await bitmap.SetSourceAsync(randomAccessStream);
-        return bitmap;
     }
 
     // ---------------------------------------------------------

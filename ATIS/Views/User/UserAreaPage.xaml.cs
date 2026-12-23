@@ -16,6 +16,13 @@ public sealed partial class UserAreaPage : Page
 
     public Models.TblUserProfile? Item => ViewModel.Item;
 
+    private void UserAreaMenuFlyout_Opening(object sender, object e)
+    {
+        var menu = (MenuFlyout)sender;
+        ((MenuFlyoutItem)menu.Items[0]).Command = ViewModel.SaveCommand;
+        ((MenuFlyoutItem)menu.Items[1]).Command = ViewModel.DeleteCommand;
+    }
+
 
     #region small Helpers
 
@@ -192,63 +199,6 @@ public sealed partial class UserAreaPage : Page
 
     }
 
-    private void ComboImageMimeType_OnSelectionChanged(object sender, SelectionChangedEventArgs e)
-    {
-        var cmb = sender as ComboBox;
-        if (cmb == null)
-        {
-            return;
-        }
-
-        var text = ((ComboBox)sender).SelectedItem as string;
-        switch (text)
-        {
-            case "":    //neu
-                break;
-            case "jpg":
-                break;
-            case "png":
-                break;
-            case "bmp":
-                break;
-            case "tif":
-                break;
-            case "tiff":
-                break;
-            case "gif":
-                break;
-            case "ico":
-                break;
-            case "jpeg":
-                break;
-            case "webp":
-                break;
-            case "wmf":
-                break;
-            case "wmv":
-                break;
-            case "mpg":
-                break;
-            case "mp4":
-                break;
-            case "avi":
-                break;
-            case "mov":
-                break;
-            case "swf":
-                break;
-            case "flv":
-                break;
-        }
-
-        //var cmb = sender as ComboBox;
-        //if (cmb != null)
-        //{
-        //    handle = !cmb.IsDropDownOpen;
-        //}
-
-        //Handle();
-    }
 }
 
 

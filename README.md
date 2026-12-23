@@ -9,6 +9,11 @@ die Auswahl, Vorschau und Entfernung im Profil verwenden denselben Datensatz.
 Profil und Bild werden beim Speichern gemeinsam übernommen. Beim Löschen eines
 Profils wird dessen Bild ebenfalls gelöscht.
 
+In der UserArea kann der angemeldete Benutzer sein eigenes Profilbild auswählen
+oder entfernen und zusammen mit dem Profil speichern. Die E-Mail-Adresse ist
+dort schreibgeschützt, weil sie das angemeldete Konto identifiziert. Das
+Löschen des eigenen Kontos erfordert weiterhin eine Passwortbestätigung.
+
 Vor dem ersten Start dieser Version:
 
 1. ATIS schließen und ein vollständiges Datenbank-Backup einschließlich der
