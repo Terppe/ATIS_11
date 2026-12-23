@@ -7,13 +7,14 @@
     <Style x:Key="AtisCheckBox" TargetType="CheckBox">
 
         <Setter Property="Margin" Value="0" />
+        <Setter Property="MinHeight" Value="32" />
 
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="CheckBox">
 
                     <Grid
-                        MinHeight="32"
+                        MinHeight="{TemplateBinding MinHeight}"
                         VerticalAlignment="Center"
                         ColumnSpacing="4">
 
@@ -61,6 +62,12 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+    </Style>
+
+    <Style x:Key="AtisListRowCheckBoxStyle" BasedOn="{StaticResource AtisCheckBox}" TargetType="CheckBox">
+        <Setter Property="Height" Value="20" />
+        <Setter Property="MinHeight" Value="0" />
+        <Setter Property="Padding" Value="0" />
     </Style>
 
 
