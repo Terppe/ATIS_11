@@ -9,6 +9,21 @@ Listen mit weniger Einträgen bleiben entsprechend niedriger.
 Zeilen-Checkboxen verwenden den gemeinsamen Stil `AtisListRowCheckBoxStyle`,
 damit ihre Standard-Mindesthöhe die kompakten Zeilen nicht vergrößert.
 
+## Vorkommenskarte im Debugger
+
+Die Vorkommenskarte setzt ihre Startansicht nach dem Laden des Kartencontrols,
+ohne feste Wartezeiten. Beim Schließen werden Kartenereignisse abgemeldet,
+Rendering und Datenabrufe beendet und die Karte freigegeben.
+
+Mapsui.WinUI 5.3.0 ruft bereits im Konstruktor
+`SimpleOrientationSensor.GetDefault()` auf. Auf Rechnern ohne passenden Sensor
+kann Visual Studio bei einer intern behandelten nativen C++-Ausnahme
+(`0x80070490`, „Element nicht gefunden“) anhalten, obwohl die Karte nach
+Fortsetzen funktioniert. Die Lebenszykluskorrektur entfernt diesen
+Bibliotheksaufruf nicht. Zur Unterscheidung außerhalb des Debuggers starten;
+bei einem weiteren Halt den Aufrufstapel und den aktiven Ausnahmetyp prüfen,
+statt die Ausnahmebehandlung global abzuschalten.
+
 ## Profilbilder in Tbl81Images
 
 Profilbilder werden zentral in `Tbl81Images` gespeichert. `UserProfileID` ist

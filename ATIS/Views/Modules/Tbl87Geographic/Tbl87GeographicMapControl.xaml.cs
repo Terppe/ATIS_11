@@ -21,6 +21,8 @@ public sealed partial class Tbl87GeographicMapControl : UserControl
     // ---------------------------------------------------------
     private void CenterMap(double latitude, double longitude, double zoomLevel)
     {
+        if (_closed)
+            return;
         LogDebug($"CenterMap: lat={latitude}, lon={longitude}, zoomLevel={zoomLevel}");
 
         var sphericalMercator = SphericalMercator.FromLonLat(longitude, latitude);
@@ -75,6 +77,7 @@ public sealed partial class Tbl87GeographicMapControl : UserControl
     //private bool _addPointMode;
     private bool _isRefreshingView;
     private bool _mapInitialized;
+    private bool _closed;
     private ILayer? _markerLayer;
     private ILayer? _lineLayer;
     private bool _replacePointMode;
@@ -115,6 +118,8 @@ public sealed partial class Tbl87GeographicMapControl : UserControl
         InitializeMap();
         HookMapEvents();
         UpdateMapGeometry();
+        MyMap.Loaded += MyMap_Loaded;
+        Unloaded += (_, _) => ReleaseMap();
         System.Diagnostics.Debug.WriteLine(
             $"[Tbl87GeographicMapControl] ctor: id={Item?.GeographicId}, lat={Item?.Latitude}, lon={Item?.Longitude}, zoom={Item?.ZoomLevel}");
     }
@@ -124,7 +129,7 @@ public sealed partial class Tbl87GeographicMapControl : UserControl
     // ---------------------------------------------------------
     #region Initialization / loading
     // ---------------------------------------------------------
-    private async void InitializeMap()
+    private void InitializeMap()
     {
         LoggingWidget.ShowLoggingInMap = ActiveMode.No;
 
@@ -151,24 +156,50 @@ public sealed partial class Tbl87GeographicMapControl : UserControl
         if (Item != null)
         {
             LogDebug("Map initialized -> applying start view");
-            await ApplyStartViewAsync();
+            ApplyStartView();
         }
     }
-    private async Task ApplyStartViewAsync()
+    private void MyMap_Loaded(object sender, RoutedEventArgs e)
     {
-        if (!_mapInitialized || MyMap?.Map == null || Item == null)
+        DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () =>
         {
-            LogGuard(nameof(ApplyStartViewAsync), "map or item not ready");
+            if (!_closed && IsLoaded)
+                RefreshViewFromCurrentItem();
+        });
+    }
+
+    internal void ReleaseMap()
+    {
+        if (_closed)
+            return;
+
+        _closed = true;
+        _pendingItem = null;
+        var map = MyMap.Map;
+        MyMap.Loaded -= MyMap_Loaded;
+        if (_mapEventsHooked)
+        {
+            map.Navigator.ViewportChanged -= MyMapNavigator_ViewportChanged;
+            _mapEventsHooked = false;
+        }
+        MyMap.Dispose();
+        map.Dispose();
+        _mapInitialized = false;
+    }
+
+    private void ApplyStartView()
+    {
+        if (_closed || !IsLoaded || !_mapInitialized || MyMap?.Map == null || Item == null)
+        {
+            LogGuard(nameof(ApplyStartView), "map or item not ready");
             return;
         }
-
-        await Task.Delay(1000);
 
         var points = HasRealEditPoints()
             ? _editPoints.Select(p => (Latitude: p.lat, Longitude: p.lon)).ToList()
             : GetStoredPoints();
 
-        LogDebug($"ApplyStartViewAsync: points.Count={points.Count}, zoom={Item.ZoomLevel}");
+        LogDebug($"ApplyStartView: points.Count={points.Count}, zoom={Item.ZoomLevel}");
 
         if (points.Count == 0)
             return;
@@ -203,14 +234,14 @@ public sealed partial class Tbl87GeographicMapControl : UserControl
 
         MyMap.Refresh();
     }
-    private async Task RefreshViewFromCurrentItemAsync()
+    private void RefreshViewFromCurrentItem()
     {
         if (_isRefreshingView)
             return;
 
-        if (!_mapInitialized || MyMap?.Map == null || Item == null)
+        if (_closed || !IsLoaded || !_mapInitialized || MyMap?.Map == null || Item == null)
         {
-            LogGuard(nameof(RefreshViewFromCurrentItemAsync), "map or item not ready");
+            LogGuard(nameof(RefreshViewFromCurrentItem), "map or item not ready");
             return;
         }
 
@@ -234,12 +265,10 @@ public sealed partial class Tbl87GeographicMapControl : UserControl
                 return;
             }
 
-            LogDebug("RefreshView: points found -> ApplyStartViewAsync");
-            await ApplyStartViewAsync();
+            LogDebug("RefreshView: points found -> ApplyStartView");
+            ApplyStartView();
 
             UpdateMapGeometry();
-
-            await Task.Delay(200);
             MyMap.Refresh();
         }
         finally
@@ -249,6 +278,8 @@ public sealed partial class Tbl87GeographicMapControl : UserControl
     }
     private void MyMapNavigator_ViewportChanged(object? sender, EventArgs e)
     {
+        if (_closed)
+            return;
         if (MyMap?.Map?.Navigator?.Viewport == null)
             return;
 
@@ -294,7 +325,7 @@ public sealed partial class Tbl87GeographicMapControl : UserControl
     // ---------------------------------------------------------
     private void CenterMapToBestLocation()
     {
-        if (!_mapInitialized || MyMap?.Map == null || Item == null)
+        if (_closed || !_mapInitialized || MyMap?.Map == null || Item == null)
             return;
 
         var points = GetStoredPoints();
@@ -537,6 +568,8 @@ public sealed partial class Tbl87GeographicMapControl : UserControl
     }
     private void UpdateMapGeometry()
     {
+        if (_closed)
+            return;
         UpdateLines();
         UpdatePoints();
         MyMap.Refresh();
@@ -833,6 +866,8 @@ public sealed partial class Tbl87GeographicMapControl : UserControl
     }
     public void FlushMapStateToItem()
     {
+        if (_closed)
+            return;
         SavePointsToItem();
         SaveLegacyZoomToItem();
     }
@@ -1060,14 +1095,14 @@ public sealed partial class Tbl87GeographicMapControl : UserControl
 
     #region APPLY ITEM
     // ---------------------------------------------------------                   
-    private async void ApplyItem(Models.Tbl87Geographic? newItem)
+    private void ApplyItem(Models.Tbl87Geographic? newItem)
     {
         // Applies the current item to the control.
         // If the map is not initialized yet, the item is stored in _pending Item
         // and applied once initialization completes.
         LogDebug($"ApplyItem: mapInitialized={_mapInitialized}, itemId={newItem?.GeographicId}");
 
-        if (newItem == null)
+        if (_closed || newItem == null)
         {
             LogGuard(nameof(ApplyItem), "newItem is null");
             return;
@@ -1080,21 +1115,8 @@ public sealed partial class Tbl87GeographicMapControl : UserControl
             return;
         }
 
-        //_isApplyingItem = true;
-        //_isInitializingCombos = true;
-
-        //try
-        //{
-        //    _pendingItem = null;
-        //    await RefreshViewFromCurrentItemAsync();
-        //}
-        //finally
-        //{
-        //    _isInitializingCombos = false;
-        //     _isApplyingItem = false;
-        // }
         _pendingItem = null;
-        await RefreshViewFromCurrentItemAsync();
+        RefreshViewFromCurrentItem();
     }
     #endregion
 
@@ -1115,7 +1137,7 @@ public sealed partial class Tbl87GeographicMapControl : UserControl
 
     public Task ResetMapViewAsync()
     {
-        if (!_mapInitialized || MyMap?.Map == null || Item == null)
+        if (_closed || !_mapInitialized || MyMap?.Map == null || Item == null)
             return Task.CompletedTask;
 
         var points = HasRealEditPoints()
@@ -1158,11 +1180,14 @@ public sealed partial class Tbl87GeographicMapControl : UserControl
 
         return Task.CompletedTask;
     }
-    public async Task ResetViewAsync()
+    public Task ResetViewAsync()
     {
-        await ApplyStartViewAsync();
+        if (_closed)
+            return Task.CompletedTask;
+        ApplyStartView();
         UpdateMapGeometry();
         MyMap.Refresh();
+        return Task.CompletedTask;
     }
 
     private void ClearSelectionButton_Click(object sender, RoutedEventArgs e)
@@ -1172,6 +1197,8 @@ public sealed partial class Tbl87GeographicMapControl : UserControl
 
     public void ClearSelection()
     {
+        if (_closed)
+            return;
         _selectedPointIndex = -1;
         _replacePointMode = false;
    //     _addPointMode = false;

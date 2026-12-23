@@ -19,6 +19,11 @@ namespace ATIS.Views.Modules.Tbl87Geographic
             _initialMapState = GetMapState(item);
             MapControl.Item = item;
             MapControl.CloseRequested += MapControl_CloseRequested;
+            Closed += (_, _) =>
+            {
+                MapControl.CloseRequested -= MapControl_CloseRequested;
+                MapControl.ReleaseMap();
+            };
 
             var loc = Localizer.Get();
 
