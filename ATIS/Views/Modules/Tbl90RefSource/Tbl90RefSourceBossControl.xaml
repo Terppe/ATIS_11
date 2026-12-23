@@ -71,7 +71,7 @@
         <ListView
             x:Name="RefSourceListView"
             Grid.Row="1"
-            MaxHeight="150"
+            MaxHeight="132"
             Margin="0,0,10,0"
             BorderBrush="{ThemeResource SurfaceStrokeColorDefaultBrush}"
             BorderThickness="1"
@@ -132,6 +132,7 @@
                             Text="{x:Bind RefSourceName}" />
                         <CheckBox
                             Grid.Column="2"
+                            Style="{StaticResource AtisListRowCheckBoxStyle}"
                             IsChecked="{x:Bind Valid}"
                             IsEnabled="False"
                             IsTabStop="False" />

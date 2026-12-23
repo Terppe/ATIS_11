@@ -154,9 +154,7 @@
                             Text="{x:Bind InfratribusName}" />
                         <CheckBox
                             Grid.Column="3"
-                            Height="20"
-                            MinHeight="0"
-                            Padding="0"
+                            Style="{StaticResource AtisListRowCheckBoxStyle}"
                             IsChecked="{x:Bind Valid}"
                             IsEnabled="False"
                             IsTabStop="False" />

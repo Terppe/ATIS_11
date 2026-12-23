@@ -117,7 +117,7 @@
         <ListView
             x:Name="RegnumListView"
             Grid.Row="2"
-            MaxHeight="112.5"
+            MaxHeight="106"
             Margin="0,0,10,0"
             BorderBrush="{ThemeResource SurfaceStrokeColorDefaultBrush}"
             BorderThickness="1"
@@ -181,6 +181,7 @@
                             Text="{x:Bind Subregnum}" />
                         <CheckBox
                             Grid.Column="3"
+                            Style="{StaticResource AtisListRowCheckBoxStyle}"
                             IsChecked="{x:Bind Valid}"
                             IsEnabled="False"
                             IsTabStop="False" />

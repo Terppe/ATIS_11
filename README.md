@@ -1,5 +1,14 @@
 # ATIS - V7.8
 
+## Boss- und Parent-Listen
+
+Alle Boss- und Parent-Listen verwenden 26 Pixel hohe Einträge. Boss-Listen
+zeigen maximal fünf vollständige Zeilen (`MaxHeight="132"`), Parent-Listen
+maximal vier (`MaxHeight="106"`), jeweils einschließlich des Listenrahmens.
+Listen mit weniger Einträgen bleiben entsprechend niedriger.
+Zeilen-Checkboxen verwenden den gemeinsamen Stil `AtisListRowCheckBoxStyle`,
+damit ihre Standard-Mindesthöhe die kompakten Zeilen nicht vergrößert.
+
 ## Profilbilder in Tbl81Images
 
 Profilbilder werden zentral in `Tbl81Images` gespeichert. `UserProfileID` ist

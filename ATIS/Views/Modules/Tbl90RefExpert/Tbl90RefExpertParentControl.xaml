@@ -85,7 +85,7 @@
         <ListView
             x:Name="RefExpertListView"
             Grid.Row="2"
-            MaxHeight="112.5"
+            MaxHeight="106"
             Margin="0,0,10,0"
             BorderBrush="{ThemeResource SurfaceStrokeColorDefaultBrush}"
             BorderThickness="1"
@@ -143,6 +143,7 @@
 
                         <CheckBox
                             Grid.Column="2"
+                            Style="{StaticResource AtisListRowCheckBoxStyle}"
                             IsChecked="{x:Bind Valid}"
                             IsEnabled="False"
                             IsTabStop="False" />
