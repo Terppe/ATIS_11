@@ -104,7 +104,9 @@
                         Visibility="{Binding Item.HasRefAuthorNameError, ElementName=Root, Converter={StaticResource BoolToVisibilityConverter}}" />
                 </StackPanel>
 
+            </StackPanel>
 
+            <StackPanel Orientation="Horizontal" Spacing="4">
                 <!--  Valid  -->
                 <CheckBox
                     MinWidth="60"
@@ -135,25 +137,33 @@
 
             </StackPanel>
 
-            <StackPanel Orientation="Horizontal" Spacing="4">
+            <!--  ArticelTitle  -->
+            <TextBox
+                Margin="0,0,8,0"
+                loc:Uids.Uid="TextBox_ArticelTitle"
+                Style="{StaticResource AtisTextBoxWrap}"
+                Text="{Binding Item.ArticelTitle, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
 
-                <!--  ArticelTitle  -->
-                <TextBox
-                    loc:Uids.Uid="TextBox_ArticelTitle"
-                    Style="{StaticResource AtisTextBox}"
-                    Text="{Binding Item.ArticelTitle, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+            <TextBox
+                Margin="0,0,8,0"
+                loc:Uids.Uid="TextBox_BookName"
+                Style="{StaticResource AtisTextBoxWrap}"
+                Text="{Binding Item.BookName, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
 
-                <!--  Page  -->
-                <TextBox
-                    loc:Uids.Uid="TextBox_Page"
-                    Style="{StaticResource AtisTextBox}"
-                    Text="{Binding Item.Page1, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+            <!--  Page  -->
+            <TextBox
+                MinWidth="60"
+                MaxWidth="400"
+                HorizontalAlignment="Left"
+                loc:Uids.Uid="TextBox_Page"
+                Style="{StaticResource AtisTextBox}"
+                Text="{Binding Item.Page1, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
 
-            </StackPanel>
             <StackPanel Orientation="Horizontal" Spacing="4">
 
                 <!--  Publisher  -->
                 <TextBox
+                    MinWidth="400"
                     loc:Uids.Uid="TextBox_Publisher"
                     Style="{StaticResource AtisTextBox}"
                     Text="{Binding Item.Publisher, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
@@ -186,17 +196,9 @@
                     </StackPanel>
                 </StackPanel>
 
-            </StackPanel>
-            <StackPanel Orientation="Horizontal" Spacing="4">
-
-                <!--  BookName  -->
-                <TextBox
-                    loc:Uids.Uid="TextBox_BookName"
-                    Style="{StaticResource AtisTextBox}"
-                    Text="{Binding Item.BookName, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-
                 <!--  ISBN  -->
                 <TextBox
+                    MinWidth="80"
                     loc:Uids.Uid="TextBox_ISBN"
                     Style="{StaticResource AtisTextBox}"
                     Text="{Binding Item.ISBN, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
@@ -204,10 +206,10 @@
             </StackPanel>
 
             <!--  Info  -->
-            <TextBox
-                loc:Uids.Uid="TextBox_Info"
-                Style="{StaticResource AtisTextBox}"
-                Text="{Binding Item.Info, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+            <!--<TextBox
+            loc:Uids.Uid="TextBox_Info"
+            Style="{StaticResource AtisTextBox}"
+            Text="{Binding Item.Info, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />-->
 
             <!--  Notes  -->
             <TextBox
@@ -218,6 +220,7 @@
                 loc:Uids.Uid="TextBox_Notes"
                 Style="{StaticResource AtisTextBoxWrap}"
                 Text="{Binding Item.Notes, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
             <!--  Memo  -->
             <TextBox
                 MinWidth="200"

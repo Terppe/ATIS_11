@@ -145,10 +145,10 @@
             </StackPanel>
 
             <!--  Info  -->
-            <TextBox
+            <!--<TextBox
                 loc:Uids.Uid="TextBox_Info"
                 Style="{StaticResource AtisTextBox}"
-                Text="{Binding Item.Info, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                Text="{Binding Item.Info, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />-->
 
             <!--  Notes  -->
             <TextBox

@@ -1592,4 +1592,6 @@ Neuer Branch fix/menu-flyout-genus erstellen. Danach in Specieseditcontrol und R
 ----------------------------------------
 21.12.2026 10:30 Uhr Synonym, Geographic fehlt MenuFlyout. Image bis Comment fertig. fehler bei Geographic Karte wird nur mit 2xF5 angezeigt
 ----------------------------------------
-22.12.2026 10:30 Uhr 
+24.12.2026 10:30 Uhr Issue an Mapsui geschrieben und alte Sicherungen master und ATIS_11 können weg. Sicherung der Datenbank mit nach Sylt nehmen
+----------------------------------------
+25.12.2026 10:30 Uhr Auf Meldung von Mapsui geantwortet. Bugfix in Mapsui 3.0.0-alpha. Tbl90RefAuthor editcontrol. Reihenfolge der Felder ändern.
