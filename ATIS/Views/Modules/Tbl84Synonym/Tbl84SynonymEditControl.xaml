@@ -118,12 +118,12 @@
                     Style="{StaticResource AtisComboBox}"
                     Visibility="{Binding IsSpeciesSelectionEnabled, ElementName=Root, Converter={StaticResource BoolToVisibilityConverter}}" />
 
-                <TextBox
+                <!--<TextBox
                     loc:Uids.Uid="TextBox_GenusSpeciesName"
                     IsReadOnly="True"
                     Style="{StaticResource AtisTextBox}"
                     Text="{Binding Item.GenusSpeciesFullName, ElementName=Root, Mode=OneWay}"
-                    Visibility="{Binding IsSpeciesSelectionEnabled, ElementName=Root, Converter={StaticResource BoolToCollapsedConverter}}" />
+                    Visibility="{Binding IsSpeciesSelectionEnabled, ElementName=Root, Converter={StaticResource BoolToCollapsedConverter}}" />-->
 
                 <!--  Valid  -->
                 <!--<CheckBox

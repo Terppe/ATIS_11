@@ -136,7 +136,10 @@
                     </StackPanel>
 
                     <!--  Continent  -->
-                    <Grid MinWidth="260" VerticalAlignment="Top" RowDefinitions="Auto,Auto">
+                    <Grid
+                        MinWidth="260"
+                        VerticalAlignment="Top"
+                        RowDefinitions="Auto,Auto">
                         <base:DownwardComboBox
                             x:Name="ContinentCombo"
                             MinWidth="260"
@@ -215,27 +218,27 @@
                     Text="{Binding Item.Info, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />-->
 
                     <!--  Info mit Validierung  -->
-                    <StackPanel
-                        MinWidth="300"
-                        HorizontalAlignment="Left"
-                        VerticalAlignment="Top"
-                        Spacing="2">
+                    <!--<StackPanel
+                    MinWidth="300"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Top"
+                    Spacing="2">
 
-                        <TextBox
-                            x:Name="InfoBox"
-                            loc:Uids.Uid="TextBox_Info"
-                            Loaded="InfoBox_OnLoaded"
-                            Style="{StaticResource AtisTextBox}"
-                            Text="{Binding Item.Info, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ElementName=Root}"
-                            TextChanged="InfoBox_OnTextChanged" />
+                    <TextBox
+                    x:Name="InfoBox"
+                    loc:Uids.Uid="TextBox_Info"
+                    Loaded="InfoBox_OnLoaded"
+                    Style="{StaticResource AtisTextBox}"
+                    Text="{Binding Item.Info, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ElementName=Root}"
+                    TextChanged="InfoBox_OnTextChanged" />
 
-                        <TextBlock
-                            Height="16"
-                            FontSize="10"
-                            Foreground="Red"
-                            Text="{Binding Item.InfoError, Mode=OneWay, ElementName=Root}"
-                            Visibility="{Binding Item.HasInfoError, Mode=OneWay, ElementName=Root, Converter={StaticResource BoolToVisibilityConverter}}" />
-                    </StackPanel>
+                    <TextBlock
+                    Height="16"
+                    FontSize="10"
+                    Foreground="Red"
+                    Text="{Binding Item.InfoError, Mode=OneWay, ElementName=Root}"
+                    Visibility="{Binding Item.HasInfoError, Mode=OneWay, ElementName=Root, Converter={StaticResource BoolToVisibilityConverter}}" />
+                    </StackPanel>-->
 
                     <!--  Jurisdiction  -->
                     <TextBox
@@ -272,6 +275,7 @@
                                 Visibility="{Binding Item.HasAuthorYearError, ElementName=Root, Converter={StaticResource BoolToVisibilityConverter}}" />
                         </StackPanel>
                     </StackPanel>
+
                     <!--  Http  -->
                     <StackPanel
                         MinWidth="150"
@@ -291,6 +295,29 @@
                             Text="{Binding Item.HttpError, ElementName=Root}"
                             Visibility="{Binding Item.HasHttpError, ElementName=Root, Converter={StaticResource BoolToVisibilityConverter}}" />
                     </StackPanel>
+                </StackPanel>
+
+                <!--  Info mit Validierung  -->
+                <StackPanel
+                    MinWidth="300"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Top"
+                    Spacing="2">
+
+                    <TextBox
+                        x:Name="InfoBox"
+                        loc:Uids.Uid="TextBox_Info"
+                        Loaded="InfoBox_OnLoaded"
+                        Style="{StaticResource AtisTextBox}"
+                        Text="{Binding Item.Info, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ElementName=Root}"
+                        TextChanged="InfoBox_OnTextChanged" />
+
+                    <TextBlock
+                        Height="16"
+                        FontSize="10"
+                        Foreground="Red"
+                        Text="{Binding Item.InfoError, Mode=OneWay, ElementName=Root}"
+                        Visibility="{Binding Item.HasInfoError, Mode=OneWay, ElementName=Root, Converter={StaticResource BoolToVisibilityConverter}}" />
                 </StackPanel>
 
                 <StackPanel Orientation="Horizontal" Spacing="4">

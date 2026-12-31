@@ -1595,3 +1595,5 @@ Neuer Branch fix/menu-flyout-genus erstellen. Danach in Specieseditcontrol und R
 24.12.2026 10:30 Uhr Issue an Mapsui geschrieben und alte Sicherungen master und ATIS_11 können weg. Sicherung der Datenbank mit nach Sylt nehmen
 ----------------------------------------
 25.12.2026 10:30 Uhr Auf Meldung von Mapsui geantwortet. Bugfix in Mapsui 3.0.0-alpha. Tbl90RefAuthor editcontrol. Reihenfolge der Felder ändern.
+----------------------------------------
+31.12.2026 10:30 Uhr Kleine Änderung bei nameeditcontrol, synonymeditcontrol, ImageEditcontrol TextboxGattung-Art raus.

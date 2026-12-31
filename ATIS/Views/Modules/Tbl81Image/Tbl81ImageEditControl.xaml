@@ -145,12 +145,12 @@
                     Visibility="{Binding IsAssociationSelectionEnabled, ElementName=Root, Converter={StaticResource BoolToVisibilityConverter}}" />
 
                 <!--  GenusSpeciesSubspeciesDiversName  -->
-                <TextBox
+                <!--<TextBox
                     loc:Uids.Uid="TextBox_GenusSpeciesName"
                     IsReadOnly="True"
                     Style="{StaticResource AtisTextBox}"
                     Text="{Binding Item.GenusSpeciesFullName, ElementName=Root, Mode=OneWay}"
-                    Visibility="{Binding IsSpeciesParent, Converter={StaticResource BoolToVisibilityConverter}}" />
+                    Visibility="{Binding IsSpeciesParent, Converter={StaticResource BoolToVisibilityConverter}}" />-->
 
                 <!--  Valid  -->
                 <!--<CheckBox
@@ -267,7 +267,6 @@
                     Text="{Binding Item.InfoError, Mode=OneWay, ElementName=Root}"
                     Visibility="{Binding Item.HasInfoError, Mode=OneWay, ElementName=Root, Converter={StaticResource BoolToVisibilityConverter}}" />
             </StackPanel>
-
 
             <!--  Memo  -->
             <TextBox
