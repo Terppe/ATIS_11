@@ -165,10 +165,13 @@
                                     x:Name="ReferencesSpeciesTab"
                                     x:FieldModifier="public"
                                     Click="DetailTabButton_Click"
-                                    Style="{StaticResource TabButtonStyle}"
+                                    Style="{StaticResource CompactTabButtonStyle}"
                                     Tag="2">
                                     <StackPanel Spacing="4">
-                                        <TextBlock HorizontalAlignment="Center" loc:Uids.Uid="TextBlock_References" />
+                                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Spacing="4">
+                                            <TextBlock loc:Uids.Uid="TextBlock_References" />
+                                            <TextBlock Style="{StaticResource TabCountTextStyle}" Text="{Binding SpeciesReferenceViewModel.Items.Count}" />
+                                        </StackPanel>
                                         <Border
                                             x:Name="ReferencesSpeciesTabUnderline"
                                             Height="2"
@@ -181,10 +184,13 @@
                                     x:Name="NameTab"
                                     x:FieldModifier="public"
                                     Click="DetailTabButton_Click"
-                                    Style="{StaticResource TabButtonStyle}"
+                                    Style="{StaticResource CompactTabButtonStyle}"
                                     Tag="3">
                                     <StackPanel Spacing="4">
-                                        <TextBlock HorizontalAlignment="Center" loc:Uids.Uid="TextBlock_Name" />
+                                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Spacing="4">
+                                            <TextBlock loc:Uids.Uid="TextBlock_Name" />
+                                            <TextBlock Style="{StaticResource TabCountTextStyle}" Text="{Binding NameViewModel.Items.Count}" />
+                                        </StackPanel>
                                         <Border
                                             x:Name="NameTabUnderline"
                                             Height="2"
@@ -197,10 +203,13 @@
                                     x:Name="ImageTab"
                                     x:FieldModifier="public"
                                     Click="DetailTabButton_Click"
-                                    Style="{StaticResource TabButtonStyle}"
+                                    Style="{StaticResource CompactTabButtonStyle}"
                                     Tag="4">
                                     <StackPanel Spacing="4">
-                                        <TextBlock HorizontalAlignment="Center" loc:Uids.Uid="TextBlock_Images" />
+                                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Spacing="4">
+                                            <TextBlock loc:Uids.Uid="TextBlock_Images" />
+                                            <TextBlock Style="{StaticResource TabCountTextStyle}" Text="{Binding ImageCount}" />
+                                        </StackPanel>
                                         <Border
                                             x:Name="ImageTabUnderline"
                                             Height="2"
@@ -213,10 +222,13 @@
                                     x:Name="SynonymTab"
                                     x:FieldModifier="public"
                                     Click="DetailTabButton_Click"
-                                    Style="{StaticResource TabButtonStyle}"
+                                    Style="{StaticResource CompactTabButtonStyle}"
                                     Tag="5">
                                     <StackPanel Spacing="4">
-                                        <TextBlock HorizontalAlignment="Center" loc:Uids.Uid="TextBlock_Synonyms" />
+                                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Spacing="4">
+                                            <TextBlock loc:Uids.Uid="TextBlock_Synonyms" />
+                                            <TextBlock Style="{StaticResource TabCountTextStyle}" Text="{Binding SynonymViewModel.Items.Count}" />
+                                        </StackPanel>
                                         <Border
                                             x:Name="SynonymTabUnderline"
                                             Height="2"
@@ -229,10 +241,13 @@
                                     x:Name="GeographicTab"
                                     x:FieldModifier="public"
                                     Click="DetailTabButton_Click"
-                                    Style="{StaticResource TabButtonStyle}"
+                                    Style="{StaticResource CompactTabButtonStyle}"
                                     Tag="6">
                                     <StackPanel Spacing="4">
-                                        <TextBlock HorizontalAlignment="Center" loc:Uids.Uid="TextBlock_Geographics" />
+                                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Spacing="4">
+                                            <TextBlock loc:Uids.Uid="TextBlock_Geographics" />
+                                            <TextBlock Style="{StaticResource TabCountTextStyle}" Text="{Binding GeographicViewModel.Items.Count}" />
+                                        </StackPanel>
                                         <Border
                                             x:Name="GeographicTabUnderline"
                                             Height="2"
