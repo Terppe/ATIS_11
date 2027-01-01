@@ -137,6 +137,21 @@ public sealed partial class Tbl93CommentEditControl : UserControl
             new PropertyMetadata(null, OnItemChanged));
 
 
+    // Taxon pages already define the parent; only the Comment page needs the selection tabs.
+    public bool ShowParentSelection
+    {
+        get => (bool)GetValue(ShowParentSelectionProperty);
+        set => SetValue(ShowParentSelectionProperty, value);
+    }
+
+    public static readonly DependencyProperty ShowParentSelectionProperty =
+        DependencyProperty.Register(
+            nameof(ShowParentSelection),
+            typeof(bool),
+            typeof(Tbl93CommentEditControl),
+            new PropertyMetadata(false));
+
+
     // ---------------------------------------------------------
     //  DependencyProperty: ViewModel
     // ---------------------------------------------------------

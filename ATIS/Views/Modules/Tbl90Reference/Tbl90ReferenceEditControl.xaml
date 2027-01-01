@@ -268,7 +268,7 @@
             </StackPanel>
 
             <!--  Tabellen Tab  -->
-            <Grid RowDefinitions="Auto, Auto">
+            <Grid RowDefinitions="Auto, Auto" Visibility="{Binding ShowParentSelection, ElementName=Root, Converter={StaticResource BoolToVisibilityConverter}}">
                 <StackPanel
                     Margin="0,0,0,10"
                     Orientation="Horizontal"

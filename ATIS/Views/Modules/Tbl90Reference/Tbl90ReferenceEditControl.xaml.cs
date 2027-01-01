@@ -152,6 +152,21 @@ public sealed partial class Tbl90ReferenceEditControl : UserControl
         UpdateValidationState(InfoBox, Item?.HasInfoError ?? false);
     }
 
+    // Taxon pages already define the parent; only the Reference page needs the selection tabs.
+    public bool ShowParentSelection
+    {
+        get => (bool)GetValue(ShowParentSelectionProperty);
+        set => SetValue(ShowParentSelectionProperty, value);
+    }
+
+    public static readonly DependencyProperty ShowParentSelectionProperty =
+        DependencyProperty.Register(
+            nameof(ShowParentSelection),
+            typeof(bool),
+            typeof(Tbl90ReferenceEditControl),
+            new PropertyMetadata(false));
+
+
     // ---------------------------------------------------------
     //  DependencyProperty: ViewModel
     // ---------------------------------------------------------
