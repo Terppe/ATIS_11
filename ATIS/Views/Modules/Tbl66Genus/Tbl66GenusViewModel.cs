@@ -128,6 +128,9 @@ public class Tbl66GenusViewModel : BaseBossListViewModel<Models.Tbl66Genus>
         UpdateRefreshState();
         NewCommand.NotifyCanExecuteChanged();
         RefreshCommand.NotifyCanExecuteChanged();
+
+        if (SelectedDetailTabIndex == 7)
+            await SpeciesViewModel.LoadImagesIfNeededAsync();
     }
     public async Task ApplyFilterAsync(string? filter)
     {

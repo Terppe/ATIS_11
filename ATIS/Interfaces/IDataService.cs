@@ -577,6 +577,7 @@ public interface IDataService
     Task<bool> ImageExistsAsync(Tbl81Image entity);
 
     Task<IEnumerable<Tbl81Image>> GetImageForSpeciesAsync(int speciesId);
+    Task<int> GetImageCountForSpeciesAsync(int speciesId);
     Task<IEnumerable<Tbl81Image>> GetImageForFoodAsync(int foodId);
     Task<IEnumerable<Tbl81Image>> GetImageForDiseaseAsync(int diseaseId);
     Task<IEnumerable<Tbl81Image>> GetImageForMiscellaneousAsync(int miscellaneousId);

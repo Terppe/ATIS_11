@@ -6214,6 +6214,13 @@ public partial class DataService : ObservableObject, IDataService
         );
     }
 
+    public async Task<int> GetImageCountForSpeciesAsync(int speciesId)
+    {
+        await using var context = _factory.CreateDbContext();
+
+        return await context.Tbl81Images.CountAsync(e => e.SpeciesId == speciesId);
+    }
+
     public async Task<IEnumerable<Tbl81Image>> GetImageForSpeciesAsync(int speciesId)
     {
         await using var context = _factory.CreateDbContext();

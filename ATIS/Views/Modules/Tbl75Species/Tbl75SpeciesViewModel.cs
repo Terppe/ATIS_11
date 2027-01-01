@@ -134,6 +134,10 @@ public class Tbl75SpeciesViewModel : BaseBossListViewModel<Models.Tbl75Species>
         {
             OnPropertyChanged(nameof(ShowImageTabLoadingOverlay));
         }
+        else if (e.PropertyName == nameof(Tbl81ImageViewModel.Items))
+        {
+            ImageCount = ImageViewModel.Items?.Count ?? 0;
+        }
     }
 
     // ---------------------------------------------------------                  
@@ -173,18 +177,32 @@ public class Tbl75SpeciesViewModel : BaseBossListViewModel<Models.Tbl75Species>
             return;
 
         if (tabIndex == 4)
+            await LoadImagesIfNeededAsync();
+    }
+
+    public async Task LoadImagesIfNeededAsync()
+    {
+        if (SelectedItem == null)
+            return;
+
+        var speciesId = GetId(SelectedItem);
+
+        if (_loadedImageSpeciesId != speciesId)
         {
-            var speciesId = GetId(SelectedItem);
+            await ImageViewModel.LoadSpeciesLookupAsync();
+            await ImageViewModel.LoadForSpeciesAsync(speciesId);
+            ImageViewModel.IsInParentMode = true;
 
-            if (_loadedImageSpeciesId != speciesId)
-            {
-                await ImageViewModel.LoadSpeciesLookupAsync();
-                await ImageViewModel.LoadForSpeciesAsync(speciesId);
-                ImageViewModel.IsInParentMode = true;
-
-                _loadedImageSpeciesId = speciesId;
-            }
+            _loadedImageSpeciesId = speciesId;
         }
+    }
+
+    // Images are loaded lazily, so their tab count is queried separately.
+    private int _imageCount;
+    public int ImageCount
+    {
+        get => _imageCount;
+        set => SetProperty(ref _imageCount, value);
     }
     private void UpdateButtonStates()
     {
@@ -321,6 +339,7 @@ public class Tbl75SpeciesViewModel : BaseBossListViewModel<Models.Tbl75Species>
         //await ImageViewModel.LoadSpeciesLookupAsync();
         //await ImageViewModel.LoadForSpeciesAsync(entityId);
         //ImageViewModel.IsInParentMode = true;
+        ImageCount = await Data.GetImageCountForSpeciesAsync(entityId);
 
         await SynonymViewModel.LoadSpeciesLookupAsync();
         await SynonymViewModel.LoadForSpeciesAsync(entityId);
@@ -343,6 +362,7 @@ public class Tbl75SpeciesViewModel : BaseBossListViewModel<Models.Tbl75Species>
         GeographicViewModel.Items?.Clear();
 
         _loadedImageSpeciesId = 0;
+        ImageCount = 0;
 
         if (IsBossMode)
         {

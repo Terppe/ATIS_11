@@ -147,7 +147,10 @@
                                     Style="{StaticResource TabButtonStyle}"
                                     Tag="1">
                                     <StackPanel Spacing="4">
-                                        <TextBlock HorizontalAlignment="Center" loc:Uids.Uid="TextBlock_Comments" />
+                                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Spacing="4">
+                                            <TextBlock loc:Uids.Uid="TextBlock_Comments" />
+                                            <TextBlock Style="{StaticResource TabCountTextStyle}" Text="{Binding GenusCommentViewModel.Items.Count}" />
+                                        </StackPanel>
                                         <Border
                                             x:Name="CommentsGenusTabUnderline"
                                             Height="2"
@@ -161,7 +164,10 @@
                                     Style="{StaticResource TabButtonStyle}"
                                     Tag="2">
                                     <StackPanel Spacing="4">
-                                        <TextBlock HorizontalAlignment="Center" loc:Uids.Uid="TextBlock_References" />
+                                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Spacing="4">
+                                            <TextBlock loc:Uids.Uid="TextBlock_References" />
+                                            <TextBlock Style="{StaticResource TabCountTextStyle}" Text="{Binding GenusReferenceViewModel.Items.Count}" />
+                                        </StackPanel>
                                         <Border
                                             x:Name="ReferencesGenusTabUnderline"
                                             Height="2"
@@ -175,7 +181,10 @@
                                     Style="{StaticResource TabButtonStyle}"
                                     Tag="3">
                                     <StackPanel Spacing="4">
-                                        <TextBlock HorizontalAlignment="Center" loc:Uids.Uid="TextBlock_Species" />
+                                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Spacing="4">
+                                            <TextBlock loc:Uids.Uid="TextBlock_Species" />
+                                            <TextBlock Style="{StaticResource TabCountTextStyle}" Text="{Binding SpeciesViewModel.Items.Count}" />
+                                        </StackPanel>
                                         <Border
                                             x:Name="SpeciesTabUnderline"
                                             Height="2"
@@ -189,7 +198,10 @@
                                     Style="{StaticResource TabButtonStyle}"
                                     Tag="4">
                                     <StackPanel Spacing="4">
-                                        <TextBlock HorizontalAlignment="Center" loc:Uids.Uid="TextBlock_Comments" />
+                                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Spacing="4">
+                                            <TextBlock loc:Uids.Uid="TextBlock_Comments" />
+                                            <TextBlock Style="{StaticResource TabCountTextStyle}" Text="{Binding SpeciesViewModel.SpeciesCommentViewModel.Items.Count}" />
+                                        </StackPanel>
                                         <Border
                                             x:Name="CommentsSpeciesTabUnderline"
                                             Height="2"
@@ -203,7 +215,10 @@
                                     Style="{StaticResource TabButtonStyle}"
                                     Tag="5">
                                     <StackPanel Spacing="4">
-                                        <TextBlock HorizontalAlignment="Center" loc:Uids.Uid="TextBlock_References" />
+                                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Spacing="4">
+                                            <TextBlock loc:Uids.Uid="TextBlock_References" />
+                                            <TextBlock Style="{StaticResource TabCountTextStyle}" Text="{Binding SpeciesViewModel.SpeciesReferenceViewModel.Items.Count}" />
+                                        </StackPanel>
                                         <Border
                                             x:Name="ReferencesSpeciesTabUnderline"
                                             Height="2"
@@ -218,7 +233,10 @@
                                     Tag="6"
                                     Visibility="Collapsed">
                                     <StackPanel Spacing="4">
-                                        <TextBlock HorizontalAlignment="Center" loc:Uids.Uid="TextBlock_Names" />
+                                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Spacing="4">
+                                            <TextBlock loc:Uids.Uid="TextBlock_Names" />
+                                            <TextBlock Style="{StaticResource TabCountTextStyle}" Text="{Binding SpeciesViewModel.NameViewModel.Items.Count}" />
+                                        </StackPanel>
                                         <Border
                                             x:Name="NamesSpeciesTabUnderline"
                                             Height="2"
@@ -233,7 +251,10 @@
                                     Tag="7"
                                     Visibility="Collapsed">
                                     <StackPanel Spacing="4">
-                                        <TextBlock HorizontalAlignment="Center" loc:Uids.Uid="TextBlock_Images" />
+                                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Spacing="4">
+                                            <TextBlock loc:Uids.Uid="TextBlock_Images" />
+                                            <TextBlock Style="{StaticResource TabCountTextStyle}" Text="{Binding SpeciesViewModel.ImageCount}" />
+                                        </StackPanel>
                                         <Border
                                             x:Name="ImagesSpeciesTabUnderline"
                                             Height="2"
@@ -248,7 +269,10 @@
                                     Tag="8"
                                     Visibility="Collapsed">
                                     <StackPanel Spacing="4">
-                                        <TextBlock HorizontalAlignment="Center" loc:Uids.Uid="TextBlock_Synonyms" />
+                                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Spacing="4">
+                                            <TextBlock loc:Uids.Uid="TextBlock_Synonyms" />
+                                            <TextBlock Style="{StaticResource TabCountTextStyle}" Text="{Binding SpeciesViewModel.SynonymViewModel.Items.Count}" />
+                                        </StackPanel>
                                         <Border
                                             x:Name="SynonymsSpeciesTabUnderline"
                                             Height="2"
@@ -263,7 +287,10 @@
                                     Tag="9"
                                     Visibility="Collapsed">
                                     <StackPanel Spacing="4">
-                                        <TextBlock HorizontalAlignment="Center" loc:Uids.Uid="TextBlock_Geographics" />
+                                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Spacing="4">
+                                            <TextBlock loc:Uids.Uid="TextBlock_Geographics" />
+                                            <TextBlock Style="{StaticResource TabCountTextStyle}" Text="{Binding SpeciesViewModel.GeographicViewModel.Items.Count}" />
+                                        </StackPanel>
                                         <Border
                                             x:Name="GeographicsSpeciesTabUnderline"
                                             Height="2"
