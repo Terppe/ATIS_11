@@ -124,7 +124,7 @@
                                 <Button
                                     x:Name="EditSubordoTab"
                                     Click="DetailTabButton_Click"
-                                    Style="{StaticResource TabButtonStyle}"
+                                    Style="{StaticResource CompactTabButtonStyle}"
                                     Tag="0">
                                     <StackPanel Spacing="4">
                                         <TextBlock HorizontalAlignment="Center" loc:Uids.Uid="TextBlock_Edit_Subordo" />
@@ -138,10 +138,13 @@
                                 <Button
                                     x:Name="CommentsSubordoTab"
                                     Click="DetailTabButton_Click"
-                                    Style="{StaticResource TabButtonStyle}"
+                                    Style="{StaticResource CompactTabButtonStyle}"
                                     Tag="1">
                                     <StackPanel Spacing="4">
-                                        <TextBlock HorizontalAlignment="Center" loc:Uids.Uid="TextBlock_Comments" />
+                                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Spacing="4">
+                                            <TextBlock loc:Uids.Uid="TextBlock_Comments" />
+                                            <TextBlock Style="{StaticResource TabCountTextStyle}" Text="{Binding SubordoCommentViewModel.Items.Count}" />
+                                        </StackPanel>
                                         <Border
                                             x:Name="CommentsSubordoTabUnderline"
                                             Height="2"
@@ -152,10 +155,13 @@
                                 <Button
                                     x:Name="ReferencesSubordoTab"
                                     Click="DetailTabButton_Click"
-                                    Style="{StaticResource TabButtonStyle}"
+                                    Style="{StaticResource CompactTabButtonStyle}"
                                     Tag="2">
                                     <StackPanel Spacing="4">
-                                        <TextBlock HorizontalAlignment="Center" loc:Uids.Uid="TextBlock_References" />
+                                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Spacing="4">
+                                            <TextBlock loc:Uids.Uid="TextBlock_References" />
+                                            <TextBlock Style="{StaticResource TabCountTextStyle}" Text="{Binding SubordoReferenceViewModel.Items.Count}" />
+                                        </StackPanel>
                                         <Border
                                             x:Name="ReferencesSubordoTabUnderline"
                                             Height="2"
@@ -166,10 +172,13 @@
                                 <Button
                                     x:Name="InfraordoTab"
                                     Click="DetailTabButton_Click"
-                                    Style="{StaticResource TabButtonStyle}"
+                                    Style="{StaticResource CompactTabButtonStyle}"
                                     Tag="3">
                                     <StackPanel Spacing="4">
-                                        <TextBlock HorizontalAlignment="Center" loc:Uids.Uid="TextBlock_Infraordo" />
+                                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Spacing="4">
+                                            <TextBlock loc:Uids.Uid="TextBlock_Infraordo" />
+                                            <TextBlock Style="{StaticResource TabCountTextStyle}" Text="{Binding InfraordoViewModel.Items.Count}" />
+                                        </StackPanel>
                                         <Border
                                             x:Name="InfraordoTabUnderline"
                                             Height="2"
@@ -180,10 +189,13 @@
                                 <Button
                                     x:Name="CommentsInfraordoTab"
                                     Click="DetailTabButton_Click"
-                                    Style="{StaticResource TabButtonStyle}"
+                                    Style="{StaticResource CompactTabButtonStyle}"
                                     Tag="4">
                                     <StackPanel Spacing="4">
-                                        <TextBlock HorizontalAlignment="Center" loc:Uids.Uid="TextBlock_Comments" />
+                                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Spacing="4">
+                                            <TextBlock loc:Uids.Uid="TextBlock_Comments" />
+                                            <TextBlock Style="{StaticResource TabCountTextStyle}" Text="{Binding InfraordoViewModel.InfraordoCommentViewModel.Items.Count}" />
+                                        </StackPanel>
                                         <Border
                                             x:Name="CommentsInfraordoTabUnderline"
                                             Height="2"
@@ -194,10 +206,13 @@
                                 <Button
                                     x:Name="ReferencesInfraordoTab"
                                     Click="DetailTabButton_Click"
-                                    Style="{StaticResource TabButtonStyle}"
+                                    Style="{StaticResource CompactTabButtonStyle}"
                                     Tag="5">
                                     <StackPanel Spacing="4">
-                                        <TextBlock HorizontalAlignment="Center" loc:Uids.Uid="TextBlock_References" />
+                                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Spacing="4">
+                                            <TextBlock loc:Uids.Uid="TextBlock_References" />
+                                            <TextBlock Style="{StaticResource TabCountTextStyle}" Text="{Binding InfraordoViewModel.InfraordoReferenceViewModel.Items.Count}" />
+                                        </StackPanel>
                                         <Border
                                             x:Name="ReferencesInfraordoTabUnderline"
                                             Height="2"

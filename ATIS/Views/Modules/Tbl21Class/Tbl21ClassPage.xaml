@@ -124,7 +124,7 @@
                                 <Button
                                     x:Name="EditClassTab"
                                     Click="DetailTabButton_Click"
-                                    Style="{StaticResource TabButtonStyle}"
+                                    Style="{StaticResource CompactTabButtonStyle}"
                                     Tag="0">
                                     <StackPanel Spacing="4">
                                         <TextBlock HorizontalAlignment="Center" loc:Uids.Uid="TextBlock_Edit_Class" />
@@ -138,10 +138,13 @@
                                 <Button
                                     x:Name="CommentsClassTab"
                                     Click="DetailTabButton_Click"
-                                    Style="{StaticResource TabButtonStyle}"
+                                    Style="{StaticResource CompactTabButtonStyle}"
                                     Tag="1">
                                     <StackPanel Spacing="4">
-                                        <TextBlock HorizontalAlignment="Center" loc:Uids.Uid="TextBlock_Comments" />
+                                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Spacing="4">
+                                            <TextBlock loc:Uids.Uid="TextBlock_Comments" />
+                                            <TextBlock Style="{StaticResource TabCountTextStyle}" Text="{Binding ClassCommentViewModel.Items.Count}" />
+                                        </StackPanel>
                                         <Border
                                             x:Name="CommentsClassTabUnderline"
                                             Height="2"
@@ -152,10 +155,13 @@
                                 <Button
                                     x:Name="ReferencesClassTab"
                                     Click="DetailTabButton_Click"
-                                    Style="{StaticResource TabButtonStyle}"
+                                    Style="{StaticResource CompactTabButtonStyle}"
                                     Tag="2">
                                     <StackPanel Spacing="4">
-                                        <TextBlock HorizontalAlignment="Center" loc:Uids.Uid="TextBlock_References" />
+                                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Spacing="4">
+                                            <TextBlock loc:Uids.Uid="TextBlock_References" />
+                                            <TextBlock Style="{StaticResource TabCountTextStyle}" Text="{Binding ClassReferenceViewModel.Items.Count}" />
+                                        </StackPanel>
                                         <Border
                                             x:Name="ReferencesClassTabUnderline"
                                             Height="2"
@@ -166,10 +172,13 @@
                                 <Button
                                     x:Name="SubclassTab"
                                     Click="DetailTabButton_Click"
-                                    Style="{StaticResource TabButtonStyle}"
+                                    Style="{StaticResource CompactTabButtonStyle}"
                                     Tag="3">
                                     <StackPanel Spacing="4">
-                                        <TextBlock HorizontalAlignment="Center" loc:Uids.Uid="TextBlock_Subclass" />
+                                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Spacing="4">
+                                            <TextBlock loc:Uids.Uid="TextBlock_Subclass" />
+                                            <TextBlock Style="{StaticResource TabCountTextStyle}" Text="{Binding SubclassViewModel.Items.Count}" />
+                                        </StackPanel>
                                         <Border
                                             x:Name="SubclassTabUnderline"
                                             Height="2"
@@ -180,10 +189,13 @@
                                 <Button
                                     x:Name="CommentsSubclassTab"
                                     Click="DetailTabButton_Click"
-                                    Style="{StaticResource TabButtonStyle}"
+                                    Style="{StaticResource CompactTabButtonStyle}"
                                     Tag="4">
                                     <StackPanel Spacing="4">
-                                        <TextBlock HorizontalAlignment="Center" loc:Uids.Uid="TextBlock_Comments" />
+                                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Spacing="4">
+                                            <TextBlock loc:Uids.Uid="TextBlock_Comments" />
+                                            <TextBlock Style="{StaticResource TabCountTextStyle}" Text="{Binding SubclassViewModel.SubclassCommentViewModel.Items.Count}" />
+                                        </StackPanel>
                                         <Border
                                             x:Name="CommentsSubclassTabUnderline"
                                             Height="2"
@@ -194,10 +206,13 @@
                                 <Button
                                     x:Name="ReferencesSubclassTab"
                                     Click="DetailTabButton_Click"
-                                    Style="{StaticResource TabButtonStyle}"
+                                    Style="{StaticResource CompactTabButtonStyle}"
                                     Tag="5">
                                     <StackPanel Spacing="4">
-                                        <TextBlock HorizontalAlignment="Center" loc:Uids.Uid="TextBlock_References" />
+                                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Spacing="4">
+                                            <TextBlock loc:Uids.Uid="TextBlock_References" />
+                                            <TextBlock Style="{StaticResource TabCountTextStyle}" Text="{Binding SubclassViewModel.SubclassReferenceViewModel.Items.Count}" />
+                                        </StackPanel>
                                         <Border
                                             x:Name="ReferencesSubclassTabUnderline"
                                             Height="2"

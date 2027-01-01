@@ -124,7 +124,7 @@
                                 <Button
                                     x:Name="EditPhylumTab"
                                     Click="DetailTabButton_Click"
-                                    Style="{StaticResource TabButtonStyle}"
+                                    Style="{StaticResource CompactTabButtonStyle}"
                                     Tag="0">
                                     <StackPanel Spacing="4">
                                         <TextBlock HorizontalAlignment="Center" loc:Uids.Uid="TextBlock_Edit_Phylum" />
@@ -138,10 +138,13 @@
                                 <Button
                                     x:Name="CommentsPhylumTab"
                                     Click="DetailTabButton_Click"
-                                    Style="{StaticResource TabButtonStyle}"
+                                    Style="{StaticResource CompactTabButtonStyle}"
                                     Tag="1">
                                     <StackPanel Spacing="4">
-                                        <TextBlock HorizontalAlignment="Center" loc:Uids.Uid="TextBlock_Comments" />
+                                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Spacing="4">
+                                            <TextBlock loc:Uids.Uid="TextBlock_Comments" />
+                                            <TextBlock Style="{StaticResource TabCountTextStyle}" Text="{Binding PhylumCommentViewModel.Items.Count}" />
+                                        </StackPanel>
                                         <Border
                                             x:Name="CommentsPhylumTabUnderline"
                                             Height="2"
@@ -152,10 +155,13 @@
                                 <Button
                                     x:Name="ReferencesPhylumTab"
                                     Click="DetailTabButton_Click"
-                                    Style="{StaticResource TabButtonStyle}"
+                                    Style="{StaticResource CompactTabButtonStyle}"
                                     Tag="2">
                                     <StackPanel Spacing="4">
-                                        <TextBlock HorizontalAlignment="Center" loc:Uids.Uid="TextBlock_References" />
+                                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Spacing="4">
+                                            <TextBlock loc:Uids.Uid="TextBlock_References" />
+                                            <TextBlock Style="{StaticResource TabCountTextStyle}" Text="{Binding PhylumReferenceViewModel.Items.Count}" />
+                                        </StackPanel>
                                         <Border
                                             x:Name="ReferencesPhylumTabUnderline"
                                             Height="2"
@@ -166,10 +172,13 @@
                                 <Button
                                     x:Name="SubphylumTab"
                                     Click="DetailTabButton_Click"
-                                    Style="{StaticResource TabButtonStyle}"
+                                    Style="{StaticResource CompactTabButtonStyle}"
                                     Tag="3">
                                     <StackPanel Spacing="4">
-                                        <TextBlock HorizontalAlignment="Center" loc:Uids.Uid="TextBlock_Subphylum" />
+                                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Spacing="4">
+                                            <TextBlock loc:Uids.Uid="TextBlock_Subphylum" />
+                                            <TextBlock Style="{StaticResource TabCountTextStyle}" Text="{Binding SubphylumViewModel.Items.Count}" />
+                                        </StackPanel>
                                         <Border
                                             x:Name="SubphylumTabUnderline"
                                             Height="2"
@@ -180,10 +189,13 @@
                                 <Button
                                     x:Name="CommentsSubphylumTab"
                                     Click="DetailTabButton_Click"
-                                    Style="{StaticResource TabButtonStyle}"
+                                    Style="{StaticResource CompactTabButtonStyle}"
                                     Tag="4">
                                     <StackPanel Spacing="4">
-                                        <TextBlock HorizontalAlignment="Center" loc:Uids.Uid="TextBlock_Comments" />
+                                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Spacing="4">
+                                            <TextBlock loc:Uids.Uid="TextBlock_Comments" />
+                                            <TextBlock Style="{StaticResource TabCountTextStyle}" Text="{Binding SubphylumViewModel.SubphylumCommentViewModel.Items.Count}" />
+                                        </StackPanel>
                                         <Border
                                             x:Name="CommentsSubphylumTabUnderline"
                                             Height="2"
@@ -194,10 +206,13 @@
                                 <Button
                                     x:Name="ReferencesSubphylumTab"
                                     Click="DetailTabButton_Click"
-                                    Style="{StaticResource TabButtonStyle}"
+                                    Style="{StaticResource CompactTabButtonStyle}"
                                     Tag="5">
                                     <StackPanel Spacing="4">
-                                        <TextBlock HorizontalAlignment="Center" loc:Uids.Uid="TextBlock_References" />
+                                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Spacing="4">
+                                            <TextBlock loc:Uids.Uid="TextBlock_References" />
+                                            <TextBlock Style="{StaticResource TabCountTextStyle}" Text="{Binding SubphylumViewModel.SubphylumReferenceViewModel.Items.Count}" />
+                                        </StackPanel>
                                         <Border
                                             x:Name="ReferencesSubphylumTabUnderline"
                                             Height="2"

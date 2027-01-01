@@ -124,7 +124,7 @@
                                 <Button
                                     x:Name="EditFamilyTab"
                                     Click="DetailTabButton_Click"
-                                    Style="{StaticResource TabButtonStyle}"
+                                    Style="{StaticResource CompactTabButtonStyle}"
                                     Tag="0">
                                     <StackPanel Spacing="4">
                                         <TextBlock HorizontalAlignment="Center" loc:Uids.Uid="TextBlock_Edit_Family" />
@@ -138,10 +138,13 @@
                                 <Button
                                     x:Name="CommentsFamilyTab"
                                     Click="DetailTabButton_Click"
-                                    Style="{StaticResource TabButtonStyle}"
+                                    Style="{StaticResource CompactTabButtonStyle}"
                                     Tag="1">
                                     <StackPanel Spacing="4">
-                                        <TextBlock HorizontalAlignment="Center" loc:Uids.Uid="TextBlock_Comments" />
+                                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Spacing="4">
+                                            <TextBlock loc:Uids.Uid="TextBlock_Comments" />
+                                            <TextBlock Style="{StaticResource TabCountTextStyle}" Text="{Binding FamilyCommentViewModel.Items.Count}" />
+                                        </StackPanel>
                                         <Border
                                             x:Name="CommentsFamilyTabUnderline"
                                             Height="2"
@@ -152,10 +155,13 @@
                                 <Button
                                     x:Name="ReferencesFamilyTab"
                                     Click="DetailTabButton_Click"
-                                    Style="{StaticResource TabButtonStyle}"
+                                    Style="{StaticResource CompactTabButtonStyle}"
                                     Tag="2">
                                     <StackPanel Spacing="4">
-                                        <TextBlock HorizontalAlignment="Center" loc:Uids.Uid="TextBlock_References" />
+                                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Spacing="4">
+                                            <TextBlock loc:Uids.Uid="TextBlock_References" />
+                                            <TextBlock Style="{StaticResource TabCountTextStyle}" Text="{Binding FamilyReferenceViewModel.Items.Count}" />
+                                        </StackPanel>
                                         <Border
                                             x:Name="ReferencesFamilyTabUnderline"
                                             Height="2"
@@ -166,10 +172,13 @@
                                 <Button
                                     x:Name="SubfamilyTab"
                                     Click="DetailTabButton_Click"
-                                    Style="{StaticResource TabButtonStyle}"
+                                    Style="{StaticResource CompactTabButtonStyle}"
                                     Tag="3">
                                     <StackPanel Spacing="4">
-                                        <TextBlock HorizontalAlignment="Center" loc:Uids.Uid="TextBlock_Subfamily" />
+                                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Spacing="4">
+                                            <TextBlock loc:Uids.Uid="TextBlock_Subfamily" />
+                                            <TextBlock Style="{StaticResource TabCountTextStyle}" Text="{Binding SubfamilyViewModel.Items.Count}" />
+                                        </StackPanel>
                                         <Border
                                             x:Name="SubfamilyTabUnderline"
                                             Height="2"
@@ -180,10 +189,13 @@
                                 <Button
                                     x:Name="CommentsSubfamilyTab"
                                     Click="DetailTabButton_Click"
-                                    Style="{StaticResource TabButtonStyle}"
+                                    Style="{StaticResource CompactTabButtonStyle}"
                                     Tag="4">
                                     <StackPanel Spacing="4">
-                                        <TextBlock HorizontalAlignment="Center" loc:Uids.Uid="TextBlock_Comments" />
+                                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Spacing="4">
+                                            <TextBlock loc:Uids.Uid="TextBlock_Comments" />
+                                            <TextBlock Style="{StaticResource TabCountTextStyle}" Text="{Binding SubfamilyViewModel.SubfamilyCommentViewModel.Items.Count}" />
+                                        </StackPanel>
                                         <Border
                                             x:Name="CommentsSubfamilyTabUnderline"
                                             Height="2"
@@ -194,10 +206,13 @@
                                 <Button
                                     x:Name="ReferencesSubfamilyTab"
                                     Click="DetailTabButton_Click"
-                                    Style="{StaticResource TabButtonStyle}"
+                                    Style="{StaticResource CompactTabButtonStyle}"
                                     Tag="5">
                                     <StackPanel Spacing="4">
-                                        <TextBlock HorizontalAlignment="Center" loc:Uids.Uid="TextBlock_References" />
+                                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Spacing="4">
+                                            <TextBlock loc:Uids.Uid="TextBlock_References" />
+                                            <TextBlock Style="{StaticResource TabCountTextStyle}" Text="{Binding SubfamilyViewModel.SubfamilyReferenceViewModel.Items.Count}" />
+                                        </StackPanel>
                                         <Border
                                             x:Name="ReferencesSubfamilyTabUnderline"
                                             Height="2"

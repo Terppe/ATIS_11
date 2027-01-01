@@ -124,7 +124,7 @@
                                 <Button
                                     x:Name="EditTribusTab"
                                     Click="DetailTabButton_Click"
-                                    Style="{StaticResource TabButtonStyle}"
+                                    Style="{StaticResource CompactTabButtonStyle}"
                                     Tag="0">
                                     <StackPanel Spacing="4">
                                         <TextBlock HorizontalAlignment="Center" loc:Uids.Uid="TextBlock_Edit_Tribus" />
@@ -138,10 +138,13 @@
                                 <Button
                                     x:Name="CommentsTribusTab"
                                     Click="DetailTabButton_Click"
-                                    Style="{StaticResource TabButtonStyle}"
+                                    Style="{StaticResource CompactTabButtonStyle}"
                                     Tag="1">
                                     <StackPanel Spacing="4">
-                                        <TextBlock HorizontalAlignment="Center" loc:Uids.Uid="TextBlock_Comments" />
+                                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Spacing="4">
+                                            <TextBlock loc:Uids.Uid="TextBlock_Comments" />
+                                            <TextBlock Style="{StaticResource TabCountTextStyle}" Text="{Binding TribusCommentViewModel.Items.Count}" />
+                                        </StackPanel>
                                         <Border
                                             x:Name="CommentsTribusTabUnderline"
                                             Height="2"
@@ -152,10 +155,13 @@
                                 <Button
                                     x:Name="ReferencesTribusTab"
                                     Click="DetailTabButton_Click"
-                                    Style="{StaticResource TabButtonStyle}"
+                                    Style="{StaticResource CompactTabButtonStyle}"
                                     Tag="2">
                                     <StackPanel Spacing="4">
-                                        <TextBlock HorizontalAlignment="Center" loc:Uids.Uid="TextBlock_References" />
+                                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Spacing="4">
+                                            <TextBlock loc:Uids.Uid="TextBlock_References" />
+                                            <TextBlock Style="{StaticResource TabCountTextStyle}" Text="{Binding TribusReferenceViewModel.Items.Count}" />
+                                        </StackPanel>
                                         <Border
                                             x:Name="ReferencesTribusTabUnderline"
                                             Height="2"
@@ -166,10 +172,13 @@
                                 <Button
                                     x:Name="SubtribusTab"
                                     Click="DetailTabButton_Click"
-                                    Style="{StaticResource TabButtonStyle}"
+                                    Style="{StaticResource CompactTabButtonStyle}"
                                     Tag="3">
                                     <StackPanel Spacing="4">
-                                        <TextBlock HorizontalAlignment="Center" loc:Uids.Uid="TextBlock_Subtribus" />
+                                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Spacing="4">
+                                            <TextBlock loc:Uids.Uid="TextBlock_Subtribus" />
+                                            <TextBlock Style="{StaticResource TabCountTextStyle}" Text="{Binding SubtribusViewModel.Items.Count}" />
+                                        </StackPanel>
                                         <Border
                                             x:Name="SubtribusTabUnderline"
                                             Height="2"
@@ -180,10 +189,13 @@
                                 <Button
                                     x:Name="CommentsSubtribusTab"
                                     Click="DetailTabButton_Click"
-                                    Style="{StaticResource TabButtonStyle}"
+                                    Style="{StaticResource CompactTabButtonStyle}"
                                     Tag="4">
                                     <StackPanel Spacing="4">
-                                        <TextBlock HorizontalAlignment="Center" loc:Uids.Uid="TextBlock_Comments" />
+                                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Spacing="4">
+                                            <TextBlock loc:Uids.Uid="TextBlock_Comments" />
+                                            <TextBlock Style="{StaticResource TabCountTextStyle}" Text="{Binding SubtribusViewModel.SubtribusCommentViewModel.Items.Count}" />
+                                        </StackPanel>
                                         <Border
                                             x:Name="CommentsSubtribusTabUnderline"
                                             Height="2"
@@ -194,10 +206,13 @@
                                 <Button
                                     x:Name="ReferencesSubtribusTab"
                                     Click="DetailTabButton_Click"
-                                    Style="{StaticResource TabButtonStyle}"
+                                    Style="{StaticResource CompactTabButtonStyle}"
                                     Tag="5">
                                     <StackPanel Spacing="4">
-                                        <TextBlock HorizontalAlignment="Center" loc:Uids.Uid="TextBlock_References" />
+                                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Spacing="4">
+                                            <TextBlock loc:Uids.Uid="TextBlock_References" />
+                                            <TextBlock Style="{StaticResource TabCountTextStyle}" Text="{Binding SubtribusViewModel.SubtribusReferenceViewModel.Items.Count}" />
+                                        </StackPanel>
                                         <Border
                                             x:Name="ReferencesSubtribusTabUnderline"
                                             Height="2"
