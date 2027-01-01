@@ -16,6 +16,12 @@
     xmlns:tbl93Comment="using:ATIS.Views.Modules.Tbl93Comment"
     x:Name="RootPage">
 
+    <Page.Resources>
+        <Style x:Key="CompactTabButtonStyle" BasedOn="{StaticResource TabButtonStyle}" TargetType="Button">
+            <Setter Property="Margin" Value="0,0,2,0" />
+        </Style>
+    </Page.Resources>
+
     <!--  Tbl66GenusPage Skriptdatum:  18.08.2026  10:32  -->
 
     <Grid x:Name="RootGrid">
@@ -130,7 +136,7 @@
                                 <Button
                                     x:Name="EditGenusTab"
                                     Click="DetailTabButton_Click"
-                                    Style="{StaticResource TabButtonStyle}"
+                                    Style="{StaticResource CompactTabButtonStyle}"
                                     Tag="0">
                                     <StackPanel Spacing="4">
                                         <TextBlock HorizontalAlignment="Center" loc:Uids.Uid="TextBlock_Edit_Genus" />
@@ -144,7 +150,7 @@
                                 <Button
                                     x:Name="CommentsGenusTab"
                                     Click="DetailTabButton_Click"
-                                    Style="{StaticResource TabButtonStyle}"
+                                    Style="{StaticResource CompactTabButtonStyle}"
                                     Tag="1">
                                     <StackPanel Spacing="4">
                                         <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Spacing="4">
@@ -161,7 +167,7 @@
                                 <Button
                                     x:Name="ReferencesGenusTab"
                                     Click="DetailTabButton_Click"
-                                    Style="{StaticResource TabButtonStyle}"
+                                    Style="{StaticResource CompactTabButtonStyle}"
                                     Tag="2">
                                     <StackPanel Spacing="4">
                                         <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Spacing="4">
@@ -178,7 +184,7 @@
                                 <Button
                                     x:Name="SpeciesTab"
                                     Click="DetailTabButton_Click"
-                                    Style="{StaticResource TabButtonStyle}"
+                                    Style="{StaticResource CompactTabButtonStyle}"
                                     Tag="3">
                                     <StackPanel Spacing="4">
                                         <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Spacing="4">
@@ -195,7 +201,7 @@
                                 <Button
                                     x:Name="CommentsSpeciesTab"
                                     Click="DetailTabButton_Click"
-                                    Style="{StaticResource TabButtonStyle}"
+                                    Style="{StaticResource CompactTabButtonStyle}"
                                     Tag="4">
                                     <StackPanel Spacing="4">
                                         <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Spacing="4">
@@ -212,7 +218,7 @@
                                 <Button
                                     x:Name="ReferencesSpeciesTab"
                                     Click="DetailTabButton_Click"
-                                    Style="{StaticResource TabButtonStyle}"
+                                    Style="{StaticResource CompactTabButtonStyle}"
                                     Tag="5">
                                     <StackPanel Spacing="4">
                                         <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Spacing="4">
@@ -229,7 +235,7 @@
                                 <Button
                                     x:Name="NamesSpeciesTab"
                                     Click="DetailTabButton_Click"
-                                    Style="{StaticResource TabButtonStyle}"
+                                    Style="{StaticResource CompactTabButtonStyle}"
                                     Tag="6"
                                     Visibility="Collapsed">
                                     <StackPanel Spacing="4">
@@ -247,7 +253,7 @@
                                 <Button
                                     x:Name="ImagesSpeciesTab"
                                     Click="DetailTabButton_Click"
-                                    Style="{StaticResource TabButtonStyle}"
+                                    Style="{StaticResource CompactTabButtonStyle}"
                                     Tag="7"
                                     Visibility="Collapsed">
                                     <StackPanel Spacing="4">
@@ -265,7 +271,7 @@
                                 <Button
                                     x:Name="SynonymsSpeciesTab"
                                     Click="DetailTabButton_Click"
-                                    Style="{StaticResource TabButtonStyle}"
+                                    Style="{StaticResource CompactTabButtonStyle}"
                                     Tag="8"
                                     Visibility="Collapsed">
                                     <StackPanel Spacing="4">
@@ -283,7 +289,7 @@
                                 <Button
                                     x:Name="GeographicsSpeciesTab"
                                     Click="DetailTabButton_Click"
-                                    Style="{StaticResource TabButtonStyle}"
+                                    Style="{StaticResource CompactTabButtonStyle}"
                                     Tag="9"
                                     Visibility="Collapsed">
                                     <StackPanel Spacing="4">

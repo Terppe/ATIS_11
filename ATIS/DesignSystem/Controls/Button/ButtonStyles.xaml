@@ -14,7 +14,7 @@
 
     <Style x:Key="TabCountTextStyle" TargetType="TextBlock">
         <Setter Property="Foreground" Value="Red" />
-        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="FontWeight" Value="Normal" />
     </Style>
 
     <Style x:Key="TabButtonStyle" TargetType="Button">
